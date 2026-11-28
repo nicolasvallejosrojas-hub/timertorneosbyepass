@@ -1,6 +1,9 @@
 /* partidas.html — Mis partidas. Usa la composición de mazos.css (cajas, campos, filas); aquí solo lo propio. */
 .pt-datos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--e3);}
 .pt-datos .ancho{grid-column:1 / -1;}
+.pt-datos .medio{grid-column:span 2;}
+.pt-tienda:empty{display:none;}
+.pt-tienda .si{color:var(--ok);font-weight:600;}
 @media (max-width:640px){ .pt-datos{grid-template-columns:1fr 1fr;} }
 
 .spr{display:inline-flex;flex:none;align-items:center;min-width:40px;height:40px;}

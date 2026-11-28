@@ -9,18 +9,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#243B60">
-<script src="tema.js?v=e70802e24ce2"></script>
+<script src="tema.js?v=6f6a64b4eba4"></script>
 <meta name="description" content="Anota con qué baraja jugaste cada torneo, contra qué barajas y cómo te fue.">
 <title>Mis partidas — ByePass</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&family=Newsreader:opsz,wght@6..72,300&display=swap">
-<link rel="stylesheet" href="tokens.css?v=e70802e24ce2">
-<link rel="stylesheet" href="estilo.css?v=e70802e24ce2">
-<link rel="stylesheet" href="/paginas/mazos.css?v=e70802e24ce2">
-<link rel="stylesheet" href="/paginas/partidas.css?v=e70802e24ce2">
-<link rel="stylesheet" href="/sistema.css?v=e70802e24ce2">
-<script src="/sistema.js?v=e70802e24ce2" defer></script>
+<link rel="stylesheet" href="tokens.css?v=6f6a64b4eba4">
+<link rel="stylesheet" href="estilo.css?v=6f6a64b4eba4">
+<link rel="stylesheet" href="/paginas/mazos.css?v=6f6a64b4eba4">
+<link rel="stylesheet" href="/paginas/partidas.css?v=6f6a64b4eba4">
+<link rel="stylesheet" href="/sistema.css?v=6f6a64b4eba4">
+<script src="/sistema.js?v=6f6a64b4eba4" defer></script>
 </head>
 <body data-pagina="mazos">
   <!-- ▌BLOQUE 1 · Marcado -->
@@ -69,8 +69,11 @@
         <label class="campo"><span>Tipo de torneo</span><select id="tipo"></select></label>
         <label class="campo"><span>Formato</span><select id="formato"><option value="estandar">Estándar</option><option value="expandido">Expandido</option></select></label>
         <label class="campo"><span>Región</span><select id="region"><option value="">Sin región</option></select></label>
-        <label class="campo ancho"><span>Nombre o tienda (opcional)</span><input id="nombre" maxlength="80" autocomplete="off" placeholder="Ej.: League Cup de la tienda"></label>
+        <label class="campo medio"><span>Tienda donde jugaste</span><input id="tienda" list="tiendasL" maxlength="80" autocomplete="off" placeholder="Busca tu tienda"></label>
+        <label class="campo medio"><span>Nombre del torneo (opcional)</span><input id="nombre" maxlength="80" autocomplete="off" placeholder="Ej.: Liga de los sábados"></label>
       </div>
+      <p class="pista pt-tienda" id="tiEstado" role="status"></p>
+      <datalist id="tiendasL"></datalist>
       <label class="campo"><span>Tu baraja</span><input id="mia" list="barajas" maxlength="80" autocomplete="off" placeholder="Ej.: Dragapult ex + Dusknoir"></label>
       <div class="acc oculto" id="deMazos"><label class="campo" style="flex:1"><span>Con qué lista (de Mis mazos)</span><select id="mazo"></select></label></div>
       <p class="pista" id="listaAct"></p>
@@ -92,20 +95,20 @@
     <datalist id="barajas"></datalist>
   </main>
 
-<script src="config.js?v=e70802e24ce2"></script>
+<script src="config.js?v=6f6a64b4eba4"></script>
 <!-- ▌BLOQUE 2 · Módulos -->
 <script type="module">
-import { ref, get, set, remove, push } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+import { ref, get, set, remove, push, query, orderByChild, equalTo } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import { app, db, auth, params, urlCuenta, urlMuro, enEmulador } from "./sesion.js?v=e70802e24ce2";
-import { activarPush, renovarPush, desactivarPush, pushActivo } from "./push.js?v=e70802e24ce2";
-import { cargarEstandar } from "./listamazo.js?v=e70802e24ce2";
-import { pokemonDe, clasificar, REGIONES } from "./arquetipos.js?v=e70802e24ce2";
-import { armarCartas } from "./analisis.js?v=e70802e24ce2";
-import { spr, respaldoSprites } from "./metaimg.js?v=e70802e24ce2";
-import { opciones, montar, refrescar, enfocar } from "./selpoke.js?v=e70802e24ce2";
-import { celdaCsv } from "./csv.js?v=e70802e24ce2";
-import { TIPOS, RES, MAX_RONDAS, vocabulario, canonica, record, wr, resumen, pctTxt, recTxt } from "./partidas.js?v=e70802e24ce2";
+import { app, db, auth, params, urlCuenta, urlMuro, enEmulador } from "./sesion.js?v=6f6a64b4eba4";
+import { activarPush, renovarPush, desactivarPush, pushActivo } from "./push.js?v=6f6a64b4eba4";
+import { cargarEstandar } from "./listamazo.js?v=6f6a64b4eba4";
+import { pokemonDe, clasificar, REGIONES } from "./arquetipos.js?v=6f6a64b4eba4";
+import { armarCartas } from "./analisis.js?v=6f6a64b4eba4";
+import { spr, respaldoSprites } from "./metaimg.js?v=6f6a64b4eba4";
+import { opciones, montar, refrescar, enfocar } from "./selpoke.js?v=6f6a64b4eba4";
+import { celdaCsv } from "./csv.js?v=6f6a64b4eba4";
+import { TIPOS, RES, MAX_RONDAS, vocabulario, canonica, record, wr, resumen, pctTxt, recTxt } from "./partidas.js?v=6f6a64b4eba4";
 
 const $ = id => document.getElementById(id);
 /* ▌BLOQUE 3 · Mis partidas ══════════════════════════════════════════════════════ */
@@ -174,7 +177,7 @@ function pintar(){
   }
   $("lista").innerHTML = ids.map(id => { const g = REGS[id], o = record(g);
     return '<div class="mazoF">' + spr(g.mia) + '<div class="dato"><b>' + esc(g.nombre || TIPOS[g.tipo] || "Torneo") + (g.src ? ' <span class="chip" title="Rondas y resultados de la tienda">✓ de la tienda</span>' : "") + "</b><small>" +
-      esc(fechaTxt(g.f) + " · " + g.mia + " · " + recTxt(o) + ((g.r || []).length ? "" : " · sin rondas")) + "</small>" + (g.nota ? '<small class="nota">' + esc(g.nota) + "</small>" : "") + "</div>" +
+      esc(fechaTxt(g.f) + (g.tiNom ? " · " + g.tiNom : "") + " · " + g.mia + " · " + recTxt(o) + ((g.r || []).length ? "" : " · sin rondas")) + "</small>" + (g.nota ? '<small class="nota">' + esc(g.nota) + "</small>" : "") + "</div>" +
       '<div class="acc"><button class="btn" type="button" data-editar="' + id + '">Editar</button><button class="btn" type="button" data-borrar="' + id + '">Borrar</button></div></div>'; }).join("");
   $("csv").disabled = !ids.length;
   sugerencias();
@@ -207,6 +210,46 @@ $("pendientes").onclick = async e => {
   if (!confirm("¿Descartar este torneo? No se anota y deja de aparecer aquí.")) return;
   try { await remove(ref(db, "prellenado/" + UID + "/" + t + "/" + tor)); delete PRE[t][tor]; pintar(); }
   catch(err){ $("listaMsg").textContent = "No se pudo descartar. Revisa la conexión."; }
+};
+
+/* ── la tienda del torneo ──
+   Las de ByePass (las verificadas, como el directorio de tienda.html) y las del Event Locator de Play! Pokémon
+   (tiendas-pokemon.json: nombre, comuna, región). Si la tienda no usa ByePass, se invita a mostrárselo a quien organiza. */
+let TIENDAS_BP = null, OFICIALES = [];
+const normT = s => String(s || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]/g, "");
+const tiendaBP = v => { const n = normT(v); return n && TIENDAS_BP ? TIENDAS_BP.find(t => normT(t.nombre) === n) || null : null; };
+const oficial = v => { const n = normT(v); return n ? OFICIALES.find(t => normT(t[0]) === n) || null : null; };
+async function cargarTiendas(){
+  if (TIENDAS_BP) return;
+  const [v, o] = await Promise.all([get(query(ref(db, "tiendas"), orderByChild("verificada"), equalTo(true))).then(s => s.val() || {}, () => ({})),
+    fetch("tiendas-pokemon.json").then(r => r.ok ? r.json() : [], () => [])]);
+  TIENDAS_BP = Object.entries(v).map(([id, t]) => ({ id, nombre: (t.perfil && t.perfil.nombre) || id, comuna: (t.perfil && t.perfil.comuna) || "", region: (t.perfil && t.perfil.region) || "" }));
+  OFICIALES = o;
+  $("tiendasL").innerHTML = [...TIENDAS_BP.map(t => [t.nombre, (t.comuna ? t.comuna + " · " : "") + "usa ByePass"]),
+    ...OFICIALES.filter(t => !tiendaBP(t[0])).map(t => [t[0], t[1]])].map(([n, l]) => '<option value="' + esc(n) + '" label="' + esc(l) + '">').join("");
+  estadoTienda();
+}
+function estadoTienda(cambio){
+  const v = $("tienda").value.trim(), bp = tiendaBP(v), of = oficial(v);
+  if (!v || !TIENDAS_BP) return void ($("tiEstado").innerHTML = "");
+  /* la región sale de la tienda si todavía no la eligió */
+  const reg = (bp && bp.region) || (of && of[2]);
+  if (reg && (cambio || !$("region").value) && [...$("region").options].some(o => o.value === reg)) $("region").value = reg;
+  $("tiEstado").innerHTML = bp
+    ? '<span class="si">✓ ' + esc(bp.nombre) + " usa ByePass.</span> Si la sigues en ByePass, tus rondas de sus torneos te llegan listas para anotar. " +
+      '<a href="tienda.html?' + (enEmulador() ? "emu=1&" : "") + "sala=" + encodeURIComponent(bp.id) + '">Ver la tienda</a>'
+    : esc(of ? of[0] : v) + " todavía no usa ByePass. Muéstraselo a quien organiza: si lleva sus torneos aquí, tus rondas te llegan listas para anotar. " +
+      '<button class="enlace" type="button" id="bCompartir">Compartir ByePass con la tienda</button>';
+}
+$("tienda").addEventListener("input", () => estadoTienda(true));
+$("tiEstado").onclick = async e => {
+  if (e.target.id !== "bCompartir") return;
+  const url = "https://byepass.cl/#para-tiendas",
+    text = "Hola, juego Pokémon TCG en " + (oficial($("tienda").value) || [$("tienda").value.trim()])[0] + ". ¿Conocen ByePass? Sirve para llevar los torneos (rondas, emparejamientos y clasificación) y a los jugadores nos llegan nuestras rondas listas para anotar.";
+  try { if (navigator.share) return await navigator.share({ title: "ByePass para tiendas", text, url }); }
+  catch(err){ if (err.name === "AbortError") return; }
+  try { await navigator.clipboard.writeText(text + " " + url); e.target.textContent = "Copiado: pégalo en un mensaje a la tienda ✓"; }
+  catch(err){ prompt("Copia este mensaje para la tienda:", text + " " + url); }
 };
 
 /* ── el editor ── */
@@ -255,7 +298,9 @@ function abrir(id, pre = null){
   $("tipo").value = g ? g.tipo : p && p.tipo ? p.tipo : guardado("tipo") || "liga";
   $("formato").value = g ? g.fm : p && p.fm ? p.fm : "estandar";
   $("region").value = g ? g.reg || "" : guardado("region");
-  $("nombre").value = g ? g.nombre || "" : p ? (p.nombre + (p.tienda && !p.nombre.includes(p.tienda) ? " · " + p.tienda : "")).slice(0, 80) : "";
+  $("nombre").value = g ? g.nombre || "" : p ? p.nombre.slice(0, 80) : "";
+  $("tienda").value = g ? g.tiNom || "" : p ? p.tienda || "" : "";
+  estadoTienda(); cargarTiendas();
   $("nota").value = g ? g.nota || "" : "";
   $("mia").value = g ? g.mia : p && p.mia ? p.mia : (Object.values(REGS).sort((a, b) => (b.creado || 0) - (a.creado || 0))[0] || {}).mia || "";
   refrescar($("mia"));
@@ -292,6 +337,9 @@ $("guardar").onclick = async () => {
   const nota = $("nota").value.trim().slice(0, 500); if (nota) g.nota = nota;
   if ($("region").value) g.reg = $("region").value;
   if (LISTA && LISTA.lista){ g.lista = LISTA.lista.slice(0, 6000); if (LISTA.nombre) g.mazoNom = LISTA.nombre.slice(0, 60); }
+  const escrita = $("tienda").value.trim().replace(/\s+/g, " ").slice(0, 80), bp = tiendaBP(escrita), tn = bp ? bp.nombre : (oficial(escrita) || [escrita])[0];
+  if (tn) g.tiNom = tn;   // con el nombre como lo escribe la tienda, aunque la busquen en minúsculas
+  if (bp) g.ti = bp.id; else if (SRC && tn) g.ti = SRC.split("/")[0];   // la tienda que dejó las rondas, aunque no esté verificada
   if (SRC) g.src = SRC;
   $("guardar").disabled = true;
   try {
@@ -305,9 +353,9 @@ $("guardar").onclick = async () => {
 
 /* Todo lo anotado, una fila por ronda, para Excel o Google Sheets. */
 $("csv").onclick = () => {
-  const filas = [["fecha", "torneo", "tipo", "formato", "region", "mi_baraja", "lista", "ronda", "rival", "resultado", "empece", "marcador", "nota_ronda", "nota_torneo", "de_la_tienda"]];
+  const filas = [["fecha", "torneo", "tipo", "formato", "region", "mi_baraja", "lista", "ronda", "rival", "resultado", "empece", "marcador", "nota_ronda", "nota_torneo", "de_la_tienda", "tienda"]];
   Object.values(REGS).sort((a, b) => a.f < b.f ? -1 : 1).forEach(g => (g.r || []).forEach((x, i) => filas.push([g.f, g.nombre || "", TIPOS[g.tipo] || "", g.fm, g.reg || "", g.mia, g.mazoNom || "",
-    i + 1, x.op || "", RES[x.res] || "", x.pr === 1 ? "primero" : x.pr === 2 ? "segundo" : "", x.j || "", x.nota || "", i ? "" : g.nota || "", g.src ? "sí" : ""])));
+    i + 1, x.op || "", RES[x.res] || "", x.pr === 1 ? "primero" : x.pr === 2 ? "segundo" : "", x.j || "", x.nota || "", i ? "" : g.nota || "", g.src ? "sí" : "", g.tiNom || ""])));
   const a = document.createElement("a");
   a.href = URL.createObjectURL(new Blob(["﻿" + filas.map(f => f.map(celdaCsv).join(";")).join("\r\n")], { type: "text/csv;charset=utf-8" }));
   a.download = "mis-partidas.csv"; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
