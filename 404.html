@@ -8,8 +8,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&family=Newsreader:opsz,wght@6..72,300&display=swap">
-<link rel="stylesheet" href="/tokens.css?v=a75aab5ce0f3">
-<link rel="stylesheet" href="/estilo.css?v=a75aab5ce0f3">
+<link rel="stylesheet" href="/tokens.css?v=3164808341db">
+<link rel="stylesheet" href="/estilo.css?v=3164808341db">
 <!--
   Enlaces cortos: GitHub Pages muestra esta página para cualquier dirección que no sea un archivo, así que
   byepass.cl/abc234 llega acá. Se busca el código en cortos/<código> (lectura pública, solo por clave exacta) y se
@@ -17,10 +17,10 @@
   de otro sitio, aunque la base trajera una. Va sola (sin config.js ni rutas relativas) porque se abre en cualquier ruta.
 -->
 
-<link rel="stylesheet" href="/paginas/404.css?v=a75aab5ce0f3">
-<link rel="stylesheet" href="/sistema.css?v=a75aab5ce0f3">
-<script src="/tema.js?v=a75aab5ce0f3"></script>
-<script src="/sistema.js?v=a75aab5ce0f3" defer></script>
+<link rel="stylesheet" href="/paginas/404.css?v=3164808341db">
+<link rel="stylesheet" href="/sistema.css?v=3164808341db">
+<script src="/tema.js?v=3164808341db"></script>
+<script src="/sistema.js?v=3164808341db" defer></script>
 </head>
 <body data-pagina="404">
 <main>
@@ -37,6 +37,9 @@
     document.getElementById("t").textContent = "No encontramos ese enlace";
     document.getElementById("p").textContent = "Puede que esté mal escrito o que ya no exista.";
   }
+  /* byepass.cl/tv/ y byepass.cl/tv/12345 → la página de la tele (tv.html) */
+  var tv = /^tv(?:\/([1-9][0-9]{4}))?$/.exec(codigo);
+  if (tv){ location.replace("/tv.html" + (tv[1] ? "?c=" + tv[1] : "")); return; }
   if (!/^[a-z2-9]{5,8}$/.test(codigo)) return nada();
   fetch(BASE + "/cortos/" + codigo + ".json").then(function(r){ return r.ok ? r.json() : null; }).then(function(v){
     if (v && typeof v.ruta === "string" && PAGINA.test(v.ruta)) location.replace("/" + v.ruta); else nada();
