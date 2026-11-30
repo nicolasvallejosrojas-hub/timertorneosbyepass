@@ -291,4 +291,5 @@
 .probar .optim-1{background:var(--campo);border-radius:var(--radio-chico);padding:10px 14px;display:flex;flex-direction:column;gap:2px;}
 .probar .cont-desliza{overflow-x:auto;}
 .probar .cont-tabla td,.probar .cont-tabla th{padding-left:4px;padding-right:4px;} .probar .cont-tabla .x{width:32px;}
-.probar .cont-tabla th{letter-spacing:.02em;} .probar .cont-carta{overflow-wrap:anywhere;}
+.probar .cont-tabla th{letter-spacing:.02em;}
+@media (max-width:420px){ .probar .cont-tabla{font-size:var(--t2);} .probar .cont-tabla th{font-size:10px;} }

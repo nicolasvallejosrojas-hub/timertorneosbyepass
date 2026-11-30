@@ -1,10 +1,10 @@
 import { ref, get } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 import { signInWithEmailAndPassword, onAuthStateChanged }
   from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import { MES_LARGO } from "./agenda.js?v=b0eb13512ae7";
+import { MES_LARGO } from "./agenda.js?v=a75aab5ce0f3";
 import { db, auth, params, enEmulador, urlMuro, urlCuenta, urlPanel, decir, CORREO_OK, revisarClave, claveOk,
-         textoFalta, errorNacimiento, registrar, codigoInvitacion, betaActiva, normCodigo, CODIGO_OK, consultarPerfil, perfilCompleto } from "./sesion.js?v=b0eb13512ae7";
-import { estoyEnLinea } from "./presencia.js?v=b0eb13512ae7";
+         textoFalta, errorNacimiento, registrar, codigoInvitacion, betaActiva, normCodigo, CODIGO_OK, consultarPerfil, perfilCompleto } from "./sesion.js?v=a75aab5ce0f3";
+import { estoyEnLinea } from "./presencia.js?v=a75aab5ce0f3";
 estoyEnLinea(db, "portada");
 
 const $ = id => document.getElementById(id);
