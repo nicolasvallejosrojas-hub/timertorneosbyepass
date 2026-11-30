@@ -9,18 +9,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#243B60">
-<script src="tema.js?v=6f6a64b4eba4"></script>
+<script src="tema.js?v=b0eb13512ae7"></script>
 <meta name="description" content="Anota con qué baraja jugaste cada torneo, contra qué barajas y cómo te fue.">
 <title>Mis partidas — ByePass</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&family=Newsreader:opsz,wght@6..72,300&display=swap">
-<link rel="stylesheet" href="tokens.css?v=6f6a64b4eba4">
-<link rel="stylesheet" href="estilo.css?v=6f6a64b4eba4">
-<link rel="stylesheet" href="/paginas/mazos.css?v=6f6a64b4eba4">
-<link rel="stylesheet" href="/paginas/partidas.css?v=6f6a64b4eba4">
-<link rel="stylesheet" href="/sistema.css?v=6f6a64b4eba4">
-<script src="/sistema.js?v=6f6a64b4eba4" defer></script>
+<link rel="stylesheet" href="tokens.css?v=b0eb13512ae7">
+<link rel="stylesheet" href="estilo.css?v=b0eb13512ae7">
+<link rel="stylesheet" href="/paginas/mazos.css?v=b0eb13512ae7">
+<link rel="stylesheet" href="/paginas/partidas.css?v=b0eb13512ae7">
+<link rel="stylesheet" href="/sistema.css?v=b0eb13512ae7">
+<script src="/sistema.js?v=b0eb13512ae7" defer></script>
 </head>
 <body data-pagina="mazos">
   <!-- ▌BLOQUE 1 · Marcado -->
@@ -49,6 +49,7 @@
       <div id="vsCaja" class="oculto">
         <h2 id="tVs"></h2>
         <p class="pista" id="turnos"></p>
+        <p class="pista" id="porRonda"></p>
         <div id="vs"></div>
         <div id="versiones"></div>
       </div>
@@ -95,20 +96,20 @@
     <datalist id="barajas"></datalist>
   </main>
 
-<script src="config.js?v=6f6a64b4eba4"></script>
+<script src="config.js?v=b0eb13512ae7"></script>
 <!-- ▌BLOQUE 2 · Módulos -->
 <script type="module">
 import { ref, get, set, remove, push, query, orderByChild, equalTo } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import { app, db, auth, params, urlCuenta, urlMuro, enEmulador } from "./sesion.js?v=6f6a64b4eba4";
-import { activarPush, renovarPush, desactivarPush, pushActivo } from "./push.js?v=6f6a64b4eba4";
-import { cargarEstandar } from "./listamazo.js?v=6f6a64b4eba4";
-import { pokemonDe, clasificar, REGIONES } from "./arquetipos.js?v=6f6a64b4eba4";
-import { armarCartas } from "./analisis.js?v=6f6a64b4eba4";
-import { spr, respaldoSprites } from "./metaimg.js?v=6f6a64b4eba4";
-import { opciones, montar, refrescar, enfocar } from "./selpoke.js?v=6f6a64b4eba4";
-import { celdaCsv } from "./csv.js?v=6f6a64b4eba4";
-import { TIPOS, RES, MAX_RONDAS, vocabulario, canonica, record, wr, resumen, pctTxt, recTxt } from "./partidas.js?v=6f6a64b4eba4";
+import { app, db, auth, params, urlCuenta, urlMuro, enEmulador } from "./sesion.js?v=b0eb13512ae7";
+import { activarPush, renovarPush, desactivarPush, pushActivo } from "./push.js?v=b0eb13512ae7";
+import { cargarEstandar } from "./listamazo.js?v=b0eb13512ae7";
+import { pokemonDe, clasificar, REGIONES } from "./arquetipos.js?v=b0eb13512ae7";
+import { armarCartas } from "./analisis.js?v=b0eb13512ae7";
+import { spr, respaldoSprites } from "./metaimg.js?v=b0eb13512ae7";
+import { opciones, montar, refrescar, enfocar } from "./selpoke.js?v=b0eb13512ae7";
+import { celdaCsv } from "./csv.js?v=b0eb13512ae7";
+import { TIPOS, RES, MAX_RONDAS, vocabulario, canonica, record, wr, resumen, pctTxt, recTxt, rangoTxt } from "./partidas.js?v=b0eb13512ae7";
 
 const $ = id => document.getElementById(id);
 /* ▌BLOQUE 3 · Mis partidas ══════════════════════════════════════════════════════ */
@@ -159,8 +160,8 @@ function pintar(){
   $("tTotal").textContent = ids.length ? "· " + ids.length + (ids.length === 1 ? " torneo" : " torneos") + " · " + recTxt(tot) + " · " + pctTxt(wr(tot)) : "";
   $("resumen").innerHTML = R.length ? '<table class="pt-tabla"><tr><th>Baraja</th><th class="n">Torneos</th><th class="n">Récord</th><th class="n">Winrate</th></tr>' +
     R.map(d => '<tr class="fila" tabindex="0" data-vs="' + esc(d.baraja) + '"' + (VER_VS === d.baraja ? ' aria-current="true"' : "") + "><td><span class=\"nomB\">" + spr(d.baraja) + "<b>" + esc(d.baraja) + "</b></span></td>" +
-      '<td class="n">' + d.torneos + '</td><td class="n">' + recTxt(d) + '</td><td class="n"><b>' + pctTxt(d.wr) + "</b></td></tr>").join("") + "</table>" +
-      '<p class="pista">Toca una baraja para ver contra qué te ha ido mejor y peor, empezando primero o segundo, y con cada versión de la lista. Los empates cuentan como partidas no ganadas; los byes no cuentan.</p>'
+      '<td class="n">' + d.torneos + '</td><td class="n">' + recTxt(d) + '</td><td class="n"><b>' + pctTxt(d.wr) + "</b>" + (rangoTxt(d) ? '<small class="sub">' + rangoTxt(d) + "</small>" : "") + "</td></tr>").join("") + "</table>" +
+      '<p class="pista">Toca una baraja para ver contra qué te ha ido mejor y peor, empezando primero o segundo, y con cada versión de la lista. Los empates cuentan como partidas no ganadas; los byes no cuentan. Bajo el winrate, el rango donde probablemente está el de verdad: con pocas partidas es ancho, así que no saques conclusiones de 5 partidas.</p>'
     : '<p class="vacio">Todavía no anotas ningún torneo. Anota el primero abajo.</p>';
   const d = R.find(x => x.baraja === VER_VS);
   $("vsCaja").classList.toggle("oculto", !d);
@@ -168,8 +169,10 @@ function pintar(){
     $("tVs").textContent = "Con " + d.baraja + " contra…";
     const t = (o, txt) => o.G + o.P + o.E ? txt + " " + recTxt(o) + " (" + pctTxt(wr(o)) + ")" : "";
     $("turnos").textContent = [t(d.p1, "Empezando primero:"), t(d.p2, "Segundo:")].filter(Boolean).join(" · ") || "Marca quién empezó en cada ronda para ver tu winrate primero y segundo.";
+    const rr = d.rondas.map((o, k) => o && o.G + o.P + o.E ? "R" + (k + 1) + " " + recTxt(o) : "").filter(Boolean);
+    $("porRonda").textContent = rr.length > 1 ? "Por ronda: " + rr.join(" · ") + ". Si te cae en las últimas, puede ser cansancio (o que ahí están los mejores)." : "";
     $("vs").innerHTML = d.vs.length ? '<table class="pt-tabla"><tr><th>Rival</th><th class="n">Partidas</th><th class="n">Récord</th><th class="n">Winrate</th></tr>' +
-      d.vs.map(v => "<tr><td><span class=\"nomB\">" + spr(v.op) + esc(v.op) + '</span></td><td class="n">' + v.n + '</td><td class="n">' + recTxt(v) + '</td><td class="n"><b class="' + (v.wr >= .5 ? "bien" : "mal") + '">' + pctTxt(v.wr) + "</b></td></tr>").join("") + "</table>"
+      d.vs.map(v => "<tr><td><span class=\"nomB\">" + spr(v.op) + esc(v.op) + '</span></td><td class="n">' + v.n + '</td><td class="n">' + recTxt(v) + '</td><td class="n"><b class="' + (v.wr >= .5 ? "bien" : "mal") + '">' + pctTxt(v.wr) + '</b><small class="sub">' + rangoTxt(v) + "</small></td></tr>").join("") + "</table>"
       : '<p class="vacio">Sin partidas contra rivales anotados.</p>';
     $("versiones").innerHTML = d.versiones.length ? "<h2>Versiones de la lista</h2>" + '<table class="pt-tabla"><tr><th>Versión</th><th class="n">Torneos</th><th class="n">Récord</th><th class="n">Winrate</th></tr>' +
       d.versiones.map((v, i) => "<tr><td><b>" + (i + 1) + ". " + esc(v.nombre || "Lista") + "</b><small class=\"sub\">desde el " + esc(fechaTxt(v.desde)) + "</small>" +

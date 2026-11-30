@@ -7,8 +7,8 @@
        r: [ { op: "Gardevoir ex", res: "G" }, … ], creado, act }
    res: G ganó, P perdió, E empate, B bye (sin rival: no es partida y no cuenta).
    Las barajas se escriben como las arma arquetipos.js: uno o dos Pokémon con su nombre de carta en inglés, unidos por « + ». */
-import { norm } from "./listamazo.js?v=6f6a64b4eba4";
-import { REGIONES } from "./arquetipos.js?v=6f6a64b4eba4";
+import { norm } from "./listamazo.js?v=b0eb13512ae7";
+import { REGIONES } from "./arquetipos.js?v=b0eb13512ae7";
 
 export const TIPOS = { liga: "Liga / torneo local", challenge: "League Challenge", cup: "League Cup", regional: "Regional",
   especial: "Especial", internacional: "Internacional o Mundial", casual: "Casual / práctica", otro: "Otro" };
@@ -39,22 +39,22 @@ export const wr = o => { const n = o.G + o.P + o.E; return n ? o.G / n : null; }
    espejos: false deja fuera las partidas contra la misma baraja del winrate (no dicen nada de ella), como el meta del torneo.
    Los empates cuentan como jugadas no ganadas. jugadores: cuántas personas distintas (si cada torneo trae su uid en «u»).
    p1 / p2: el récord empezando primero o segundo (las rondas que lo dicen). versiones: una por lista distinta (la copia que
-   guardó el torneo), con su récord, para ver cómo le fue a cada versión. */
+   guardó el torneo), con su récord, para ver cómo le fue a cada versión. rondas[k]: el récord en la ronda k + 1 (¿te cae al final?). */
 export function resumen(regs, { espejos = true } = {}){
   const por = new Map();
   const cero = () => ({ G: 0, P: 0, E: 0 });
-  const de = k => por.get(k) || (por.set(k, { baraja: k, torneos: 0, jugadores: new Set(), G: 0, P: 0, E: 0, vs: new Map(), enfrentada: 0, p1: cero(), p2: cero(), versiones: new Map() }), por.get(k));
+  const de = k => por.get(k) || (por.set(k, { baraja: k, torneos: 0, jugadores: new Set(), G: 0, P: 0, E: 0, vs: new Map(), enfrentada: 0, p1: cero(), p2: cero(), rondas: [], versiones: new Map() }), por.get(k));
   for (const reg of regs){
     if (!reg || !reg.mia) continue;
     const d = de(reg.mia); d.torneos++; if (reg.u) d.jugadores.add(reg.u);
     const v = reg.lista ? d.versiones.get(huella(reg.lista)) || (d.versiones.set(huella(reg.lista), { lista: reg.lista, nombre: reg.mazoNom || "", desde: reg.f, torneos: 0, ...cero() }), d.versiones.get(huella(reg.lista))) : null;
     if (v){ v.torneos++; if (reg.f < v.desde) v.desde = reg.f; }
-    for (const x of jugadas(reg)){
-      if (!(x.res in { G: 1, P: 1, E: 1 })) continue;
+    (reg.r || []).forEach((x, k) => {
+      if (!x || !x.op || !(x.res in { G: 1, P: 1, E: 1 })) return;
       de(x.op).enfrentada++;
       const m = d.vs.get(x.op) || (d.vs.set(x.op, { G: 0, P: 0, E: 0 }), d.vs.get(x.op)); m[x.res]++;
-      if (espejos || x.op !== reg.mia){ d[x.res]++; if (x.pr === 1 || x.pr === 2) d["p" + x.pr][x.res]++; if (v) v[x.res]++; }
-    }
+      if (espejos || x.op !== reg.mia){ d[x.res]++; if (x.pr === 1 || x.pr === 2) d["p" + x.pr][x.res]++; if (v) v[x.res]++; (d.rondas[k] ||= cero())[x.res]++; }
+    });
   }
   return [...por.values()].map(d => ({ ...d, jugadores: d.jugadores.size, wr: wr(d),
     versiones: [...d.versiones.values()].sort((a, b) => a.desde < b.desde ? -1 : 1),
@@ -63,6 +63,25 @@ export function resumen(regs, { espejos = true } = {}){
 }
 /* La misma lista escrita igual da la misma huella (sin espacios de más ni líneas vacías). */
 const huella = lista => String(lista).split(/\r?\n/).map(l => l.trim().replace(/\s+/g, " ")).filter(Boolean).join("\n");
+/* El rango donde probablemente está tu winrate de verdad (95 %, Wilson): con pocas partidas es ancho. [min, max] o null. */
+export function intervalo(o){
+  const n = o.G + o.P + o.E; if (!n) return null;
+  const z = 1.96, p = o.G / n, d = 1 + z * z / n, c = (p + z * z / (2 * n)) / d, m = z * Math.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / d;
+  return [Math.max(0, c - m), Math.min(1, c + m)];
+}
+export const rangoTxt = o => { const r = intervalo(o); return r ? Math.round(100 * r[0]) + "–" + Math.round(100 * r[1]) + "%" : ""; };
+/* El winrate que esperarías con una baraja contra un meta: la suma de (cuota de cada rival × tu winrate contra él). vs: sus
+   enfrentamientos ([{ op, G, P, E }]); cuotas: [{ b, c }] con c entre 0 y 1 (lo que falta para 1 son «otras», al 50 %). Con pocas
+   partidas el enfrentamiento se tira al 50 % (como si hubiera «previa» partidas más, mitad y mitad); sin partidas o espejo, 50 %.
+   datos: qué parte del meta tiene al menos una partida (para saber cuánto creerle). */
+export function esperado(baraja, vs, cuotas, previa = 4){
+  let s = 0, tot = 0, datos = 0;
+  for (const { b, c } of cuotas){
+    const v = b !== baraja && (vs || []).find(x => x.op === b), n = v ? v.G + v.P + v.E : 0;
+    s += c * (n ? (v.G + previa / 2) / (n + previa) : .5); tot += c; if (n || b === baraja) datos += c;
+  }
+  return { wr: s + Math.max(0, 1 - tot) * .5, datos };
+}
 export const pctTxt = x => x == null ? "—" : Math.round(100 * x) + "%";
 export const recTxt = o => o.G + "-" + o.P + (o.E ? "-" + o.E : "");
 

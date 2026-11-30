@@ -5,8 +5,8 @@
    de la base: así una lista en castellano y otra en inglés se pueden comparar), cant, sec, basico, foto, set, num, x, reg.
    También el mazo como arreglo de índices (MAZO) para simular, y los totales N (cartas), B (Pokémon Básicos), E (Energías).
    ============================================================ */
-import { leerLista, imagenCarta } from "./listamazo.js?v=6f6a64b4eba4";
-import { simular } from "./probabilidad.js?v=6f6a64b4eba4";
+import { leerLista, imagenCarta, esEnergiaBasica } from "./listamazo.js?v=b0eb13512ae7";
+import { simular, azarFijo } from "./probabilidad.js?v=b0eb13512ae7";
 
 const sinCeros = n => String(n || "").replace(/^0+(?=\d)/, "");
 
@@ -32,3 +32,27 @@ export function simularMetaEn(a, reqsEn, turno, veces = 50000){
 }
 /* Los nombres de una meta guardada (como estaban en la lista donde se hizo) pasados a inglés con las cartas de esa lista. */
 export const metaAEn = (a, meta) => meta.reqs.map(r => r.map(n => (a.CARTAS.find(c => c.nombre === n) || { en: n }).en));
+
+/* ── Buscar el mejor cambio (formato Estándar) ──
+   Las metas solo miran sus cartas: para ellas, sacar cualquier carta que no está en ninguna meta da lo mismo (salvo si es Básico,
+   por el mulligan). Por eso los cambios que se prueban son: entra una copia de una carta de tus metas; sale una carta de tus metas
+   o «una que no está en ninguna» (Básico u otra). Reglas de Estándar: hasta 4 copias por nombre (salvo Energía básica), 1 ACE SPEC,
+   y solo entra lo que es legal (estado «fuera»: no está en la base de Estándar). reqs: los requisitos de todas las metas, en índices. */
+export const ESTANDAR = { copias: 4, ace: 1 };
+export function cambiosPosibles(a, reqs, reglas = ESTANDAR){
+  const enMeta = new Set(reqs.flat()), suma = cs => cs.reduce((s, c) => s + c.cant, 0);
+  const ace = suma(a.CARTAS.filter(c => c.x === "A"));
+  const entran = a.CARTAS.filter(c => enMeta.has(c.i) && c.estado !== "fuera" && (esEnergiaBasica(c.nombre) || suma(a.CARTAS.filter(x => x.en === c.en)) < reglas.copias) &&
+    !(c.x === "A" && ace >= reglas.ace));
+  const fuera = a.CARTAS.filter(c => !enMeta.has(c.i) && c.cant > 0);
+  const salen = [...a.CARTAS.filter(c => enMeta.has(c.i) && c.cant > 0).map(c => ({ i: c.i, otras: null })),
+    ...[true, false].map(b => fuera.filter(c => c.basico === b)).filter(g => g.length).map(g => g.sort((x, y) => y.cant - x.cant)).map(g => ({ i: g[0].i, otras: g }))];
+  return entran.flatMap(e => salen.filter(s => s.i !== e.i).map(s => ({ entra: e.i, sale: s.i, otras: s.otras })));
+}
+/* Las metas ({ reqs: [[índices]…], turno }) con un cambio (o sin él): sale una copia y en su mismo lugar del mazo entra la otra, y
+   todas se simulan con las mismas partidas (semilla). */
+export function evaluarCambio(a, cambio, metas, { veces = 20000, semilla = 7 } = {}){
+  const mazo = a.MAZO.slice();
+  if (cambio) mazo[mazo.indexOf(cambio.sale)] = cambio.entra;
+  return metas.map(m => simular({ mazo, esBasico: a.ES_B, reqs: m.reqs, turno: m.turno, veces, azar: azarFijo(semilla) }).p);
+}

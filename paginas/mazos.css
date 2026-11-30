@@ -273,3 +273,22 @@
 }
 .probar .mot .n,.probar .tabla.cmp td.n,.probar .atkP b{white-space:nowrap;}
 .probar .atkP{flex-wrap:wrap;}
+/* Contador (contador.js) y Buscar el mejor cambio */
+.probar .cont-cab{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:var(--t3);font-variant-numeric:tabular-nums;}
+.probar .cont-cab b{font-size:var(--t5);}
+.probar .cont-modos{display:flex;flex-wrap:wrap;gap:6px;}
+.probar .cont-modos [aria-pressed="true"]{background:var(--coral-suave);border-color:var(--accion);color:var(--accion-texto);font-weight:600;}
+.probar .cont-outs{display:flex;flex-wrap:wrap;gap:8px 22px;}
+.probar .cont-outs span{display:flex;flex-direction:column;}
+.probar .cont-outs b{font-size:var(--d3);font-weight:700;font-variant-numeric:tabular-nums;line-height:1.1;}
+.probar .cont-tabla td.n,.probar .cont-tabla th.n{text-align:right;white-space:nowrap;}
+.probar .cont-tabla tr.fila{cursor:default;}
+.probar .cont-carta{font:inherit;color:inherit;background:transparent;border:0;padding:6px 0;min-height:36px;text-align:left;cursor:pointer;width:100%;}
+.probar .cont-tabla tr.agotada .cont-carta{color:var(--apagado);}
+.probar .cont-tabla .x{border:0;background:transparent;color:var(--apagado);font-size:20px;cursor:pointer;width:36px;height:36px;border-radius:50%;}
+.probar .cont-tabla .x[aria-pressed="true"]{color:var(--accion);}
+.probar .optim-res{display:flex;flex-direction:column;gap:8px;}
+.probar .optim-1{background:var(--campo);border-radius:var(--radio-chico);padding:10px 14px;display:flex;flex-direction:column;gap:2px;}
+.probar .cont-desliza{overflow-x:auto;}
+.probar .cont-tabla td,.probar .cont-tabla th{padding-left:4px;padding-right:4px;} .probar .cont-tabla .x{width:32px;}
+.probar .cont-tabla th{letter-spacing:.02em;} .probar .cont-carta{overflow-wrap:anywhere;}

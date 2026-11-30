@@ -8,10 +8,10 @@
    El texto sale de TCGdex (tcgdex.js) y se lee con efectos.js. Lo que el jugador corrige a mano queda por mazo en
    localStorage «probar-roles:<mazo>» y manda sobre la lectura. esc() es la global de config.js.
    ============================================================ */
-import { leerEfectos, rolesDe, etiquetas, manoDespues, ROLES } from "./efectos.js?v=6f6a64b4eba4";
-import { alMenosUna } from "./probabilidad.js?v=6f6a64b4eba4";
-import { pct, num, leerLS, guardarLS, ayuda, chips } from "./probar-ui.js?v=6f6a64b4eba4";
-import { esEnergiaBasica } from "./listamazo.js?v=6f6a64b4eba4";
+import { leerEfectos, rolesDe, etiquetas, manoDespues, ROLES } from "./efectos.js?v=b0eb13512ae7";
+import { alMenosUna, algunaEntre } from "./probabilidad.js?v=b0eb13512ae7";
+import { pct, num, leerLS, guardarLS, ayuda, chips, barras } from "./probar-ui.js?v=b0eb13512ae7";
+import { esEnergiaBasica } from "./listamazo.js?v=b0eb13512ae7";
 
 /* ▌BLOQUE 1 · Qué motores tiene la lista ════════════════════════════════════════ */
 export const GRUPOS = [
@@ -83,6 +83,8 @@ export function montarMotores(caja, ctx){
     const celda = (h, m) => h === null ? '<td class="igual">—</td>' : '<td><span class="' + (h > m ? "mas" : h < m ? "menos" : "igual") + '">' + h + '</span><span class="d ' + (h > m ? "mas" : h < m ? "menos" : "igual") +
       '">' + (h > m ? "+" : h < m ? "−" : "") + Math.abs(h - m) + "</span></td>";
     const otros = trainers.filter(x => x.p.roles.includes("robo") && !robos.includes(x));
+    /* Si te dejan con pocas cartas (Iono, Judge…): con h cartas y el robo de tu turno, ¿llega alguna carta de robo directo? */
+    const roboG = grupos.find(g => g.id === "robo"), iono = [1, 2, 3, 4, 5, 6].map(h => [h + (h === 1 ? " carta" : " cartas"), algunaEntre(a.N, roboG.t, h + 1)]);
 
     caja.innerHTML =
       (listo ? "" : '<p class="pista" role="status">Leyendo el texto de las cartas en TCGdex… Los grupos se completan solos en unos segundos.</p>') +
@@ -107,6 +109,12 @@ export function montarMotores(caja, ctx){
         ayuda("En cada celda, el número grande es cuántas cartas tienes después y el chico cuánto cambió respecto a antes. Verde: ganas cartas. Rojo: pierdes. " +
           "<b>Ejemplo:</b> un Partidario que baraja tu mano y roba 6 te deja con 6 siempre: con 2 cartas en la mano ganas 4, con 7 pierdes 1 (y lo que tenías vuelve al mazo, incluso un Rare Candy). " +
           "Uno que roba 3 suma 3 con cualquier mano. Los de «hasta tener N» solo ayudan si tienes menos de N.", "¿Cómo se lee?") + "</div>" : "") +
+      '<div class="bloqueR" id="g-iono"><h3>Si te dejan con pocas cartas</h3><p class="pista">Iono, Judge y parecidos te cambian la mano por una chica. ¿Qué tan seguido tienes una carta de robo directo entre esa mano y el robo de tu turno?</p>' +
+        (roboG.t ? barras(iono) : '<p class="pista">' + (listo ? "Tu lista no tiene Entrenadores de robo directo: con una mano chica dependes del robo de cada turno." : "Leyendo el texto de las cartas…") + "</p>") +
+        ayuda("Cada barra es la probabilidad de tener al menos una de tus " + roboG.t + " cartas de robo directo (" + (roboG.items.map(x => esc(x.c.nombre)).join(", ") || "ninguna") + ") si te dejan con esa cantidad de cartas, " +
+          "contando el robo de tu turno. Iono deja tantas cartas como premios te quedan: al final de la partida, con 1 o 2 premios, es cuando más duele. " +
+          "<b>Supone</b> que las cartas de robo que te quedan en el mazo están en la misma proporción que en tu lista completa: si ya jugaste varias, la cifra real es menor. " +
+          "Las habilidades que roban (en juego) te salvan aunque no las robes, y no están contadas aquí. <b>Lo sube:</b> más cartas de robo, o un Pokémon con habilidad de robo en la Banca.", "¿Cómo se lee?") + "</div>" +
       '<div class="bloqueR"><h3>Cómo leí cada carta</h3><p class="pista">Si algo está mal, márcalo tú: tu corrección manda y queda guardada para este mazo.</p>' +
         '<div class="revisar">' + trainers.map(x => {
           const d = textos.get(x.c.nombre);

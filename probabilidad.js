@@ -1,6 +1,7 @@
 /* ▌ÍNDICE de probabilidad.js
     1. Exacto: hipergeométrica condicionada al mulligan
     2. Simulación: metas con varias condiciones
+    3. En la mesa: lo que queda por robar, y azar con semilla
 */
 /* ============================================================
    probabilidad.js — qué tan seguido sale lo que el mazo necesita
@@ -126,3 +127,12 @@ export function repartir(mazo, esBasico, azar = Math.random){
   } while (!pila.slice(0, 7).some(i => esBasico[i]));
   return { mano: pila.slice(0, 7), premios: pila.slice(7, 13), pila: pila.slice(13), mulligans };
 }
+
+/* ▌BLOQUE 3 · En la mesa ════════════════════════════════════════════════════════
+   Durante la partida (el Contador de Probar mazo y «Si te dejan con pocas cartas» de Motores). De n cartas que no has visto,
+   t te sirven; si tomas k al azar (los próximos robos, o los premios boca abajo): ¿al menos una de las t? Como el mazo está
+   barajado, las próximas k cartas del mazo son k cartas al azar de las que no has visto. */
+export const algunaEntre = (n, t, k) => t <= 0 || k <= 0 ? 0 : t >= n || k > n - t ? 1 : 1 - C(n - t, k) / C(n, k);
+/* Azar con semilla (mulberry32): la misma semilla da las mismas partidas. El optimizador compara dos listas con las mismas
+   partidas barajadas, así la diferencia que ve es por el cambio y no por la suerte. */
+export const azarFijo = s => () => { s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };

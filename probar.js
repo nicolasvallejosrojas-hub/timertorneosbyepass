@@ -13,7 +13,8 @@
    Vistas sobre la misma lista: Números (exacto: resumen, gráficos y una fila por carta), Motores (robo, búsqueda y Energía leídos
    del texto de cada carta), Atacantes (ranking con orden e importancia del jugador), Metas (simulación de 100.000 partidas, con
    semáforo, ejemplos armados con la lista, la meta principal y «Probar un cambio»), Riesgos (abrir con un Básico malo, premios,
-   líneas de evolución y rotación), Por turno (curva de una carta, con una copia más o menos) y Mesa (una mano de prueba).
+   líneas de evolución y rotación), Por turno (curva de una carta, con una copia más o menos), Mesa (una mano de prueba) y Contador
+   (contar cartas durante una partida de práctica, contador.js). En Metas, «Buscar el mejor cambio» (analisis.js, formato Estándar).
    Ayuda: la guía «¿Qué quieres saber de tu mazo?» lleva a la vista que responde cada pregunta, con un ejemplo calculado con la
    lista; cada número y gráfico tiene su «¿Cómo se lee?» (details nativo).
    La matemática está en probabilidad.js y la lectura del texto de las cartas en efectos.js. El texto sale de TCGdex (tcgdex.js, con
@@ -21,13 +22,14 @@
    corregidos a mano («probar-roles:<mazo>») y los atacantes («probar-atacantes:<mazo>»); y si la guía está cerrada («probar-guia»).
    esc() es la global de config.js.
    ============================================================ */
-import { norm, esEnergiaBasica as esBasicaNombre } from "./listamazo.js?v=6f6a64b4eba4";
-import { mulligan, alMenosUna, premios, distBasicos, promedioBasicos, soloMalos, energiasDist, mulligansPromedio, simular, repartir } from "./probabilidad.js?v=6f6a64b4eba4";
-import { armarCartas, motivoNoSePuede } from "./analisis.js?v=6f6a64b4eba4";
-import { idTcgdex, datoCarta } from "./tcgdex.js?v=6f6a64b4eba4";
-import { pct, dif, num, TURNO, leerLS, guardarLS, ayuda, barras, columnas } from "./probar-ui.js?v=6f6a64b4eba4";
-import { montarMotores, calcularGrupos } from "./motores.js?v=6f6a64b4eba4";
-import { montarAtacantes } from "./atacantes.js?v=6f6a64b4eba4";
+import { norm, esEnergiaBasica as esBasicaNombre } from "./listamazo.js?v=b0eb13512ae7";
+import { mulligan, alMenosUna, premios, distBasicos, promedioBasicos, soloMalos, energiasDist, mulligansPromedio, simular, repartir } from "./probabilidad.js?v=b0eb13512ae7";
+import { armarCartas, motivoNoSePuede, cambiosPosibles, evaluarCambio } from "./analisis.js?v=b0eb13512ae7";
+import { idTcgdex, datoCarta } from "./tcgdex.js?v=b0eb13512ae7";
+import { pct, dif, num, TURNO, leerLS, guardarLS, ayuda, barras, columnas } from "./probar-ui.js?v=b0eb13512ae7";
+import { montarMotores, calcularGrupos } from "./motores.js?v=b0eb13512ae7";
+import { montarAtacantes } from "./atacantes.js?v=b0eb13512ae7";
+import { montarContador } from "./contador.js?v=b0eb13512ae7";
 
 const esEnergiaBasica = c => esBasicaNombre(c.nombre);   // sin tope de copias (listamazo.js)
 /* Cartas conocidas (nombre en inglés de la base): los ejemplos de metas las usan mientras no llega el texto de TCGdex. */
@@ -74,6 +76,10 @@ export function montarProbar(caja, { lista, base, clave = "sin-guardar", alCompa
     { q: "¿Quiénes son mis mejores atacantes?", v: "atacantes", foco: "g-atacantes",
       a: "En <b>Atacantes</b> eliges quiénes atacan en tu mazo y salen ordenados por daño por Energía y qué tan seguido llegan a atacar, con su línea de evolución. Puedes fijar tú el orden con las flechas y la importancia con las estrellas." },
     alComparar && { q: "¿En qué se diferencia de otra lista?", accion: alComparar },
+    { q: "¿Cuál es el mejor cambio para mi lista?", v: "metas", foco: "g-optim",
+      a: "En <b>Metas</b>, «Buscar el mejor cambio» prueba sacar una carta y meter otra (respetando las reglas de Estándar) y te dice cuál sube más tu meta principal. Necesita al menos una meta." },
+    { q: "¿Qué me queda en el mazo durante una partida?", v: "contador", foco: "",
+      a: "En <b>Contador</b> tocas las cartas a medida que salen y ves qué queda, la probabilidad de robar cada una y, cuando buscas en el mazo, cuáles son tus premios. Para practicar." },
     { q: "Quiero ver cómo sale una mano", v: "mesa", foco: "",
       a: "En <b>Mesa</b> se reparte una mano de verdad (con los mulligans que toquen) y los 6 premios boca abajo. Roba, mira los premios y reparte otra cuantas veces quieras." },
   ].filter(Boolean);
@@ -86,9 +92,9 @@ export function montarProbar(caja, { lista, base, clave = "sin-guardar", alCompa
       '<div class="respuesta oculto" data-resp role="status"></div></section>' +
     '<div class="principal oculto" data-principal></div>' +
     '<div class="seg vistas" role="tablist" aria-label="Vistas de la prueba">' +
-      [["numeros", "Números"], ["motores", "Motores"], ["atacantes", "Atacantes"], ["metas", "Metas"], ["riesgos", "Riesgos"], ["turnos", "Por turno"], ["mesa", "Mesa"]].map(([v, t], k) =>
+      [["numeros", "Números"], ["motores", "Motores"], ["atacantes", "Atacantes"], ["metas", "Metas"], ["riesgos", "Riesgos"], ["turnos", "Por turno"], ["mesa", "Mesa"], ["contador", "Contador"]].map(([v, t], k) =>
         '<button type="button" role="tab" data-v="' + v + '" aria-selected="' + (k === 0) + '">' + t + "</button>").join("") + "</div>" +
-    ["numeros", "motores", "atacantes", "metas", "riesgos", "turnos", "mesa"].map((v, k) => '<section class="caja' + (k ? " oculto" : "") + '" data-p="' + v + '"></section>').join("");
+    ["numeros", "motores", "atacantes", "metas", "riesgos", "turnos", "mesa", "contador"].map((v, k) => '<section class="caja' + (k ? " oculto" : "") + '" data-p="' + v + '"></section>').join("");
   const P = v => caja.querySelector('[data-p="' + v + '"]');
   const ver = v => {
     caja.querySelectorAll("[data-v]").forEach(b => b.setAttribute("aria-selected", String(b.dataset.v === v)));
@@ -170,7 +176,8 @@ export function montarProbar(caja, { lista, base, clave = "sin-guardar", alCompa
      simularEn corre una meta sobre otra lista (para «Probar un cambio»). */
   const LS = "probar-metas:" + clave;
   let METAS = leerLS(LS, []).filter(m => m && Array.isArray(m.reqs) && m.reqs.every(x => Array.isArray(x) && x.some(porNombre)));
-  const guardarMetas = () => guardarLS(LS, METAS.map(({ tit, reqs, turno, principal }) => ({ tit, reqs, turno, ...(principal ? { principal: true } : {}) })));
+  let OPT = null, OPT_HTML = "", BUSCANDO = false;   // «Buscar el mejor cambio»: los resultados (sobreviven a que se repinte Metas) y si está buscando
+  const guardarMetas = () => (OPT_HTML = "", guardarLS(LS, METAS.map(({ tit, reqs, turno, principal }) => ({ tit, reqs, turno, ...(principal ? { principal: true } : {}) }))));
   const opciones = vacia => (vacia ? '<option value="">' + vacia + "</option>" : "") + CARTAS.map(c => '<option value="' + esc(c.nombre) + '">' + esc(c.nombre) + "</option>").join("");
   const simularEn = (cartas, m) => {
     const mazo = cartas.flatMap((c, i) => Array(Math.max(0, c.cant)).fill(i)), esB = cartas.map(c => c.basico);
@@ -243,7 +250,15 @@ export function montarProbar(caja, { lista, base, clave = "sin-guardar", alCompa
           "y cuánto sube (verde) o baja (rojo). Si una meta importante baja y otra sube, decide por tu meta principal. Puedes meter cualquier carta de Estándar, aunque no esté en tu lista.", "¿Cómo se usa?") +
         '<div class="filaCambio"><label class="campo"><span>Sale</span><select data-c="sale">' + opciones() + "</select></label>" +
         '<label class="campo"><span>Entra</span><input data-c="entra" list="probarCartas" placeholder="Una carta de tu lista u otra" autocomplete="off"></label>' +
-        '<button class="btn chico">Probar</button></div><datalist id="probarCartas">' + nombresBase() + '</datalist><div data-c="res" aria-live="polite"></div></form>';
+        '<button class="btn chico">Probar</button></div><datalist id="probarCartas">' + nombresBase() + '</datalist><div data-c="res" aria-live="polite"></div></form>' +
+      '<div class="cambio" id="g-optim"><h3>Buscar el mejor cambio</h3><p class="pista">Prueba sacar una carta y meter una copia más de las que usan tus metas, en formato Estándar (hasta 4 copias por nombre, 1 ACE SPEC y solo cartas legales), y te muestra los que más suben ' +
+        (METAS.some(m => m.principal) ? "tu meta principal" : "tus metas") + ".</p>" + ilegales() +
+        '<div class="acc"><button type="button" class="btn chico" data-optim' + (METAS.length && !BUSCANDO ? "" : " disabled") + ">Buscar</button></div>" +
+        (METAS.length ? "" : '<p class="pista">Primero agrega al menos una meta: el cambio se busca para lo que tu mazo necesita.</p>') + '<div class="optim-res" data-optim-res aria-live="polite">' + OPT_HTML + "</div>" +
+        ayuda("Para cada cambio posible se simulan tus metas en las mismas 20.000 partidas que tu lista de ahora, así la diferencia es por el cambio y no por la suerte. " +
+          "<b>«Sale: una que no está en tus metas»:</b> para tus metas da lo mismo cuál de esas saques, así que eliges tú (la que menos uses). " +
+          "Una carta que no está en tu lista no se puede evaluar aquí (tus metas no la conocen): pruébala con «Probar un cambio». <b>Ojo:</b> solo mira tus metas; " +
+          "lo que no escribiste como meta (atacar, recuperar, cambiar de Pokémon) no entra en la cuenta. Tampoco propone sacar un Básico si eso sube el mulligan más de 1 punto.", "¿Cómo busca?") + "</div>";
     P("metas").querySelectorAll("[data-ej]").forEach(b => b.onclick = () => { const e = ej[+b.dataset.ej]; agregarMeta(e.reqs, e.turno, e.tit); });
     pintarPrincipal();
   }
@@ -255,6 +270,37 @@ export function montarProbar(caja, { lista, base, clave = "sin-guardar", alCompa
       NOMBRES_BASE = CARTAS.map(c => c.nombre).concat(((base && base.cartas) || []).map(c => c[2]).filter(n => !vistos.has(norm(n)) && vistos.add(norm(n))));
     }
     return NOMBRES_BASE.map(n => '<option value="' + esc(n) + '">').join("");
+  }
+  /* Las cartas que no están en la base de Estándar: lo primero que hay que cambiar. */
+  const ilegales = () => { const f = CARTAS.filter(c => c.estado === "fuera"); return f.length ? '<p class="err">No son legales en Estándar: ' + f.map(c => esc(c.nombre) + " ×" + c.cant).join(", ") + ". Sácalas primero.</p>" : ""; };
+  /* lo que se muestra en el cuadro de resultados (se busca de nuevo cada vez: Metas se repinta cuando llega el texto de las cartas) */
+  const mostrar = html => { OPT_HTML = html; const el = P("metas").querySelector("[data-optim-res]"); if (el) el.innerHTML = html; };
+  async function optimizar(){
+    const metas = METAS.map(m => ({ reqs: m.reqs.map(x => x.map(porNombre).filter(Boolean).map(c => c.i)), turno: m.turno }));
+    const cambios = cambiosPosibles(a, metas.flatMap(m => m.reqs));
+    if (!cambios.length){ mostrar('<p class="pista">No hay cambios posibles: las cartas de tus metas ya están en el máximo que permite Estándar.</p>'); return; }
+    BUSCANDO = true; P("metas").querySelector("[data-optim]").disabled = true;
+    const antes = evaluarCambio(a, null, metas), res = [];
+    for (let k = 0; k < cambios.length; k++){
+      res.push({ ...cambios[k], ps: evaluarCambio(a, cambios[k], metas) });
+      mostrar('<p class="pista">Probando cambio ' + (k + 1) + " de " + cambios.length + "…</p>");
+      await new Promise(r => setTimeout(r));
+    }
+    BUSCANDO = false; const bt = P("metas").querySelector("[data-optim]"); if (bt) bt.disabled = false;
+    const kp = Math.max(0, METAS.findIndex(m => m.principal)), suma = r => r.ps.reduce((s, p, i) => s + p - antes[i], 0);
+    /* sacar un Básico sube el mulligan (y las metas, que se miden en las manos que se juegan): no se propone si lo sube más de 1 punto */
+    const b2 = r => B - (CARTAS[r.sale].basico ? 1 : 0) + (CARTAS[r.entra].basico ? 1 : 0);
+    OPT = res.map(r => ({ ...r, d: r.ps[kp] - antes[kp], s: suma(r) })).filter(r => mulligan(N, b2(r)) - mulligan(N, B) <= .01 && (r.d > .002 || (r.d > -.002 && r.s > .002))).sort((x, y) => y.d - x.d || y.s - x.s).slice(0, 5);
+    if (!OPT.length){ mostrar('<p class="pista">Ningún cambio sube ' + (METAS.length > 1 ? "tus metas" : "tu meta") + ": tu lista ya está bien repartida para lo que pediste.</p>"); return; }
+    const nom = i => esc(CARTAS[i].nombre);
+    mostrar(OPT.map((r, k) => {
+      return '<div class="optim-1"><b>' + (k + 1) + ". Entra 1 " + nom(r.entra) + " · sale " + (r.otras ? "1 que no está en tus metas" + (r.otras[0].basico ? " (un Básico)" : "") : "1 " + nom(r.sale)) + "</b>" +
+        (r.otras ? '<span class="pista">Cualquiera de: ' + r.otras.map(c => esc(c.nombre)).join(", ") + ".</span>" : "") +
+        METAS.map((m, i) => "<span>" + esc(m.tit) + ": " + pct(antes[i], 1) + " → " + pct(r.ps[i], 1) + ' <span class="' + (r.ps[i] - antes[i] > .001 ? "sube" : r.ps[i] - antes[i] < -.001 ? "baja" : "igual") + '">' +
+          (Math.abs(r.ps[i] - antes[i]) <= .001 ? "=" : dif(r.ps[i] - antes[i])) + "</span></span>").join("") +
+        (b2(r) !== B ? "<span>Mulligan: " + pct(mulligan(N, B), 1) + " → " + pct(mulligan(N, b2(r)), 1) + "</span>" : "") +
+        '<div class="acc"><button type="button" class="btn chico" data-optim-ver="' + k + '">Ver en detalle</button></div></div>';
+    }).join("") + '<p class="pista">Cada número sale de 20.000 partidas: para confirmar uno, «Ver en detalle» lo prueba con 100.000 en «Probar un cambio».</p>');
   }
   function probarCambio(form){
     const sale = form.querySelector('[data-c="sale"]').value, entra = form.querySelector('[data-c="entra"]').value.trim().replace(/\s+/g, " "), out = form.querySelector('[data-c="res"]');
@@ -281,7 +327,11 @@ export function montarProbar(caja, { lista, base, clave = "sin-guardar", alCompa
       (METAS.length ? '<p class="pista">Las metas son simulaciones: diferencias de menos de 1 punto pueden ser azar.</p>' : '<p class="pista">Agrega metas arriba para ver cómo las mueve el cambio.</p>') + "</div>";
   }
   P("metas").addEventListener("click", e => {
-    const q = e.target.closest("[data-q]"), st = e.target.closest("[data-estrella]");
+    const q = e.target.closest("[data-q]"), st = e.target.closest("[data-estrella]"), op = e.target.closest("[data-optim]"), ov = e.target.closest("[data-optim-ver]");
+    if (op){ if (!BUSCANDO) optimizar(); return; }
+    if (ov){ const r = OPT[+ov.dataset.optimVer], f = P("metas").querySelector('[data-f="cambio"]');
+      f.querySelector('[data-c="sale"]').value = CARTAS[r.sale].nombre; f.querySelector('[data-c="entra"]').value = CARTAS[r.entra].nombre;
+      probarCambio(f); f.scrollIntoView({ block: "start", behavior: "smooth" }); return; }
     if (q){ METAS.splice(+q.dataset.q, 1); guardarMetas(); pintarMetas(); }
     if (st){ const m = METAS[+st.dataset.estrella], era = m.principal; METAS.forEach(x => delete x.principal); if (!era) m.principal = true; guardarMetas(); pintarMetas(); }
   });
@@ -324,7 +374,7 @@ export function montarProbar(caja, { lista, base, clave = "sin-guardar", alCompa
     poke.filter(c => !c.basico).forEach(c => { const raiz = cadena(c)[0]; if (raiz.basico && raiz !== c){ if (!por.has(raiz)) por.set(raiz, []); por.get(raiz).push(c); } });
     LINEAS = [...por].map(([basico, miembros]) => ({ basico, miembros }));
   }
-  const PINTAR = { motores: () => motores.pintar(), atacantes: () => atacantes.pintar(), metas: () => pintarMetas(), riesgos: () => pintarRiesgos(), turnos: () => curva() };
+  const PINTAR = { motores: () => motores.pintar(), atacantes: () => atacantes.pintar(), metas: () => pintarMetas(), riesgos: () => pintarRiesgos(), turnos: () => curva(), contador: () => contador.pintar() };
   async function cargarTextos(){
     if (ESTADO_TEXTOS !== "pendiente") return;
     ESTADO_TEXTOS = "cargando";
@@ -336,6 +386,7 @@ export function montarProbar(caja, { lista, base, clave = "sin-guardar", alCompa
   const motores = montarMotores(P("motores"), ctx);
   ctx.over = motores.over;
   const atacantes = montarAtacantes(P("atacantes"), ctx);
+  const contador = montarContador(P("contador"), ctx);
   cargarTextos();   // de entrada: los ejemplos de Metas, Motores y Atacantes usan este texto
 
   function pintarRiesgos(){
