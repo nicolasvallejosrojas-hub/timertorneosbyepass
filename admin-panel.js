@@ -1,39 +1,39 @@
-import { montarIdentidad, aplicarMarca } from './identidad.js?v=3164808341db';
-import { planPublicacion } from "./admin-publicacion.js?v=3164808341db";
-import { avisarError } from "./errores.js?v=3164808341db";
+import { montarIdentidad, aplicarMarca } from './identidad.js?v=e476def472b7';
+import { planPublicacion } from "./admin-publicacion.js?v=e476def472b7";
+import { avisarError } from "./errores.js?v=e476def472b7";
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { getDatabase, connectDatabaseEmulator, ref, onValue, set, get, push, remove, update, query, limitToLast, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
-import { getAuth, connectAuthEmulator, signInWithEmailAndPassword, signOut, onAuthStateChanged, signInAnonymously } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { initializeAuth, indexedDBLocalPersistence, browserLocalPersistence, browserSessionPersistence, connectAuthEmulator, signInWithEmailAndPassword, signOut, onAuthStateChanged, signInAnonymously } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import { aEpoch, estaVigente, urlGoogle, bajarIcs, fechaLegible, cuantoFalta, ordenar,
-         MES_LARGO, DOWS, mesDesplazado, celdasDelMes, porFecha } from "./agenda.js?v=3164808341db";
-import { activarPush, renovarPush, pushActivo } from "./push.js?v=3164808341db";
-import { qrImg, qrPng } from "./qr.js?v=3164808341db";
-import { slug, SALA, BASE, TIENDA, BASE_T, MAX_TIMERS, numTimer, salaDeTimer, nombreTienda, iniciales, COLOR_TIENDA, INVITADO, PERSONAL, SIN_TIENDA } from "./sala.js?v=3164808341db";
-import { vigilar } from "./mantenimiento.js?v=3164808341db";
-import { estoyEnLinea } from "./presencia.js?v=3164808341db";
-import { barras } from "./graficos.js?v=3164808341db";
-import { AUTO, ICONOS, ICONOS_EVENTO, parche, repartoEvento, claveFila, norm as normNombre } from "./insignias.js?v=3164808341db";
-import { claveJugador, porCategoria } from "./clasificacion.js?v=3164808341db";
-import { planClaves, parecido } from "./jugadores.js?v=3164808341db";
-import { importarArchivo, importarTexto, PLANTILLA } from "./importar.js?v=3164808341db";
+         MES_LARGO, DOWS, mesDesplazado, celdasDelMes, porFecha } from "./agenda.js?v=e476def472b7";
+import { activarPush, renovarPush, pushActivo } from "./push.js?v=e476def472b7";
+import { qrImg, qrPng } from "./qr.js?v=e476def472b7";
+import { slug, SALA, BASE, TIENDA, BASE_T, MAX_TIMERS, numTimer, salaDeTimer, nombreTienda, iniciales, COLOR_TIENDA, INVITADO, PERSONAL, SIN_TIENDA } from "./sala.js?v=e476def472b7";
+import { vigilar } from "./mantenimiento.js?v=e476def472b7";
+import { estoyEnLinea } from "./presencia.js?v=e476def472b7";
+import { barras } from "./graficos.js?v=e476def472b7";
+import { AUTO, ICONOS, ICONOS_EVENTO, parche, repartoEvento, claveFila, norm as normNombre } from "./insignias.js?v=e476def472b7";
+import { claveJugador, porCategoria } from "./clasificacion.js?v=e476def472b7";
+import { planClaves, parecido } from "./jugadores.js?v=e476def472b7";
+import { importarArchivo, importarTexto, PLANTILLA } from "./importar.js?v=e476def472b7";
 import { rondasDe, resumen, tabla, emparejar, rondasSugeridas, aPairings, aHistorial,
          delCorte, emparejarCorte, clasificacion, tamanoCorte, corteTerminado, nombreCorte, CORTES,
-         GANA_A, GANA_B, EMPATE, DOBLE } from "./torneo.js?v=3164808341db";
+         GANA_A, GANA_B, EMPATE, DOBLE } from "./torneo.js?v=e476def472b7";
 import { MAPA as PAL_MAPA, TOKENS as PAL_TOKENS, DEF as PAL_DEF, PRESETS as PAL_SETS,
          leerColor, formatear, extraerColores, contraste, derivar, resolver,
-         revisar, esOriginal, aplicar as palAplicarEn, alDia } from "./paleta.js?v=3164808341db";
+         revisar, esOriginal, aplicar as palAplicarEn, alDia } from "./paleta.js?v=e476def472b7";
 /* Los módulos de las imágenes (tabla final, calendario, fondo) pesan y solo se usan al apretar un botón: se bajan entonces. */
-const entregarTabla = datos => import("./tablafinal.js?v=3164808341db").then(m => m.entregarTabla(datos));
-const entregarCalendario = datos => import("./calendarioimg.js?v=3164808341db").then(m => m.entregarCalendario(datos));
-const dibujarCalendario = datos => import("./calendarioimg.js?v=3164808341db").then(m => m.dibujarCalendario(datos));
-const entregarFechas = datos => import("./calendarioimg.js?v=3164808341db").then(m => m.entregarFechas(datos));
-const dibujarFechas = datos => import("./calendarioimg.js?v=3164808341db").then(m => m.dibujarFechas(datos));
+const entregarTabla = datos => import("./tablafinal.js?v=e476def472b7").then(m => m.entregarTabla(datos));
+const entregarCalendario = datos => import("./calendarioimg.js?v=e476def472b7").then(m => m.entregarCalendario(datos));
+const dibujarCalendario = datos => import("./calendarioimg.js?v=e476def472b7").then(m => m.dibujarCalendario(datos));
+const entregarFechas = datos => import("./calendarioimg.js?v=e476def472b7").then(m => m.entregarFechas(datos));
+const dibujarFechas = datos => import("./calendarioimg.js?v=e476def472b7").then(m => m.dibujarFechas(datos));
 let FONDO_DEF = null;   // fondoimg.js: se carga al abrir la pestaña Tienda (fiAbrir)
-import { celdaCsv } from "./csv.js?v=3164808341db";
-import { vistaDe, publicable } from "./vistapub.js?v=3164808341db";
-import { leerLista, division, hoja, imprimir, ddmmaaaa, cargarEstandar, usarTemporadaDe } from "./listamazo.js?v=3164808341db";
-import { pokemonDe, clasificar } from "./arquetipos.js?v=3164808341db";
-import { rondasDesde, tipoDe } from "./partidas.js?v=3164808341db";
+import { celdaCsv } from "./csv.js?v=e476def472b7";
+import { vistaDe, publicable } from "./vistapub.js?v=e476def472b7";
+import { leerLista, division, hoja, imprimir, ddmmaaaa, cargarEstandar, usarTemporadaDe } from "./listamazo.js?v=e476def472b7";
+import { pokemonDe, clasificar } from "./arquetipos.js?v=e476def472b7";
+import { rondasDesde, tipoDe } from "./partidas.js?v=e476def472b7";
 
 /* ▌BLOQUE 11 · Arranque: Firebase, sala y utilidades ════════════════════════════
    Conecta Firebase (app «invitado» si la sala es de invitado), apunta al emulador si corresponde,
@@ -46,7 +46,7 @@ import { rondasDesde, tipoDe } from "./partidas.js?v=3164808341db";
    cuenta de verdad. */
 const app  = initializeApp(FIREBASE_CONFIG, INVITADO ? "invitado" : undefined);
 const db   = getDatabase(app);
-const auth = getAuth(app);
+const auth = initializeAuth(app, { persistence: [indexedDBLocalPersistence, browserLocalPersistence, browserSessionPersistence] });
 
 /* Si el interruptor de config.js esta encendido, todo apunta al emulador en vez
    de a la base real. Tiene que ir ANTES de cualquier lectura o escritura: una
@@ -1160,7 +1160,7 @@ function renderClock(){
 let latidoPagina = null;
 const latidoDePagina = () => { if (!latidoPagina) latidoPagina = setInterval(() => { try { renderClock(); } catch(e){ console.warn("No se pudo completar una operación opcional", e); } }, 250); };
 try {
-  const w = new Worker("reloj-worker.js?v=3164808341db");
+  const w = new Worker("reloj-worker.js?v=e476def472b7");
   w.onmessage = () => { try { renderClock(); } catch(e){ console.warn("No se pudo completar una operación opcional", e); } };
   w.onerror = latidoDePagina;
 } catch(e){ latidoDePagina(); }
@@ -4645,7 +4645,7 @@ async function fiAbrir(){
   const h = new Date(), a = mesVista ? mesVista.a : h.getFullYear(), m = mesVista ? mesVista.m : h.getMonth();
   if (!fiMes || fiMes.ym !== ymDe(a, m) && !fiMes.cambio){ const d = await imagenDelMes(a, m); fiMes = { ym: ymDe(a, m), a, m, datos: d ? { ...d } : null, cambio: false }; if (fiBorrador) fiControles(); }
   if (fiBorrador) { fiVista(); return; }   // ya cargado: solo refresca la vista (la agenda pudo cambiar)
-  FONDO_DEF = (await import("./fondoimg.js?v=3164808341db")).FONDO_DEF;
+  FONDO_DEF = (await import("./fondoimg.js?v=e476def472b7")).FONDO_DEF;
   fiBorrador = { ...FONDO_DEF, ...(await estiloImagenes()) }; fiControles(); fiVista();
 }
 $("fiTipo").onchange = e => { fiBorrador.tipo = e.target.value; fiCambio(); };
@@ -4684,7 +4684,7 @@ $("fiCentrar").onclick = () => { const x = fiEncuadrable(); if (!x) return; Obje
   const prev = $("fiPrev");
   prev.addEventListener("pointerdown", async e => {
     const x = fiEncuadrable(), cv = prev.querySelector("canvas"); if (!x || !cv) return;
-    const { cargarImagen, encuadre } = await import("./fondoimg.js?v=3164808341db"), img = await cargarImagen(x.fondo); if (!img) return;
+    const { cargarImagen, encuadre } = await import("./fondoimg.js?v=e476def472b7"), img = await cargarImagen(x.fondo); if (!img) return;
     const p = encuadre(cv.width, cv.height, img, x);
     ini = { x: e.clientX, y: e.clientY, fx: x.focoX || 0, fy: x.focoY || 0, k: cv.width / cv.getBoundingClientRect().width, sobraX: p.w - cv.width, sobraY: p.h - cv.height, obj: x };
     prev.setPointerCapture(e.pointerId); prev.classList.add("arrastrando");
