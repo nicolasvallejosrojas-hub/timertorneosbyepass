@@ -62,6 +62,18 @@ export function puntosPorPuesto(place, cfg = PUNTOS_DEF){
   return (place >= 1 && place <= p.length) ? p[place - 1] : (cfg.resto || 0);
 }
 
+/* Desde diciembre de 2026 (Temporada 2027) las tablas de todas las tiendas usan la escala de la clasificación nacional,
+   fija: 1 por jugar + el puesto según cuántos jugaron (torneos de 4 o más). Los meses anteriores siguen con los puntos que
+   eligió cada tienda (config/puntos). Es la misma ESCALA de functions/temporada.js: si cambia allá, cambia acá. */
+export const ESCALA_DESDE = "2026-12";
+const ESCALA = [[32, [20, 15, 11, 8, 5]], [16, [16, 12, 9, 6, 3]], [8, [12, 9, 6, 4, 0]], [4, [8, 6, 4, 0, 0]]];
+export function puntosEscala(n, puesto){
+  const tramo = ESCALA.find(([min]) => n >= min);
+  if (!tramo) return 0;
+  const i = puesto === 1 ? 0 : puesto === 2 ? 1 : puesto <= 4 ? 2 : puesto <= 8 ? 3 : puesto <= 16 ? 4 : 5;
+  return 1 + (tramo[1][i] || 0);
+}
+
 /* Filas de la tabla del mes, ya ordenadas. */
 export function clasificar(torneos, mes, cfg = PUNTOS_DEF, cat = null, catDe = null){
   const tabla = {};
@@ -69,18 +81,23 @@ export function clasificar(torneos, mes, cfg = PUNTOS_DEF, cat = null, catDe = n
      torneo, que es como el jugador se escribe hoy. */
   torneos.filter(t => mesDe(t) === mes)
     .sort((x, y) => (x.fecha || "").localeCompare(y.fecha || "") || (x.creado || 0) - (y.creado || 0))
-    .forEach(t => (t.standings || []).forEach(p => {
-    if (cat != null && (catDe ? catDe(p) : p.cat == null ? -1 : p.cat) !== cat) return;   // solo los de esa categoría (-1 = sin categoría)
-    const k = claveJugador(p);
-    if (!tabla[k]) tabla[k] = { name: p.name, uid: p.uid || null, reservado: !!p.reservado,
-                                pts: 0, torneos: 0, mejor: 99, w: 0, l: 0, e: 0 };
-    const r = tabla[k];
-    r.name = p.name; r.reservado = !!p.reservado; if (p.uid) r.uid = p.uid;
-    r.pts += puntosPorPuesto(p.place, cfg);
-    r.torneos++;
-    r.mejor = Math.min(r.mejor, p.place);
-    r.w += p.w || 0; r.l += p.l || 0; r.e += p.t || 0;
-  }));
+    .forEach(t => {
+    const fs = Object.values(t.standings || {}).filter(p => p &&
+      (cat == null || (catDe ? catDe(p) : p.cat == null ? -1 : p.cat) === cat));   // solo los de esa categoría (-1 = sin categoría)
+    /* Con la escala, el puesto y el tamaño son dentro de lo que se clasifica (la categoría o la tabla junta). */
+    const orden = mes >= ESCALA_DESDE ? [...fs].sort((a, b) => (a.place || 999) - (b.place || 999)) : null;
+    fs.forEach(p => {
+      const k = claveJugador(p);
+      if (!tabla[k]) tabla[k] = { name: p.name, uid: p.uid || null, reservado: !!p.reservado,
+                                  pts: 0, torneos: 0, mejor: 99, w: 0, l: 0, e: 0 };
+      const r = tabla[k];
+      r.name = p.name; r.reservado = !!p.reservado; if (p.uid) r.uid = p.uid;
+      r.pts += orden ? puntosEscala(orden.length, orden.indexOf(p) + 1) : puntosPorPuesto(p.place, cfg);
+      r.torneos++;
+      r.mejor = Math.min(r.mejor, p.place);
+      r.w += p.w || 0; r.l += p.l || 0; r.e += p.t || 0;
+    });
+  });
   const filas = Object.values(tabla)
     .sort((a, b) => b.pts - a.pts || a.mejor - b.mejor || b.w - a.w || a.name.localeCompare(b.name));
   /* Porcentaje de victorias del mes: se suman TODAS las partidas de todos los
