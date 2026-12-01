@@ -108,15 +108,7 @@
 .probar .fila-mesa{display:flex;flex-wrap:wrap;gap:var(--e4);align-items:flex-end;justify-content:space-between;}
 .probar .rotulo{font-size:var(--t1);letter-spacing:.06em;text-transform:uppercase;color:var(--rotulo);font-weight:600;margin:0 0 8px;}
 
-/* Probar mazo: análisis extra (meta principal, Básicos en la mano, Riesgos y «Probar un cambio») */
-.probar .principal{border-radius:var(--radio);padding:14px 18px;display:grid;grid-template-columns:auto 1fr;column-gap:16px;align-items:center;border:1px solid transparent;}
-.probar .principal small{grid-column:1 / -1;font-size:var(--t1);letter-spacing:.06em;text-transform:uppercase;font-weight:700;color:var(--rotulo);}
-.probar .principal b{font-size:var(--d2);font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums;grid-row:2 / 4;}
-.probar .principal .t{font-size:var(--t4);font-weight:600;line-height:1.3;overflow-wrap:anywhere;}
-.probar .principal .q{font-size:var(--t2);color:var(--apagado);}
-.probar .principal.verde{background:var(--aviso);border-color:color-mix(in srgb,var(--ok) 35%,transparent);}
-.probar .principal.amarilla{background:var(--aviso-accion);border-color:color-mix(in srgb,var(--amarillo) 70%,transparent);}
-.probar .principal.roja{background:var(--alerta);border-color:color-mix(in srgb,var(--negativo) 35%,transparent);}
+/* Probar mazo: análisis extra (Básicos en la mano, Riesgos y «Probar un cambio») */
 .probar .r{display:flex;align-items:center;gap:10px;font-size:var(--t3);padding:4px 0;flex-wrap:wrap;}
 .probar .r > span:first-child{flex:1 1 200px;min-width:0;overflow-wrap:anywhere;}
 .probar .dist{margin:8px 0 6px;display:flex;flex-direction:column;gap:6px;}
@@ -144,17 +136,7 @@
 .probar .chips{display:flex;flex-wrap:wrap;gap:6px;}
 .probar .chipM{font:inherit;font-size:var(--t2);min-height:36px;padding:6px 12px;border-radius:999px;border:1px solid var(--divider);background:var(--sup);color:var(--texto);cursor:pointer;}
 .probar .chipM[aria-pressed="true"]{background:var(--coral-suave);border-color:var(--accion);color:var(--accion-texto);font-weight:600;}
-/* Probar mazo: guía, explicaciones («¿Cómo se lee?»), gráficos de columnas y ejemplos */
-.probar .guia{background:var(--sup);border-radius:var(--radio);padding:var(--e4);display:flex;flex-direction:column;gap:var(--e3);}
-.probar .guiaCab{display:flex;align-items:center;justify-content:space-between;gap:var(--e2);}
-.probar .guiaCab h3{font-size:var(--t4);margin:0;}
-.probar .guia.cerrada .guiaQs,.probar .guia.cerrada .respuesta{display:none;}
-.probar .guiaQs{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px;}
-.probar .guiaQ{font:inherit;font-size:var(--t3);font-weight:550;text-align:left;min-height:48px;padding:10px 14px;border-radius:var(--radio-chico);border:1px solid var(--divider);background:var(--campo);color:var(--texto);cursor:pointer;}
-.probar .guiaQ:hover{border-color:var(--accion);}
-.probar .guiaQ[aria-pressed="true"]{border-color:var(--accion);background:var(--coral-suave);}
-.probar .respuesta{border-left:3px solid var(--accion);background:var(--campo);border-radius:0;padding:12px 14px;display:flex;flex-direction:column;gap:8px;align-items:flex-start;}
-.probar .respuesta p{margin:0;font-size:var(--t3);line-height:1.55;}
+/* Probar mazo: explicaciones («¿Cómo se lee?»), gráficos de columnas y ejemplos */
 .probar .ayuda{font-size:var(--t2);color:var(--apagado);line-height:1.55;margin-top:6px;}
 .probar .ayuda summary{cursor:pointer;color:var(--accion-texto);font-weight:600;min-height:32px;display:inline-flex;align-items:center;list-style:none;}
 .probar .ayuda summary::-webkit-details-marker{display:none;}
@@ -293,3 +275,24 @@
 .probar .cont-tabla td,.probar .cont-tabla th{padding-left:4px;padding-right:4px;} .probar .cont-tabla .x{width:32px;}
 .probar .cont-tabla th{letter-spacing:.02em;}
 @media (max-width:420px){ .probar .cont-tabla{font-size:var(--t2);} .probar .cont-tabla th{font-size:10px;} }
+/* Probar mazo: el Resumen (probar.js pintarResumen) y la fila de cada grupo */
+.probar .subv{display:flex;flex-wrap:wrap;gap:6px;align-items:center;}
+.probar .subv .chipM[aria-pressed="true"]{background:var(--coral-suave);border-color:var(--accion);color:var(--accion-texto);font-weight:600;}
+.probar [data-p="resumen"]{background:none;padding:0;}   /* las filas ya son tarjetas: sin la caja del panel alrededor */
+.probar .rsm{display:flex;flex-direction:column;gap:10px;}
+.probar .rsmF{display:grid;grid-template-columns:1fr auto auto;grid-template-areas:"q v e" "t t t" "ir ir ir";gap:4px 12px;align-items:baseline;width:100%;text-align:left;font:inherit;color:var(--texto);
+  background:var(--sup);border:1px solid var(--divider);border-left:6px solid var(--divider);border-radius:var(--radio-chico);padding:14px 16px;cursor:pointer;}
+.probar .rsmF:hover{border-color:var(--apagado);}
+.probar .rsmF:focus-visible{outline:2px solid var(--accion);outline-offset:2px;}
+.probar .rsmQ{grid-area:q;font-size:var(--t4);font-weight:700;letter-spacing:-.01em;}
+.probar .rsmV{grid-area:v;font-size:var(--t4);font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap;}
+.probar .rsmE{grid-area:e;font-size:var(--t1);font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:3px 8px;border-radius:999px;}
+.probar .rsmT{grid-area:t;font-size:var(--t3);color:var(--apagado);line-height:1.45;}
+.probar .rsmIr{grid-area:ir;font-size:var(--t2);font-weight:600;color:var(--accion-texto);}
+.probar .rsmF.verde{border-left-color:var(--ok);} .probar .rsmF.verde .rsmE{background:var(--aviso);color:var(--ok);}
+.probar .rsmF.amarilla{border-left-color:var(--amarillo);} .probar .rsmF.amarilla .rsmE{background:var(--aviso-accion);color:var(--texto);}
+.probar .rsmF.roja{border-left-color:var(--negativo);} .probar .rsmF.roja .rsmE{background:var(--alerta);color:var(--negativo);}
+.probar .rsmSig{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:var(--e4);}
+.probar .rsmSig b{width:100%;font-size:var(--t4);}
+.probar .rsmDet{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:var(--e4);padding-top:var(--e3);border-top:1px solid var(--divider);}
+@media (max-width:520px){ .probar .rsmF{grid-template-columns:1fr auto;grid-template-areas:"q e" "v v" "t t" "ir ir";} .probar .rsmSig .btn{flex:1 1 100%;} }

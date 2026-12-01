@@ -10,10 +10,10 @@
    fija un orden, ese orden manda. Se recuerda por mazo en localStorage «probar-atacantes:<mazo>».
    esc() es la global de config.js.
    ============================================================ */
-import { traePokemon, proveeEnergia, costoDe, danoDe } from "./efectos.js?v=58b972c47aa8";
-import { alMenosUna, simular } from "./probabilidad.js?v=58b972c47aa8";
-import { perfilDe } from "./motores.js?v=58b972c47aa8";
-import { pct, num, leerLS, guardarLS, ayuda } from "./probar-ui.js?v=58b972c47aa8";
+import { traePokemon, proveeEnergia, costoDe, danoDe } from "./efectos.js?v=37962fe85317";
+import { alMenosUna, simular } from "./probabilidad.js?v=37962fe85317";
+import { perfilDe } from "./motores.js?v=37962fe85317";
+import { pct, num, leerLS, guardarLS, ayuda } from "./probar-ui.js?v=37962fe85317";
 
 const TIPO_ES = { Fire: "Fuego", Psychic: "Psíquica", Water: "Agua", Grass: "Planta", Lightning: "Rayo", Fighting: "Lucha", Darkness: "Oscura", Metal: "Metálica", Fairy: "Hada", Dragon: "Dragón", Colorless: "Incolora" };
 const textoCosto = c => Object.entries(c.porTipo).map(([t, n]) => (n > 1 ? n + " " : "") + (TIPO_ES[t] || t)).join(" + ") || "gratis";
@@ -72,14 +72,25 @@ export function montarAtacantes(caja, ctx){
     return { c, d, ats, k, at, costo, dano, dpe, piezas, res, minT, faltaTipo, peso, score: dpe * res.p * (peso / 3) };
   }
 
+  /* El ranking: el orden que fijó el jugador primero; el resto, por puntaje. Lo usan la pestaña y el Resumen (mejor()). */
+  function ordenados(){
+    const T = est.T, todos = poke();
+    const filas = seleccion().map(n => todos.find(c => c.nombre === n)).filter(Boolean).map(c => calcular(c, T));
+    const manual = (est.orden || []).filter(n => filas.some(f => f.c.nombre === n));
+    const resto = filas.filter(f => !manual.includes(f.c.nombre)).sort((x, y) => y.score - x.score);
+    return [...manual.map(n => filas.find(f => f.c.nombre === n)), ...resto];
+  }
+  /* El primero del ranking con datos: { nombre, p, T } (null si no hay o el turno no le alcanza). */
+  function mejor(){
+    if (!ctx.listo()) return null;
+    const f = ordenados().find(x => !x.sinDatos && est.T >= x.minT);
+    return f ? { nombre: f.c.nombre, p: f.res.p, T: est.T } : null;
+  }
+
   function pintar(){
     const T = est.T, sel = seleccion(), todos = poke();
     if (!ctx.listo()){ caja.innerHTML = '<p class="pista" role="status">Leyendo el texto de las cartas en TCGdex… En unos segundos aparecen los ataques.</p>'; return; }
-    const filas = sel.map(n => todos.find(c => c.nombre === n)).filter(Boolean).map(c => calcular(c, T));
-    /* orden: el que fijó el jugador primero; el resto, por puntaje */
-    const manual = (est.orden || []).filter(n => filas.some(f => f.c.nombre === n));
-    const resto = filas.filter(f => !manual.includes(f.c.nombre)).sort((x, y) => y.score - x.score);
-    const orden = [...manual.map(n => filas.find(f => f.c.nombre === n)), ...resto];
+    const orden = ordenados();
     caja.innerHTML =
       '<div class="bloqueR"><h3>¿Quiénes atacan en tu mazo?</h3><p class="pista">Toca los Pokémon que quieres comparar. ' + (est.sel ? "" : "Para empezar elegí los dos que más daño hacen: cámbialos cuando quieras. ") + "</p>" +
         '<div class="chips">' + todos.map(c => '<button type="button" class="chipM" data-sel="' + esc(c.nombre) + '" aria-pressed="' + sel.includes(c.nombre) + '">' + esc(c.nombre) + " ×" + c.cant + "</button>").join("") + "</div>" +
@@ -120,5 +131,5 @@ export function montarAtacantes(caja, ctx){
     else if ("reset" in d){ est.orden = null; est.peso = {}; guardar(); pintar(); }
   });
   caja.addEventListener("change", e => { const s = e.target.closest("[data-ataque]"); if (s){ est.ataque[s.dataset.ataque] = s.value; guardar(); pintar(); } });
-  return { pintar };
+  return { pintar, mejor };
 }

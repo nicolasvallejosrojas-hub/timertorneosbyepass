@@ -1,5 +1,6 @@
 /* ▌ÍNDICE de probar.js
-    1. Montar: las cartas de la lista, la guía, la meta principal y las pestañas
+    1. Montar: las cartas de la lista y los tres grupos (Resumen, Probar cambios, Practicar)
+    1b. Resumen (las respuestas en una frase, con semáforo)
     2. Números
     3. Metas (ejemplos con tu lista y «Probar un cambio»)
     3b. Riesgos (Básicos malos, premios, líneas de evolución, rotación) y el texto de las cartas (TCGdex)
@@ -15,21 +16,22 @@
    semáforo, ejemplos armados con la lista, la meta principal y «Probar un cambio»), Riesgos (abrir con un Básico malo, premios,
    líneas de evolución y rotación), Por turno (curva de una carta, con una copia más o menos), Mesa (una mano de prueba) y Contador
    (contar cartas durante una partida de práctica, contador.js). En Metas, «Buscar el mejor cambio» (analisis.js, formato Estándar).
-   Ayuda: la guía «¿Qué quieres saber de tu mazo?» lleva a la vista que responde cada pregunta, con un ejemplo calculado con la
-   lista; cada número y gráfico tiene su «¿Cómo se lee?» (details nativo).
+   Desde el 01-12-2026 se abre en un Resumen (cinco respuestas con semáforo, cada una lleva a su detalle) y las vistas van en tres
+   grupos: Resumen (+ Números, Motores, Atacantes, Riesgos), Probar cambios (Metas, Por turno) y Practicar (Mesa, Contador). Reemplazó
+   a la guía de preguntas. Cada número y gráfico tiene su «¿Cómo se lee?» (details nativo). Tutorial paso a paso: tutorial-probar.html.
    La matemática está en probabilidad.js y la lectura del texto de las cartas en efectos.js. El texto sale de TCGdex (tcgdex.js, con
    caché). En este navegador, por mazo: las metas («probar-metas:<mazo>»), los Básicos malos («probar-malos:<mazo>»), los roles
-   corregidos a mano («probar-roles:<mazo>») y los atacantes («probar-atacantes:<mazo>»); y si la guía está cerrada («probar-guia»).
+   corregidos a mano («probar-roles:<mazo>») y los atacantes («probar-atacantes:<mazo>»).
    esc() es la global de config.js.
    ============================================================ */
-import { norm, esEnergiaBasica as esBasicaNombre } from "./listamazo.js?v=58b972c47aa8";
-import { mulligan, alMenosUna, premios, distBasicos, promedioBasicos, soloMalos, energiasDist, mulligansPromedio, simular, repartir } from "./probabilidad.js?v=58b972c47aa8";
-import { armarCartas, motivoNoSePuede, cambiosPosibles, evaluarCambio } from "./analisis.js?v=58b972c47aa8";
-import { idTcgdex, datoCarta } from "./tcgdex.js?v=58b972c47aa8";
-import { pct, dif, num, TURNO, leerLS, guardarLS, ayuda, barras, columnas } from "./probar-ui.js?v=58b972c47aa8";
-import { montarMotores, calcularGrupos } from "./motores.js?v=58b972c47aa8";
-import { montarAtacantes } from "./atacantes.js?v=58b972c47aa8";
-import { montarContador } from "./contador.js?v=58b972c47aa8";
+import { norm, esEnergiaBasica as esBasicaNombre } from "./listamazo.js?v=37962fe85317";
+import { mulligan, alMenosUna, premios, distBasicos, promedioBasicos, soloMalos, energiasDist, mulligansPromedio, simular, repartir } from "./probabilidad.js?v=37962fe85317";
+import { armarCartas, motivoNoSePuede, cambiosPosibles, evaluarCambio } from "./analisis.js?v=37962fe85317";
+import { idTcgdex, datoCarta } from "./tcgdex.js?v=37962fe85317";
+import { pct, dif, num, TURNO, leerLS, guardarLS, ayuda, barras, columnas } from "./probar-ui.js?v=37962fe85317";
+import { montarMotores, calcularGrupos } from "./motores.js?v=37962fe85317";
+import { montarAtacantes } from "./atacantes.js?v=37962fe85317";
+import { montarContador } from "./contador.js?v=37962fe85317";
 
 const esEnergiaBasica = c => esBasicaNombre(c.nombre);   // sin tope de copias (listamazo.js)
 /* Cartas conocidas (nombre en inglés de la base): los ejemplos de metas las usan mientras no llega el texto de TCGdex. */
@@ -48,82 +50,50 @@ export function montarProbar(caja, { lista, base, clave = "sin-guardar", alCompa
   const unas = CARTAS.filter(c => c.cant === 1 && !esEnergiaBasica(c));
   const premUnas = unas.length ? premios({ N, t: unas.length, tb: unas.filter(c => c.basico).length, b: B }) : null;
   const dist = distBasicos(N, B);
-  /* La carta que más gana con una copia más (para el ejemplo de la guía). */
-  const mejorMas = CARTAS.filter(c => c.x !== "A" && (c.cant < 4 || esEnergiaBasica(c))).map(c => ({ c, d: prob(c, 1) - prob(c) })).sort((a, b) => b.d - a.d)[0];
-
-  /* La guía: cada pregunta lleva a su vista, con un ejemplo calculado con esta lista. */
-  const GUIA = [
-    { q: "¿Mi mazo arranca bien?", v: "numeros", foco: "g-mull",
-      a: "Mira el <b>mulligan</b> y <b>cuántos Básicos trae la mano</b>. En tu lista, " + pct(mulligan(N, B), 1) + " de las manos son mulligan y " + pct(dist[1], 0) +
-         " de las que se juegan traen un solo Básico (empiezas sin Banca). Los gráficos muestran cuánto cambia con más o menos Básicos." },
-    { q: "¿Cuántas copias pongo de una carta?", v: "numeros", foco: "g-tabla",
-      a: "En la tabla, la columna <b>+1 copia</b> dice cuánto sube la probabilidad de tenerla en la mano con una copia más." +
-         (mejorMas ? " Ejemplo: una " + esc(mejorMas.c.nombre) + " más la sube de " + pct(prob(mejorMas.c), 0) + " a " + pct(prob(mejorMas.c, 1), 0) + "." : "") +
-         " Toca una carta para ver su curva turno a turno." },
-    { q: "¿Llego a mi jugada a tiempo?", v: "metas", foco: "g-ejemplos",
-      a: "En <b>Metas</b> escribes lo que necesitas y en qué turno (por ejemplo, «Rare Candy y una Fase 2 al turno 2»). Se prueba en 100.000 partidas. " +
-         "Abajo hay ejemplos armados con tu lista: toca uno para probarlo." },
-    { q: "¿Saco una carta y meto otra?", v: "metas", foco: "g-cambio",
-      a: "Usa <b>Probar un cambio</b>: eliges qué sale y qué entra, y ves cómo se mueven el mulligan y todas tus metas. Sirve más con al menos una meta creada." },
-    { q: "¿Qué puedo perder en premios?", v: "riesgos", foco: "g-premios",
-      a: premUnas ? "Tienes " + unas.length + (unas.length === 1 ? " carta" : " cartas") + " de 1 copia: en " + pct(premUnas.al1, 0) + " de las partidas al menos una queda en premios. " +
-         "En <b>Riesgos</b> también ves si se puede cortar una línea de evolución." : "En <b>Riesgos</b> ves qué cartas y líneas de evolución puedes perder en premios." },
-    { q: "¿Cuántos motores de robo y búsqueda tengo?", v: "motores", foco: "g-motores",
-      a: () => { const g = calcularGrupos(a, TEXTOS, ctx.over || {}), robo = g.find(x => x.id === "robo"), busca = g.find(x => x.id === "buscaPokemon");
-        return ESTADO_TEXTOS !== "listo" ? "En <b>Motores</b> ves cuántas cartas roban, buscan Pokémon o mueven Energía, y qué tan seguido llega al menos una a tu mano. Está leyendo el texto de las cartas: en unos segundos aparece completo."
-          : "En tu lista hay <b>" + robo.t + (robo.t === 1 ? " carta" : " cartas") + " de robo directo</b> (al menos una en el " + pct(robo.p7, 0) + " de las manos) y <b>" + busca.t + " que buscan Pokémon</b> (" + pct(busca.p7, 0) + "). " +
-            "En <b>Motores</b> está el detalle, cuándo conviene cada robo y cómo leí cada carta, por si quieres corregirla."; } },
-    { q: "¿Quiénes son mis mejores atacantes?", v: "atacantes", foco: "g-atacantes",
-      a: "En <b>Atacantes</b> eliges quiénes atacan en tu mazo y salen ordenados por daño por Energía y qué tan seguido llegan a atacar, con su línea de evolución. Puedes fijar tú el orden con las flechas y la importancia con las estrellas." },
-    alComparar && { q: "¿En qué se diferencia de otra lista?", accion: alComparar },
-    { q: "¿Cuál es el mejor cambio para mi lista?", v: "metas", foco: "g-optim",
-      a: "En <b>Metas</b>, «Buscar el mejor cambio» prueba sacar una carta y meter otra (respetando las reglas de Estándar) y te dice cuál sube más tu meta principal. Necesita al menos una meta." },
-    { q: "¿Qué me queda en el mazo durante una partida?", v: "contador", foco: "",
-      a: "En <b>Contador</b> tocas las cartas a medida que salen y ves qué queda, la probabilidad de robar cada una y, cuando buscas en el mazo, cuáles son tus premios. Para practicar." },
-    { q: "Quiero ver cómo sale una mano", v: "mesa", foco: "",
-      a: "En <b>Mesa</b> se reparte una mano de verdad (con los mulligans que toquen) y los 6 premios boca abajo. Roba, mira los premios y reparte otra cuantas veces quieras." },
-  ].filter(Boolean);
+  /* Tres grupos en vez de ocho pestañas sueltas (01-12-2026): Resumen (con el detalle: Números, Motores, Atacantes y Riesgos),
+     Probar cambios (Metas, con el mejor cambio, y Por turno) y Practicar (Mesa y Contador). Cada panel sigue siendo el de antes. */
+  const GRUPOS_V = [
+    { id: "resumen", t: "Resumen", vs: [["resumen", "Resumen"], ["numeros", "Números"], ["motores", "Motores"], ["atacantes", "Atacantes"], ["riesgos", "Riesgos"]] },
+    { id: "cambios", t: "Probar cambios", vs: [["metas", "Metas y mejor cambio"], ["turnos", "Por turno"]] },
+    { id: "practicar", t: "Practicar", vs: [["mesa", "Mesa"], ["contador", "Contador"]] },
+  ];
+  const grupoDe = v => GRUPOS_V.find(g => g.vs.some(([x]) => x === v));
+  const ULTIMA = {};   // la última vista de cada grupo, para volver a ella
+  let RESUMEN_LISTO = false;   // el Resumen usa Motores y Atacantes: se pinta recién cuando están montados
 
   caja.innerHTML =
-    '<p class="meta pr-res">' + N + " cartas · " + B + " Pokémon Básicos · " + E + " Energías" + (N !== 60 ? " · <b>no son 60</b>: los números son para esta lista tal como está" : "") + "</p>" +
-    '<section class="guia" aria-labelledby="guiaT"><div class="guiaCab"><h3 id="guiaT">¿Qué quieres saber de tu mazo?</h3>' +
-      '<button type="button" class="btn chico" data-guia-ver aria-expanded="true">Ocultar</button></div>' +
-      '<div class="guiaQs">' + GUIA.map((g, k) => '<button type="button" class="guiaQ" data-g="' + k + '">' + g.q + "</button>").join("") + "</div>" +
-      '<div class="respuesta oculto" data-resp role="status"></div></section>' +
-    '<div class="principal oculto" data-principal></div>' +
-    '<div class="seg vistas" role="tablist" aria-label="Vistas de la prueba">' +
-      [["numeros", "Números"], ["motores", "Motores"], ["atacantes", "Atacantes"], ["metas", "Metas"], ["riesgos", "Riesgos"], ["turnos", "Por turno"], ["mesa", "Mesa"], ["contador", "Contador"]].map(([v, t], k) =>
-        '<button type="button" role="tab" data-v="' + v + '" aria-selected="' + (k === 0) + '">' + t + "</button>").join("") + "</div>" +
-    ["numeros", "motores", "atacantes", "metas", "riesgos", "turnos", "mesa", "contador"].map((v, k) => '<section class="caja' + (k ? " oculto" : "") + '" data-p="' + v + '"></section>').join("");
+    '<p class="meta pr-res">' + N + " cartas · " + B + " Pokémon Básicos · " + E + " Energías" + (N !== 60 ? " · <b>no son 60</b>: los números son para esta lista tal como está" : "") +
+      ' · <a href="/tutorial-probar.html" target="_blank" rel="noopener">¿Primera vez? Mira el tutorial</a></p>' +
+    '<div class="seg vistas" role="tablist" aria-label="Probar mazo">' +
+      GRUPOS_V.map((g, k) => '<button type="button" role="tab" data-g1="' + g.id + '" aria-selected="' + (k === 0) + '">' + g.t + "</button>").join("") + "</div>" +
+    '<nav class="subv oculto" data-subv aria-label="Dentro del grupo"></nav>' +
+    GRUPOS_V.flatMap(g => g.vs.map(([v]) => v)).map((v, k) => '<section class="caja' + (k ? " oculto" : "") + '" data-p="' + v + '"></section>').join("");
   const P = v => caja.querySelector('[data-p="' + v + '"]');
   const ver = v => {
-    caja.querySelectorAll("[data-v]").forEach(b => b.setAttribute("aria-selected", String(b.dataset.v === v)));
+    const g = grupoDe(v); ULTIMA[g.id] = v;
+    caja.querySelectorAll("[data-g1]").forEach(b => b.setAttribute("aria-selected", String(b.dataset.g1 === g.id)));
     caja.querySelectorAll("[data-p]").forEach(s => s.classList.toggle("oculto", s.dataset.p !== v));
+    /* En Resumen la fila de abajo aparece solo dentro del detalle (con «← Resumen»); en los otros grupos, siempre. */
+    const sub = caja.querySelector("[data-subv]"), enResumen = g.id === "resumen";
+    sub.classList.toggle("oculto", enResumen && v === "resumen");
+    sub.innerHTML = (enResumen ? '<button type="button" class="btn chico" data-v="resumen">← Resumen</button>' : "") +
+      g.vs.filter(([x]) => !(enResumen && x === "resumen")).map(([x, t]) => '<button type="button" class="chipM" data-v="' + x + '" aria-pressed="' + (x === v) + '">' + t + "</button>").join("");
     if (v === "mesa"){ if (!mesa) otraMano(); } else PINTAR[v]?.();
   };
-  caja.querySelectorAll("[data-v]").forEach(b => b.onclick = () => ver(b.dataset.v));
+  /* Los botones de navegación: las pestañas (data-g1), la fila del grupo y los del Resumen (data-v, con data-foco para ir a un bloque). */
+  caja.addEventListener("click", e => {
+    const g1 = e.target.closest("[data-g1]");
+    if (g1){ const g = GRUPOS_V.find(x => x.id === g1.dataset.g1); ver(ULTIMA[g.id] || g.vs[0][0]); return; }
+    const b = e.target.closest("[data-v]");
+    if (b && (b.closest("[data-subv]") || b.closest('[data-p="resumen"]'))){
+      ver(b.dataset.v);
+      const f = b.dataset.foco && caja.querySelector("#" + b.dataset.foco);
+      if (f){ f.scrollIntoView({ block: "start", behavior: "smooth" }); f.classList.add("resaltado"); setTimeout(() => f.classList.remove("resaltado"), 2400); }
+      return;
+    }
+    if (e.target.closest("[data-comparar]") && alComparar) alComparar();
+  });
   caja.addEventListener("error", e => { if (e.target.tagName === "IMG") e.target.replaceWith(Object.assign(document.createElement("span"), { className: "sinF" })); }, true);
-  /* la guía */
-  const guia = caja.querySelector(".guia"), resp = caja.querySelector("[data-resp]");
-  const plegarGuia = cerrada => {
-    guia.classList.toggle("cerrada", cerrada);
-    const b = guia.querySelector("[data-guia-ver]"); b.textContent = cerrada ? "Ver preguntas" : "Ocultar"; b.setAttribute("aria-expanded", String(!cerrada));
-    guardarLS("probar-guia", cerrada);
-  };
-  plegarGuia(leerLS("probar-guia", false) === true);
-  guia.querySelector("[data-guia-ver]").onclick = () => plegarGuia(!guia.classList.contains("cerrada"));
-  guia.querySelector(".guiaQs").onclick = e => {
-    const b = e.target.closest("[data-g]"); if (!b) return;
-    const g = GUIA[+b.dataset.g];
-    if (g.accion){ g.accion(); return; }
-    guia.querySelectorAll("[data-g]").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
-    resp.innerHTML = "<p>" + (typeof g.a === "function" ? g.a() : g.a) + '</p><button type="button" class="btn chico" data-resp-cerrar>Entendido</button>';
-    resp.classList.remove("oculto");
-    ver(g.v);
-    const foco = g.foco && caja.querySelector("#" + g.foco);
-    if (foco){ foco.classList.add("resaltado"); setTimeout(() => foco.classList.remove("resaltado"), 2400); }
-  };
-  resp.onclick = e => { if (e.target.closest("[data-resp-cerrar]")){ resp.classList.add("oculto"); guia.querySelectorAll("[data-g]").forEach(x => x.removeAttribute("aria-pressed")); } };
 
   /* ▌BLOQUE 2 · Números ═══════════════════════════════════════════════════════════ */
   {
@@ -205,14 +175,8 @@ export function montarProbar(caja, { lista, base, clave = "sin-guardar", alCompa
     });
     return ej.filter(e => !METAS.some(m => m.tit === e.tit));
   };
-  function pintarPrincipal(){
-    const m = METAS.find(x => x.principal), d = caja.querySelector("[data-principal]");
-    if (!m){ d.className = "principal oculto"; return; }
-    const res = resultado(m);
-    d.className = "principal " + color(res.p);
-    d.innerHTML = "<small>Tu meta principal</small><b>" + pct(res.p, 1) + '</b><span class="t">' + esc(m.tit) + "</span>" +
-      '<span class="q">Es lo que tu mazo necesita para funcionar: los demás números explican por qué está así. Cámbiala con la estrella en Metas.</span>';
-  }
+  /* La meta principal ya no va en un aviso arriba: es una fila del Resumen. */
+  function pintarPrincipal(){ if (RESUMEN_LISTO && !P("resumen").classList.contains("oculto")) pintarResumen(); }
   function pintarMetas(){
     const cuenta = { verde: 0, amarilla: 0, roja: 0 };
     METAS.forEach(m => cuenta[color(resultado(m).p)]++);
@@ -374,19 +338,61 @@ export function montarProbar(caja, { lista, base, clave = "sin-guardar", alCompa
     poke.filter(c => !c.basico).forEach(c => { const raiz = cadena(c)[0]; if (raiz.basico && raiz !== c){ if (!por.has(raiz)) por.set(raiz, []); por.get(raiz).push(c); } });
     LINEAS = [...por].map(([basico, miembros]) => ({ basico, miembros }));
   }
-  const PINTAR = { motores: () => motores.pintar(), atacantes: () => atacantes.pintar(), metas: () => pintarMetas(), riesgos: () => pintarRiesgos(), turnos: () => curva(), contador: () => contador.pintar() };
+  const PINTAR = { resumen: () => pintarResumen(), motores: () => motores.pintar(), atacantes: () => atacantes.pintar(), metas: () => pintarMetas(), riesgos: () => pintarRiesgos(), turnos: () => curva(), contador: () => contador.pintar() };
   async function cargarTextos(){
     if (ESTADO_TEXTOS !== "pendiente") return;
     ESTADO_TEXTOS = "cargando";
     await Promise.all(CARTAS.filter(c => !esEnergiaBasica(c)).map(async c => { TEXTOS.set(c.nombre, await datoCarta(idTcgdex(c.foto))); }));
     ESTADO_TEXTOS = "listo"; armarLineas();
-    for (const v of ["motores", "atacantes", "riesgos", "metas"]) if (!P(v).classList.contains("oculto")) PINTAR[v]();   // se rehacen con el texto ya leído
+    for (const v of ["resumen", "motores", "atacantes", "riesgos", "metas"]) if (!P(v).classList.contains("oculto")) PINTAR[v]();   // se rehacen con el texto ya leído
   }
   const ctx = { a, textos: TEXTOS, listo: () => ESTADO_TEXTOS === "listo", clave, cadena, over: null };
   const motores = montarMotores(P("motores"), ctx);
   ctx.over = motores.over;
   const atacantes = montarAtacantes(P("atacantes"), ctx);
   const contador = montarContador(P("contador"), ctx);
+
+  /* ▌BLOQUE 1b · Resumen ══════════════════════════════════════════════════════════
+     Las preguntas de siempre, contestadas en una frase con semáforo (Bien / Justo / Ojo: lo dice el texto, no solo el color),
+     y cada una lleva a su detalle. Umbrales: mulligan ≤15 % bien, ≤25 % justo; una carta que roba o busca Pokémon en la mano inicial ≥80 % bien, ≥65 % justo;
+     el mejor atacante listo ≥50 % bien, ≥25 % justo (los colores de Atacantes); perder en premios una carta de 1 copia ≤20 %
+     bien, ≤35 % justo; la meta principal con el semáforo de Metas. */
+  const ETQ = { verde: "Bien", amarilla: "Justo", roja: "Ojo", gris: "" };
+  const fila = (col, q, valor, frase, v, foco) => '<button type="button" class="rsmF ' + col + '" data-v="' + v + '"' + (foco ? ' data-foco="' + foco + '"' : "") + ">" +
+    '<span class="rsmQ">' + q + '</span><span class="rsmV">' + valor + "</span>" + (ETQ[col] ? '<span class="rsmE">' + ETQ[col] + "</span>" : "") +
+    '<span class="rsmT">' + frase + '</span><span class="rsmIr" aria-hidden="true">Ver detalle ›</span></button>';
+  function pintarResumen(){
+    const mull = mulligan(N, B), listo = ESTADO_TEXTOS === "listo";
+    const g = listo ? calcularGrupos(a, TEXTOS, ctx.over || {}) : null, robo = g && g.find(x => x.id === "robo"), busca = g && g.find(x => x.id === "buscaPokemon");
+    /* robo o búsqueda: las cartas de los dos grupos sin repetir (una carta puede estar en ambos) */
+    const tMotor = g ? [...new Map([...robo.items, ...busca.items].map(x => [x.c.nombre, x.c.cant])).values()].reduce((s, n) => s + n, 0) : 0;
+    const motor = tMotor ? alMenosUna({ N, t: tMotor, tb: 0, b: B, vistas: 7 }) : 0;
+    const at = listo ? atacantes.mejor() : null, m = METAS.find(x => x.principal);
+    const filas = [
+      fila(mull <= .15 ? "verde" : mull <= .25 ? "amarilla" : "roja", "¿Arranca bien?", pct(mull, 0) + " mulligan",
+        "Más o menos " + Math.round(mull * 10) + " de cada 10 manos no traen Básico. De las que se juegan, " + pct(dist[1], 0) + " traen uno solo (empiezas sin Banca).", "numeros", "g-mull"),
+      robo ? fila(motor >= .8 ? "verde" : motor >= .65 ? "amarilla" : "roja", "¿Tienes con qué moverte?", pct(motor, 0) + " roba o busca",
+          "En " + pct(motor, 0) + " de las manos iniciales hay una carta que roba o que busca Pokémon (solo robo: " + pct(robo.p7, 0) + "; solo buscar: " + pct(busca.p7, 0) + ").", "motores", "g-motores")
+        : fila("gris", "¿Tienes con qué moverte?", "…", "Leyendo el texto de las cartas: en unos segundos aparece.", "motores", "g-motores"),
+      at ? fila(at.p >= .5 ? "verde" : at.p >= .25 ? "amarilla" : "roja", "¿Llega tu atacante?", pct(at.p, 0) + " al turno " + at.T,
+          esc(at.nombre) + " está listo para atacar al turno " + at.T + " en " + pct(at.p, 0) + " de las partidas, con su línea de evolución y su Energía. En el detalle cambias el atacante o el turno.", "atacantes", "g-atacantes")
+        : fila("gris", "¿Llega tu atacante?", listo ? "—" : "…", listo ? "No encontré ataques en tus Pokémon: elige tus atacantes en el detalle." : "Leyendo los ataques de tus Pokémon…", "atacantes", ""),
+      premUnas ? fila(premUnas.al1 <= .2 ? "verde" : premUnas.al1 <= .35 ? "amarilla" : "roja", "¿Qué arriesgas en premios?", pct(premUnas.al1, 0),
+          "En " + pct(premUnas.al1, 0) + " de las partidas al menos una de tus " + unas.length + (unas.length === 1 ? " carta" : " cartas") + " de 1 copia queda en premios.", "riesgos", "g-premios")
+        : fila("verde", "¿Qué arriesgas en premios?", "Nada clave", "No tienes cartas de 1 copia: ninguna se pierde entera en premios.", "riesgos", "g-premios"),
+      m ? fila(color(resultado(m).p), "Tu meta principal", pct(resultado(m).p, 0), esc(m.tit) + ". Es lo que tu mazo necesita para funcionar.", "metas", "")
+        : fila("gris", "¿Llegas a tu jugada a tiempo?", "Sin meta", "Crea una meta (por ejemplo, «Rare Candy y tu Fase 2 al turno 2») y la probamos en 100.000 partidas.", "metas", "g-ejemplos"),
+    ];
+    P("resumen").innerHTML = '<div class="rsm">' + filas.join("") + "</div>" +
+      '<div class="rsmSig"><b>¿Y ahora?</b>' +
+        (METAS.length ? '<button type="button" class="btn" data-v="metas" data-foco="g-optim">Buscar el mejor cambio</button>'
+                      : '<button type="button" class="btn" data-v="metas" data-foco="g-ejemplos">Crear tu primera meta</button>') +
+        '<button type="button" class="btn sec" data-v="mesa">Repartir una mano de prueba</button>' +
+        (alComparar ? '<button type="button" class="btn sec" data-comparar>Comparar con otra lista</button>' : "") + "</div>" +
+      '<div class="rsmDet"><span class="mini">Ver el detalle:</span>' + GRUPOS_V[0].vs.slice(1).map(([v, t]) => '<button type="button" class="chipM" data-v="' + v + '">' + t + "</button>").join("") + "</div>";
+  }
+  RESUMEN_LISTO = true;
+  pintarResumen();
   cargarTextos();   // de entrada: los ejemplos de Metas, Motores y Atacantes usan este texto
 
   function pintarRiesgos(){

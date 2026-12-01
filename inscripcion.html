@@ -15,21 +15,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#243B60">
-<script src="tema.js?v=58b972c47aa8"></script>
+<script src="tema.js?v=37962fe85317"></script>
 <meta name="description" content="Inscripción a un torneo o evento de una tienda.">
 <title>Inscripción — ByePass</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&family=Newsreader:opsz,wght@6..72,300&display=swap">
-<link rel="stylesheet" href="tokens.css?v=58b972c47aa8">
-<link rel="stylesheet" href="estilo.css?v=58b972c47aa8">
-<link rel="stylesheet" href="armador.css?v=58b972c47aa8">
+<link rel="stylesheet" href="tokens.css?v=37962fe85317">
+<link rel="stylesheet" href="estilo.css?v=37962fe85317">
+<link rel="stylesheet" href="armador.css?v=37962fe85317">
 <!-- ▌BLOQUE 1 · Estilos — Formulario, categorías y acuerdo (el armador de la lista trae los suyos en
      armador.css). -->
 
-<link rel="stylesheet" href="/paginas/inscripcion.css?v=58b972c47aa8">
-<link rel="stylesheet" href="/sistema.css?v=58b972c47aa8">
-<script src="/sistema.js?v=58b972c47aa8" defer></script>
+<link rel="stylesheet" href="/paginas/inscripcion.css?v=37962fe85317">
+<link rel="stylesheet" href="/sistema.css?v=37962fe85317">
+<script src="/sistema.js?v=37962fe85317" defer></script>
 </head>
 <body data-pagina="inscripcion">
   <!-- ▌BLOQUE 2 · Marcado — Datos del jugador, categoría, lista de mazo, acuerdo y botones. -->
@@ -106,18 +106,18 @@
     </form>
   </main>
 
-<script src="config.js?v=58b972c47aa8"></script>
+<script src="config.js?v=37962fe85317"></script>
 <!-- ▌BLOQUE 3 · Módulos — Imports de Firebase, sesion, sala, agenda, listamazo y armador. -->
 <script type="module">
-import { guardarInscripcion } from "./inscripcion-datos.js?v=58b972c47aa8";
+import { guardarInscripcion } from "./inscripcion-datos.js?v=37962fe85317";
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { getDatabase, connectDatabaseEmulator, ref, get, set, update, remove, push, onValue, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 import { initializeAuth, indexedDBLocalPersistence, browserLocalPersistence, browserSessionPersistence, connectAuthEmulator, signInAnonymously, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import { db, auth, ID_OK, CORREO_OK, errorNacimiento, params } from "./sesion.js?v=58b972c47aa8";
-import { slug, nombreTienda } from "./sala.js?v=58b972c47aa8";
-import { fechaLegible, urlGoogle } from "./agenda.js?v=58b972c47aa8";
-import { leerLista, division, hoja, imprimir, TEMPORADA, RANGOS, usarTemporadaDe } from "./listamazo.js?v=58b972c47aa8";
-import { armador } from "./armador.js?v=58b972c47aa8";
+import { db, auth, ID_OK, CORREO_OK, errorNacimiento, params } from "./sesion.js?v=37962fe85317";
+import { slug, nombreTienda } from "./sala.js?v=37962fe85317";
+import { fechaLegible, urlGoogle } from "./agenda.js?v=37962fe85317";
+import { leerLista, division, hoja, imprimir, TEMPORADA, RANGOS, usarTemporadaDe } from "./listamazo.js?v=37962fe85317";
+import { armador } from "./armador.js?v=37962fe85317";
 
 const $ = id => document.getElementById(id);
 /* ▌BLOQUE 4 · Arranque y variables ══════════════════════════════════════════════

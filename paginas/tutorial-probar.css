@@ -1,0 +1,26 @@
+/* tutorial-probar.html — los pasos del tutorial de Probar mazo. El molde de lectura (encabezado, .doc, índice, pie) es el de privacidad.css. */
+  .indice{columns:1;}
+  .paso h2{display:flex;align-items:center;gap:12px;}
+  .paso .nro{flex:none;width:36px;height:36px;border-radius:50%;background:var(--accion);color:var(--sobre-accion,#fff);font-size:var(--t3);font-weight:700;
+    display:inline-grid;place-items:center;font-variant-numeric:tabular-nums;}
+  .paso figure{margin:var(--e3) 0 0;max-width:376px;}
+  .paso figure img{display:block;width:100%;height:auto;border-radius:var(--radio);border:1px solid var(--divider);background:#111A2C;}
+  .doc .nota{font-size:var(--t2);color:var(--apagado);border-left:3px solid var(--divider);padding-left:12px;}
+  .sem{display:inline-block;font-size:var(--t1);font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:2px 8px;border-radius:999px;vertical-align:1px;}
+  .sem.verde{background:var(--aviso);color:var(--ok);}
+  .sem.amarilla{background:var(--aviso-accion);color:var(--texto);}
+  .sem.roja{background:var(--alerta);color:var(--negativo);}
+  .preguntas{margin:var(--e3) 0 0;max-width:68ch;}
+  .preguntas dt{font-weight:700;font-size:var(--t3);margin-top:var(--e3);}
+  .preguntas dd{margin:4px 0 0;font-size:var(--t3);line-height:1.6;color:var(--apagado);}
+  #faq details{border-top:1px solid var(--divider);padding:12px 0;max-width:68ch;}
+  #faq details:last-of-type{border-bottom:1px solid var(--divider);}
+  #faq summary{cursor:pointer;font-weight:600;font-size:var(--t3);min-height:32px;display:flex;align-items:center;}
+  .cta{margin-top:var(--e6);}
+  @media (min-width:900px){
+    /* en pantalla ancha, la captura al lado del texto del paso */
+    .paso{display:grid;grid-template-columns:minmax(0,1fr) 300px;column-gap:var(--e5);align-items:start;}
+    .paso > *{grid-column:1;}
+    .paso > figure:first-of-type{grid-column:2;grid-row:1 / span 6;margin-top:0;}
+    .doc:has(.paso){max-width:920px;}
+  }

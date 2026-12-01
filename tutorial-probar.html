@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<!-- ▌ÍNDICE de tutorial-probar.html
+      1. Estilos (el molde de lectura de privacidad.css + los pasos de paginas/tutorial-probar.css)
+      2. Los pasos, con capturas reales (img/tutorial-probar/, sacadas en el emulador con datos de ejemplo y sin imágenes de cartas:
+         files/tutorial-probar/capturas.mjs + achicar.py)
+      3. Preguntas frecuentes
+     Sin Firebase: se lee aunque el sitio esté en mantenimiento. Lo enlaza Probar mazo («¿Primera vez? Mira el tutorial»).
+-->
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#243B60">
+<script src="tema.js?v=37962fe85317"></script>
+<meta name="description" content="Paso a paso: cómo usar Probar mazo en ByePass para saber si tu mazo arranca bien, si llegas a tu jugada y qué cambio te conviene.">
+<title>Cómo usar Probar mazo — ByePass</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&family=Newsreader:opsz,wght@6..72,300&display=swap">
+<link rel="stylesheet" href="tokens.css?v=37962fe85317">
+<link rel="stylesheet" href="estilo.css?v=37962fe85317">
+<!-- ▌BLOQUE 1 · Estilos -->
+<link rel="stylesheet" href="/paginas/privacidad.css?v=37962fe85317">
+<link rel="stylesheet" href="/paginas/tutorial-probar.css?v=37962fe85317">
+<link rel="stylesheet" href="/sistema.css?v=37962fe85317">
+<script src="/sistema.js?v=37962fe85317" defer></script>
+</head>
+<!-- ▌BLOQUE 2 · Los pasos -->
+<body data-pagina="tutorial-probar">
+  <header class="sup vidrio">
+    <a class="marca bp-brand" href="index.html" aria-label="ByePass, inicio"><span class="bp-symbol" aria-hidden="true"><svg viewBox="-3.85 -0.01 41.15 41.15" aria-hidden="true"><g fill="var(--bp-logo-fondo,var(--pagina))" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="17" y="9" width="19" height="27" rx="3.6" transform="rotate(-42 18 38)"/><rect x="17" y="9" width="19" height="27" rx="3.6" transform="rotate(-28 18 38)"/><rect x="17" y="9" width="19" height="27" rx="3.6" transform="rotate(-14 18 38)"/><g><rect x="17" y="9" width="19" height="27" rx="3.6"/><path fill="none" stroke-width="1.9" stroke-linecap="round" d="M22.6 15.5v13h4.9a3.3 3.3 0 0 0 0-6.6h-4.9h4.2a3.2 3.2 0 0 0 0-6.4z"/></g></g></svg></span><span class="bp-word" aria-hidden="true">ye<span>Pass</span></span></a>
+    <nav aria-label="Herramientas">
+      <a href="mazos.html">Mis mazos</a>
+    </nav>
+  </header>
+
+  <main class="doc">
+    <h1>Cómo usar Probar mazo</h1>
+    <p class="bajada">Tu lista de 60 cartas explicada en números: si arranca bien, si llegas a tu jugada a tiempo y qué cambio te conviene.
+      Son siete pasos y te toma unos cinco minutos.</p>
+
+    <ol class="indice">
+      <li><a href="#p1">Guarda tu mazo y toca «Probar»</a></li>
+      <li><a href="#p2">Lee el Resumen</a></li>
+      <li><a href="#p3">Mira el detalle de lo que está en «Ojo»</a></li>
+      <li><a href="#p4">Crea tu meta</a></li>
+      <li><a href="#p5">Busca el mejor cambio</a></li>
+      <li><a href="#p6">Practica con una mano de prueba</a></li>
+      <li><a href="#p7">Compara dos versiones</a></li>
+      <li><a href="#faq">Preguntas frecuentes</a></li>
+    </ol>
+
+    <section class="paso" id="p1">
+      <h2><span class="nro">1</span>Guarda tu mazo y toca «Probar»</h2>
+      <p>Entra a <a href="mazos.html">Mis mazos</a> y toca <b>«Nuevo mazo»</b>. Lo más rápido es pegar la lista que exporta Pokémon TCG Live
+        (en el juego: tu mazo, «Exportar»); también puedes armarla buscando carta por carta. Guárdala y toca <b>«Probar»</b>.</p>
+      <figure><img src="img/tutorial-probar/1-mis-mazos.webp" width="330" height="150" alt="Un mazo guardado en Mis mazos, con los botones Probar y Editar." loading="lazy"></figure>
+      <p class="nota">¿Todavía no la quieres guardar? Desde el editor también puedes probar la lista que estás armando.</p>
+    </section>
+
+    <section class="paso" id="p2">
+      <h2><span class="nro">2</span>Lee el Resumen</h2>
+      <p>Lo primero que ves son cinco preguntas contestadas con tu lista. Cada una trae un número, una frase que lo explica y un semáforo:
+        <span class="sem verde">Bien</span> <span class="sem amarilla">Justo</span> <span class="sem roja">Ojo</span>.</p>
+      <figure><img src="img/tutorial-probar/2-resumen.webp" width="376" height="900" alt="El Resumen de un mazo de Dragapult: 35 % mulligan (Ojo), 91 % roba o busca (Bien), 38 % de atacante listo al turno 3 (Justo) y 27 % de riesgo en premios (Justo)." loading="lazy"></figure>
+      <dl class="preguntas">
+        <dt>¿Arranca bien?</dt><dd>Qué tan seguido haces <b>mulligan</b> (una mano sin Pokémon Básico) y cuántas manos traen un solo Básico. Bien hasta 15 %, justo hasta 25 %.</dd>
+        <dt>¿Tienes con qué moverte?</dt><dd>Qué tan seguido la mano inicial trae una carta que <b>roba</b> o que <b>busca Pokémon</b>. Bien desde 80 %.</dd>
+        <dt>¿Llega tu atacante?</dt><dd>Qué tan seguido tu mejor atacante está listo para atacar al turno 3: el Básico, sus evoluciones y la Energía que pide. Bien desde 50 %.</dd>
+        <dt>¿Qué arriesgas en premios?</dt><dd>Qué tan seguido una de tus cartas de 1 copia queda en los 6 premios, donde no la puedes usar. Bien hasta 20 %.</dd>
+        <dt>Tu meta principal</dt><dd>Lo que tu mazo necesita para funcionar (lo creas en el paso 4).</dd>
+      </dl>
+      <p class="nota">El semáforo te dice <b>dónde mirar</b>, no si el mazo es bueno: un mazo agresivo puede vivir con más mulligan que uno lento.</p>
+    </section>
+
+    <section class="paso" id="p3">
+      <h2><span class="nro">3</span>Mira el detalle de lo que está en «Ojo»</h2>
+      <p>Toca cualquier fila del Resumen, o los botones de <b>«Ver el detalle»</b> que están abajo, y llegas a la explicación completa.
+        Arriba queda <b>«← Resumen»</b> para volver.</p>
+      <figure><img src="img/tutorial-probar/4-detalle.webp" width="376" height="640" alt="El detalle Motores: la lista por tipo de carta y la tabla de motores con robo directo 29 % y buscan Pokémon 86 %." loading="lazy"></figure>
+      <ul>
+        <li><b>Números:</b> el mulligan, las manos sin Energía y la probabilidad de tener cada carta en la mano inicial.</li>
+        <li><b>Motores:</b> qué cartas roban, buscan o mueven Energía, y qué tan seguido llegan. Si alguna está mal leída, la corriges.</li>
+        <li><b>Atacantes:</b> tus Pokémon que atacan, ordenados por daño por Energía y por qué tan seguido llegan. Ahí eliges el atacante y el turno del Resumen.</li>
+        <li><b>Riesgos:</b> los premios, si tus líneas de evolución cuadran y qué cartas salen en la próxima rotación.</li>
+      </ul>
+      <p class="nota">Cada número tiene su <b>«¿Cómo se lee?»</b>: tócalo si no sabes qué significa.</p>
+    </section>
+
+    <section class="paso" id="p4">
+      <h2><span class="nro">4</span>Crea tu meta</h2>
+      <p>Una <b>meta</b> es algo que tu mazo necesita en un turno, por ejemplo «Rare Candy y Dragapult ex al turno 2». Ve a
+        <b>Probar cambios</b> y toca uno de los <b>ejemplos armados con tu lista</b>, o escribe la tuya eligiendo las cartas y el turno.
+        Se prueba en 100.000 partidas simuladas, con mulligan y premios incluidos.</p>
+      <figure><img src="img/tutorial-probar/5-metas.webp" width="376" height="760" alt="Probar cambios, pestaña Metas: el semáforo de las metas y cuatro ejemplos armados con la lista, como Rare Candy + Dragapult ex al turno 2." loading="lazy"></figure>
+      <p>La meta con <b>estrella</b> es la principal y aparece en el Resumen:</p>
+      <figure><img src="img/tutorial-probar/7-resumen-meta.webp" width="374" height="175" alt="La fila Tu meta principal en el Resumen, con su porcentaje y su semáforo." loading="lazy"></figure>
+    </section>
+
+    <section class="paso" id="p5">
+      <h2><span class="nro">5</span>Busca el mejor cambio</h2>
+      <p>Con tu meta lista, en <b>Probar cambios</b> toca <b>«Buscar»</b> en «Buscar el mejor cambio» (o «Buscar el mejor cambio» desde el Resumen).
+        ByePass prueba sacar una carta y meter otra, respetando las reglas de Estándar (máximo 4 copias por nombre, 1 ACE SPEC y solo cartas legales),
+        y te muestra los cambios que más suben tu meta.</p>
+      <figure><img src="img/tutorial-probar/6-mejor-cambio.webp" width="330" height="859" alt="Resultado de Buscar el mejor cambio: entrar un Dragapult ex sube la meta de 8,1 % a 10,4 %." loading="lazy"></figure>
+      <p>Toca <b>«Ver en detalle»</b> para confirmarlo con 100.000 partidas. En la misma sección, <b>«Por turno»</b> muestra qué tan seguido tienes
+        una carta del turno 1 al 6, con una copia más o una menos.</p>
+    </section>
+
+    <section class="paso" id="p6">
+      <h2><span class="nro">6</span>Practica con una mano de prueba</h2>
+      <p>En <b>Practicar</b> hay dos herramientas:</p>
+      <ul>
+        <li><b>Mesa:</b> se baraja tu lista y salen 7 cartas (con los mulligans que toquen) y los 6 premios boca abajo. «Robar» saca la de arriba y «Otra mano» vuelve a empezar.</li>
+        <li><b>Contador:</b> para tus partidas de práctica. Tocas cada carta que ves y te dice qué queda en el mazo, qué tan probable es robar cada una y, cuando buscas en el mazo, cuáles son tus premios.</li>
+      </ul>
+      <figure><img src="img/tutorial-probar/8-practicar.webp" width="376" height="364" alt="El Contador: 48 cartas en el mazo, 6 premios boca abajo y los botones Salió, Volvió al mazo, Tomé un premio y Busqué en el mazo." loading="lazy"></figure>
+      <p class="nota">En los torneos oficiales no se permiten ayudas electrónicas durante la partida: el Contador es para practicar y para partidas casuales.</p>
+    </section>
+
+    <section class="paso" id="p7">
+      <h2><span class="nro">7</span>Compara dos versiones</h2>
+      <p>¿Dudas entre dos listas? Toca <b>«Comparar con otra lista»</b> en el Resumen, o <b>«Comparar dos mazos»</b> en Mis mazos. Ves qué cartas cambian y
+        todos los números lado a lado, para saber si el cambio se nota de verdad.</p>
+      <figure><img src="img/tutorial-probar/9-comparar.webp" width="376" height="760" alt="Comparar dos mazos: las cartas que cambian entre las dos listas y sus números lado a lado." loading="lazy"></figure>
+    </section>
+
+    <!-- ▌BLOQUE 3 · Preguntas frecuentes -->
+    <section id="faq">
+      <h2>Preguntas frecuentes</h2>
+      <details><summary>¿De dónde salen los números?</summary>
+        <p>Cuando se puede calcular exacto (el mulligan, tener una carta en la mano), se calcula exacto. Lo que depende de varias cartas y turnos
+          (las metas, los atacantes) se simula: 100.000 partidas por meta, y 20.000 por cada cambio al buscar el mejor.</p></details>
+      <details><summary>¿Se guardan mis metas?</summary>
+        <p>Sí, en este navegador y para cada mazo. Si abres ByePass en otro celular, tendrás que crearlas de nuevo.</p></details>
+      <details><summary>¿Sirve para Expandido?</summary>
+        <p>Los números sí. «Buscar el mejor cambio» usa las reglas y las cartas legales de Estándar.</p></details>
+      <details><summary>¿Necesito cuenta? ¿Cuesta algo?</summary>
+        <p>Es gratis. Para guardar tus mazos necesitas una cuenta de ByePass.</p></details>
+      <details><summary>Un número no me cuadra</summary>
+        <p>Revisa el «¿Cómo se lee?» de ese número y, en Motores, si alguna carta está mal clasificada. Si igual no cuadra, escríbenos a
+          <a href="mailto:contacto@byepass.cl">contacto@byepass.cl</a>.</p></details>
+    </section>
+
+    <p class="cta"><a class="btn" href="mazos.html">Probar mi mazo</a></p>
+
+    <div class="pie-doc">
+      <span>ByePass © 2026</span>
+      <span><a href="mazos.html">Mis mazos</a> · <a href="index.html">Volver al inicio</a></span>
+    </div>
+  </main>
+<script src="config.js?v=37962fe85317"></script>
+</body>
+</html>
