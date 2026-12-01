@@ -13,19 +13,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#243B60">
-<script src="tema.js?v=97e84c6ff935"></script>
+<script src="tema.js?v=58b972c47aa8"></script>
 <meta name="robots" content="noindex">
 <title>Estadísticas — ByePass</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&family=Newsreader:opsz,wght@6..72,300&display=swap">
-<link rel="stylesheet" href="tokens.css?v=97e84c6ff935">
-<link rel="stylesheet" href="estilo.css?v=97e84c6ff935">
+<link rel="stylesheet" href="tokens.css?v=58b972c47aa8">
+<link rel="stylesheet" href="estilo.css?v=58b972c47aa8">
 <!-- ▌BLOQUE 1 · Estilos — Controles, cifras, gráficos y tablas. -->
 
-<link rel="stylesheet" href="/paginas/estadisticas.css?v=97e84c6ff935">
-<link rel="stylesheet" href="/sistema.css?v=97e84c6ff935">
-<script src="/sistema.js?v=97e84c6ff935" defer></script>
+<link rel="stylesheet" href="/paginas/estadisticas.css?v=58b972c47aa8">
+<link rel="stylesheet" href="/sistema.css?v=58b972c47aa8">
+<script src="/sistema.js?v=58b972c47aa8" defer></script>
 </head>
 <body data-pagina="estadisticas">
   <header class="sup vidrio">
@@ -145,21 +145,21 @@
     </div>
   </main>
 
-<script src="config.js?v=97e84c6ff935"></script>
+<script src="config.js?v=58b972c47aa8"></script>
 <!-- ▌BLOQUE 2 · Módulos — Imports. -->
 <script type="module">
 import { ref, get, set, update } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import { db, auth, enEmulador, urlCuenta } from "./sesion.js?v=97e84c6ff935";
-import { nombreTienda } from "./sala.js?v=97e84c6ff935";
-import { contarEnLinea } from "./presencia.js?v=97e84c6ff935";
-import { historialUnaVez } from "./historial.js?v=97e84c6ff935";
-import { resumen, pctTxt, recTxt, verificada, instantanea } from "./partidas.js?v=97e84c6ff935";
-import { barras } from "./graficos.js?v=97e84c6ff935";
-import { norm } from "./insignias.js?v=97e84c6ff935";
-import { claveGlobal } from "./clasificacion.js?v=97e84c6ff935";
-import { cargarEstandar } from "./listamazo.js?v=97e84c6ff935";
-import { REGIONES, pokemonDe, clasificar, hash } from "./arquetipos.js?v=97e84c6ff935";
+import { db, auth, enEmulador, urlCuenta } from "./sesion.js?v=58b972c47aa8";
+import { nombreTienda } from "./sala.js?v=58b972c47aa8";
+import { contarEnLinea } from "./presencia.js?v=58b972c47aa8";
+import { historialUnaVez } from "./historial.js?v=58b972c47aa8";
+import { resumen, pctTxt, recTxt, verificada, instantanea } from "./partidas.js?v=58b972c47aa8";
+import { barras } from "./graficos.js?v=58b972c47aa8";
+import { norm } from "./insignias.js?v=58b972c47aa8";
+import { claveGlobal } from "./clasificacion.js?v=58b972c47aa8";
+import { cargarEstandar } from "./listamazo.js?v=58b972c47aa8";
+import { REGIONES, pokemonDe, clasificar, hash } from "./arquetipos.js?v=58b972c47aa8";
 
 const $ = id => document.getElementById(id);
 /* ▌BLOQUE 3 · Arranque ══════════════════════════════════════════════════════════
@@ -265,8 +265,12 @@ function pintarBarajas(){
   sel.value = antes;
   const { desde, hasta } = rango(), fm = $("bFmt").value, reg = sel.value;
   const todas = Object.values(BZ).filter(r => r.f >= desde && r.f <= hasta && (!fm || r.fm === fm)).map(r => ({ ...r, reg: regionDe(r.t), ...clasificar(r.pk) }));
+  /* Más las barajas que anotó cada tienda en sus torneos (fila `b`, «Barajas de los jugadores» del panel): no traen formato,
+     así que entran solo con «Todos». ponytail: si la tienda anota a alguien que también inscribió lista, cuenta dos veces. */
+  if (!fm) Object.entries(D.hist).forEach(([t, h]) => Object.values(h || {}).forEach(x => { if (!x || !(x.fecha >= desde && x.fecha <= hasta)) return;
+    Object.values(x.standings || {}).forEach(f => { if (f && f.b) todas.push({ t, f: x.fecha, fm: "", reg: regionDe(t), arquetipo: f.b, insignia: f.b.split(" + ") }); }); }));
   const L = reg ? todas.filter(r => r.reg === reg) : todas;
-  $("tBarajas").textContent = fmtN(L.length) + (L.length === 1 ? " lista" : " listas") + (reg ? " · " + reg : "");
+  $("tBarajas").textContent = fmtN(L.length) + (L.length === 1 ? " baraja" : " barajas") + (reg ? " · " + reg : "");
   const cuenta = (xs, clave) => { const m = new Map(); xs.forEach(x => [].concat(clave(x)).forEach(k => m.set(k, (m.get(k) || 0) + 1))); return [...m].sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1)); };
   const rank = cuenta(L, r => r.arquetipo);
   $("bRank").innerHTML = rank.length ? rank.slice(0, 30).map(([k, c], i) => fila((i + 1) + ". " + k, c, rank[0][1], c + " · " + pct(c, L.length))).join("")
@@ -283,7 +287,7 @@ function pintarBarajas(){
     return "<tr><td>" + esc(nombreTienda(p, id)) + "<small>" + esc(p.comuna || "") + '</small></td><td><select data-t="' + esc(id) + '"><option value="">Sin región</option>' +
       REGIONES.map(r => "<option" + (p.region === r ? " selected" : "") + ">" + esc(r) + "</option>").join("") + "</select></td></tr>"; }).join("") + "</table>";
   const sin = new Set(todas.filter(r => r.reg === "Sin región").map(r => r.t)).size;
-  $("bNota").innerHTML = "Cada lista cuenta una vez. La baraja se deduce de las cartas: el Pokémon (o los dos) con más peso, contando más las ex, las Mega y las evoluciones; no es un registro oficial de mazos." +
+  $("bNota").innerHTML = "Cada lista cuenta una vez, y también las barajas que anotan las tiendas en sus torneos (con «Todos» los formatos). La baraja de una lista se deduce de las cartas: el Pokémon (o los dos) con más peso, contando más las ex, las Mega y las evoluciones; no es un registro oficial de mazos." +
     (sin ? " <b>" + sin + (sin === 1 ? " tienda no tiene" : " tiendas no tienen") + " región:</b> asígnala en «Región de cada tienda»." : "");
   CSVB = { filas: cuenta(L, r => r.reg + "|" + r.arquetipo) };
   pintarPartidas();
