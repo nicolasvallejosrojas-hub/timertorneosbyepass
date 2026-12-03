@@ -9,19 +9,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#243B60">
-<script src="tema.js?v=37962fe85317"></script>
+<script src="tema.js?v=504c505154c8"></script>
 <meta name="description" content="Las barajas que se juegan en Chile: cuota, winrate y enfrentamientos, mes a mes, según lo que anotan los jugadores en ByePass.">
 <title>Meta de Chile — ByePass</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..800&family=Barlow+Condensed:ital,wght@0,700;0,800;1,700;1,800&family=Newsreader:opsz,wght@6..72,300&display=swap">
-<link rel="stylesheet" href="tokens.css?v=37962fe85317">
-<link rel="stylesheet" href="estilo.css?v=37962fe85317">
-<link rel="stylesheet" href="/paginas/mazos.css?v=37962fe85317">
-<link rel="stylesheet" href="/paginas/partidas.css?v=37962fe85317">
-<link rel="stylesheet" href="/paginas/meta-chile.css?v=37962fe85317">
-<link rel="stylesheet" href="/sistema.css?v=37962fe85317">
-<script src="/sistema.js?v=37962fe85317" defer></script>
+<link rel="stylesheet" href="tokens.css?v=504c505154c8">
+<link rel="stylesheet" href="estilo.css?v=504c505154c8">
+<link rel="stylesheet" href="/paginas/mazos.css?v=504c505154c8">
+<link rel="stylesheet" href="/paginas/partidas.css?v=504c505154c8">
+<link rel="stylesheet" href="/paginas/meta-chile.css?v=504c505154c8">
+<link rel="stylesheet" href="/sistema.css?v=504c505154c8">
+<script src="/sistema.js?v=504c505154c8" defer></script>
 </head>
 <body data-pagina="mazos">
   <!-- ▌BLOQUE 1 · Marcado -->
@@ -81,14 +81,14 @@
     </section>
   </main>
 
-<script src="config.js?v=37962fe85317"></script>
+<script src="config.js?v=504c505154c8"></script>
 <!-- ▌BLOQUE 2 · Módulos -->
 <script type="module">
 import { ref, get } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
-import { db, enEmulador } from "./sesion.js?v=37962fe85317";
-import { nombreCorto } from "./meta.js?v=37962fe85317";
-import { wr, pctTxt, recTxt, esperado } from "./partidas.js?v=37962fe85317";
-import { spr, respaldoSprites, C, COND, lienzo, texto, dibujarSprites, cabecera, pie, fila, barra, fuentes, figuras } from "./metaimg.js?v=37962fe85317";
+import { db, enEmulador } from "./sesion.js?v=504c505154c8";
+import { nombreCorto } from "./meta.js?v=504c505154c8";
+import { wr, pctTxt, recTxt, esperado, unir } from "./partidas.js?v=504c505154c8";
+import { spr, respaldoSprites, C, COND, lienzo, texto, dibujarSprites, cabecera, pie, fila, barra, fuentes, figuras } from "./metaimg.js?v=504c505154c8";
 
 const $ = id => document.getElementById(id);
 /* ▌BLOQUE 3 · El meta de Chile ══════════════════════════════════════════════════ */
@@ -103,7 +103,12 @@ let M = {}, MES = "", COLOR = new Map();
 respaldoSprites();
 
 async function cargar(){
-  try { M = (await get(ref(db, "metaPublico"))).val() || {}; }
+  /* lo que anotan los jugadores (metaPublico, lo publica el admin) y lo que registran las tiendas en sus torneos (metaTorneos, lo calcula el servidor) */
+  try {
+    M = (await get(ref(db, "metaPublico"))).val() || {};
+    const T = await get(ref(db, "metaTorneos")).then(x => x.val() || {}, () => ({}));
+    for (const k of Object.keys(T)) M[k] = unir(M[k], T[k]);
+  }
   catch(e){ $("rank").innerHTML = '<p class="vacio">No se pudo cargar el meta. Revisa la conexión y recarga.</p>'; return; }
   const meses = Object.keys(M).sort().reverse();
   if (!meses.length){ $("rank").innerHTML = '<p class="vacio">Todavía no hay un meta publicado. Anota tus torneos en Mis partidas para que salga el primero.</p>';
@@ -118,7 +123,7 @@ function pintar(){
   const d = M[MES] || {}, reg = $("region").value, B = d.b || [];
   const regs = Object.keys(d.reg || {}).sort();
   const antes = reg; $("region").innerHTML = '<option value="">Todo Chile</option>' + regs.map(r => "<option>" + esc(r) + "</option>").join(""); $("region").value = regs.includes(antes) ? antes : "";
-  $("bajada").innerHTML = "Las barajas que se juegan en Chile según lo que anotan los jugadores en <a href=\"partidas.html" + q + "\">Mis partidas</a>. " +
+  $("bajada").innerHTML = "Las barajas que se juegan en Chile según lo que anotan los jugadores en <a href=\"partidas.html" + q + "\">Mis partidas</a> y las barajas que registran las tiendas en sus torneos. " +
     esc(mesTxt(MES)) + ": " + d.torneos + (d.torneos === 1 ? " torneo" : " torneos") + " de " + d.jugadores + (d.jugadores === 1 ? " jugador" : " jugadores") +
     (d.verif ? " (" + d.verif + " con rondas verificadas por la tienda)" : "") + ". Actualizado el " + new Date(d.act).toLocaleDateString("es-CL", { day: "numeric", month: "long" }) + ".";
   if ($("region").value){
@@ -132,7 +137,7 @@ function pintar(){
       B.map((x, i) => '<tr><td><span class="nomB">' + spr(x.b) + "<b>" + (i + 1) + ". " + esc(x.b) + "</b></span></td>" +
         '<td class="n"><b>' + pctTxt(x.t / d.torneos) + '</b><small class="sub">' + x.t + (x.t === 1 ? " torneo" : " torneos") + '</small></td><td class="n">' + pctTxt(wr(x)) + '</td><td class="n mc-ocultable">' + recTxt(x) + "</td></tr>").join("") + "</table>"
       : '<p class="vacio">Sin barajas este mes.</p>';
-    $("notaRank").textContent = "Cuota: qué parte de los torneos anotados del mes la usó. Winrate: partidas ganadas sobre jugadas contra otras barajas (sin espejos ni byes; los empates cuentan como no ganadas). Lo anotan los propios jugadores.";
+    $("notaRank").textContent = "Cuota: qué parte de los torneos anotados del mes la usó. Winrate: partidas ganadas sobre jugadas contra otras barajas (sin espejos ni byes; los empates cuentan como no ganadas). Lo anotan los jugadores y las tiendas.";
   }
   pintarMatriz(B);
   if (!MANUAL) cuotasDelMes();

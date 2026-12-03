@@ -7,8 +7,8 @@
        r: [ { op: "Gardevoir ex", res: "G" }, … ], creado, act }
    res: G ganó, P perdió, E empate, B bye (sin rival: no es partida y no cuenta).
    Las barajas se escriben como las arma arquetipos.js: uno o dos Pokémon con su nombre de carta en inglés, unidos por « + ». */
-import { norm } from "./listamazo.js?v=37962fe85317";
-import { REGIONES } from "./arquetipos.js?v=37962fe85317";
+import { norm } from "./listamazo.js?v=504c505154c8";
+import { REGIONES } from "./arquetipos.js?v=504c505154c8";
 
 export const TIPOS = { liga: "Liga / torneo local", challenge: "League Challenge", cup: "League Cup", regional: "Regional",
   especial: "Especial", internacional: "Internacional o Mundial", casual: "Casual / práctica", otro: "Otro" };
@@ -112,4 +112,24 @@ export function instantanea(regs){
   for (const r of new Set(regs.map(regDe))) reg[r] = resumen(regs.filter(g => regDe(g) === r)).filter(d => d.torneos).slice(0, 5).map(d => ({ b: d.baraja, t: d.torneos }));
   return { torneos: regs.length, jugadores: new Set(regs.map(g => g.u)).size, verif: regs.filter(g => g.ver).length, reg,
     b: R.slice(0, 25).map(d => ({ b: d.baraja, t: d.torneos, j: d.jugadores, ri: d.enfrentada, ...limpio(d), vs: d.vs.slice(0, 12).map(v => ({ op: v.op, ...limpio(v) })) })) };
+}
+/* Junta dos resúmenes del mismo mes (metaPublico: lo que anotan los jugadores; metaTorneos: lo que anotan las tiendas en sus
+   torneos): suma torneos, récords y enfrentamientos, y vuelve a recortar a 25 barajas, 12 rivales y 5 por región.
+   ponytail: cada lado ya viene recortado, así que lo que quedó fuera de uno no se recupera al juntar. */
+export function unir(a, b){
+  if (!a || !b) return a || b;
+  const m = new Map(), suma = (x, y) => { x.G += y.G; x.P += y.P; x.E += y.E; };
+  [...(a.b || []), ...(b.b || [])].forEach(d => {
+    const x = m.get(d.b) || (m.set(d.b, { b: d.b, t: 0, j: 0, ri: 0, G: 0, P: 0, E: 0, vs: new Map() }), m.get(d.b));
+    x.t += d.t; x.j += d.j; x.ri += d.ri; suma(x, d);
+    (d.vs || []).forEach(v => { const y = x.vs.get(v.op) || (x.vs.set(v.op, { op: v.op, G: 0, P: 0, E: 0 }), x.vs.get(v.op)); suma(y, v); });
+  });
+  const n = o => o.G + o.P + o.E, reg = {};
+  for (const r of new Set([...Object.keys(a.reg || {}), ...Object.keys(b.reg || {})])){
+    const t = new Map(); [...(a.reg[r] || []), ...(b.reg[r] || [])].forEach(x => t.set(x.b, (t.get(x.b) || 0) + x.t));
+    reg[r] = [...t].map(([k, v]) => ({ b: k, t: v })).sort((x, y) => y.t - x.t || (x.b < y.b ? -1 : 1)).slice(0, 5);
+  }
+  return { torneos: a.torneos + b.torneos, jugadores: a.jugadores + b.jugadores, verif: (a.verif || 0) + (b.verif || 0), act: Math.max(a.act || 0, b.act || 0), reg,
+    b: [...m.values()].sort((x, y) => y.t - x.t || y.ri - x.ri || (x.b < y.b ? -1 : 1)).slice(0, 25)
+      .map(x => ({ ...x, vs: [...x.vs.values()].sort((p, q) => n(q) - n(p) || (p.op < q.op ? -1 : 1)).slice(0, 12) })) };
 }
