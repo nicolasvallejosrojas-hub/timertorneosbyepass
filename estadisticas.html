@@ -13,19 +13,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#243B60">
-<script src="tema.js?v=504c505154c8"></script>
+<script src="tema.js?v=48f7a87a43fa"></script>
 <meta name="robots" content="noindex">
 <title>Estadísticas — ByePass</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&family=Newsreader:opsz,wght@6..72,300&display=swap">
-<link rel="stylesheet" href="tokens.css?v=504c505154c8">
-<link rel="stylesheet" href="estilo.css?v=504c505154c8">
+<link rel="stylesheet" href="tokens.css?v=48f7a87a43fa">
+<link rel="stylesheet" href="estilo.css?v=48f7a87a43fa">
 <!-- ▌BLOQUE 1 · Estilos — Controles, cifras, gráficos y tablas. -->
 
-<link rel="stylesheet" href="/paginas/estadisticas.css?v=504c505154c8">
-<link rel="stylesheet" href="/sistema.css?v=504c505154c8">
-<script src="/sistema.js?v=504c505154c8" defer></script>
+<link rel="stylesheet" href="/paginas/estadisticas.css?v=48f7a87a43fa">
+<link rel="stylesheet" href="/sistema.css?v=48f7a87a43fa">
+<script src="/sistema.js?v=48f7a87a43fa" defer></script>
 </head>
 <body data-pagina="estadisticas">
   <header class="sup vidrio">
@@ -145,21 +145,21 @@
     </div>
   </main>
 
-<script src="config.js?v=504c505154c8"></script>
+<script src="config.js?v=48f7a87a43fa"></script>
 <!-- ▌BLOQUE 2 · Módulos — Imports. -->
 <script type="module">
 import { ref, get, set, update } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import { db, auth, enEmulador, urlCuenta } from "./sesion.js?v=504c505154c8";
-import { nombreTienda } from "./sala.js?v=504c505154c8";
-import { contarEnLinea } from "./presencia.js?v=504c505154c8";
-import { historialUnaVez } from "./historial.js?v=504c505154c8";
-import { resumen, pctTxt, recTxt, verificada, instantanea } from "./partidas.js?v=504c505154c8";
-import { barras } from "./graficos.js?v=504c505154c8";
-import { norm } from "./insignias.js?v=504c505154c8";
-import { claveGlobal } from "./clasificacion.js?v=504c505154c8";
-import { cargarEstandar } from "./listamazo.js?v=504c505154c8";
-import { REGIONES, pokemonDe, clasificar, hash } from "./arquetipos.js?v=504c505154c8";
+import { db, auth, enEmulador, urlCuenta } from "./sesion.js?v=48f7a87a43fa";
+import { nombreTienda } from "./sala.js?v=48f7a87a43fa";
+import { contarEnLinea } from "./presencia.js?v=48f7a87a43fa";
+import { historialUnaVez } from "./historial.js?v=48f7a87a43fa";
+import { resumen, pctTxt, recTxt, verificada, instantanea, rondasDesde } from "./partidas.js?v=48f7a87a43fa";
+import { barras } from "./graficos.js?v=48f7a87a43fa";
+import { norm } from "./insignias.js?v=48f7a87a43fa";
+import { claveGlobal } from "./clasificacion.js?v=48f7a87a43fa";
+import { cargarEstandar } from "./listamazo.js?v=48f7a87a43fa";
+import { REGIONES, pokemonDe, clasificar, hash } from "./arquetipos.js?v=48f7a87a43fa";
 
 const $ = id => document.getElementById(id);
 /* ▌BLOQUE 3 · Arranque ══════════════════════════════════════════════════════════
@@ -222,6 +222,7 @@ async function cargar(){
   await Promise.all(Object.keys(tiendas || {}).map(id => historialUnaVez(db, id).then(h => hist[id] = h || {})));
   D = { usuarios: usuarios || {}, altas: altas || {}, tiendas: tiendas || {}, solicitudes: solicitudes || {}, stats: stats || {}, hist,
         sinLeer: [["usuarios", usuarios], ["solicitudes", solicitudes], ["stats", stats], ["statsMazos", statsMazos], ["partidas", partidas]].filter(([, v]) => v === null).map(([k]) => k) };
+  PT = PT.filter(g => !deTienda(g)).concat(juegosTiendas());
   $("leido").textContent = "Al " + new Date().toLocaleTimeString("es-CL", { hour: "2-digit", minute: "2-digit" });
   pintar();
   if (statsMazos !== null) sincronizar();
@@ -300,6 +301,23 @@ let CSVB = null;
    ponytail: cada torneo anotado cuenta igual, sin verificar; si alguien infla los números se ve en «Jugadores» (personas
    distintas) y se puede filtrar por cuenta cuando haga falta. */
 let PT = [];
+/* Los torneos de las tiendas verificadas con barajas anotadas por la tienda (fila `b`): una «partida anotada» por cada fila con baraja,
+   con las rondas archivadas. Es lo mismo que calcula el servidor (functions/metaTorneos.js) para metaTorneos: aquí se ven, pero no
+   se vuelven a publicar (tienda: true). Y la partida que anotó un jugador de ese mismo torneo se deja fuera para no contarla dos veces. */
+const deTienda = g => { const [t, tor] = String(g.src || "").split("/"); return Object.values((((D.hist[t] || {})[tor] || {}).standings) || {}).some(f => f && f.b); };
+function juegosTiendas(){
+  const out = [];
+  for (const [t, h] of Object.entries(D.hist)){
+    if (!D.tiendas[t] || D.tiendas[t].verificada !== true) continue;
+    for (const [tid, x] of Object.entries(h || {})){
+      const S = x && Array.isArray(x.standings) ? x.standings : [], bs = S.map(f => (f && f.b) || "");
+      if (!x.partidas || !bs.some(Boolean)) continue;
+      S.forEach((f, i) => { if (bs[i]) out.push({ f: x.fecha, fm: /expandid/i.test(x.nombre || "") ? "expandido" : "estandar", reg: regionDe(t), mia: bs[i],
+        r: rondasDesde(x.partidas, i, bs), u: f.uid || t + "/" + tid + "/" + i, ver: true, tienda: true }); });
+    }
+  }
+  return out;
+}
 const pri = () => $("pPrincipal").checked ? b => String(b || "").split(" + ")[0] : b => b;   // «Raging Bolt ex + Ogerpon» → «Raging Bolt ex»
 const agrupar = (g, p) => ({ ...g, mia: p(g.mia), r: (g.r || []).map(x => x && x.op ? { ...x, op: p(x.op) } : x) });
 /* un fondo según el valor: winrate (verde sobre 50 %, rojo bajo) o cuota (el color de acción) */
@@ -334,17 +352,16 @@ function pintarPartidas(){
     d.vs.map(v => "<tr><td>" + esc(v.op) + (v.op === d.baraja ? " <small>espejo</small>" : "") + '</td><td class="n">' + v.n + '</td><td class="n">' + recTxt(v) + '</td><td class="n"' + tinte(v.wr, "wr") + ">" + pctTxt(v.wr) + "</td></tr>").join("") + "</table>"
     : '<div class="vacio">Sin enfrentamientos anotados.</div>';
   $("pNota").textContent = fmtN(rondas) + " partidas entre barajas distintas. «Como rival»: cuántas veces otros la anotaron enfrente (cuenta aunque nadie la anote como suya). " +
-    "Verificado: anotado desde las rondas que archivó la tienda, sin cambiar resultados ni rivales. Los empates cuentan como partidas no ganadas. Lo demás lo anotan los propios jugadores.";
+    "Los torneos de las tiendas verificadas con barajas anotadas en su panel también suman (verificados). Verificado: anotado desde las rondas que archivó la tienda, sin cambiar resultados ni rivales. Los empates cuentan como partidas no ganadas. Lo demás lo anotan los propios jugadores.";
 }
 /* «Publicar el meta»: los últimos 12 meses con partidas, Estándar, como está el filtro de verificadas y de Pokémon principal; sin
    nombres ni cuentas (partidas.js instantanea) en metaPublico/<AAAA-MM>, que lee cualquiera en meta-chile.html. */
 $("pPub").onclick = async () => {
-  /* los torneos de las tiendas con barajas anotadas ya entran por metaTorneos (functions/metaTorneos.js): sus partidas anotadas no se suman otra vez */
-  const deTienda = g => { const [t, tor] = String(g.src || "").split("/"); return Object.values((((D.hist[t] || {})[tor] || {}).standings) || {}).some(f => f && f.b); };
-  const p = pri(), L = PT.filter(g => g.fm === "estandar" && (!$("pVer").checked || g.ver) && !deTienda(g)).map(g => agrupar(g, p));
+  /* los torneos de las tiendas (tienda: true) ya entran por metaTorneos (functions/metaTorneos.js): no se vuelven a publicar aquí */
+  const p = pri(), L = PT.filter(g => g.fm === "estandar" && !g.tienda && (!$("pVer").checked || g.ver)).map(g => agrupar(g, p));
   const meses = [...new Set(L.map(g => g.f.slice(0, 7)))].sort().slice(-12);
   if (!meses.length) return $("pPubMsg").textContent = "No hay partidas de Estándar para publicar.";
-  if (!confirm("¿Publicar el meta de " + meses.length + (meses.length === 1 ? " mes" : " meses") + " (" + meses[0] + " a " + meses[meses.length - 1] + ")?\n\nQueda a la vista de todos en «Meta de Chile», sin nombres ni cuentas." + ($("pVer").checked ? "\nSolo con partidas verificadas." : ""))) return;
+  if (!confirm("¿Publicar el meta de " + meses.length + (meses.length === 1 ? " mes" : " meses") + " (" + meses[0] + " a " + meses[meses.length - 1] + ")?\n\nQueda a la vista de todos en «Meta de Chile», sin nombres ni cuentas. Los torneos de las tiendas ya los publica el servidor solos." + ($("pVer").checked ? "\nSolo con partidas verificadas." : ""))) return;
   $("pPub").disabled = true; $("pPubMsg").textContent = "Publicando…";
   try {
     const ahora = Date.now(), rutas = {};

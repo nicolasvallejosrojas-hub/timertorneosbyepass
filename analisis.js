@@ -5,8 +5,8 @@
    de la base: así una lista en castellano y otra en inglés se pueden comparar), cant, sec, basico, foto, set, num, x, reg.
    También el mazo como arreglo de índices (MAZO) para simular, y los totales N (cartas), B (Pokémon Básicos), E (Energías).
    ============================================================ */
-import { leerLista, imagenCarta, esEnergiaBasica } from "./listamazo.js?v=504c505154c8";
-import { simular, azarFijo } from "./probabilidad.js?v=504c505154c8";
+import { leerLista, imagenCarta, esEnergiaBasica } from "./listamazo.js?v=48f7a87a43fa";
+import { simular, azarFijo } from "./probabilidad.js?v=48f7a87a43fa";
 
 const sinCeros = n => String(n || "").replace(/^0+(?=\d)/, "");
 
