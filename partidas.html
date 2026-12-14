@@ -9,18 +9,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#243B60">
-<script src="tema.js?v=65c274ffc30a"></script>
+<script src="tema.js?v=bd0b3cf98fa1"></script>
 <meta name="description" content="Anota con qué baraja jugaste cada torneo, contra qué barajas y cómo te fue.">
 <title>Mis partidas — ByePass</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..800&family=Barlow+Condensed:ital,wght@0,700;0,800;1,700;1,800&family=Newsreader:opsz,wght@6..72,300&display=swap">
-<link rel="stylesheet" href="tokens.css?v=65c274ffc30a">
-<link rel="stylesheet" href="estilo.css?v=65c274ffc30a">
-<link rel="stylesheet" href="/paginas/mazos.css?v=65c274ffc30a">
-<link rel="stylesheet" href="/paginas/partidas.css?v=65c274ffc30a">
-<link rel="stylesheet" href="/sistema.css?v=65c274ffc30a">
-<script src="/sistema.js?v=65c274ffc30a" defer></script>
+<link rel="stylesheet" href="tokens.css?v=bd0b3cf98fa1">
+<link rel="stylesheet" href="estilo.css?v=bd0b3cf98fa1">
+<link rel="stylesheet" href="/paginas/mazos.css?v=bd0b3cf98fa1">
+<link rel="stylesheet" href="/paginas/partidas.css?v=bd0b3cf98fa1">
+<link rel="stylesheet" href="/sistema.css?v=bd0b3cf98fa1">
+<script src="/sistema.js?v=bd0b3cf98fa1" defer></script>
 </head>
 <body data-pagina="mazos">
   <!-- ▌BLOQUE 1 · Marcado -->
@@ -111,20 +111,20 @@
     <datalist id="barajas"></datalist>
   </main>
 
-<script src="config.js?v=65c274ffc30a"></script>
+<script src="config.js?v=bd0b3cf98fa1"></script>
 <!-- ▌BLOQUE 2 · Módulos -->
 <script type="module">
 import { ref, get, set, remove, push, query, orderByChild, equalTo } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import { app, db, auth, params, urlCuenta, urlMuro, enEmulador } from "./sesion.js?v=65c274ffc30a";
-import { activarPush, renovarPush, desactivarPush, pushActivo } from "./push.js?v=65c274ffc30a";
-import { cargarEstandar } from "./listamazo.js?v=65c274ffc30a";
-import { pokemonDe, clasificar, REGIONES } from "./arquetipos.js?v=65c274ffc30a";
-import { armarCartas } from "./analisis.js?v=65c274ffc30a";
-import { spr, respaldoSprites, texto, dibujarSprites, fuentes, COND } from "./metaimg.js?v=65c274ffc30a";
-import { opciones, montar, refrescar, enfocar } from "./selpoke.js?v=65c274ffc30a";
-import { celdaCsv } from "./csv.js?v=65c274ffc30a";
-import { TIPOS, RES, MAX_RONDAS, vocabulario, canonica, record, wr, resumen, pctTxt, recTxt, rangoTxt } from "./partidas.js?v=65c274ffc30a";
+import { app, db, auth, params, urlCuenta, urlMuro, enEmulador } from "./sesion.js?v=bd0b3cf98fa1";
+import { activarPush, renovarPush, desactivarPush, pushActivo } from "./push.js?v=bd0b3cf98fa1";
+import { cargarEstandar } from "./listamazo.js?v=bd0b3cf98fa1";
+import { pokemonDe, clasificar, REGIONES } from "./arquetipos.js?v=bd0b3cf98fa1";
+import { armarCartas } from "./analisis.js?v=bd0b3cf98fa1";
+import { spr, respaldoSprites, texto, dibujarSprites, fuentes, COND } from "./metaimg.js?v=bd0b3cf98fa1";
+import { opciones, montar, refrescar, enfocar } from "./selpoke.js?v=bd0b3cf98fa1";
+import { celdaCsv } from "./csv.js?v=bd0b3cf98fa1";
+import { TIPOS, RES, MAX_RONDAS, vocabulario, canonica, record, wr, resumen, pctTxt, recTxt, rangoTxt } from "./partidas.js?v=bd0b3cf98fa1";
 
 const $ = id => document.getElementById(id);
 /* ▌BLOQUE 3 · Mis partidas ══════════════════════════════════════════════════════ */
@@ -367,12 +367,15 @@ async function previa(){
   $("fPrev").replaceChildren(c); $("fPrev").dataset.fmt = fmt;
 }
 /* los selectores: estilo, formato y color */
-$("fCol").innerHTML = PALETAS.map((p, i) => '<button type="button" data-col="' + i + '" aria-pressed="' + !i + '" aria-label="Color ' + p.n + '" title="' + p.n + '"' +
-  (p.a ? ' style="--a:' + p.a + ";--b:" + p.b + '"' : "") + "></button>").join("") + '<label class="fOtro" title="Elegir otro color"><input type="color" id="fColor" value="#C74432"> Otro</label>';
-$("fColor").addEventListener("input", e => { OTRO = e.target.value; document.querySelectorAll("#fCol [data-col]").forEach(x => x.setAttribute("aria-pressed", false)); previa(); });
+/* el color elegido se recuerda en este aparato para la próxima imagen («col» o un «#rrggbb» de Otro) */
+const colGuardado = guardado("color");
+if (/^#[0-9a-f]{6}$/i.test(colGuardado)) OTRO = colGuardado; else if (PALETAS[+colGuardado]) COL = +colGuardado;
+$("fCol").innerHTML = PALETAS.map((p, i) => '<button type="button" data-col="' + i + '" aria-pressed="' + (!OTRO && i === COL) + '" aria-label="Color ' + p.n + '" title="' + p.n + '"' +
+  (p.a ? ' style="--a:' + p.a + ";--b:" + p.b + '"' : "") + "></button>").join("") + '<label class="fOtro" title="Elegir otro color"><input type="color" id="fColor" value="' + (OTRO || "#C74432") + '"> Otro</label>';
+$("fColor").addEventListener("input", e => { OTRO = e.target.value; recordar("color", OTRO); document.querySelectorAll("#fCol [data-col]").forEach(x => x.setAttribute("aria-pressed", false)); previa(); });
 document.querySelector(".fImg").addEventListener("click", e => {
   const cb = e.target.closest("[data-col]");
-  if (cb){ COL = +cb.dataset.col; OTRO = null; document.querySelectorAll("#fCol [data-col]").forEach(x => x.setAttribute("aria-pressed", x === cb)); return previa(); }
+  if (cb){ COL = +cb.dataset.col; OTRO = null; recordar("color", COL); document.querySelectorAll("#fCol [data-col]").forEach(x => x.setAttribute("aria-pressed", x === cb)); return previa(); }
   const b = e.target.closest("[data-fmt],[data-est]"); if (!b) return;
   const k = b.dataset.fmt ? "fmt" : "est", v = b.dataset[k]; if (v === (k === "fmt" ? FMT : EST)) return;
   if (k === "fmt") FMT = v; else EST = v;
