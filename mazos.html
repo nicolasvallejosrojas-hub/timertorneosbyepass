@@ -10,20 +10,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#243B60">
-<script src="tema.js?v=e4c119ffca66"></script>
+<script src="tema.js?v=65c274ffc30a"></script>
 <meta name="description" content="Tus listas de mazo guardadas, para usarlas al inscribirte en un torneo.">
 <title>Mis mazos — ByePass</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&family=Newsreader:opsz,wght@6..72,300&display=swap">
-<link rel="stylesheet" href="tokens.css?v=e4c119ffca66">
-<link rel="stylesheet" href="estilo.css?v=e4c119ffca66">
-<link rel="stylesheet" href="armador.css?v=e4c119ffca66">
+<link rel="stylesheet" href="tokens.css?v=65c274ffc30a">
+<link rel="stylesheet" href="estilo.css?v=65c274ffc30a">
+<link rel="stylesheet" href="armador.css?v=65c274ffc30a">
 <!-- ▌BLOQUE 1 · Estilos — La lista de mazos y el editor (el armador trae los suyos en armador.css). -->
 
-<link rel="stylesheet" href="/paginas/mazos.css?v=e4c119ffca66">
-<link rel="stylesheet" href="/sistema.css?v=e4c119ffca66">
-<script src="/sistema.js?v=e4c119ffca66" defer></script>
+<link rel="stylesheet" href="/paginas/mazos.css?v=65c274ffc30a">
+<link rel="stylesheet" href="/sistema.css?v=65c274ffc30a">
+<script src="/sistema.js?v=65c274ffc30a" defer></script>
 </head>
 <body data-pagina="mazos">
   <!-- ▌BLOQUE 2 · Marcado — La lista de mazos guardados y el editor de uno. -->
@@ -97,19 +97,19 @@
     </section>
   </main>
 
-<script src="config.js?v=e4c119ffca66"></script>
+<script src="config.js?v=65c274ffc30a"></script>
 <!-- ▌BLOQUE 3 · Módulos — Firebase, sesion, listamazo y el armador. -->
 <script type="module">
 import { ref, get, set, remove } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import { db, auth, params, urlCuenta, urlMuro } from "./sesion.js?v=e4c119ffca66";
-import { leerLista, cargarEstandar, imagenCarta } from "./listamazo.js?v=e4c119ffca66";
-import { montarComparar } from "./comparar.js?v=e4c119ffca66";
-import { montarProbar } from "./probar.js?v=e4c119ffca66";
-import { armador } from "./armador.js?v=e4c119ffca66";
-import { pokemonDe, clasificar } from "./arquetipos.js?v=e4c119ffca66";
-import { armarCartas } from "./analisis.js?v=e4c119ffca66";
-import { spr, respaldoSprites } from "./metaimg.js?v=e4c119ffca66";
+import { db, auth, params, urlCuenta, urlMuro } from "./sesion.js?v=65c274ffc30a";
+import { leerLista, cargarEstandar, imagenCarta } from "./listamazo.js?v=65c274ffc30a";
+import { montarComparar } from "./comparar.js?v=65c274ffc30a";
+import { montarProbar } from "./probar.js?v=65c274ffc30a";
+import { armador } from "./armador.js?v=65c274ffc30a";
+import { pokemonDe, clasificar } from "./arquetipos.js?v=65c274ffc30a";
+import { armarCartas } from "./analisis.js?v=65c274ffc30a";
+import { spr, respaldoSprites } from "./metaimg.js?v=65c274ffc30a";
 
 const $ = id => document.getElementById(id);
 /* ▌BLOQUE 4 · Mis mazos ═════════════════════════════════════════════════════════
