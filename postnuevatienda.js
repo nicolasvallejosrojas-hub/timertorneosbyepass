@@ -11,8 +11,8 @@
    los días de liga ni de torneos: así se publica en un minuto. Se descarga o se comparte igual que la tabla final.
    El logo se elige desde el equipo (un archivo), así el lienzo no queda bloqueado para exportar.
    ============================================================ */
-import { cabe, entregarImagen } from "./tablafinal.js?v=30c9ab9d44ce";
-import { paletaDe, pintarFondo } from "./fondoimg.js?v=30c9ab9d44ce";
+import { cabe, entregarImagen } from "./tablafinal.js?v=fc690ff67375";
+import { paletaDe, pintarFondo } from "./fondoimg.js?v=fc690ff67375";
 
 /* ▌BLOQUE 1 · Post de «nueva tienda» ════════════════════════════════════════════
    El texto para acompañar la imagen y el dibujo de la imagen (claro u oscuro, con el logo si hay). */

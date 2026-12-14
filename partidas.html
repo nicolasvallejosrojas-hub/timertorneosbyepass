@@ -9,18 +9,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#243B60">
-<script src="tema.js?v=30c9ab9d44ce"></script>
+<script src="tema.js?v=fc690ff67375"></script>
 <meta name="description" content="Anota con qué baraja jugaste cada torneo, contra qué barajas y cómo te fue.">
 <title>Mis partidas — ByePass</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..800&family=Barlow+Condensed:ital,wght@0,700;0,800;1,700;1,800&family=Newsreader:opsz,wght@6..72,300&display=swap">
-<link rel="stylesheet" href="tokens.css?v=30c9ab9d44ce">
-<link rel="stylesheet" href="estilo.css?v=30c9ab9d44ce">
-<link rel="stylesheet" href="/paginas/mazos.css?v=30c9ab9d44ce">
-<link rel="stylesheet" href="/paginas/partidas.css?v=30c9ab9d44ce">
-<link rel="stylesheet" href="/sistema.css?v=30c9ab9d44ce">
-<script src="/sistema.js?v=30c9ab9d44ce" defer></script>
+<link rel="stylesheet" href="tokens.css?v=fc690ff67375">
+<link rel="stylesheet" href="estilo.css?v=fc690ff67375">
+<link rel="stylesheet" href="/paginas/mazos.css?v=fc690ff67375">
+<link rel="stylesheet" href="/paginas/partidas.css?v=fc690ff67375">
+<link rel="stylesheet" href="/sistema.css?v=fc690ff67375">
+<script src="/sistema.js?v=fc690ff67375" defer></script>
 </head>
 <body data-pagina="mazos">
   <!-- ▌BLOQUE 1 · Marcado -->
@@ -77,28 +77,33 @@
       </div>
     </section>
 
-    <section class="caja oculto" id="vistaEditor" aria-labelledby="tEditor">
+    <section class="oculto" id="vistaEditor" aria-labelledby="tEditor">
       <h2 id="tEditor">Anotar un torneo</h2>
       <p class="aviso oculto" id="deTienda" role="status"></p>
-      <div class="pt-datos">
-        <label class="campo"><span>Fecha</span><input type="date" id="fecha" required></label>
-        <label class="campo"><span>Tipo de torneo</span><select id="tipo"></select></label>
-        <label class="campo"><span>Formato</span><select id="formato"><option value="estandar">Estándar</option><option value="expandido">Expandido</option></select></label>
-        <label class="campo"><span>Región</span><select id="region"><option value="">Sin región</option></select></label>
-        <label class="campo medio"><span>Tienda donde jugaste</span><input id="tienda" list="tiendasL" maxlength="80" autocomplete="off" placeholder="Busca tu tienda"></label>
-        <label class="campo medio"><span>Nombre del torneo (opcional)</span><input id="nombre" maxlength="80" autocomplete="off" placeholder="Ej.: Liga de los sábados"></label>
+      <!-- se anota sobre la misma entrada de la ficha: arriba lo del torneo (resumido, se abre con «Cambiar»), el récord que se arma solo,
+           tu baraja y una fila por ronda; quién empezó, el marcador y la nota van en «⋯» -->
+      <div class="tk isla ed">
+        <div class="edLin"><p class="tkLin" id="edResumen"></p><button class="enlace" type="button" id="edDatos" aria-expanded="false" aria-controls="ptDatos">Cambiar</button></div>
+        <div class="oculto" id="ptDatos">
+          <div class="pt-datos">
+            <label class="campo medio"><span>Tienda donde jugaste</span><input id="tienda" list="tiendasL" maxlength="80" autocomplete="off" placeholder="Busca tu tienda"></label>
+            <label class="campo medio"><span>Fecha</span><input type="date" id="fecha" required></label>
+            <label class="campo"><span>Tipo de torneo</span><select id="tipo"></select></label>
+            <label class="campo"><span>Formato</span><select id="formato"><option value="estandar">Estándar</option><option value="expandido">Expandido</option></select></label>
+            <label class="campo medio"><span>Región</span><select id="region"><option value="">Sin región</option></select></label>
+          </div>
+          <p class="pista pt-tienda" id="tiEstado" role="status"></p>
+        </div>
+        <datalist id="tiendasL"></datalist>
+        <input class="edNom" id="nombre" maxlength="80" autocomplete="off" placeholder="Ponle nombre (opcional)" aria-label="Nombre del torneo (opcional)">
+        <div class="tkRec"><b id="edRec" aria-label="Récord"></b><button class="edSpr" type="button" id="edSpr" aria-label="Elegir tu baraja"></button></div>
+        <div class="edMia"><small>Tu baraja</small><input id="mia" list="barajas" maxlength="80" autocomplete="off"></div>
+        <div class="tkPerf"></div>
+        <ol class="rondas" id="rondas"></ol>
+        <button class="enlace edOtra" type="button" id="otraRonda">+ Otra ronda</button>
       </div>
-      <p class="pista pt-tienda" id="tiEstado" role="status"></p>
-      <datalist id="tiendasL"></datalist>
-      <label class="campo"><span>Tu baraja</span><input id="mia" list="barajas" maxlength="80" autocomplete="off" placeholder="Ej.: Dragapult ex + Dusknoir"></label>
-      <div class="acc oculto" id="deMazos"><label class="campo" style="flex:1"><span>Con qué lista (de Mis mazos)</span><select id="mazo"></select></label></div>
+      <div class="acc oculto" id="deMazos"><label class="campo" style="flex:1"><span>Lista de Mis mazos (opcional: se guarda una copia con el torneo)</span><select id="mazo"></select></label></div>
       <p class="pista" id="listaAct"></p>
-      <p class="pista">El Pokémon principal y, si tu baraja lleva otro importante, el segundo. Búscalos en inglés o en castellano.
-        Si eliges la lista de Mis mazos, se guarda una copia con el torneo: así comparas cómo te fue con cada versión.</p>
-
-      <h2>Rondas</h2>
-      <ol class="rondas" id="rondas"></ol>
-      <div class="acc"><button class="btn" type="button" id="otraRonda">Agregar ronda</button></div>
 
       <label class="campo"><span>Notas del torneo (opcional)</span><textarea id="nota" maxlength="500" rows="2" placeholder="Ej.: cambié 1 Boss por Counter Catcher; me faltó una Energía"></textarea></label>
 
@@ -111,20 +116,20 @@
     <datalist id="barajas"></datalist>
   </main>
 
-<script src="config.js?v=30c9ab9d44ce"></script>
+<script src="config.js?v=fc690ff67375"></script>
 <!-- ▌BLOQUE 2 · Módulos -->
 <script type="module">
 import { ref, get, set, remove, push, query, orderByChild, equalTo } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import { app, db, auth, params, urlCuenta, urlMuro, enEmulador } from "./sesion.js?v=30c9ab9d44ce";
-import { activarPush, renovarPush, desactivarPush, pushActivo } from "./push.js?v=30c9ab9d44ce";
-import { cargarEstandar } from "./listamazo.js?v=30c9ab9d44ce";
-import { pokemonDe, clasificar, REGIONES } from "./arquetipos.js?v=30c9ab9d44ce";
-import { armarCartas } from "./analisis.js?v=30c9ab9d44ce";
-import { spr, respaldoSprites, texto, dibujarSprites, fuentes, COND } from "./metaimg.js?v=30c9ab9d44ce";
-import { opciones, montar, refrescar, enfocar } from "./selpoke.js?v=30c9ab9d44ce";
-import { celdaCsv } from "./csv.js?v=30c9ab9d44ce";
-import { TIPOS, RES, MAX_RONDAS, vocabulario, canonica, record, wr, resumen, pctTxt, recTxt, rangoTxt } from "./partidas.js?v=30c9ab9d44ce";
+import { app, db, auth, params, urlCuenta, urlMuro, enEmulador } from "./sesion.js?v=fc690ff67375";
+import { activarPush, renovarPush, desactivarPush, pushActivo } from "./push.js?v=fc690ff67375";
+import { cargarEstandar } from "./listamazo.js?v=fc690ff67375";
+import { pokemonDe, clasificar, REGIONES } from "./arquetipos.js?v=fc690ff67375";
+import { armarCartas } from "./analisis.js?v=fc690ff67375";
+import { spr, respaldoSprites, texto, dibujarSprites, fuentes, COND } from "./metaimg.js?v=fc690ff67375";
+import { opciones, montar, refrescar, enfocar } from "./selpoke.js?v=fc690ff67375";
+import { celdaCsv } from "./csv.js?v=fc690ff67375";
+import { TIPOS, RES, MAX_RONDAS, vocabulario, canonica, record, wr, resumen, pctTxt, recTxt, rangoTxt } from "./partidas.js?v=fc690ff67375";
 
 const $ = id => document.getElementById(id);
 /* ▌BLOQUE 3 · Mis partidas ══════════════════════════════════════════════════════ */
@@ -452,26 +457,43 @@ function ronda(x = {}){
   const i = N_RONDA++, li = document.createElement("li");
   li.innerHTML = '<input class="op" list="barajas" maxlength="80" autocomplete="off" placeholder="Baraja del rival" aria-label="Baraja del rival">' +
     '<div class="res" role="radiogroup" aria-label="Resultado">' + Object.entries(RES).map(([k, t]) =>
-      '<label class="r' + k + '"><input type="radio" name="res' + i + '" value="' + k + '"' + ((x.res || "") === k ? " checked" : "") + "><span>" + t + "</span></label>").join("") + "</div>" +
-    '<button class="btn quitar" type="button" aria-label="Quitar esta ronda">✕</button>' +
+      '<label class="r' + k + '" title="' + t + '"><input type="radio" name="res' + i + '" value="' + k + '" aria-label="' + t + '"' + ((x.res || "") === k ? " checked" : "") + "><span>" + LETRA[k] + "</span></label>").join("") + "</div>" +
+    '<button class="edDet" type="button" aria-expanded="false" aria-label="Más datos de la ronda" title="Quién empezó, marcador, nota o quitar la ronda">⋯</button>' +
     '<div class="mas"><div class="res turno" role="radiogroup" aria-label="Quién empezó">' + [[1, "Empecé"], [2, "Segundo"]].map(([k, t]) =>
       '<label><input type="radio" name="pr' + i + '" value="' + k + '"' + (x.pr === k ? " checked" : "") + "><span>" + t + "</span></label>").join("") + "</div>" +
     '<select class="j" aria-label="Marcador de juegos">' + MARCADOR.map(m => '<option value="' + m + '"' + ((x.j || "") === m ? " selected" : "") + ">" + (m || "Marcador") + "</option>").join("") + "</select>" +
-    '<input class="notaR" maxlength="200" autocomplete="off" placeholder="Nota (opcional)" aria-label="Nota de la ronda"></div>';
+    '<input class="notaR" maxlength="200" autocomplete="off" placeholder="Nota (opcional)" aria-label="Nota de la ronda">' +
+    '<button class="btn quitar" type="button">Quitar la ronda</button></div>';
   li.querySelector(".op").value = x.op || ""; montar(li.querySelector(".op")); li.querySelector(".notaR").value = x.nota || "";
+  if (x.pr || x.j || x.nota) detalle(li, true);
   $("rondas").append(li); numerar();
   return li;
 }
-const numerar = () => { [...$("rondas").children].forEach((li, k) => li.dataset.n = "R" + (k + 1)); $("otraRonda").disabled = $("rondas").children.length >= MAX_RONDAS; };
+const numerar = () => { [...$("rondas").children].forEach((li, k) => li.dataset.n = "R" + (k + 1)); $("otraRonda").disabled = $("rondas").children.length >= MAX_RONDAS; contar(); };
+/* el récord de la entrada se arma con lo marcado */
+const contar = () => { const o = record({ r: [...$("rondas").children].map(li => ({ op: 1, res: (li.querySelector("input[name^=res]:checked") || {}).value })) });
+  $("edRec").innerHTML = o.G + o.P + o.E ? recHtml(o) : "0-0"; $("edRec").setAttribute("aria-label", "Récord " + recTxt(o)); };
+const detalle = (li, si) => { li.classList.toggle("abierta", si); li.querySelector(".edDet").setAttribute("aria-expanded", si); };
 $("rondas").onclick = e => {
   if (e.target.closest(".quitar")){ e.target.closest("li").remove(); numerar(); SUCIO = true; return; }
+  const d = e.target.closest(".edDet"); if (d){ const li = d.closest("li"); detalle(li, !li.classList.contains("abierta")); return; }
   /* quien empezó se desmarca tocándolo de nuevo */
   const r = e.target.closest(".turno input");
   if (r && r.dataset.estaba === "1"){ r.checked = false; r.dataset.estaba = ""; }
   else if (r){ r.closest(".turno").querySelectorAll("input").forEach(x => x.dataset.estaba = ""); r.dataset.estaba = "1"; }
 };
-$("rondas").onchange = e => { const li = e.target.closest("li"); if (e.target.value === "B" && e.target.name.startsWith("res") && li) li.querySelector(".op").value = ""; };
+$("rondas").onchange = e => { const li = e.target.closest("li"); if (e.target.value === "B" && e.target.name.startsWith("res") && li){ li.querySelector(".op").value = ""; refrescar(li.querySelector(".op")); } contar(); };
 $("otraRonda").onclick = () => { enfocar(ronda().querySelector(".op")); SUCIO = true; };
+const verDatos = si => { $("ptDatos").classList.toggle("oculto", !si); $("edDatos").setAttribute("aria-expanded", si); $("edDatos").textContent = si ? "Listo" : "Cambiar"; };
+const resumirDatos = () => { const f = $("fecha").value;
+  $("edResumen").textContent = [$("tienda").value.trim() || "Sin tienda", f === hoy() ? "Hoy" : f ? fechaTxt(f) : "", TIPOS[$("tipo").value],
+    $("formato").value === "expandido" ? "Expandido" : "Estándar"].filter(Boolean).join(" · "); };
+$("edDatos").onclick = () => verDatos($("ptDatos").classList.contains("oculto"));
+$("ptDatos").addEventListener("input", resumirDatos); $("ptDatos").addEventListener("change", resumirDatos);
+/* la baraja en grande, como en la ficha: tocarla abre el buscador */
+const pintarMia = () => { const v = $("mia").value.trim(); $("edSpr").innerHTML = v ? spr(v) : '<span class="edQ">?</span>'; };
+$("mia").addEventListener("change", pintarMia);
+$("edSpr").onclick = () => $("mia")._sel.primero().click();
 const pintarLista = () => { $("listaAct").innerHTML = LISTA ? "Con la lista «" + esc(LISTA.nombre || "sin nombre") + "». <button class=\"enlace\" type=\"button\" id=\"sinLista\">Quitar la lista</button>" : ""; };
 $("listaAct").onclick = e => { if (e.target.id === "sinLista"){ LISTA = null; $("mazo").value = ""; pintarLista(); SUCIO = true; } };
 $("mazo").onchange = () => { const m = MAZOS[$("mazo").value]; if (!m) return;
@@ -480,7 +502,7 @@ $("mazo").onchange = () => { const m = MAZOS[$("mazo").value]; if (!m) return;
 
 /* id: un torneo anotado para editar; pre: lo que dejó la tienda ({t, tor, p}) para anotar uno nuevo. */
 function abrir(id, pre = null){
-  const g = id ? REGS[id] : null, p = pre && pre.p;
+  const g = id ? REGS[id] : null, p = pre && pre.p, ult = Object.values(REGS).sort((a, b) => (b.creado || 0) - (a.creado || 0))[0] || {};
   EDITANDO = id || null; SRC = g ? g.src || null : pre ? pre.t + "/" + pre.tor : null;
   LISTA = g && g.lista ? { lista: g.lista, nombre: g.mazoNom || "" } : null;
   $("tEditor").textContent = g ? "Editar el torneo" : "Anotar un torneo";
@@ -489,14 +511,14 @@ function abrir(id, pre = null){
     " Puedes agregar quién empezó, el marcador y tus notas.";
   $("fecha").value = g ? g.f : p ? p.f : hoy(); $("fecha").max = hoy();
   $("tipo").value = g ? g.tipo : p && p.tipo ? p.tipo : guardado("tipo") || "liga";
-  $("formato").value = g ? g.fm : p && p.fm ? p.fm : "estandar";
-  $("region").value = g ? g.reg || "" : guardado("region");
+  $("formato").value = g ? g.fm : p && p.fm ? p.fm : ult.fm || "estandar";
+  $("region").value = g ? g.reg || "" : guardado("region") || ult.reg || "";
   $("nombre").value = g ? g.nombre || "" : p ? p.nombre.slice(0, 80) : "";
-  $("tienda").value = g ? g.tiNom || "" : p ? p.tienda || "" : "";
+  $("tienda").value = g ? g.tiNom || "" : p ? p.tienda || "" : ult.tiNom || "";   // uno nuevo parte con la tienda del último
   estadoTienda(); cargarTiendas();
   $("nota").value = g ? g.nota || "" : "";
-  $("mia").value = g ? g.mia : p && p.mia ? p.mia : (Object.values(REGS).sort((a, b) => (b.creado || 0) - (a.creado || 0))[0] || {}).mia || "";
-  refrescar($("mia"));
+  $("mia").value = g ? g.mia : p && p.mia ? p.mia : ult.mia || "";
+  refrescar($("mia")); pintarMia(); resumirDatos(); verDatos(!$("tienda").value);
   const ms = Object.entries(MAZOS);
   $("deMazos").classList.toggle("oculto", !ms.length);
   $("mazo").innerHTML = '<option value="">Elegir…</option>' + ms.map(([k, m]) => '<option value="' + k + '">' + esc(m.nombre + (m.arq && m.arq !== "Sin clasificar" ? " · " + m.arq : "")) + "</option>").join("");
@@ -514,7 +536,7 @@ $("nuevo").onclick = () => abrir(null);
 $("volver").onclick = () => { if (SUCIO && !confirm("¿Salir sin guardar?")) return; cerrar(); };
 $("guardar").onclick = async () => {
   const msg = t => { $("editorMsg").textContent = t; }, f = $("fecha").value, mia = canonica($("mia").value, VOC);
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(f) || f > hoy()) return msg("Pon la fecha del torneo (no puede ser futura)."), $("fecha").focus();
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(f) || f > hoy()) return msg("Pon la fecha del torneo (no puede ser futura)."), verDatos(true), $("fecha").focus();
   if (!mia) return msg("Elige con qué baraja jugaste."), enfocar($("mia"));
   const r = [];
   for (const [k, li] of [...$("rondas").children].entries()){
