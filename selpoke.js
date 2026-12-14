@@ -6,8 +6,8 @@
        carta en inglés) y las barajas recientes del jugador, que salen primero al abrir el primer Pokémon (las elige enteras).
      · Se busca por cualquier parte del nombre, en inglés o en castellano; lo que empieza igual va primero. Si no está, se puede
        usar lo escrito tal cual (cartas que no están en la base de Estándar). Flechas, Enter y Esc. */
-import { norm } from "./listamazo.js?v=bd0b3cf98fa1";
-import { spr } from "./metaimg.js?v=bd0b3cf98fa1";
+import { norm } from "./listamazo.js?v=30c9ab9d44ce";
+import { spr } from "./metaimg.js?v=30c9ab9d44ce";
 
 const MAX = 80;
 let OPC = [], RECIENTES = [], POP = null;
