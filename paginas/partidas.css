@@ -60,3 +60,66 @@ button.enlace{background:none;border:0;padding:0;color:var(--accion-texto);font:
 @media (max-width:640px){ .rondas .mas{grid-column:2 / 4;grid-row:3;} .rondas li{row-gap:6px;} }
 [data-pagina="mazos"] .meta a{color:var(--accion-texto);}
 
+/* La lista de torneos: cada uno es un botón que abre su ficha; la tira son sus rondas. */
+#lista{display:flex;flex-direction:column;gap:var(--e2);}
+.ptT{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:var(--e3);align-items:center;width:100%;text-align:left;font:inherit;color:var(--texto);
+  background:var(--sup);border:1px solid var(--divider);border-radius:var(--radio-chico);padding:12px 14px;cursor:pointer;transition:border-color .15s,transform .15s;}
+.ptT:hover{border-color:var(--apagado);}
+.ptT:active{transform:scale(.99);}
+.ptT:focus-visible{outline:2px solid var(--accion);outline-offset:2px;}
+.ptT .spr{min-width:56px;}
+.ptT .dato{display:flex;flex-direction:column;gap:3px;min-width:0;}
+.ptT .dato b{font-weight:650;overflow-wrap:break-word;}
+.ptT .dato small{color:var(--apagado);font-size:var(--t2);}
+.ptT .rec{font-size:var(--t5,1.5rem);font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.01em;}
+.tira{display:flex;gap:3px;margin-top:3px;}
+.tira i{width:14px;height:8px;border-radius:2px;background:var(--sup-alta);}
+.tira .rG{background:var(--ok);} .tira .rP{background:var(--negativo);}
+
+/* La ficha (como Training Court): título, chips, récord grande con tu baraja y una fila de color por ronda. */
+#vistaFicha{display:flex;flex-direction:column;gap:var(--e4);}
+.ficha .fCab{display:flex;justify-content:space-between;align-items:flex-start;gap:var(--e4);}
+.ficha .fTit{min-width:0;}
+.ficha .fTit h2{font-size:clamp(1.6rem,4.5vw,2.1rem);line-height:1.1;letter-spacing:-.02em;text-transform:none;color:var(--texto);font-weight:800;margin:0;}
+.ficha .fTit p{margin:6px 0 0;color:var(--apagado);}
+.fChips{display:flex;flex-wrap:wrap;gap:6px;margin-top:var(--e3);}
+.fChips > span:not(.chip){font-size:var(--t2);font-weight:600;padding:4px 12px;border-radius:999px;border:1px solid var(--divider);}
+.fChips .chip{margin-left:0;padding:4px 10px;}
+.ficha .fRec{display:flex;flex-direction:column;align-items:flex-end;gap:4px;flex:none;text-align:right;}
+.ficha .fRec b{font-family:"Barlow Condensed",var(--familia,Inter),sans-serif;font-style:italic;font-weight:800;font-size:3.4rem;line-height:.9;font-variant-numeric:tabular-nums;}
+.ficha .fRec .spr{height:56px;} .ficha .fRec .spr img{width:56px;height:56px;margin-right:-14px;}
+.ficha .fRec small{font-size:var(--t2);color:var(--apagado);max-width:190px;}
+.fRondas{width:100%;table-layout:fixed;border-collapse:separate;border-spacing:0 6px;margin-top:var(--e4);font-variant-numeric:tabular-nums;}
+.fRondas th{font-size:var(--t1);letter-spacing:.06em;text-transform:uppercase;color:var(--rotulo);font-weight:600;text-align:left;padding:0 14px 2px;}
+.fRondas th.n,.fRondas td.n{text-align:right;}
+.fRondas td{padding:10px 14px;background:var(--campo);vertical-align:middle;border:0;}
+.fRondas td:first-child{border-radius:var(--radio-chico) 0 0 var(--radio-chico);}
+.fRondas th:first-child{width:64px;} .fRondas th:last-child{width:112px;}
+.fRondas .nomB b{overflow-wrap:anywhere;}
+.fRondas td:last-child{border-radius:0 var(--radio-chico) var(--radio-chico) 0;}
+.fRondas .nR{font-weight:700;}
+.fRondas .nomB > span:not(.spr){display:flex;flex-direction:column;min-width:0;}
+.fRondas .nomB{flex-direction:row;align-items:center;}
+.fRondas .nomB small{font-size:var(--t1);color:var(--apagado);}
+.fRondas td.n b{font-size:1.35rem;font-weight:800;}
+.fRondas tr.rG td{background:color-mix(in srgb,#2A9D6F 34%,var(--sup));} .fRondas tr.rG .nR,.fRondas tr.rG td.n b{color:var(--ok);}
+.fRondas tr.rP td{background:color-mix(in srgb,#D2453B 34%,var(--sup));} .fRondas tr.rP .nR,.fRondas tr.rP td.n b{color:var(--negativo);}
+.ficha .fNota{margin:var(--e3) 0 0;font-style:italic;color:var(--apagado);}
+.fImg{display:flex;flex-direction:column;gap:var(--e3);align-items:flex-start;}
+.fImg .seg{display:inline-flex;}
+.fImg .seg button{padding:0 14px;font:inherit;font-size:var(--t2);border:0;background:transparent;color:var(--apagado);cursor:pointer;}
+.fImg .seg button[aria-pressed="true"]{color:var(--texto);}
+.fPrev{width:100%;display:flex;justify-content:center;}
+.fPrev canvas{display:block;width:100%;max-width:360px;height:auto;border-radius:var(--radio-chico);box-shadow:0 6px 24px #0B142233;}
+.fPrev[data-fmt="historia"] canvas{max-width:300px;}
+@media (min-width:960px){ #vistaFicha{width:100%;max-width:640px;margin-left:auto;margin-right:auto;} }
+@media (max-width:560px){
+  .ficha .fCab{flex-direction:column-reverse;}
+  .ficha .fRec{flex-direction:row;align-items:center;align-self:stretch;justify-content:space-between;}
+  .ficha .fRec small{display:none;}
+  .ptT .rec{font-size:1.15rem;}
+  .fRondas td{padding:8px 8px;} .fRondas th{padding:0 8px 2px;font-size:10px;letter-spacing:.03em;}
+  .fRondas th:first-child{width:40px;} .fRondas th:last-child{width:80px;}
+  .fRondas .spr{min-width:0;} .fRondas .nomB{gap:6px;}
+}
+@media (prefers-reduced-motion:reduce){ .ptT{transition:none;} .ptT:active{transform:none;} }
