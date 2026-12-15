@@ -7,23 +7,32 @@
        r: [ { op: "Gardevoir ex", res: "G" }, … ], creado, act }
    res: G ganó, P perdió, E empate, B bye (sin rival: no es partida y no cuenta).
    Las barajas se escriben como las arma arquetipos.js: uno o dos Pokémon con su nombre de carta en inglés, unidos por « + ». */
-import { norm } from "./listamazo.js?v=184a47557a3c";
-import { REGIONES } from "./arquetipos.js?v=184a47557a3c";
+import { norm } from "./listamazo.js?v=329293888772";
+import { REGIONES } from "./arquetipos.js?v=329293888772";
 
 export const TIPOS = { liga: "Liga / torneo local", challenge: "League Challenge", cup: "League Cup", regional: "Regional",
   especial: "Especial", internacional: "Internacional o Mundial", casual: "Casual / práctica", otro: "Otro" };
 export const RES = { G: "Gané", P: "Perdí", E: "Empate", B: "Bye" };
+/* El formato del torneo (fm). GLC: Gym Leader Challenge. Uno viejo sin fm es Estándar. */
+export const FORMATOS = { estandar: "Estándar", expandido: "Expandido", glc: "GLC" };
+export const fmTxt = fm => FORMATOS[fm] || FORMATOS.estandar;
 export const MAX_RONDAS = 20;
 
 /* Los nombres de los Pokémon de la base (en inglés y en castellano) → el de la carta en inglés, para que «dragapult EX»,
    «Dragapult ex» y su nombre en castellano sean la misma baraja en el recuento. */
-export function vocabulario(base){
+/* todos (opcional): los demás Pokémon, [[inglés, castellano]] de pokemon-todos.json (meta-torneo/bajar-pokemon.mjs), para GLC y
+   Expandido; los de la base van primero. */
+export function vocabulario(base, todos = []){
   const v = new Map();
-  if (!base) return v;
-  for (const c of base.cartas) if (c[3] === "P"){ const en = c[2]; if (!v.has(norm(en))) v.set(norm(en), en); }
-  for (const [en, es] of base.esN || []) if (v.has(norm(en)) && !v.has(norm(es))) v.set(norm(es), en);
+  if (base){
+    for (const c of base.cartas) if (c[3] === "P"){ const en = c[2]; if (!v.has(norm(en))) v.set(norm(en), en); }
+    for (const [en, es] of base.esN || []) if (v.has(norm(en)) && !v.has(norm(es))) v.set(norm(es), en);
+  }
+  for (const [en, es] of todos){ if (!v.has(norm(en))) v.set(norm(en), en); if (es && !v.has(norm(es))) v.set(norm(es), en); }
   return v;
 }
+/* pokemon-todos.json, si está (sin él, solo la base) */
+export const pokemonTodos = () => fetch("pokemon-todos.json").then(r => r.ok ? r.json() : [], () => []).then(x => Array.isArray(x) ? x : [], () => []);
 /* Lo que tipeó el jugador → la baraja: hasta dos Pokémon, cada uno con su nombre de la base si lo encuentra. */
 export function canonica(texto, voc){
   return String(texto || "").split(/\s*[+/]\s*/).map(s => s.replace(/\s+/g, " ").trim()).filter(Boolean).slice(0, 2)

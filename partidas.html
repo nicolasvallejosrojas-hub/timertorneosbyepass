@@ -9,18 +9,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#243B60">
-<script src="tema.js?v=184a47557a3c"></script>
+<script src="tema.js?v=329293888772"></script>
 <meta name="description" content="Anota con qué baraja jugaste cada torneo, contra qué barajas y cómo te fue.">
 <title>Mis partidas — ByePass</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..800&family=Barlow+Condensed:ital,wght@0,700;0,800;1,700;1,800&family=Newsreader:opsz,wght@6..72,300&display=swap">
-<link rel="stylesheet" href="tokens.css?v=184a47557a3c">
-<link rel="stylesheet" href="estilo.css?v=184a47557a3c">
-<link rel="stylesheet" href="/paginas/mazos.css?v=184a47557a3c">
-<link rel="stylesheet" href="/paginas/partidas.css?v=184a47557a3c">
-<link rel="stylesheet" href="/sistema.css?v=184a47557a3c">
-<script src="/sistema.js?v=184a47557a3c" defer></script>
+<link rel="stylesheet" href="tokens.css?v=329293888772">
+<link rel="stylesheet" href="estilo.css?v=329293888772">
+<link rel="stylesheet" href="/paginas/mazos.css?v=329293888772">
+<link rel="stylesheet" href="/paginas/partidas.css?v=329293888772">
+<link rel="stylesheet" href="/sistema.css?v=329293888772">
+<script src="/sistema.js?v=329293888772" defer></script>
 </head>
 <body data-pagina="mazos">
   <!-- ▌BLOQUE 1 · Marcado -->
@@ -45,6 +45,7 @@
 
     <section class="caja oculto" id="vistaResumen" aria-labelledby="tResumen">
       <h2 id="tResumen">Tus barajas <span id="tTotal"></span></h2>
+      <div class="seg pt-fmts oculto" id="fmFiltro" role="group" aria-label="Ver por formato"></div>
       <div id="resumen"><p class="vacio">Cargando…</p></div>
       <div id="vsCaja" class="oculto">
         <h2 id="tVs"></h2>
@@ -89,7 +90,7 @@
             <label class="campo medio"><span>Tienda donde jugaste</span><input id="tienda" list="tiendasL" maxlength="80" autocomplete="off" placeholder="Busca tu tienda"></label>
             <label class="campo medio"><span>Fecha</span><input type="date" id="fecha" required></label>
             <label class="campo"><span>Tipo de torneo</span><select id="tipo"></select></label>
-            <label class="campo"><span>Formato</span><select id="formato"><option value="estandar">Estándar</option><option value="expandido">Expandido</option></select></label>
+            <label class="campo"><span>Formato</span><select id="formato"><option value="estandar">Estándar</option><option value="expandido">Expandido</option><option value="glc">GLC (Gym Leader Challenge)</option></select></label>
             <label class="campo medio"><span>Región</span><select id="region"><option value="">Sin región</option></select></label>
           </div>
           <p class="pista pt-tienda" id="tiEstado" role="status"></p>
@@ -116,24 +117,24 @@
     <datalist id="barajas"></datalist>
   </main>
 
-<script src="config.js?v=184a47557a3c"></script>
+<script src="config.js?v=329293888772"></script>
 <!-- ▌BLOQUE 2 · Módulos -->
 <script type="module">
 import { ref, get, set, remove, push, query, orderByChild, orderByKey, limitToLast, equalTo } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import { app, db, auth, params, urlCuenta, urlMuro, enEmulador } from "./sesion.js?v=184a47557a3c";
-import { activarPush, renovarPush, desactivarPush, pushActivo } from "./push.js?v=184a47557a3c";
-import { cargarEstandar } from "./listamazo.js?v=184a47557a3c";
-import { pokemonDe, clasificar, REGIONES } from "./arquetipos.js?v=184a47557a3c";
-import { armarCartas } from "./analisis.js?v=184a47557a3c";
-import { spr, respaldoSprites, texto, dibujarSprites, fuentes, COND } from "./metaimg.js?v=184a47557a3c";
-import { opciones, comunes, montar, refrescar, enfocar } from "./selpoke.js?v=184a47557a3c";
-import { celdaCsv } from "./csv.js?v=184a47557a3c";
-import { TIPOS, RES, MAX_RONDAS, vocabulario, canonica, record, wr, resumen, pctTxt, recTxt, rangoTxt, unir } from "./partidas.js?v=184a47557a3c";
+import { app, db, auth, params, urlCuenta, urlMuro, enEmulador } from "./sesion.js?v=329293888772";
+import { activarPush, renovarPush, desactivarPush, pushActivo } from "./push.js?v=329293888772";
+import { cargarEstandar } from "./listamazo.js?v=329293888772";
+import { pokemonDe, clasificar, REGIONES } from "./arquetipos.js?v=329293888772";
+import { armarCartas } from "./analisis.js?v=329293888772";
+import { spr, respaldoSprites, texto, dibujarSprites, fuentes, COND } from "./metaimg.js?v=329293888772";
+import { opciones, comunes, montar, refrescar, enfocar } from "./selpoke.js?v=329293888772";
+import { celdaCsv } from "./csv.js?v=329293888772";
+import { TIPOS, RES, FORMATOS, fmTxt, MAX_RONDAS, vocabulario, pokemonTodos, canonica, record, wr, resumen, pctTxt, recTxt, rangoTxt, unir } from "./partidas.js?v=329293888772";
 
 const $ = id => document.getElementById(id);
 /* ▌BLOQUE 3 · Mis partidas ══════════════════════════════════════════════════════ */
-let UID = null, REGS = {}, PRE = {}, MAZOS = {}, VOC = new Map(), BASE = null, EDITANDO = null, SUCIO = false, VER_VS = null, SRC = null, LISTA = null;
+let UID = null, REGS = {}, PRE = {}, MAZOS = {}, VOC = new Map(), BASE = null, EDITANDO = null, SUCIO = false, VER_VS = null, VER_FM = "", SRC = null, LISTA = null;
 const hoy = () => { const d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); };
 const fechaTxt = f => new Date(f + "T12:00:00").toLocaleDateString("es-CL", { day: "numeric", month: "short", year: "numeric" });
 const guardado = k => { try { return localStorage.getItem("partidas." + k) || ""; } catch(e){ return ""; } };
@@ -148,9 +149,9 @@ respaldoSprites();
 
 async function cargar(){
   try {
-    const [r, p, m, base] = await Promise.all([get(ref(db, "partidas/" + UID)), get(ref(db, "prellenado/" + UID)).catch(() => null),
-      get(ref(db, "mazos/" + UID)).catch(() => null), cargarEstandar()]);
-    REGS = r.val() || {}; PRE = (p && p.val()) || {}; MAZOS = (m && m.val()) || {}; VOC = vocabulario(base); BASE = base;
+    const [r, p, m, base, todos] = await Promise.all([get(ref(db, "partidas/" + UID)), get(ref(db, "prellenado/" + UID)).catch(() => null),
+      get(ref(db, "mazos/" + UID)).catch(() => null), cargarEstandar(), pokemonTodos()]);
+    REGS = r.val() || {}; PRE = (p && p.val()) || {}; MAZOS = (m && m.val()) || {}; VOC = vocabulario(base, todos); BASE = base;
     MAZOS = Object.fromEntries(Object.entries(MAZOS).map(([k, x]) => [k, { ...x, arq: base ? clasificar(pokemonDe(x.lista, base)).arquetipo : "" }]));
   } catch(e){ $("resumen").innerHTML = '<p class="vacio">No se pudieron cargar tus partidas. Revisa la conexión y recarga.</p>'; return; }
   pintar(); cargarComunes();
@@ -186,8 +187,15 @@ function pintar(){
     '<div class="acc"><button class="btn primario" type="button" data-anotar="' + esc(t + "/" + tor) + '">Anotar</button><button class="btn" type="button" data-descartar="' + esc(t + "/" + tor) + '">Descartar</button></div></div>').join("");
 
   const ids = Object.keys(REGS).sort((a, b) => (REGS[b].f < REGS[a].f ? -1 : REGS[b].f > REGS[a].f ? 1 : (REGS[b].creado || 0) - (REGS[a].creado || 0)));
-  const R = resumen(ids.map(k => REGS[k])).filter(d => d.torneos), tot = record({ r: ids.flatMap(k => REGS[k].r || []) });
-  $("tTotal").textContent = ids.length ? "· " + ids.length + (ids.length === 1 ? " torneo" : " torneos") + " · " + recTxt(tot) + " · " + pctTxt(wr(tot)) : "";
+  /* por formato: un GLC o un Expandido no se mezclan con Estándar en la tabla (los botones salen con más de un formato anotado) */
+  const fms = [...new Set(ids.map(k => REGS[k].fm || "estandar"))];
+  if (VER_FM && !fms.includes(VER_FM)) VER_FM = "";
+  $("fmFiltro").classList.toggle("oculto", fms.length < 2);
+  $("fmFiltro").innerHTML = [["", "Todos"], ...Object.entries(FORMATOS).filter(([k]) => fms.includes(k))].map(([k, t]) =>
+    '<button type="button" data-fm="' + k + '" aria-pressed="' + (VER_FM === k) + '">' + t + "</button>").join("");
+  const idsF = ids.filter(k => !VER_FM || (REGS[k].fm || "estandar") === VER_FM);
+  const R = resumen(idsF.map(k => REGS[k])).filter(d => d.torneos), tot = record({ r: idsF.flatMap(k => REGS[k].r || []) });
+  $("tTotal").textContent = idsF.length ? "· " + idsF.length + (idsF.length === 1 ? " torneo" : " torneos") + " · " + recTxt(tot) + " · " + pctTxt(wr(tot)) : "";
   $("resumen").innerHTML = R.length ? '<table class="pt-tabla"><tr><th>Baraja</th><th class="n">Torneos</th><th class="n">Récord</th><th class="n">Winrate</th></tr>' +
     R.map(d => '<tr class="fila" tabindex="0" data-vs="' + esc(d.baraja) + '"' + (VER_VS === d.baraja ? ' aria-current="true"' : "") + "><td><span class=\"nomB\">" + spr(d.baraja) + "<b>" + esc(d.baraja) + "</b></span></td>" +
       '<td class="n">' + d.torneos + '</td><td class="n">' + recTxt(d) + '</td><td class="n"><b>' + pctTxt(d.wr) + "</b>" + (rangoTxt(d) ? '<small class="sub">' + rangoTxt(d) + "</small>" : "") + "</td></tr>").join("") + "</table>" +
@@ -227,13 +235,14 @@ function cambios(a, b){
 }
 const abrirVs = e => { const f = e.target.closest("[data-vs]"); if (!f) return; VER_VS = VER_VS === f.dataset.vs ? null : f.dataset.vs; pintar(); if (VER_VS) $("vsCaja").scrollIntoView({ block: "nearest", behavior: "smooth" }); };
 $("resumen").onclick = abrirVs;
+$("fmFiltro").onclick = e => { const b = e.target.closest("[data-fm]"); if (b){ VER_FM = b.dataset.fm; VER_VS = null; pintar(); } };
 $("resumen").onkeydown = e => { if (e.key === "Enter" || e.key === " "){ e.preventDefault(); abrirVs(e); } };
 $("lista").onclick = e => { const b = e.target.closest("[data-ver]"); if (b) verFicha(b.dataset.ver); };
 
 /* ── la ficha de un torneo (una entrada con el récord) y su imagen para redes ── */
 const nombreT = g => g.nombre || TIPOS[g.tipo] || "Torneo";
 const LETRA = { G: "G", P: "P", E: "E", B: "Bye" };
-const chipsDe = g => [TIPOS[g.tipo], g.fm === "expandido" ? "Expandido" : "Estándar", g.reg, g.mazoNom ? "Lista: " + g.mazoNom : ""].filter(Boolean);
+const chipsDe = g => [TIPOS[g.tipo], fmTxt(g.fm), g.reg, g.mazoNom ? "Lista: " + g.mazoNom : ""].filter(Boolean);
 /* el récord con cada número de su color: ganadas en verde, perdidas en rojo, empates en amarillo */
 const recHtml = o => '<span class="vg">' + o.G + '</span>-<span class="vp">' + o.P + "</span>" + (o.E ? '-<span class="ve">' + o.E + "</span>" : "");
 const extraDe = x => [x.pr === 1 ? "Empecé" : x.pr === 2 ? "Segundo" : "", x.j, x.nota].filter(Boolean).join(" · ");
@@ -305,7 +314,9 @@ async function imgEntrada(x, g, W, H, fmt, col){
   x.fillStyle = col.a; x.fillRect(0, 0, W, H);
   x.fillStyle = col.b; x.beginPath(); x.roundRect(X0, Y0, X1 - X0, Y1 - Y0, 34); x.fill();
   texto(x, "ByePass", X0 + P, Y0 + 84, { size: 36, peso: 800, color: PAL.coralN });
-  texto(x, lugarFecha(g).toUpperCase(), X1 - P, Y0 + 82, { size: 26, peso: 700, color: PAL.suave, espacio: 3, align: "right", max: X1 - X0 - 2 * P - 220 });
+  const wB = x.measureText("ByePass").width;   // el formato al lado de la marca
+  texto(x, fmTxt(g.fm).toUpperCase(), X0 + P + wB + 22, Y0 + 82, { size: 26, peso: 700, color: PAL.crema, espacio: 3 });
+  texto(x, lugarFecha(g).toUpperCase(), X1 - P, Y0 + 82, { size: 26, peso: 700, color: PAL.suave, espacio: 3, align: "right", max: X1 - X0 - 2 * P - 400 });
   texto(x, nombreT(g), X0 + P, Y0 + 170, { size: 70, peso: 800, color: PAL.crema, max: X1 - X0 - 2 * P });
   const rsz = his ? 400 : n > 6 ? 250 : 340, base = Y0 + 190 + rsz * .86, dh = Math.min(200, rsz * .6);
   recColor(x, o, X0 + P - 8, base, rsz, X1 - X0 - 2 * P - 290);
@@ -347,7 +358,7 @@ async function imgMarcador(x, g, W, H, fmt, col){
   const cy = dy + dh + 30, ms = g.mia.split(" + "), sw = 96 * Math.min(2, ms.length);
   await dibujarSprites(x, ms, M, cy, 96, sw);
   let tx = M + sw + 18;
-  for (const [t, peso, color] of [["con ", 600, PAL.suave], [g.mia, 700, PAL.crema], [" · " + (g.fm === "expandido" ? "Expandido" : "Estándar"), 600, PAL.suave]]){
+  for (const [t, peso, color] of [["con ", 600, PAL.suave], [g.mia, 700, PAL.crema], [" · " + fmTxt(g.fm), 600, PAL.suave]]){
     texto(x, t, tx, cy + 64, { size: 40, peso, color, max: W - M - tx }); tx += x.measureText(t).width; }
   /* con más de 6 rondas, las columnas van en dos filas */
   const filas = n > 6 ? 2 : 1, por = Math.ceil(n / filas), fg = 16, cg = 14, ly0 = cy + 126, lh = (H - (his ? 260 : 120) - ly0 - fg * (filas - 1)) / filas;
@@ -497,7 +508,7 @@ $("otraRonda").onclick = () => { enfocar(ronda().querySelector(".op")); SUCIO = 
 const verDatos = si => { $("ptDatos").classList.toggle("oculto", !si); $("edDatos").setAttribute("aria-expanded", si); $("edDatos").textContent = si ? "Listo" : "Cambiar"; };
 const resumirDatos = () => { const f = $("fecha").value;
   $("edResumen").textContent = [$("tienda").value.trim() || "Sin tienda", f === hoy() ? "Hoy" : f ? fechaTxt(f) : "", TIPOS[$("tipo").value],
-    $("formato").value === "expandido" ? "Expandido" : "Estándar"].filter(Boolean).join(" · "); };
+    fmTxt($("formato").value)].filter(Boolean).join(" · "); };
 $("edDatos").onclick = () => verDatos($("ptDatos").classList.contains("oculto"));
 $("ptDatos").addEventListener("input", resumirDatos); $("ptDatos").addEventListener("change", resumirDatos);
 /* la baraja en grande, como en la ficha: tocarla abre el buscador */
