@@ -573,6 +573,15 @@
 .fiMuestra{grid-row:span 2;width:54px;height:40px;border-radius:6px}
 .fiByepass{background:linear-gradient(#1B2C49,#121E30);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
 .fiPlay{background:linear-gradient(104deg,#111 0 56%,#fff 56% 60%,#E3000F 60%)}
+/* la imagen de la tabla final (admin.html #tfDlg) */
+#tfDlg{width:min(620px,calc(100vw - 28px));box-sizing:border-box}
+#tfDlg .fiPlantillas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))} #tfDlg .fiPlant{min-width:0}
+@media (max-width:520px){ #tfDlg .fiPlant{grid-template-columns:1fr;row-gap:6px;padding:8px} #tfDlg .fiMuestra{grid-row:auto;width:100%;height:32px} #tfDlg .fiPlant small{display:none} }
+.fiClara{background:#F4F1E8;box-shadow:inset 0 0 0 1px rgba(0,0,0,.15)}
+.fiFoto{display:grid;place-items:center;border:1px dashed var(--apagado);color:var(--apagado);font-size:22px;background:center/cover no-repeat}
+.fiFoto.con{border:0;color:transparent}
+.tfPrev{max-height:52vh;overflow:auto;border-radius:8px;background:var(--campo);min-height:120px}
+.tfPrev[aria-busy="true"]{opacity:.6}
 .fiMes,.fiEncuadre{margin-top:14px;padding-top:12px;border-top:1px solid var(--divider);display:flex;flex-direction:column;gap:4px}
 .fiVista{flex:0 1 340px;max-width:100%}
 #fiPrev canvas{cursor:grab;touch-action:none}

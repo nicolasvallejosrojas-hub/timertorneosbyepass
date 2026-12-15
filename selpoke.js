@@ -5,12 +5,14 @@
      · opciones(voc, recientes): la lista (vocabulario() de partidas.js: nombre normalizado en inglés o castellano → el de la
        carta en inglés) y las barajas recientes del jugador, que salen primero al abrir el primer Pokémon (las elige enteras).
      · Se busca por cualquier parte del nombre, en inglés o en castellano; lo que empieza igual va primero. Si no está, se puede
-       usar lo escrito tal cual (cartas que no están en la base de Estándar). Flechas, Enter y Esc. */
-import { norm } from "./listamazo.js?v=fc690ff67375";
-import { spr } from "./metaimg.js?v=fc690ff67375";
+       usar lo escrito tal cual (cartas que no están en la base de Estándar). Flechas, Enter y Esc.
+     · comunes(barajas): lo más jugado en Chile (el meta del último mes), en una cuadrícula arriba del buscador al abrir el primer
+       Pokémon sin escribir nada: un toque elige la baraja entera. */
+import { norm } from "./listamazo.js?v=184a47557a3c";
+import { spr } from "./metaimg.js?v=184a47557a3c";
 
 const MAX = 80;
-let OPC = [], RECIENTES = [], POP = null;
+let OPC = [], RECIENTES = [], COMUNES = [], POP = null;
 const partes = v => String(v || "").split(/\s*\+\s*/).map(s => s.trim()).filter(Boolean).slice(0, 2);
 
 export function opciones(voc, recientes = []){
@@ -19,6 +21,7 @@ export function opciones(voc, recientes = []){
   OPC = [...por].map(([en, s]) => ({ en, claves: [...s] })).sort((a, b) => a.en.localeCompare(b.en));
   RECIENTES = recientes.filter(Boolean).slice(0, 6);
 }
+export const comunes = barajas => { COMUNES = barajas.filter(Boolean).slice(0, 9); };
 
 export function montar(input){
   if (input._sel) return input._sel;
@@ -73,9 +76,12 @@ function abrirBuscador(boton, i, actual, elegir, fijarEntera){
   const pop = document.createElement("div");
   pop.className = "selp-pop";
   pop.innerHTML = '<div class="selp-bus"><input type="search" placeholder="Buscar Pokémon (en inglés o castellano)" aria-label="Buscar Pokémon" autocomplete="off" spellcheck="false"></div>' +
+    (i === 0 && COMUNES.length ? '<div class="selp-com"><p class="selp-tit">Lo más jugado en Chile</p><div class="selp-grid">' +
+      COMUNES.map(v => '<button type="button" data-v="' + esc(v) + '">' + spr(v) + "<span>" + esc(v) + "</span></button>").join("") + "</div></div>" : "") +
     '<ul class="selp-lista" role="listbox" aria-label="Pokémon"></ul>';
   document.body.append(pop);
-  const q = pop.querySelector("input"), ul = pop.querySelector("ul");
+  const q = pop.querySelector("input"), ul = pop.querySelector("ul"), com = pop.querySelector(".selp-com");
+  if (com) com.addEventListener("click", e => { const b = e.target.closest("button[data-v]"); if (b){ fijarEntera(b.dataset.v); cerrar(true); } });
   const ubicar = () => {
     const r = boton.getBoundingClientRect(), w = Math.min(380, innerWidth - 16);
     pop.style.width = w + "px";
@@ -92,7 +98,8 @@ function abrirBuscador(boton, i, actual, elegir, fijarEntera){
   let items = [], act = 0;
   const pintarLista = () => {
     const texto = q.value.trim(), t = norm(texto);
-    const rec = !t && i === 0 ? RECIENTES : [];
+    const rec = !t && i === 0 ? RECIENTES.filter(v => !COMUNES.includes(v)) : [];
+    if (com) com.hidden = !!t;
     let res = t ? OPC.filter(o => o.claves.some(k => k.includes(t))) : OPC;
     if (t) res = res.map(o => ({ o, pri: o.claves.some(k => k.startsWith(t)) ? 0 : 1 })).sort((a, b) => a.pri - b.pri || a.o.en.localeCompare(b.o.en)).map(x => x.o);
     res = res.slice(0, MAX);

@@ -115,6 +115,13 @@ dialog[open] {animation:bp-dialog-in var(--motion-normal) var(--ease-out)}
 .selp-o.rec .spr{min-width:72px;}
 .selp-o.libre,.selp-o.quitar{color:var(--accion-texto);font-weight:600;}
 .selp-tit{padding:10px 14px 4px;font-size:var(--t1);letter-spacing:.06em;text-transform:uppercase;color:var(--apagado);}
+/* lo más jugado en Chile (selpoke.js comunes): tres por fila, un toque elige la baraja entera */
+.selp-com{border-bottom:1px solid var(--divider);padding-bottom:8px;} .selp-com .selp-tit{margin:0;}
+.selp-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:4px 8px 0;}
+.selp-grid button{display:flex;flex-direction:column;align-items:center;gap:4px;min-height:76px;padding:8px 4px;border:1px solid var(--divider);border-radius:var(--radio);background:var(--campo);color:var(--texto);font:inherit;font-size:var(--t1);line-height:1.2;cursor:pointer;}
+.selp-grid button:hover{background:var(--sup-hover);} .selp-grid button:focus-visible{outline:2px solid var(--accion);outline-offset:1px;}
+.selp-grid span:last-child{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-align:center;overflow-wrap:anywhere;}
+.selp-com:not([hidden]) + .selp-lista{max-height:min(220px,30vh);}
 /* las barajas del torneo en el panel (admin-panel.js pintarBarajas) */
 .bzLista{list-style:none;margin:0;padding:0;display:grid;gap:8px;}
 .bzLista li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:8px;align-items:start;padding-bottom:8px;border-bottom:1px solid var(--divider);}

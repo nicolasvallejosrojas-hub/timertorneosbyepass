@@ -9,18 +9,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#243B60">
-<script src="tema.js?v=fc690ff67375"></script>
+<script src="tema.js?v=184a47557a3c"></script>
 <meta name="description" content="Anota con qué baraja jugaste cada torneo, contra qué barajas y cómo te fue.">
 <title>Mis partidas — ByePass</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..800&family=Barlow+Condensed:ital,wght@0,700;0,800;1,700;1,800&family=Newsreader:opsz,wght@6..72,300&display=swap">
-<link rel="stylesheet" href="tokens.css?v=fc690ff67375">
-<link rel="stylesheet" href="estilo.css?v=fc690ff67375">
-<link rel="stylesheet" href="/paginas/mazos.css?v=fc690ff67375">
-<link rel="stylesheet" href="/paginas/partidas.css?v=fc690ff67375">
-<link rel="stylesheet" href="/sistema.css?v=fc690ff67375">
-<script src="/sistema.js?v=fc690ff67375" defer></script>
+<link rel="stylesheet" href="tokens.css?v=184a47557a3c">
+<link rel="stylesheet" href="estilo.css?v=184a47557a3c">
+<link rel="stylesheet" href="/paginas/mazos.css?v=184a47557a3c">
+<link rel="stylesheet" href="/paginas/partidas.css?v=184a47557a3c">
+<link rel="stylesheet" href="/sistema.css?v=184a47557a3c">
+<script src="/sistema.js?v=184a47557a3c" defer></script>
 </head>
 <body data-pagina="mazos">
   <!-- ▌BLOQUE 1 · Marcado -->
@@ -116,20 +116,20 @@
     <datalist id="barajas"></datalist>
   </main>
 
-<script src="config.js?v=fc690ff67375"></script>
+<script src="config.js?v=184a47557a3c"></script>
 <!-- ▌BLOQUE 2 · Módulos -->
 <script type="module">
-import { ref, get, set, remove, push, query, orderByChild, equalTo } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+import { ref, get, set, remove, push, query, orderByChild, orderByKey, limitToLast, equalTo } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import { app, db, auth, params, urlCuenta, urlMuro, enEmulador } from "./sesion.js?v=fc690ff67375";
-import { activarPush, renovarPush, desactivarPush, pushActivo } from "./push.js?v=fc690ff67375";
-import { cargarEstandar } from "./listamazo.js?v=fc690ff67375";
-import { pokemonDe, clasificar, REGIONES } from "./arquetipos.js?v=fc690ff67375";
-import { armarCartas } from "./analisis.js?v=fc690ff67375";
-import { spr, respaldoSprites, texto, dibujarSprites, fuentes, COND } from "./metaimg.js?v=fc690ff67375";
-import { opciones, montar, refrescar, enfocar } from "./selpoke.js?v=fc690ff67375";
-import { celdaCsv } from "./csv.js?v=fc690ff67375";
-import { TIPOS, RES, MAX_RONDAS, vocabulario, canonica, record, wr, resumen, pctTxt, recTxt, rangoTxt } from "./partidas.js?v=fc690ff67375";
+import { app, db, auth, params, urlCuenta, urlMuro, enEmulador } from "./sesion.js?v=184a47557a3c";
+import { activarPush, renovarPush, desactivarPush, pushActivo } from "./push.js?v=184a47557a3c";
+import { cargarEstandar } from "./listamazo.js?v=184a47557a3c";
+import { pokemonDe, clasificar, REGIONES } from "./arquetipos.js?v=184a47557a3c";
+import { armarCartas } from "./analisis.js?v=184a47557a3c";
+import { spr, respaldoSprites, texto, dibujarSprites, fuentes, COND } from "./metaimg.js?v=184a47557a3c";
+import { opciones, comunes, montar, refrescar, enfocar } from "./selpoke.js?v=184a47557a3c";
+import { celdaCsv } from "./csv.js?v=184a47557a3c";
+import { TIPOS, RES, MAX_RONDAS, vocabulario, canonica, record, wr, resumen, pctTxt, recTxt, rangoTxt, unir } from "./partidas.js?v=184a47557a3c";
 
 const $ = id => document.getElementById(id);
 /* ▌BLOQUE 3 · Mis partidas ══════════════════════════════════════════════════════ */
@@ -153,7 +153,17 @@ async function cargar(){
     REGS = r.val() || {}; PRE = (p && p.val()) || {}; MAZOS = (m && m.val()) || {}; VOC = vocabulario(base); BASE = base;
     MAZOS = Object.fromEntries(Object.entries(MAZOS).map(([k, x]) => [k, { ...x, arq: base ? clasificar(pokemonDe(x.lista, base)).arquetipo : "" }]));
   } catch(e){ $("resumen").innerHTML = '<p class="vacio">No se pudieron cargar tus partidas. Revisa la conexión y recarga.</p>'; return; }
-  pintar();
+  pintar(); cargarComunes();
+}
+/* La cuadrícula del buscador de barajas (selpoke.js comunes): las 9 más jugadas del último mes del meta de Chile (lo que anotan
+   los jugadores y lo que registran las tiendas, como en meta-chile.html). Sin meta, no hay cuadrícula. */
+async function cargarComunes(){
+  const ult = r => get(query(ref(db, r), orderByKey(), limitToLast(1))).then(x => Object.entries(x.val() || {})[0] || null, () => null);
+  const [p, t] = await Promise.all([ult("metaPublico"), ult("metaTorneos")]);
+  const mes = [p, t].filter(Boolean).sort((a, b) => a[0] < b[0] ? 1 : -1)[0];
+  if (!mes) return;
+  const m = unir(p && p[0] === mes[0] ? p[1] : null, t && t[0] === mes[0] ? t[1] : null);
+  comunes([...(m.b || [])].sort((a, b) => b.t - a.t).map(x => x.b));
 }
 function sugerencias(){
   const mias = new Set();

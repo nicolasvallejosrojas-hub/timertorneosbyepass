@@ -52,16 +52,16 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&family=Newsreader:opsz,wght@6..72,300&family=Barlow+Condensed:ital,wght@0,700;1,800&display=swap">
-<link rel="stylesheet" href="tokens.css?v=fc690ff67375">
-<link rel="stylesheet" href="estilo.css?v=fc690ff67375">
+<link rel="stylesheet" href="tokens.css?v=184a47557a3c">
+<link rel="stylesheet" href="estilo.css?v=184a47557a3c">
 <!-- ▌BLOQUE 1 · Estilos del panel — Acomodo propio del panel: lienzo del timer, rail de apariencia,
      emparejamientos (desde archivo y torneo de la página), ruleta, calendario y QR. Colores, tipografía y
      componentes comunes vienen de estilo.css. -->
 
-<link rel="stylesheet" href="/paginas/admin.css?v=fc690ff67375">
-<link rel="stylesheet" href="/sistema.css?v=fc690ff67375">
-<script src="/tema.js?v=fc690ff67375"></script>
-<script src="/sistema.js?v=fc690ff67375" defer></script>
+<link rel="stylesheet" href="/paginas/admin.css?v=184a47557a3c">
+<link rel="stylesheet" href="/sistema.css?v=184a47557a3c">
+<script src="/tema.js?v=184a47557a3c"></script>
+<script src="/sistema.js?v=184a47557a3c" defer></script>
 </head>
 <body data-pagina="admin">
 <header class="bp-app-header"><a class="bp-brand" href="index.html" aria-label="ByePass, inicio"><span class="bp-symbol" aria-hidden="true"><svg viewBox="-3.85 -0.01 41.15 41.15" aria-hidden="true"><g fill="var(--bp-logo-fondo,var(--pagina))" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="17" y="9" width="19" height="27" rx="3.6" transform="rotate(-42 18 38)"/><rect x="17" y="9" width="19" height="27" rx="3.6" transform="rotate(-28 18 38)"/><rect x="17" y="9" width="19" height="27" rx="3.6" transform="rotate(-14 18 38)"/><g><rect x="17" y="9" width="19" height="27" rx="3.6"/><path fill="none" stroke-width="1.9" stroke-linecap="round" d="M22.6 15.5v13h4.9a3.3 3.3 0 0 0 0-6.6h-4.9h4.2a3.2 3.2 0 0 0 0-6.4z"/></g></g></svg></span><span class="bp-word" aria-hidden="true">ye<span>Pass</span></span></a><p>Tu comunidad. Tu torneo.</p></header>
@@ -542,7 +542,7 @@
     <label style="white-space:nowrap" id="archJuegoLbl">Juego <input id="archJuego" list="archJuegos" maxlength="40" placeholder="Opcional" style="width:12em"></label>
     <datalist id="archJuegos"></datalist>
     <button id="archiveBtn" disabled>Archivar torneo</button>
-    <button class="sec" id="tablaBtn" disabled>Descargar la tabla (imagen)</button>
+    <button class="sec" id="tablaBtn" disabled>Imagen de la tabla final</button>
     <select id="tablaFmt" hidden aria-label="Formato de la tabla" style="font-size:var(--t3);padding:8px 10px">
       <option value="general">Tabla general</option><option value="cats">Por categoría</option></select>
   </div>
@@ -1070,30 +1070,46 @@
 <div id="menu"></div>
 <input type="file" accept="image/*" id="fBox" style="display:none">
 
-<script src="config.js?v=fc690ff67375"></script>
+<!-- La tabla final como imagen: se elige el diseño, con vista previa, antes de descargarla (admin-panel.js abrirTabla). -->
+<dialog id="tfDlg" aria-labelledby="tfTit">
+  <div class="row" style="align-items:center;margin-bottom:10px"><h2 id="tfTit" class="h2p" style="margin:0;flex:1">Imagen de la tabla final</h2>
+    <form method="dialog" style="margin:0"><button class="small sec" aria-label="Cerrar">Cerrar</button></form></div>
+  <div class="fiPlantillas" role="group" aria-label="Diseño de la imagen">
+    <button type="button" class="fiPlant" data-tf="tienda" aria-pressed="false"><span class="fiMuestra" id="tfMuestra"></span><b>Fondo de la tienda</b><small>El de la pestaña Tienda</small></button>
+    <button type="button" class="fiPlant" data-tf="play" aria-pressed="false"><span class="fiMuestra fiPlay"></span><b>Rojo y negro</b><small>Estilo Play!</small></button>
+    <button type="button" class="fiPlant" data-tf="clara" aria-pressed="false"><span class="fiMuestra fiClara"></span><b>Clara</b><small>Fondo crema</small></button>
+    <button type="button" class="fiPlant" data-tf="foto" aria-pressed="false"><span class="fiMuestra fiFoto" id="tfMuestraFoto" aria-hidden="true">+</span><b>Con una foto</b><small id="tfFotoTxt">Elige una del aparato</small></button>
+  </div>
+  <input type="file" accept="image/*" id="tfFoto" hidden>
+  <p id="tfNota" class="muted" style="margin:0 0 8px"></p>
+  <div id="tfPrev" class="tfPrev"></div>
+  <div class="row" style="margin-top:12px;align-items:center"><button id="tfBajar" disabled>Descargar la imagen</button><span id="tfMsg" class="muted"></span></div>
+</dialog>
+
+<script src="config.js?v=184a47557a3c"></script>
 <!-- Todo lo que el panel carga al arrancar se pide a la vez (si no, cada módulo descubre los suyos recién al llegar). Mismas direcciones y versiones que los import. -->
 <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js">
 <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js">
 <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js">
-<link rel="modulepreload" href="./agenda.js?v=fc690ff67375">
-<link rel="modulepreload" href="./push.js?v=fc690ff67375">
-<link rel="modulepreload" href="./qr.js?v=fc690ff67375">
-<link rel="modulepreload" href="./sala.js?v=fc690ff67375">
-<link rel="modulepreload" href="./mantenimiento.js?v=fc690ff67375">
-<link rel="modulepreload" href="./presencia.js?v=fc690ff67375">
-<link rel="modulepreload" href="./graficos.js?v=fc690ff67375">
-<link rel="modulepreload" href="./insignias.js?v=fc690ff67375">
-<link rel="modulepreload" href="./clasificacion.js?v=fc690ff67375">
-<link rel="modulepreload" href="./jugadores.js?v=fc690ff67375">
-<link rel="modulepreload" href="./importar.js?v=fc690ff67375">
-<link rel="modulepreload" href="./torneo.js?v=fc690ff67375">
-<link rel="modulepreload" href="./paleta.js?v=fc690ff67375">
-<link rel="modulepreload" href="./csv.js?v=fc690ff67375">
-<link rel="modulepreload" href="./vistapub.js?v=fc690ff67375">
-<link rel="modulepreload" href="./listamazo.js?v=fc690ff67375">
+<link rel="modulepreload" href="./agenda.js?v=184a47557a3c">
+<link rel="modulepreload" href="./push.js?v=184a47557a3c">
+<link rel="modulepreload" href="./qr.js?v=184a47557a3c">
+<link rel="modulepreload" href="./sala.js?v=184a47557a3c">
+<link rel="modulepreload" href="./mantenimiento.js?v=184a47557a3c">
+<link rel="modulepreload" href="./presencia.js?v=184a47557a3c">
+<link rel="modulepreload" href="./graficos.js?v=184a47557a3c">
+<link rel="modulepreload" href="./insignias.js?v=184a47557a3c">
+<link rel="modulepreload" href="./clasificacion.js?v=184a47557a3c">
+<link rel="modulepreload" href="./jugadores.js?v=184a47557a3c">
+<link rel="modulepreload" href="./importar.js?v=184a47557a3c">
+<link rel="modulepreload" href="./torneo.js?v=184a47557a3c">
+<link rel="modulepreload" href="./paleta.js?v=184a47557a3c">
+<link rel="modulepreload" href="./csv.js?v=184a47557a3c">
+<link rel="modulepreload" href="./vistapub.js?v=184a47557a3c">
+<link rel="modulepreload" href="./listamazo.js?v=184a47557a3c">
 <!-- ▌BLOQUE 10 · Módulos que usa el panel — Imports de Firebase y de los módulos compartidos (sala, agenda,
      insignias, torneo, paleta, listamazo, etc.). Cada uno lleva su ?v= para que el navegador no mezcle
      versiones. -->
-<script type="module" src="./admin-panel.js?v=fc690ff67375"></script>
+<script type="module" src="./admin-panel.js?v=184a47557a3c"></script>
 </body>
 </html>
