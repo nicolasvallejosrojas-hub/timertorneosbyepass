@@ -4,13 +4,13 @@
    Sprites: los iconos de Limitless (los de Training Court) copiados al sitio en sprites/ (meta-torneo/bajar-sprites.mjs); en la
    herramienta local, los que no estén los trae servidor.mjs en /sprite/ (usarProxyLocal); si no hay, pokesprite (gen 8) y el
    pixel art de PokeAPI (gen 9); sin ninguno, la fila va sin sprite. */
-import { especieDe } from "./meta.js?v=329293888772";
+import { especieDe } from "./meta.js?v=d6c685ef13d4";
 
 const PS = "https://cdn.jsdelivr.net/gh/msikma/pokesprite@master/pokemon-gen8/regular/";
 const PA = "https://cdn.jsdelivr.net/gh/PokeAPI/sprites@master/sprites/pokemon/";
 let DEX = null, LOCAL = false;
 export const usarProxyLocal = v => { LOCAL = !!v; };
-const dex = () => DEX ??= fetch("https://cdn.jsdelivr.net/gh/PokeAPI/pokeapi@master/data/v2/csv/pokemon.csv").then(r => r.text())
+const dex = () => DEX ??= fetch("https://raw.githubusercontent.com/PokeAPI/pokeapi/master/data/v2/csv/pokemon.csv")   /* jsDelivr da 403 con este repositorio */.then(r => r.text())
   .then(t => new Map(t.split("\n").slice(1).map(l => l.split(",")).filter(c => c[1]).map(c => [c[1], c[0]]))).catch(() => new Map());
 const traer = url => new Promise(ok => { const i = new Image(); i.crossOrigin = "anonymous"; i.onload = () => ok(i); i.onerror = () => ok(null); i.src = url; });
 /* sin el borde transparente: así todos ocupan su caja igual */
