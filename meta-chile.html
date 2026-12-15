@@ -9,19 +9,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#243B60">
-<script src="tema.js?v=fb83f0feebb9"></script>
+<script src="tema.js?v=1dd7e4a567ce"></script>
 <meta name="description" content="Las barajas que se juegan en Chile: cuota, winrate y enfrentamientos, mes a mes, según lo que anotan los jugadores en ByePass.">
 <title>Meta de Chile — ByePass</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..800&family=Barlow+Condensed:ital,wght@0,700;0,800;1,700;1,800&family=Newsreader:opsz,wght@6..72,300&display=swap">
-<link rel="stylesheet" href="tokens.css?v=fb83f0feebb9">
-<link rel="stylesheet" href="estilo.css?v=fb83f0feebb9">
-<link rel="stylesheet" href="/paginas/mazos.css?v=fb83f0feebb9">
-<link rel="stylesheet" href="/paginas/partidas.css?v=fb83f0feebb9">
-<link rel="stylesheet" href="/paginas/meta-chile.css?v=fb83f0feebb9">
-<link rel="stylesheet" href="/sistema.css?v=fb83f0feebb9">
-<script src="/sistema.js?v=fb83f0feebb9" defer></script>
+<link rel="stylesheet" href="tokens.css?v=1dd7e4a567ce">
+<link rel="stylesheet" href="estilo.css?v=1dd7e4a567ce">
+<link rel="stylesheet" href="/paginas/mazos.css?v=1dd7e4a567ce">
+<link rel="stylesheet" href="/paginas/partidas.css?v=1dd7e4a567ce">
+<link rel="stylesheet" href="/paginas/meta-chile.css?v=1dd7e4a567ce">
+<link rel="stylesheet" href="/sistema.css?v=1dd7e4a567ce">
+<script src="/sistema.js?v=1dd7e4a567ce" defer></script>
 </head>
 <body data-pagina="mazos">
   <!-- ▌BLOQUE 1 · Marcado -->
@@ -33,6 +33,7 @@
     </div>
 
     <div class="controles mc-filtros">
+      <label class="campo oculto" id="fmCampo"><span>Formato</span><select id="formato"></select></label>
       <label class="campo"><span>Mes</span><select id="mes"></select></label>
       <label class="campo"><span>Región</span><select id="region"><option value="">Todo Chile</option></select></label>
     </div>
@@ -81,14 +82,14 @@
     </section>
   </main>
 
-<script src="config.js?v=fb83f0feebb9"></script>
+<script src="config.js?v=1dd7e4a567ce"></script>
 <!-- ▌BLOQUE 2 · Módulos -->
 <script type="module">
 import { ref, get } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
-import { db, enEmulador } from "./sesion.js?v=fb83f0feebb9";
-import { nombreCorto } from "./meta.js?v=fb83f0feebb9";
-import { wr, pctTxt, recTxt, esperado, unir } from "./partidas.js?v=fb83f0feebb9";
-import { spr, respaldoSprites, C, COND, lienzo, texto, dibujarSprites, cabecera, pie, fila, barra, fuentes, figuras } from "./metaimg.js?v=fb83f0feebb9";
+import { db, enEmulador } from "./sesion.js?v=1dd7e4a567ce";
+import { nombreCorto } from "./meta.js?v=1dd7e4a567ce";
+import { wr, pctTxt, recTxt, esperado, unir, FORMATOS, fmTxt } from "./partidas.js?v=1dd7e4a567ce";
+import { spr, respaldoSprites, C, COND, lienzo, texto, dibujarSprites, cabecera, pie, fila, barra, fuentes, figuras } from "./metaimg.js?v=1dd7e4a567ce";
 
 const $ = id => document.getElementById(id);
 /* ▌BLOQUE 3 · El meta de Chile ══════════════════════════════════════════════════ */
@@ -98,32 +99,52 @@ const mesTxt = m => MESES[+m.slice(5) - 1] + " " + m.slice(0, 4), mesCorto = m =
 const SERIES = ["--s1", "--s2", "--s3", "--s4", "--s5", "--s6"];
 const q = enEmulador() ? "?emu=1" : "";
 ["aPartidas", "aPartidas2"].forEach(id => $(id).href = "partidas.html" + q);
-let M = {}, MES = "", COLOR = new Map();
+let M = {}, MES = "", COLOR = new Map(), TODO = {}, FM = "estandar";
 
 respaldoSprites();
 
+/* Un mes sin datos de un lado queda vacío: Firebase no guarda listas ni objetos vacíos. */
+const norm = d => ({ torneos: 0, jugadores: 0, verif: 0, act: 0, b: [], reg: {}, ...d });
 async function cargar(){
-  /* lo que anotan los jugadores (metaPublico, lo publica el admin) y lo que registran las tiendas en sus torneos (metaTorneos, lo calcula el servidor) */
+  /* lo que anotan los jugadores (metaPublico, lo publica el admin: solo Estándar) y lo que registran las tiendas en sus torneos
+     (metaTorneos, lo calcula el servidor: el Estándar en <mes> y los otros formatos en <mes>/fm/<formato>), separado por formato */
   try {
-    M = (await get(ref(db, "metaPublico"))).val() || {};
+    const P = (await get(ref(db, "metaPublico"))).val() || {};
     const T = await get(ref(db, "metaTorneos")).then(x => x.val() || {}, () => ({}));
-    for (const k of Object.keys(T)) M[k] = unir(M[k], T[k]);
+    TODO = { estandar: {} };
+    for (const k of new Set([...Object.keys(P), ...Object.keys(T)])){
+      const t = T[k] ? norm(T[k]) : null, e = P[k] && t && t.torneos ? unir(P[k], t) : (P[k] || (t && t.torneos ? t : null));
+      if (e) TODO.estandar[k] = e;
+      for (const [f, d] of Object.entries((T[k] || {}).fm || {})) if (FORMATOS[f]) (TODO[f] ||= {})[k] = norm(d);
+    }
   }
   catch(e){ $("rank").innerHTML = '<p class="vacio">No se pudo cargar el meta. Revisa la conexión y recarga.</p>'; return; }
-  const meses = Object.keys(M).sort().reverse();
-  if (!meses.length){ $("rank").innerHTML = '<p class="vacio">Todavía no hay un meta publicado. Anota tus torneos en Mis partidas para que salga el primero.</p>';
+  const fs = Object.keys(FORMATOS).filter(f => TODO[f] && Object.keys(TODO[f]).length);
+  if (!fs.length){ $("rank").innerHTML = '<p class="vacio">Todavía no hay un meta publicado. Anota tus torneos en Mis partidas para que salga el primero.</p>';
     ["cajaEvol", "cajaMatriz"].forEach(id => $(id).classList.add("oculto")); return; }
+  /* el selector solo sale si hay más de un formato con datos */
+  FM = fs.includes(FM) ? FM : fs[0];
+  $("formato").innerHTML = fs.map(f => '<option value="' + f + '">' + esc(FORMATOS[f]) + "</option>").join(""); $("formato").value = FM;
+  $("fmCampo").classList.toggle("oculto", fs.length < 2);
+  aplicarFormato();
+}
+/* Deja el meta del formato elegido: sus meses, los colores de las barajas y todo lo que se dibuja. */
+function aplicarFormato(){
+  M = TODO[FM] || {};
+  const meses = Object.keys(M).sort().reverse();
   $("mes").innerHTML = meses.map(m => '<option value="' + m + '">' + esc(mesTxt(m)) + "</option>").join("");
   /* los colores, una vez: las 6 barajas con más torneos en todo lo publicado */
+  COLOR = new Map();
   const tot = new Map(); meses.forEach(m => (M[m].b || []).forEach(d => tot.set(d.b, (tot.get(d.b) || 0) + d.t)));
   [...tot].sort((a, b) => b[1] - a[1]).slice(0, SERIES.length).forEach(([b], i) => COLOR.set(b, SERIES[i]));
-  MES = meses[0]; pintar(); pintarEvol();
+  $("region").value = ""; MES = meses[0]; pintar(); pintarEvol();
 }
 function pintar(){
   const d = M[MES] || {}, reg = $("region").value, B = d.b || [];
   const regs = Object.keys(d.reg || {}).sort();
   const antes = reg; $("region").innerHTML = '<option value="">Todo Chile</option>' + regs.map(r => "<option>" + esc(r) + "</option>").join(""); $("region").value = regs.includes(antes) ? antes : "";
-  $("bajada").innerHTML = "Las barajas que se juegan en Chile según lo que anotan los jugadores en <a href=\"partidas.html" + q + "\">Mis partidas</a> y las barajas que registran las tiendas en sus torneos. " +
+  $("bajada").innerHTML = (FM === "estandar" ? "Las barajas que se juegan en Chile según lo que anotan los jugadores en <a href=\"partidas.html" + q + "\">Mis partidas</a> y las barajas que registran las tiendas en sus torneos. "
+      : "Las barajas de " + esc(fmTxt(FM)) + " que registran las tiendas en sus torneos (el Estándar está aparte). ") +
     esc(mesTxt(MES)) + ": " + d.torneos + (d.torneos === 1 ? " torneo" : " torneos") + " de " + d.jugadores + (d.jugadores === 1 ? " jugador" : " jugadores") +
     (d.verif ? " (" + d.verif + " con rondas verificadas por la tienda)" : "") + ". Actualizado el " + new Date(d.act).toLocaleDateString("es-CL", { day: "numeric", month: "long" }) + ".";
   if ($("region").value){
@@ -137,7 +158,7 @@ function pintar(){
       B.map((x, i) => '<tr><td><span class="nomB">' + spr(x.b) + "<b>" + (i + 1) + ". " + esc(x.b) + "</b></span></td>" +
         '<td class="n"><b>' + pctTxt(x.t / d.torneos) + '</b><small class="sub">' + x.t + (x.t === 1 ? " torneo" : " torneos") + '</small></td><td class="n">' + pctTxt(wr(x)) + '</td><td class="n mc-ocultable">' + recTxt(x) + "</td></tr>").join("") + "</table>"
       : '<p class="vacio">Sin barajas este mes.</p>';
-    $("notaRank").textContent = "Cuota: qué parte de los torneos anotados del mes la usó. Winrate: partidas ganadas sobre jugadas contra otras barajas (sin espejos ni byes; los empates cuentan como no ganadas). Lo anotan los jugadores y las tiendas.";
+    $("notaRank").textContent = "Cuota: qué parte de los torneos anotados del mes la usó. Winrate: partidas ganadas sobre jugadas contra otras barajas (sin espejos ni byes; los empates cuentan como no ganadas). " + (FM === "estandar" ? "Lo anotan los jugadores y las tiendas." : "Lo registran las tiendas.");
   }
   pintarMatriz(B);
   if (!MANUAL) cuotasDelMes();
@@ -230,11 +251,12 @@ function pintarEvol(){
     series.map(b => "<tr><td>" + esc(b) + "</td>" + meses.map(m => '<td class="n">' + pctTxt(val(b, m)) + "</td>").join("") + "</tr>").join("") + "</table>";
 }
 $("mes").onchange = () => { MES = $("mes").value; pintar(); };
+$("formato").onchange = () => { FM = $("formato").value; aplicarFormato(); };
 $("region").onchange = pintar;
 
 /* ── imágenes para redes: el meta (cuota) y el winrate del mes, con el estilo de «Meta del torneo» ── */
 async function imgMeta(fmt, d){
-  const [c, x, w, h] = lienzo(fmt); const y = cabecera(x, w, "Meta de Chile", mesTxt(MES).toUpperCase() + "  ·  " + d.torneos + " torneos  ·  " + d.jugadores + " jugadores", fmt);
+  const [c, x, w, h] = lienzo(fmt); const y = cabecera(x, w, "Meta de Chile" + (FM === "estandar" ? "" : " · " + fmTxt(FM)), mesTxt(MES).toUpperCase() + "  ·  " + d.torneos + " torneos  ·  " + d.jugadores + " jugadores", fmt);
   const D = (d.b || []).slice(0, fmt === "historia" ? 10 : 8), alto = Math.min(fmt === "historia" ? 205 : 150, (h - y - 150) / Math.max(1, D.length)), max = Math.max(...D.map(z => z.t));
   for (const [i, z] of D.entries()){
     const Y = y + i * alto, a = alto - 14; fila(x, 56, Y, w - 112, a);
@@ -245,10 +267,10 @@ async function imgMeta(fmt, d){
     texto(x, pctTxt(z.t / d.torneos), w - 88, Y + a / 2 + 6, { size: 64, peso: 800, fam: COND, ital: true, align: "right" });
     texto(x, z.t + (z.t === 1 ? " torneo" : " torneos"), w - 88, Y + a / 2 + 38, { size: 22, peso: 500, color: C.apagado, align: "right" });
   }
-  pie(x, w, h, "Según lo que anotan los jugadores en ByePass (Mis partidas)."); return c;
+  pie(x, w, h, FM === "estandar" ? "Según lo que anotan los jugadores en ByePass (Mis partidas)." : "Según lo que registran las tiendas en sus torneos en ByePass."); return c;
 }
 async function imgWinrate(fmt, d){
-  const [c, x, w, h] = lienzo(fmt); const y = cabecera(x, w, "Winrate", "META DE CHILE  ·  " + mesTxt(MES).toUpperCase(), fmt);
+  const [c, x, w, h] = lienzo(fmt); const y = cabecera(x, w, "Winrate", "META DE CHILE" + (FM === "estandar" ? "" : " " + fmTxt(FM).toUpperCase()) + "  ·  " + mesTxt(MES).toUpperCase(), fmt);
   const min = 3, D = (d.b || []).filter(z => z.G + z.P + z.E >= 10 && z.t >= min).sort((a, b) => wr(b) - wr(a)).slice(0, fmt === "historia" ? 10 : 8);
   const alto = Math.min(fmt === "historia" ? 205 : 150, (h - y - 190) / Math.max(1, D.length)), bx = 340, bw = 470;
   for (const [i, z] of D.entries()){
@@ -269,7 +291,7 @@ $("generar").onclick = async () => {
   try {
     await fuentes();
     const fmt = $("fmt").value, piezas = [["Meta", await imgMeta(fmt, d)], ["Winrate", await imgWinrate(fmt, d)]];
-    $("imgs").replaceChildren(...figuras(piezas, nom => "meta-chile-" + MES + "-" + nom.toLowerCase() + "-" + fmt + ".png"));
+    $("imgs").replaceChildren(...figuras(piezas, nom => "meta-chile-" + (FM === "estandar" ? "" : FM + "-") + MES + "-" + nom.toLowerCase() + "-" + fmt + ".png"));
     $("imgs").querySelectorAll("button").forEach(x => x.className = "btn");
   } catch(e){ console.warn(e); $("imgs").textContent = "No se pudieron armar las imágenes."; }
   b.disabled = false; b.textContent = "Generar imágenes";
