@@ -9,18 +9,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#243B60">
-<script src="tema.js?v=1dd7e4a567ce"></script>
+<script src="tema.js?v=8b8a84c50f3d"></script>
 <meta name="description" content="Anota con qué baraja jugaste cada torneo, contra qué barajas y cómo te fue.">
 <title>Mis partidas — ByePass</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..800&family=Barlow+Condensed:ital,wght@0,700;0,800;1,700;1,800&family=Newsreader:opsz,wght@6..72,300&display=swap">
-<link rel="stylesheet" href="tokens.css?v=1dd7e4a567ce">
-<link rel="stylesheet" href="estilo.css?v=1dd7e4a567ce">
-<link rel="stylesheet" href="/paginas/mazos.css?v=1dd7e4a567ce">
-<link rel="stylesheet" href="/paginas/partidas.css?v=1dd7e4a567ce">
-<link rel="stylesheet" href="/sistema.css?v=1dd7e4a567ce">
-<script src="/sistema.js?v=1dd7e4a567ce" defer></script>
+<link rel="stylesheet" href="tokens.css?v=8b8a84c50f3d">
+<link rel="stylesheet" href="estilo.css?v=8b8a84c50f3d">
+<link rel="stylesheet" href="/paginas/mazos.css?v=8b8a84c50f3d">
+<link rel="stylesheet" href="/paginas/partidas.css?v=8b8a84c50f3d">
+<link rel="stylesheet" href="/sistema.css?v=8b8a84c50f3d">
+<script src="/sistema.js?v=8b8a84c50f3d" defer></script>
 </head>
 <body data-pagina="mazos">
   <!-- ▌BLOQUE 1 · Marcado -->
@@ -35,6 +35,12 @@
     </div>
 
     <div class="aviso oculto" id="sinSesion" role="status"></div>
+
+    <section class="caja oculto" id="vistaBorrador" aria-labelledby="tBorr">
+      <h2 id="tBorr">Borrador sin terminar</h2>
+      <p class="pista" id="borradorTxt"></p>
+      <div class="acc"><button class="btn primario" type="button" id="seguirB">Continuar</button><button class="btn" type="button" id="descartarB">Descartar</button></div>
+    </section>
 
     <section class="caja oculto" id="vistaPendientes" aria-labelledby="tPend">
       <h2 id="tPend">Para anotar · de tus tiendas</h2>
@@ -110,27 +116,29 @@
 
       <div class="acc pt-pie">
         <button class="btn primario" type="button" id="guardar">Guardar el torneo</button>
+        <button class="btn" type="button" id="guardarBorr">Guardar borrador</button>
         <button class="btn" type="button" id="volver">Cancelar</button>
+        <p class="pista" id="borradorEst" role="status" style="flex:1 1 100%"></p>
         <p class="pista" id="editorMsg" role="status" style="flex:1 1 100%"></p>
       </div>
     </section>
     <datalist id="barajas"></datalist>
   </main>
 
-<script src="config.js?v=1dd7e4a567ce"></script>
+<script src="config.js?v=8b8a84c50f3d"></script>
 <!-- ▌BLOQUE 2 · Módulos -->
 <script type="module">
 import { ref, get, set, remove, push, query, orderByChild, orderByKey, limitToLast, equalTo } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import { app, db, auth, params, urlCuenta, urlMuro, enEmulador } from "./sesion.js?v=1dd7e4a567ce";
-import { activarPush, renovarPush, desactivarPush, pushActivo } from "./push.js?v=1dd7e4a567ce";
-import { cargarEstandar } from "./listamazo.js?v=1dd7e4a567ce";
-import { pokemonDe, clasificar, REGIONES } from "./arquetipos.js?v=1dd7e4a567ce";
-import { armarCartas } from "./analisis.js?v=1dd7e4a567ce";
-import { spr, respaldoSprites, texto, dibujarSprites, fuentes, COND } from "./metaimg.js?v=1dd7e4a567ce";
-import { opciones, comunes, montar, refrescar, enfocar } from "./selpoke.js?v=1dd7e4a567ce";
-import { celdaCsv } from "./csv.js?v=1dd7e4a567ce";
-import { TIPOS, RES, FORMATOS, fmTxt, MAX_RONDAS, vocabulario, pokemonTodos, canonica, record, wr, resumen, pctTxt, recTxt, rangoTxt, unir } from "./partidas.js?v=1dd7e4a567ce";
+import { app, db, auth, params, urlCuenta, urlMuro, enEmulador } from "./sesion.js?v=8b8a84c50f3d";
+import { activarPush, renovarPush, desactivarPush, pushActivo } from "./push.js?v=8b8a84c50f3d";
+import { cargarEstandar } from "./listamazo.js?v=8b8a84c50f3d";
+import { pokemonDe, clasificar, REGIONES } from "./arquetipos.js?v=8b8a84c50f3d";
+import { armarCartas } from "./analisis.js?v=8b8a84c50f3d";
+import { spr, respaldoSprites, texto, dibujarSprites, fuentes, COND } from "./metaimg.js?v=8b8a84c50f3d";
+import { opciones, comunes, montar, refrescar, enfocar } from "./selpoke.js?v=8b8a84c50f3d";
+import { celdaCsv } from "./csv.js?v=8b8a84c50f3d";
+import { TIPOS, RES, FORMATOS, fmTxt, MAX_RONDAS, vocabulario, pokemonTodos, canonica, record, wr, resumen, pctTxt, recTxt, rangoTxt, unir } from "./partidas.js?v=8b8a84c50f3d";
 
 const $ = id => document.getElementById(id);
 /* ▌BLOQUE 3 · Mis partidas ══════════════════════════════════════════════════════ */
@@ -142,8 +150,12 @@ const recordar = (k, v) => { try { localStorage.setItem("partidas." + k, v); } c
 $("aMuro").href = urlMuro(); $("aMeta").href = "meta-chile.html" + (enEmulador() ? "?emu=1" : "");
 $("tipo").innerHTML = Object.entries(TIPOS).map(([k, t]) => '<option value="' + k + '">' + esc(t) + "</option>").join("");
 $("region").innerHTML += REGIONES.map(r => "<option>" + esc(r) + "</option>").join("");
-addEventListener("beforeunload", e => { if (SUCIO && !$("vistaEditor").classList.contains("oculto")) e.preventDefault(); });
+/* Un torneo nuevo se guarda solo como borrador (ver abajo); al editar uno ya guardado se avisa antes de salir. */
+addEventListener("beforeunload", e => { if (SUCIO && EDITANDO && !$("vistaEditor").classList.contains("oculto")) e.preventDefault(); });
+addEventListener("pagehide", () => guardarB());
+document.addEventListener("visibilitychange", () => { if (document.hidden) guardarB(); });
 $("vistaEditor").addEventListener("input", () => { SUCIO = true; });
+$("vistaEditor").addEventListener("change", () => { SUCIO = true; });
 
 respaldoSprites();
 
@@ -180,6 +192,7 @@ function sugerencias(){
 const pendientes = () => Object.entries(PRE).flatMap(([t, ts]) => Object.entries(ts || {}).map(([tor, p]) => ({ t, tor, p })))
   .filter(x => !Object.values(REGS).some(g => g.src === x.t + "/" + x.tor)).sort((a, b) => a.p.f < b.p.f ? 1 : -1);
 function pintar(){
+  pintarBorrador();
   const pend = pendientes();
   $("vistaPendientes").classList.toggle("oculto", !pend.length || !$("vistaEditor").classList.contains("oculto") || !$("vistaFicha").classList.contains("oculto"));
   $("pendientes").innerHTML = pend.map(({ t, tor, p }) => '<div class="mazoF">' + spr(p.mia) + '<div class="dato"><b>' + esc(p.nombre) + "</b><small>" +
@@ -521,9 +534,54 @@ $("mazo").onchange = () => { const m = MAZOS[$("mazo").value]; if (!m) return;
   LISTA = { lista: m.lista, nombre: m.nombre }; $("formato").value = m.formato; pintarLista(); SUCIO = true;
   if (m.arq && m.arq !== "Sin clasificar" && m.arq !== $("mia").value && (!$("mia").value || confirm("¿Cambiar tu baraja a «" + m.arq + "», la que dice esa lista?"))) { $("mia").value = m.arq; refrescar($("mia")); } };
 
-/* id: un torneo anotado para editar; pre: lo que dejó la tienda ({t, tor, p}) para anotar uno nuevo. */
-function abrir(id, pre = null){
-  const g = id ? REGS[id] : null, p = pre && pre.p, ult = Object.values(REGS).sort((a, b) => (b.creado || 0) - (a.creado || 0))[0] || {};
+/* ── borrador: lo que llevas de un torneo nuevo, para no perderlo si no alcanzas a terminar. Se guarda solo (cada pocos segundos y
+   al salir de la página) en este aparato, uno por cuenta; no viaja a ningún servidor. Un torneo ya guardado no lleva borrador. ── */
+const KB = () => "partidas.borrador." + UID;
+const leerB = () => { try { const b = UID && JSON.parse(localStorage.getItem(KB()) || "null"); return b && Array.isArray(b.r) && b.t > Date.now() - 30 * 864e5 ? b : null; } catch(e){ return null; } };
+function quitarB(){ try { localStorage.removeItem(KB()); } catch(e){} pintarBorrador(); }
+/* Guarda lo que hay en el editor si es un torneo nuevo y se tocó algo. Devuelve si guardó. */
+function guardarB(){
+  if (!UID || EDITANDO || !SUCIO || $("vistaEditor").classList.contains("oculto")) return false;
+  const d = { f: $("fecha").value, fm: $("formato").value, tipo: $("tipo").value, reg: $("region").value, nombre: $("nombre").value, tienda: $("tienda").value, nota: $("nota").value,
+    mia: $("mia").value, lista: LISTA, src: SRC, dt: $("deTienda").classList.contains("oculto") ? "" : $("deTienda").textContent, t: Date.now(),
+    r: [...$("rondas").children].map(li => { const x = { op: li.querySelector(".op").value, res: (li.querySelector("input[name^=res]:checked") || {}).value || "", j: li.querySelector(".j").value, nota: li.querySelector(".notaR").value },
+      pr = (li.querySelector("input[name^=pr]:checked") || {}).value; if (pr) x.pr = +pr; return x; }) };
+  try { localStorage.setItem(KB(), JSON.stringify(d)); $("borradorEst").textContent = "Borrador guardado en este aparato."; return true; }
+  catch(e){ $("borradorEst").textContent = "No se pudo guardar el borrador (el navegador no deja)."; return false; }
+}
+setInterval(guardarB, 3000);
+function pintarBorrador(){
+  const b = leerB(), ver = b && $("vistaEditor").classList.contains("oculto") && $("vistaFicha").classList.contains("oculto");
+  $("vistaBorrador").classList.toggle("oculto", !ver); if (!ver) return;
+  const n = b.r.filter(x => x.op || x.res).length;
+  $("borradorTxt").textContent = [b.nombre || b.tienda, b.mia, /^\d{4}-\d{2}-\d{2}$/.test(b.f) ? fechaTxt(b.f) : "", n + (n === 1 ? " ronda" : " rondas")].filter(Boolean).join(" · ") +
+    ". Sigue donde lo dejaste o descártalo.";
+}
+/* Al abrir uno nuevo: si hay un borrador, se retoma (el mismo torneo de la tienda, o si lo pides con «Continuar»); si es otro, se pregunta. */
+function decidirBorrador(pre, seguir){
+  const b = leerB(); if (!b) return null;
+  if (seguir || (b.src || null) === (pre ? pre.t + "/" + pre.tor : null) || confirm("Tienes un borrador sin terminar.\n\nAceptar: seguir con ese borrador.\nCancelar: descartarlo y empezar uno nuevo.")) return b;
+  quitarB(); return null;
+}
+function aplicarBorrador(b){
+  SRC = b.src || null; LISTA = b.lista || null;
+  $("deTienda").textContent = b.dt || ""; $("deTienda").classList.toggle("oculto", !b.dt);
+  $("fecha").value = b.f || hoy(); $("tipo").value = b.tipo || "liga"; $("formato").value = b.fm || "estandar"; $("region").value = b.reg || "";
+  $("nombre").value = b.nombre || ""; $("tienda").value = b.tienda || ""; $("nota").value = b.nota || ""; $("mia").value = b.mia || "";
+  estadoTienda(); refrescar($("mia")); pintarMia(); resumirDatos(); verDatos(!$("tienda").value); pintarLista();
+  $("rondas").innerHTML = ""; N_RONDA = 0; (b.r.length ? b.r : [{}, {}, {}]).forEach(x => ronda(x));
+  $("editorMsg").textContent = "Retomaste tu borrador."; SUCIO = false;
+}
+$("seguirB").onclick = () => abrir(null, null, true);
+$("descartarB").onclick = () => { if (confirm("¿Descartar el borrador? No se puede recuperar.")) quitarB(); };
+$("guardarBorr").onclick = () => {
+  if (!guardarB()) return $("editorMsg").textContent = SUCIO ? "No se pudo guardar el borrador." : "Todavía no hay nada que guardar.";
+  cerrar(); $("listaMsg").textContent = "Borrador guardado. Lo retomas desde «Borrador sin terminar».";
+};
+
+/* id: un torneo anotado para editar; pre: lo que dejó la tienda ({t, tor, p}) para anotar uno nuevo; seguir: retomar el borrador. */
+function abrir(id, pre = null, seguir = false){
+  const B = id ? null : decidirBorrador(pre, seguir), g = id ? REGS[id] : null, p = pre && pre.p, ult = Object.values(REGS).sort((a, b) => (b.creado || 0) - (a.creado || 0))[0] || {};
   EDITANDO = id || null; SRC = g ? g.src || null : pre ? pre.t + "/" + pre.tor : null;
   LISTA = g && g.lista ? { lista: g.lista, nombre: g.mazoNom || "" } : null;
   $("tEditor").textContent = g ? "Editar el torneo" : "Anotar un torneo";
@@ -546,15 +604,20 @@ function abrir(id, pre = null){
   pintarLista();
   $("rondas").innerHTML = ""; N_RONDA = 0;
   (g && g.r && g.r.length ? g.r : p ? Object.values(p.r) : [{}, {}, {}]).forEach(x => ronda(x || {}));
-  $("editorMsg").textContent = ""; SUCIO = false;
-  ["vistaPendientes", "vistaResumen", "vistaLista", "vistaFicha"].forEach(v => $(v).classList.add("oculto")); $("vistaEditor").classList.remove("oculto"); scrollTo(0, 0);
+  $("editorMsg").textContent = ""; $("borradorEst").textContent = ""; SUCIO = false;
+  $("guardarBorr").classList.toggle("oculto", !!g);
+  if (B) aplicarBorrador(B);
+  ["vistaBorrador", "vistaPendientes", "vistaResumen", "vistaLista", "vistaFicha"].forEach(v => $(v).classList.add("oculto")); $("vistaEditor").classList.remove("oculto"); scrollTo(0, 0);
 }
 /* al cerrar el editor se vuelve a la ficha si se entró desde ahí */
 const cerrar = () => { SUCIO = false; $("vistaEditor").classList.add("oculto"); const f = DESDE_FICHA; DESDE_FICHA = null;
   if (f && REGS[f]){ pintar(); return verFicha(f); }
   $("vistaResumen").classList.remove("oculto"); $("vistaLista").classList.remove("oculto"); pintar(); scrollTo(0, 0); };
 $("nuevo").onclick = () => abrir(null);
-$("volver").onclick = () => { if (SUCIO && !confirm("¿Salir sin guardar?")) return; cerrar(); };
+$("volver").onclick = () => {
+  if (SUCIO && !EDITANDO){ if (!confirm("¿Descartar lo que llevas? Con «Guardar borrador» lo conservas.")) return; quitarB(); }
+  else if (SUCIO && !confirm("¿Salir sin guardar?")) return;
+  cerrar(); };
 $("guardar").onclick = async () => {
   const msg = t => { $("editorMsg").textContent = t; }, f = $("fecha").value, mia = canonica($("mia").value, VOC);
   if (!/^\d{4}-\d{2}-\d{2}$/.test(f) || f > hoy()) return msg("Pon la fecha del torneo (no puede ser futura)."), verDatos(true), $("fecha").focus();
@@ -585,6 +648,7 @@ $("guardar").onclick = async () => {
     const id = EDITANDO || push(ref(db, "partidas/" + UID)).key;
     await set(ref(db, "partidas/" + UID + "/" + id), g);
     REGS[id] = g; recordar("tipo", g.tipo); recordar("region", g.reg || "");
+    if (!EDITANDO) quitarB();
     cerrar(); $("listaMsg").textContent = "Guardado: " + mia + " · " + recTxt(record(g)) + ".";
   } catch(e){ msg("No se pudo guardar. Revisa la conexión y vuelve a intentarlo."); }
   $("guardar").disabled = false;

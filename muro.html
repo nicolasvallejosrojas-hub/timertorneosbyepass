@@ -23,18 +23,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script src="tema.js?v=1dd7e4a567ce"></script>
+<script src="tema.js?v=8b8a84c50f3d"></script>
 <title>ByePass — Inicio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&family=Newsreader:opsz,wght@6..72,300&display=swap">
-<link rel="stylesheet" href="tokens.css?v=1dd7e4a567ce">
-<link rel="stylesheet" href="estilo.css?v=1dd7e4a567ce">
+<link rel="stylesheet" href="tokens.css?v=8b8a84c50f3d">
+<link rel="stylesheet" href="estilo.css?v=8b8a84c50f3d">
 <!-- ▌BLOQUE 1 · Estilos del muro — Rejilla de tres columnas, perfil, publicaciones, en vivo e insignias. -->
 
-<link rel="stylesheet" href="/paginas/muro.css?v=1dd7e4a567ce">
-<link rel="stylesheet" href="/sistema.css?v=1dd7e4a567ce">
-<script src="/sistema.js?v=1dd7e4a567ce" defer></script>
+<link rel="stylesheet" href="/paginas/muro.css?v=8b8a84c50f3d">
+<link rel="stylesheet" href="/sistema.css?v=8b8a84c50f3d">
+<script src="/sistema.js?v=8b8a84c50f3d" defer></script>
 </head>
 <body data-pagina="muro">
 
@@ -230,25 +230,25 @@
 <dialog class="hojaIns" id="dlgIns" aria-labelledby="dlgTitulo"><div id="dlgCuerpo"></div></dialog>
 <dialog class="celebra" id="dlgNueva" aria-labelledby="celTitulo"><div class="rayos"></div><div id="celCuerpo"></div></dialog>
 
-<script src="config.js?v=1dd7e4a567ce"></script>
-<script src="noticias.js?v=1dd7e4a567ce"></script>
+<script src="config.js?v=8b8a84c50f3d"></script>
+<script src="noticias.js?v=8b8a84c50f3d"></script>
 <!-- ▌BLOQUE 3 · Módulos que usa el muro — Imports de Firebase y módulos compartidos. -->
 <script type="module">
-import { avisarError } from "./errores.js?v=1dd7e4a567ce";
+import { avisarError } from "./errores.js?v=8b8a84c50f3d";
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { getDatabase, connectDatabaseEmulator, ref, onValue, get, set, update, serverTimestamp, query, limitToLast }
   from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 import { initializeAuth, indexedDBLocalPersistence, browserLocalPersistence, browserSessionPersistence, connectAuthEmulator, signOut, onAuthStateChanged, sendEmailVerification }
   from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import { estaVigente, urlGoogle, fechaLegible, cuantoFalta, ordenar } from "./agenda.js?v=1dd7e4a567ce";
-import { TIENDA, nombreTienda, iniciales, COLOR_TIENDA } from "./sala.js?v=1dd7e4a567ce";
-import { nombreMes, claveJugador, porCategoria, CATEGORIAS } from "./clasificacion.js?v=1dd7e4a567ce";
-import { estoyEnLinea } from "./presencia.js?v=1dd7e4a567ce";
-import { perfilCompleto } from "./registro.js?v=1dd7e4a567ce";
-import { parecido } from "./jugadores.js?v=1dd7e4a567ce";
-import { leerHistorial } from "./historial.js?v=1dd7e4a567ce";
-import { vigilar } from "./mantenimiento.js?v=1dd7e4a567ce";
-import { permanentes, deTienda, medalla, parche, colorTienda, fechaLarga, norm } from "./insignias.js?v=1dd7e4a567ce";
+import { estaVigente, urlGoogle, fechaLegible, cuantoFalta, ordenar } from "./agenda.js?v=8b8a84c50f3d";
+import { TIENDA, nombreTienda, iniciales, COLOR_TIENDA } from "./sala.js?v=8b8a84c50f3d";
+import { nombreMes, claveJugador, porCategoria, CATEGORIAS } from "./clasificacion.js?v=8b8a84c50f3d";
+import { estoyEnLinea } from "./presencia.js?v=8b8a84c50f3d";
+import { perfilCompleto } from "./registro.js?v=8b8a84c50f3d";
+import { parecido } from "./jugadores.js?v=8b8a84c50f3d";
+import { leerHistorial } from "./historial.js?v=8b8a84c50f3d";
+import { vigilar } from "./mantenimiento.js?v=8b8a84c50f3d";
+import { permanentes, deTienda, medalla, parche, colorTienda, fechaLarga, norm } from "./insignias.js?v=8b8a84c50f3d";
 
 const $ = id => document.getElementById(id);
 /* El muro es el inicio de cada persona y no depende de una tienda. El ?sala= solo cuenta con #jugador=

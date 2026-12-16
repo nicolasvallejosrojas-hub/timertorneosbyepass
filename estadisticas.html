@@ -13,19 +13,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#243B60">
-<script src="tema.js?v=1dd7e4a567ce"></script>
+<script src="tema.js?v=8b8a84c50f3d"></script>
 <meta name="robots" content="noindex">
 <title>Estadísticas — ByePass</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&family=Newsreader:opsz,wght@6..72,300&display=swap">
-<link rel="stylesheet" href="tokens.css?v=1dd7e4a567ce">
-<link rel="stylesheet" href="estilo.css?v=1dd7e4a567ce">
+<link rel="stylesheet" href="tokens.css?v=8b8a84c50f3d">
+<link rel="stylesheet" href="estilo.css?v=8b8a84c50f3d">
 <!-- ▌BLOQUE 1 · Estilos — Controles, cifras, gráficos y tablas. -->
 
-<link rel="stylesheet" href="/paginas/estadisticas.css?v=1dd7e4a567ce">
-<link rel="stylesheet" href="/sistema.css?v=1dd7e4a567ce">
-<script src="/sistema.js?v=1dd7e4a567ce" defer></script>
+<link rel="stylesheet" href="/paginas/estadisticas.css?v=8b8a84c50f3d">
+<link rel="stylesheet" href="/sistema.css?v=8b8a84c50f3d">
+<script src="/sistema.js?v=8b8a84c50f3d" defer></script>
 </head>
 <body data-pagina="estadisticas">
   <header class="sup vidrio">
@@ -145,21 +145,21 @@
     </div>
   </main>
 
-<script src="config.js?v=1dd7e4a567ce"></script>
+<script src="config.js?v=8b8a84c50f3d"></script>
 <!-- ▌BLOQUE 2 · Módulos — Imports. -->
 <script type="module">
 import { ref, get, set, update } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import { db, auth, enEmulador, urlCuenta } from "./sesion.js?v=1dd7e4a567ce";
-import { nombreTienda } from "./sala.js?v=1dd7e4a567ce";
-import { contarEnLinea } from "./presencia.js?v=1dd7e4a567ce";
-import { historialUnaVez } from "./historial.js?v=1dd7e4a567ce";
-import { resumen, pctTxt, recTxt, verificada, instantanea, rondasDesde } from "./partidas.js?v=1dd7e4a567ce";
-import { barras } from "./graficos.js?v=1dd7e4a567ce";
-import { norm } from "./insignias.js?v=1dd7e4a567ce";
-import { claveGlobal } from "./clasificacion.js?v=1dd7e4a567ce";
-import { cargarEstandar } from "./listamazo.js?v=1dd7e4a567ce";
-import { REGIONES, pokemonDe, clasificar, hash } from "./arquetipos.js?v=1dd7e4a567ce";
+import { db, auth, enEmulador, urlCuenta } from "./sesion.js?v=8b8a84c50f3d";
+import { nombreTienda } from "./sala.js?v=8b8a84c50f3d";
+import { contarEnLinea } from "./presencia.js?v=8b8a84c50f3d";
+import { historialUnaVez } from "./historial.js?v=8b8a84c50f3d";
+import { resumen, pctTxt, recTxt, verificada, instantanea, rondasDesde } from "./partidas.js?v=8b8a84c50f3d";
+import { barras } from "./graficos.js?v=8b8a84c50f3d";
+import { norm } from "./insignias.js?v=8b8a84c50f3d";
+import { claveGlobal } from "./clasificacion.js?v=8b8a84c50f3d";
+import { cargarEstandar } from "./listamazo.js?v=8b8a84c50f3d";
+import { REGIONES, pokemonDe, clasificar, hash } from "./arquetipos.js?v=8b8a84c50f3d";
 
 const $ = id => document.getElementById(id);
 /* ▌BLOQUE 3 · Arranque ══════════════════════════════════════════════════════════
