@@ -352,8 +352,8 @@
 #tabColeccion .img-tam output{font-variant-numeric:tabular-nums;color:var(--apagado)}
 #tabColeccion .x-vista{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 #tabColeccion .x-vista .seg{display:grid;grid-auto-flow:column}
-#tabColeccion .x-tam{flex:1;display:flex;align-items:center;gap:8px;font-size:13px;color:var(--apagado);min-width:140px}
-#tabColeccion .x-tam input{flex:1}
+#tabColeccion .x-tam{flex:1 1 160px;display:flex;align-items:center;gap:8px;font-size:13px;color:var(--apagado);min-width:0}
+#tabColeccion .x-tam input{flex:1;min-width:0;width:100%}
 #tabColeccion .x-grid button>small{display:none}
 #tabColeccion .x-grid.lista{grid-template-columns:minmax(0,1fr);gap:2px}
 #tabColeccion .x-grid.lista button{display:grid;grid-template-columns:40px minmax(0,1fr);grid-template-rows:auto auto;column-gap:12px;align-items:center;padding:6px 8px;border-radius:8px}
@@ -363,3 +363,29 @@
 #tabColeccion .x-grid.lista button>small{display:block;font-size:12px;color:var(--apagado);align-self:start;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #tabColeccion .x-grid.lista button[aria-pressed=true]::after{top:50%;right:10px;transform:translateY(-50%)}
 #tabColeccion .x-grid.lista button[aria-pressed=true]{padding-right:40px}
+
+/* En pantallas angostas: primero los buscadores, después lo demás; y el busco como tarjetas en vez de tabla */
+@media (max-width:980px){
+  #tabColeccion .zona .panel-c,#tabColeccion .b-dos .sumar{order:-1;position:static}
+}
+@media (max-width:640px){
+  #tabColeccion .b-dos .tabla-mov{overflow:visible}
+  #tabColeccion .b-dos .tabla thead{display:none}
+  #tabColeccion .b-dos .tabla,#tabColeccion .b-dos .tabla tbody{display:block}
+  #tabColeccion .b-dos .tabla tr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;padding:14px 0;border-top:1px solid var(--divider)}
+  #tabColeccion .b-dos .tabla td{display:block;padding:0;border:0}
+  #tabColeccion .b-dos .tabla td.c{grid-column:1/-1;display:flex;min-width:0}
+  #tabColeccion .b-dos .tabla td.c>span{min-width:0}
+  #tabColeccion .b-dos .tabla td .b-sel select{width:100%}
+  #tabColeccion .b-dos .tabla td.acc{display:flex;flex-direction:column;gap:6px;align-items:stretch}
+  #tabColeccion .b-dos .tabla td.acc .btn{margin:0}
+  #tabColeccion .b-dos .tabla td.vacia{grid-column:1/-1}
+}
+
+/* Celular vertical: una página a la vez (data-lado dice cuál); se voltea con los botones o deslizando */
+#tabColeccion .abierto.una{flex-direction:row;touch-action:pan-y}
+#tabColeccion .abierto.una .lomoC{display:none}
+#tabColeccion .abierto.una[data-lado="0"] .pag:last-of-type,#tabColeccion .abierto.una[data-lado="1"] .pag:first-child{display:none}
+#tabColeccion .abierto.una .pag{flex:1;border-radius:6px}
+#tabColeccion .abierto.una.pasa-sig .pag{animation:coHojaSig .45s cubic-bezier(.3,.7,.3,1);transform-origin:0 50%}
+#tabColeccion .abierto.una.pasa-ant .pag{animation:coHojaAnt .45s cubic-bezier(.3,.7,.3,1);transform-origin:100% 50%}

@@ -96,6 +96,15 @@ export async function montar(db, uid, raiz){
   let D = { cartas: {}, carpetas: {}, busco: {} }, listo = false;
   let vista = "carpetas", sel = null, hojaC = 0, ordenando = false, arr = null, moviendo = false, tomada = null, arrC = null;
   let setSel = null, sVista = "num", sFiltro = "todas", sHoja = 0, elegida = null, SET = null;
+  /* Celular vertical: la carpeta muestra una página (lado 0 = izquierda, 1 = derecha) y se voltea; en horizontal, las dos. */
+  const UNA = matchMedia("(max-width:640px) and (orientation:portrait)");
+  let ladoC = 0, ladoS = 0;
+  const unaPag = (ab, lado) => { ab.classList.toggle("una", UNA.matches); ab.dataset.lado = lado; };
+  /* «Hoja 2 de 5» o, de a una página, «Página 3 de 10»; y si se puede ir atrás o adelante */
+  const paginas = (hoja, lado, hojas) => UNA.matches ? { t: `Página ${hoja * 2 + lado + 1} de ${hojas * 2}`, ant: hoja > 0 || lado > 0, sig: hoja < hojas - 1 || lado < 1 }
+    : { t: `Hoja ${hoja + 1} de ${hojas}`, ant: hoja > 0, sig: hoja < hojas - 1 };
+  /* da vuelta una página (o una hoja entera si se ven las dos) */
+  const avanzar = (hoja, lado, dir) => !UNA.matches ? [hoja + dir, 0] : lado + dir > 1 ? [hoja + 1, 0] : lado + dir < 0 ? [hoja - 1, 1] : [hoja, lado + dir];
 
   raiz.innerHTML = `
   <div class="co-cab">
@@ -306,14 +315,15 @@ export async function montar(db, uid, raiz){
           alt: `${c.n}, ${c.m ? "te falta" : c.a + (c.c > 1 ? ", " + c.c + " copias" : "")}${moviendo && tomada === null ? ". Tócala para moverla" : ""}` }
         : { i, cls: t, lugar: moviendo && tomada !== null ? `Bolsillo vacío ${i + 1}: dejar la carta aquí` : "" });
     }
-    const izq = d.slice(0, 9).map(pk).join(""), der = d.slice(9).map(pk).join(""), pag = `Hoja ${hojaC + 1} de ${hojas}`;
+    const izq = d.slice(0, 9).map(pk).join(""), der = d.slice(9).map(pk).join(""), P = paginas(hojaC, ladoC, hojas), pag = P.t;
     $("coAb").style.cssText = `--c:${k.d};--z:${k.z}`;
     $("coAb").classList.toggle("moviendo", moviendo);
     $("coIzq").innerHTML = izq; $("coDer").innerHTML = der;
     $("coPag").textContent = $("coZPag").textContent = pag;
-    $("coAnt").disabled = $("coZAnt").disabled = !hojaC; $("coSig").disabled = $("coZSig").disabled = hojaC >= hojas - 1;
+    $("coAnt").disabled = $("coZAnt").disabled = !P.ant; $("coSig").disabled = $("coZSig").disabled = !P.sig;
+    unaPag($("coAb"), ladoC);
     if ($("coZ").open){ $("coZAb").style.cssText = $("coAb").style.cssText;
-      $("coZAb").innerHTML = `<div class="pag">${izq}</div><div class="lomoC"></div><div class="pag">${der}</div><span class="tiradorC"></span>`; }
+      $("coZAb").innerHTML = `<div class="pag">${izq}</div><div class="lomoC"></div><div class="pag">${der}</div><span class="tiradorC"></span>`; unaPag($("coZAb"), ladoC); }
     const faltan = filas.filter(([, c]) => c.m).length;
     $("coAbTit").innerHTML = `${e(k.n || "Sin nombre")}<span>${total(sel)} cartas${faltan ? ` · ${faltan} te faltan` : ""}</span>`;
     $("coMov").hidden = !filas.length; $("coTapaBtn").hidden = !D.carpetas?.[sel]; $("coPx").hidden = !faltan;
@@ -336,7 +346,7 @@ export async function montar(db, uid, raiz){
     $("coTdAy").textContent = imp ? "Arrastra la ilustración para encuadrarla y ajusta su tamaño." : "Elige los colores y, si quieres, una carta de la carpeta para la portada.";
   }
   /* Abrir una carpeta: queda sobre la mesa, a la izquierda, con el buscador al lado. */
-  const elegir = (k, abrir) => { sel = k; hojaC = 0; moviendo = false; tomada = null; pintarEstante(); pintarAbierta(); pintarEditor();
+  const elegir = (k, abrir) => { sel = k; hojaC = 0; ladoC = 0; moviendo = false; tomada = null; pintarEstante(); pintarAbierta(); pintarEditor();
     if (!abrir) return;
     $("coCarp").classList.add("mesa");
     $("coAb").classList.remove("abre"); void $("coAb").offsetWidth; $("coAb").classList.add("abre");
@@ -361,7 +371,7 @@ export async function montar(db, uid, raiz){
     try { HOJA ??= new Audio("/sonidos/hoja.mp3"); HOJA.currentTime = 0; HOJA.play().catch(() => {}); } catch(e){ /* sin audio: la hoja pasa igual */ }
   }
   const hojear = (ab, dir) => { ab.classList.remove("pasa-sig", "pasa-ant"); void ab.offsetWidth; ab.classList.add(dir > 0 ? "pasa-sig" : "pasa-ant"); };
-  function pasar(dir){ hojaC += dir; pintarAbierta(); hojear($("coAb"), dir); if ($("coZ").open) hojear($("coZAb"), dir); sonar(); }
+  function pasar(dir){ [hojaC, ladoC] = avanzar(hojaC, ladoC, dir); pintarAbierta(); hojear($("coAb"), dir); if ($("coZ").open) hojear($("coZAb"), dir); sonar(); }
   $("coAnt").onclick = $("coZAnt").onclick = () => pasar(-1); $("coSig").onclick = $("coZSig").onclick = () => pasar(1);
   /* La carpeta de cerca: encima de todo, lo más grande que quepa. */
   function abrirZoom(){ dejarDeMover(); $("coZ").showModal(); pintarAbierta(); hojear($("coZAb"), 1); }
@@ -527,7 +537,7 @@ export async function montar(db, uid, raiz){
       const h = b.map(pk);
       $("coSIzq").innerHTML = h.slice(0, 9).join(""); $("coSDer").innerHTML = h.slice(9).join("");
       $("coSAb").style.cssText = "--c:#54498F;--z:#F3CF64";
-      $("coSPag").textContent = `Hoja ${sHoja + 1} de ${hojas}`; $("coSAnt").disabled = !sHoja; $("coSSig").disabled = sHoja >= hojas - 1;
+      const P = paginas(sHoja, ladoS, hojas); $("coSPag").textContent = P.t; $("coSAnt").disabled = !P.ant; $("coSSig").disabled = !P.sig; unaPag($("coSAb"), ladoS);
     }
     verCarta(elegida);
   }
@@ -552,11 +562,20 @@ export async function montar(db, uid, raiz){
     $("coSOtro").insertAdjacentHTML("beforeend", [...L].filter(([id]) => !P.has(id)).sort((a, b) => b[1].orden - a[1].orden)
       .map(([id, x]) => `<option value="${e(id)}">${e(x.nombre)}</option>`).join(""));
   }
-  $("coSOtro").onchange = ev => { if (!ev.target.value) return; otroSet = setSel = ev.target.value; sHoja = 0; elegida = null; pintarSets(); };
-  $("coSChips").onclick = ev => { const b = ev.target.closest("[data-s]"); if (b){ setSel = b.dataset.s; sHoja = 0; elegida = null; pintarSets(); } };
-  $("coSVista").onclick = ev => { const b = ev.target.closest("[data-v]"); if (!b) return; sVista = b.dataset.v; const i = SET?.cartas.findIndex(c => c.id === elegida) ?? 0; sHoja = Math.max(0, Math.floor(i / POR_HOJA)); pintarSets(); };
+  $("coSOtro").onchange = ev => { if (!ev.target.value) return; otroSet = setSel = ev.target.value; sHoja = 0; ladoS = 0; elegida = null; pintarSets(); };
+  $("coSChips").onclick = ev => { const b = ev.target.closest("[data-s]"); if (b){ setSel = b.dataset.s; sHoja = 0; ladoS = 0; elegida = null; pintarSets(); } };
+  $("coSVista").onclick = ev => { const b = ev.target.closest("[data-v]"); if (!b) return; sVista = b.dataset.v; const i = Math.max(0, SET?.cartas.findIndex(c => c.id === elegida) ?? 0); sHoja = Math.floor(i / POR_HOJA); ladoS = Math.floor(i % POR_HOJA / 9); pintarSets(); };
   $("coSFil").onclick = ev => { const b = ev.target.closest("[data-f]"); if (b){ sFiltro = b.dataset.f; pintarSets(); } };
-  $("coSAnt").onclick = () => { sHoja--; pintarSets(); hojear($("coSAb"), -1); sonar(); }; $("coSSig").onclick = () => { sHoja++; pintarSets(); hojear($("coSAb"), 1); sonar(); };
+  const pasarS = dir => { [sHoja, ladoS] = avanzar(sHoja, ladoS, dir); pintarSets(); hojear($("coSAb"), dir); sonar(); };
+  $("coSAnt").onclick = () => pasarS(-1); $("coSSig").onclick = () => pasarS(1);
+  /* de a una página también se voltea deslizando el dedo */
+  const deslizar = (ab, ant, sig) => { let x0 = null, y0 = 0;
+    ab.addEventListener("touchstart", ev => { if (!UNA.matches || ev.touches.length > 1) return; x0 = ev.touches[0].clientX; y0 = ev.touches[0].clientY; }, { passive: true });
+    ab.addEventListener("touchend", ev => { if (x0 === null) return; const dx = ev.changedTouches[0].clientX - x0, dy = ev.changedTouches[0].clientY - y0; x0 = null;
+      if (Math.abs(dx) > 60 && Math.abs(dy) < 50){ const b = dx < 0 ? sig() : ant(); if (!b.disabled) b.click(); } }); };
+  deslizar($("coAb"), () => $("coAnt"), () => $("coSig")); deslizar($("coSAb"), () => $("coSAnt"), () => $("coSSig")); deslizar($("coZAb"), () => $("coZAnt"), () => $("coZSig"));
+  /* al girar el teléfono: de una página a dos o al revés, quedando en la misma hoja */
+  UNA.addEventListener("change", () => { if (!listo) return; pintarAbierta(); if (SET) pintarSets(); });
   $("coNums").onclick = ev => { const b = ev.target.closest("[data-n]"); if (b) verCarta(b.dataset.n); };
   $("coSCarp").onclick = ev => { const b = ev.target.closest("[data-n]"); if (b) verCarta(b.dataset.n); };
   $("coVer").onclick = ev => {
@@ -675,7 +694,7 @@ export async function montar(db, uid, raiz){
   const SET_NOMBRE = () => $("coXSet")?.selectedOptions[0]?.textContent;
 
   /* ═══ Proxies e imagen del busco ═══ */
-  const proxies = (cartas, titulo) => import("./proxies.js?v=a6fedbade62d").then(m => m.abrirProxies(cartas, titulo)).catch(() => avisar("No se pudo abrir la impresión", "Revisa la conexión."));
+  const proxies = (cartas, titulo) => import("./proxies.js?v=64e32523ed9a").then(m => m.abrirProxies(cartas, titulo)).catch(() => avisar("No se pudo abrir la impresión", "Revisa la conexión."));
   const aProxy = c => ({ foto: c.img ? foto(c.img, "high") : "", nombre: c.n, cant: 1 });
   $("coBPx").onclick = () => proxies(Object.values(D.busco || {}).map(aProxy), "Mi busco");
   $("coPx").onclick = () => proxies(deCarpeta(sel).filter(([, c]) => c.m).map(([, c]) => aProxy(c)), `Lo que falta en «${(carpeta(sel) || SIN).n}»`);
@@ -684,7 +703,7 @@ export async function montar(db, uid, raiz){
      arrastre (mov: clave → [x, y] en pixeles de la imagen). Se vuelve a dibujar al cambiar algo; mientras arrastra, a cada cuadro. */
   const NOTA_Q = { acabado: "Cualquier acabado", impresion: "Cualquier impresión" };
   const img_ = { p: (() => { try { return localStorage.getItem("coleccion.plantilla"); } catch(e){ return null; } })() || "byepass", fmt: "post", fondo: null, libre: false, mov: {}, esc: {}, tam: 1, toca: null, cajas: [], lienzo: null, arr: null, espera: 0 };
-  const BI = () => import("./buscoimg.js?v=a6fedbade62d");
+  const BI = () => import("./buscoimg.js?v=64e32523ed9a");
   async function verImagen(){
     const m = await BI().catch(() => null);
     if (!m){ $("coImgV").innerHTML = '<p class="nota">No se pudo cargar. Revisa la conexión.</p>'; return; }
@@ -801,7 +820,7 @@ export async function montar(db, uid, raiz){
     /* Que se vea la hoja donde quedó. */
     if (f !== sel) sel = f;
     const bols = acomodar(deCarpeta(f)); let i = bols.indexOf(clave); if (i < 0){ i = bols.indexOf(null); if (i < 0) i = bols.length; }
-    hojaC = Math.floor(i / POR_HOJA);
+    hojaC = Math.floor(i / POR_HOJA); ladoC = Math.floor(i % POR_HOJA / 9);
     guardar(r, aviso);
   }
   /* Lo que falta en una carpeta va solo al busco (con ese acabado); al conseguirla sale de los dos lados. */

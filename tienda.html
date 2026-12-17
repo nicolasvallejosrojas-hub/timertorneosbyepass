@@ -19,18 +19,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#243B60">
-<script src="tema.js?v=a6fedbade62d"></script>
+<script src="tema.js?v=64e32523ed9a"></script>
 <title>Tiendas — ByePass</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&family=Newsreader:opsz,wght@6..72,300&display=swap">
-<link rel="stylesheet" href="tokens.css?v=a6fedbade62d">
-<link rel="stylesheet" href="estilo.css?v=a6fedbade62d">
+<link rel="stylesheet" href="tokens.css?v=64e32523ed9a">
+<link rel="stylesheet" href="estilo.css?v=64e32523ed9a">
 <!-- ▌BLOQUE 1 · Estilos — Perfil de la tienda, directorio y edición de fotos. -->
 
-<link rel="stylesheet" href="/paginas/tienda.css?v=a6fedbade62d">
-<link rel="stylesheet" href="/sistema.css?v=a6fedbade62d">
-<script src="/sistema.js?v=a6fedbade62d" defer></script>
+<link rel="stylesheet" href="/paginas/tienda.css?v=64e32523ed9a">
+<link rel="stylesheet" href="/sistema.css?v=64e32523ed9a">
+<script src="/sistema.js?v=64e32523ed9a" defer></script>
 </head>
 <body data-pagina="tienda">
   <header class="sup vidrio">
@@ -163,7 +163,7 @@
     <a href="terminos.html">Términos</a> ·
     <a href="privacidad.html">Privacidad</a> · ByePass © 2026</p></footer>
 
-<script src="config.js?v=a6fedbade62d"></script>
+<script src="config.js?v=64e32523ed9a"></script>
 <!-- ▌BLOQUE 3 · Módulos — Imports. -->
 <script>
 /* pestañas que no caben (celular): el borde derecho se desvanece mientras quede algo por deslizar */
@@ -172,17 +172,17 @@
   t.addEventListener("scroll", ver, { passive: true }); addEventListener("resize", ver); ver(); })();
 </script>
 <script type="module">
-import { aplicarMarca } from "./identidad.js?v=a6fedbade62d";
+import { aplicarMarca } from "./identidad.js?v=64e32523ed9a";
 import { ref, onValue, get, set, update, remove, query, orderByChild, equalTo, push, serverTimestamp }
   from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import { db, auth, enEmulador, urlCuenta, urlMuro, urlPanel } from "./sesion.js?v=a6fedbade62d";
-import { slug, tiendaDe, salaDeTimer, MAX_TIMERS, nombreTienda, iniciales } from "./sala.js?v=a6fedbade62d";
-import { ordenar, estaVigente, fechaLegible, cuantoFalta, urlGoogle, MES_LARGO } from "./agenda.js?v=a6fedbade62d";
-import { nombreMes, mesDe, mesesDe, clasificarPorCategoria, rankingDelMes, VISTA_RANKING, PUNTOS_DEF, timerDe, deTimer, claveGlobal } from "./clasificacion.js?v=a6fedbade62d";
-import { norm } from "./insignias.js?v=a6fedbade62d";
-import { estoyEnLinea } from "./presencia.js?v=a6fedbade62d";
-import { leerHistorial, historialUnaVez } from "./historial.js?v=a6fedbade62d";
+import { db, auth, enEmulador, urlCuenta, urlMuro, urlPanel } from "./sesion.js?v=64e32523ed9a";
+import { slug, tiendaDe, salaDeTimer, MAX_TIMERS, nombreTienda, iniciales } from "./sala.js?v=64e32523ed9a";
+import { ordenar, estaVigente, fechaLegible, cuantoFalta, urlGoogle, MES_LARGO } from "./agenda.js?v=64e32523ed9a";
+import { nombreMes, mesDe, mesesDe, clasificarPorCategoria, rankingDelMes, VISTA_RANKING, PUNTOS_DEF, timerDe, deTimer, claveGlobal } from "./clasificacion.js?v=64e32523ed9a";
+import { norm } from "./insignias.js?v=64e32523ed9a";
+import { estoyEnLinea } from "./presencia.js?v=64e32523ed9a";
+import { leerHistorial, historialUnaVez } from "./historial.js?v=64e32523ed9a";
 
 const $ = id => document.getElementById(id);
 /* ▌BLOQUE 4 · Arranque ══════════════════════════════════════════════════════════

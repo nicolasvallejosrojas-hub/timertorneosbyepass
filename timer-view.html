@@ -38,14 +38,14 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&family=Newsreader:opsz,wght@6..72,300&display=swap">
-<script src="tema.js?v=a6fedbade62d"></script>
-<link rel="stylesheet" href="tokens.css?v=a6fedbade62d">
-<link rel="stylesheet" href="estilo.css?v=a6fedbade62d">
+<script src="tema.js?v=64e32523ed9a"></script>
+<link rel="stylesheet" href="tokens.css?v=64e32523ed9a">
+<link rel="stylesheet" href="estilo.css?v=64e32523ed9a">
 <!-- ▌BLOQUE 2 · Estilos de la vista de jugadores — Reloj, pestañas, mesas, clasificación, ruleta y agenda.
      -->
 
-<link rel="stylesheet" href="/paginas/timer-view.css?v=a6fedbade62d">
-<link rel="stylesheet" href="/sistema.css?v=a6fedbade62d">
+<link rel="stylesheet" href="/paginas/timer-view.css?v=64e32523ed9a">
+<link rel="stylesheet" href="/sistema.css?v=64e32523ed9a">
 </head>
 <body data-pagina="timer-view">
 
@@ -162,19 +162,19 @@
 
 </main>
 
-<script src="config.js?v=a6fedbade62d"></script>
+<script src="config.js?v=64e32523ed9a"></script>
 <!-- ▌BLOQUE 4 · Módulos que usa la vista — Imports de Firebase y módulos compartidos. -->
 <script type="module">
-import { montarEspera } from "./espera.js?v=a6fedbade62d";
-import { aplicarMarca } from "./identidad.js?v=a6fedbade62d";
+import { montarEspera } from "./espera.js?v=64e32523ed9a";
+import { aplicarMarca } from "./identidad.js?v=64e32523ed9a";
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { initializeAuth, indexedDBLocalPersistence, browserLocalPersistence, browserSessionPersistence, connectAuthEmulator, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import { vigilar } from "./mantenimiento.js?v=a6fedbade62d";
+import { vigilar } from "./mantenimiento.js?v=64e32523ed9a";
 import { getDatabase, connectDatabaseEmulator, ref, onValue, get } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 import { estaVigente, urlGoogle, bajarIcs, fechaLegible, cuantoFalta, ordenar,
-         MES_LARGO, DOWS, mesDesplazado, celdasDelMes, porFecha, mesDeInteres } from "./agenda.js?v=a6fedbade62d";
-import { SALA, BASE, TIENDA, BASE_T, INVITADO, SIN_TIENDA, numTimer } from "./sala.js?v=a6fedbade62d";
-import { estoyEnLinea } from "./presencia.js?v=a6fedbade62d";
+         MES_LARGO, DOWS, mesDesplazado, celdasDelMes, porFecha, mesDeInteres } from "./agenda.js?v=64e32523ed9a";
+import { SALA, BASE, TIENDA, BASE_T, INVITADO, SIN_TIENDA, numTimer } from "./sala.js?v=64e32523ed9a";
+import { estoyEnLinea } from "./presencia.js?v=64e32523ed9a";
 
 /* Sin ?sala= no hay qué mostrar (antes abría «principal», que no era de
    nadie): se va al directorio, a elegir la tienda. */
@@ -196,9 +196,9 @@ if (!new URLSearchParams(location.search).get("sala"))
   document.getElementById("aPerfil").href = "tienda.html?" + q;
 }
 import { resolver as palResolver, esOriginal as palEsOriginal, aplicar as palAplicarEn,
-         alDia } from "./paleta.js?v=a6fedbade62d";
-import { vistaDe } from "./vistapub.js?v=a6fedbade62d";
-import { nombreMes, mesDe, mesesDe, clasificarPorCategoria, rankingDelMes, VISTA_RANKING, PUNTOS_DEF, deTimer, porCategoria } from "./clasificacion.js?v=a6fedbade62d";
+         alDia } from "./paleta.js?v=64e32523ed9a";
+import { vistaDe } from "./vistapub.js?v=64e32523ed9a";
+import { nombreMes, mesDe, mesesDe, clasificarPorCategoria, rankingDelMes, VISTA_RANKING, PUNTOS_DEF, deTimer, porCategoria } from "./clasificacion.js?v=64e32523ed9a";
 
 /* ▌BLOQUE 5 · Arranque ══════════════════════════════════════════════════════════
    Conecta Firebase en modo lectura y calcula la hora del servidor. */
