@@ -21,6 +21,8 @@ export const acabado = v => v.foil ? "Reverse " + ({ pokeball:"Poké Ball", mast
 export const setDe = id => id.slice(0, id.lastIndexOf("-"));
 /* La ruta de la foto («sv/sv08.5/011») sale de la dirección que da TCGdex. */
 export const rutaFoto = url => (url || "").startsWith(FOTO) ? url.slice(FOTO.length) : "";
+/* Solo el TCG físico: TCGdex mezcla las cartas de Pokémon TCG Pocket (la app), todas en la serie «tcgp». */
+export const esPocket = ruta => ruta.startsWith("tcgp/");
 const foto = (r, t = "low") => FOTO + r + "/" + t + ".webp";
 /* Agregar la misma carta con el mismo acabado a la misma carpeta suma copias en vez de repetir la fila. */
 export const mismaFila = (cartas, id, a, f) => Object.keys(cartas || {}).find(k => { const c = cartas[k]; return c.id === id && c.a === a && (c.f || "") === (f || ""); });
@@ -68,7 +70,7 @@ export async function montar(db, uid, raiz){
   const $ = id => raiz.querySelector("#" + id);
   const e = s => esc(String(s ?? ""));
   let D = { cartas: {}, carpetas: {}, busco: {} }, listo = false;
-  let vista = "carpetas", sel = null, hojaC = 0, ordenando = false, arr = null;
+  let vista = "carpetas", sel = null, hojaC = 0, ordenando = false, arr = null, alFinal = false;
   let setSel = null, sVista = "num", sFiltro = "todas", sHoja = 0, elegida = null, SET = null;
 
   raiz.innerHTML = `
@@ -81,28 +83,36 @@ export async function montar(db, uid, raiz){
     <button role="tab" type="button" data-v="carpetas">Carpetas</button><button role="tab" type="button" data-v="sets">Sets</button><button role="tab" type="button" data-v="busco">Busco y cambio</button></div>
   <p class="co-cargando" id="coCarg">Cargando tu colección…</p>
 
-  <section data-vista="carpetas" hidden aria-label="Carpetas">
-    <div class="tit"><p class="co-nota0">Arrastra para ordenarlas; toca una para abrirla y cambiarle la tapa.</p>
+  <section data-vista="carpetas" id="coCarp" hidden aria-label="Carpetas">
+    <div class="tit"><p class="co-nota0">Toca una carpeta para abrirla y agregarle cartas. Arrástralas para ordenarlas.</p>
       <button class="btn chico" type="button" id="coOrd" aria-pressed="false">${ICO.ordenar}<span>Ordenar</span></button></div>
     <div class="estante" id="coEst" aria-label="Tus carpetas"></div>
-    <div class="zona">
-      <section aria-labelledby="coAbTit">
-        <div class="tit"><h2 id="coAbTit"></h2></div>
-        <div class="abierto" id="coAb"><div class="pag" id="coIzq"></div><div class="lomoC"></div><div class="pag" id="coDer"></div><span class="tiradorC"></span></div>
+    <div class="zona" id="coZona">
+      <section class="mesa-c" aria-labelledby="coAbTit">
+        <div class="tit"><button class="btn chico co-volver" type="button" id="coVolver">‹ Mis carpetas</button><h2 id="coAbTit"></h2></div>
+        <div class="mesa-vista"><div class="abierto" id="coAb"><div class="pag" id="coIzq"></div><div class="lomoC"></div><div class="pag" id="coDer"></div><span class="tiradorC"></span></div></div>
         <div class="paginar"><button class="btn chico" type="button" id="coAnt">‹ Anterior</button><span id="coPag"></span><button class="btn chico" type="button" id="coSig">Siguiente ›</button></div>
         <p class="nota">Toca una carta para cambiar la cantidad, moverla de carpeta o marcarla para cambio.</p>
       </section>
-      <aside class="card editor" id="coEdit" aria-labelledby="coEdTit">
-        <p class="rot" id="coEdTit">Personalizar carpeta</p>
-        <div id="coVista"></div>
-        <label for="coNom">Nombre</label><input type="text" id="coNom" maxlength="40" autocomplete="off">
-        <label>Color de la tapa</label><div class="muestras" id="coTapa"></div>
-        <label>Color del tirador</label><div class="muestras cierre" id="coTir"></div>
-        <label>Portada</label><div class="seg" id="coModo"><button type="button" data-m="">Lisa</button><button type="button" data-m="ventana">Ventana</button><button type="button" data-m="impresa">Impresa</button></div>
-        <label id="coEncL" for="coEnc">Encuadre</label><input type="range" id="coEnc" min="0" max="45">
-        <label>Carta de la portada</label><div class="portadas" id="coPort"></div>
-        <p class="nota">«Ventana» pone la carta en un bolsillo de la tapa; «Impresa» usa su ilustración en toda la tapa. No se sube ninguna imagen.</p>
-        <button class="btn peligro chico" type="button" id="coBorrar">Borrar carpeta</button>
+      <aside class="card panel-c" aria-label="Agregar cartas y tapa de la carpeta">
+        <div class="seg" id="coPanel" role="tablist"><button type="button" role="tab" data-p="buscar">${ICO.lupa}Agregar cartas</button><button type="button" role="tab" data-p="tapa">Tapa</button></div>
+        <div id="coPBuscar">
+          <p class="co-dest" id="coDest"></p>
+          <form class="buscar" id="coPF" role="search"><input id="coPQ" type="search" placeholder="Busca una carta: Eevee, Pikachu ex…" aria-label="Nombre de la carta" autocomplete="off"><button class="btn primario" type="submit" aria-label="Buscar">${ICO.lupa}</button></form>
+          <div class="resultados tres" id="coPRes"><p class="nota">Escribe el nombre como sale en la carta (en inglés). Tocas una, eliges el acabado y queda en esta carpeta.</p></div>
+          <div class="det-panel" id="coPDet" hidden></div>
+        </div>
+        <div class="editor" id="coEdit" hidden>
+          <div id="coVista"></div>
+          <label for="coNom">Nombre</label><input type="text" id="coNom" maxlength="40" autocomplete="off">
+          <label>Color de la tapa</label><div class="muestras" id="coTapa"></div>
+          <label>Color del tirador</label><div class="muestras cierre" id="coTir"></div>
+          <label>Portada</label><div class="seg" id="coModo"><button type="button" data-m="">Lisa</button><button type="button" data-m="ventana">Ventana</button><button type="button" data-m="impresa">Impresa</button></div>
+          <label id="coEncL" for="coEnc">Encuadre</label><input type="range" id="coEnc" min="0" max="45">
+          <label>Carta de la portada</label><div class="portadas" id="coPort"></div>
+          <p class="nota">«Ventana» pone la carta en un bolsillo de la tapa; «Impresa» usa su ilustración en toda la tapa. No se sube ninguna imagen.</p>
+          <button class="btn peligro chico" type="button" id="coBorrar">Borrar carpeta</button>
+        </div>
       </aside>
     </div>
   </section>
@@ -110,6 +120,8 @@ export async function montar(db, uid, raiz){
   <section data-vista="sets" hidden aria-label="Sets">
     <div class="s-wrap">
       <div class="card">
+        <div class="vacio" id="coSVacio" hidden><p>Cuando agregues cartas aparecen acá sus sets, con lo que tienes y lo que te falta.</p><button class="btn primario chico" type="button" data-abrir="coleccion">${ICO.mas}Agregar carta</button></div>
+        <div id="coSCont">
         <div class="chips" id="coSChips"></div>
         <div class="s-barra"><h2 id="coSTit"></h2><div class="seg" id="coSVista"><button type="button" data-v="num">Números</button><button type="button" data-v="carp">Carpeta</button></div></div>
         <div class="bar"><i id="coSBar"></i></div>
@@ -120,6 +132,7 @@ export async function montar(db, uid, raiz){
           <div class="paginar"><button class="btn chico" type="button" id="coSAnt">‹ Anterior</button><span id="coSPag"></span><button class="btn chico" type="button" id="coSSig">Siguiente ›</button></div>
         </div>
         <div class="leyb"><span><i class="si"></i>La tienes</span><span><i></i>Te falta</span><span><i class="si rep"></i>Repetida</span><span><i class="bus"></i>En tu busco</span></div>
+        </div>
       </div>
       <aside class="card ver" id="coVer" aria-live="polite"></aside>
     </div>
@@ -202,6 +215,7 @@ export async function montar(db, uid, raiz){
   function pintarAbierta(){
     const k = carpeta(sel) || SIN, todos = deCarpeta(sel).map(([key, c]) => ({ k: key, img: c.img, a: c.a, x: c.c, alt: `${c.n}, ${c.a}${c.c > 1 ? ", " + c.c + " copias" : ""}` }));
     const hojas = Math.max(1, Math.ceil(todos.length / POR_HOJA));
+    if (alFinal){ hojaC = hojas - 1; alFinal = false; }   // recién agregada: va al último bolsillo
     hojaC = Math.min(hojaC, hojas - 1);
     const d = todos.slice(hojaC * POR_HOJA, hojaC * POR_HOJA + POR_HOJA); while (d.length < POR_HOJA) d.push({});
     $("coAb").style.cssText = `--c:${k.d};--z:${k.z}`;
@@ -211,7 +225,9 @@ export async function montar(db, uid, raiz){
   }
   function pintarEditor(){
     const k = D.carpetas?.[sel];
-    $("coEdit").hidden = !k; if (!k) return;
+    $("coDest").innerHTML = `Lo que agregues queda en <b>«${e((carpeta(sel) || SIN).n)}»</b>`;
+    raiz.querySelector('#coPanel [data-p="tapa"]').disabled = !k;
+    if (!k){ if (panel === "tapa") verPanel("buscar"); return; }
     $("coVista").innerHTML = tapa(k);
     if (document.activeElement !== $("coNom")) $("coNom").value = k.n;
     $("coTapa").innerHTML = Object.entries(TAPAS).map(([d, t]) => `<button type="button" style="background:${d}" data-d="${d}" aria-pressed="${k.d === d}" aria-label="Tapa ${t}" title="${t}"></button>`).join("");
@@ -221,7 +237,19 @@ export async function montar(db, uid, raiz){
     $("coPort").innerHTML = `<button type="button" data-p="" aria-pressed="${!k.p}"><span class="sin">Sin carta</span></button>` + fotos.map(r => `<button type="button" data-p="${e(r)}" aria-pressed="${k.p === r}">${img(r, "Carta de la portada")}</button>`).join("");
     $("coEnc").value = k.y ?? 16; $("coEnc").hidden = $("coEncL").hidden = !(k.p && k.m === "impresa");
   }
-  const elegir = k => { sel = k; hojaC = 0; pintarEstante(); pintarAbierta(); pintarEditor(); };
+  /* Abrir una carpeta: queda sobre la mesa, a la izquierda, con el buscador al lado. */
+  const elegir = (k, abrir) => { sel = k; hojaC = 0; pintarEstante(); pintarAbierta(); pintarEditor();
+    if (!abrir) return;
+    $("coCarp").classList.add("mesa");
+    $("coAb").classList.remove("abre"); void $("coAb").offsetWidth; $("coAb").classList.add("abre");
+    $("coZona").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+    if (matchMedia("(min-width: 981px)").matches) $("coPQ").focus({ preventScroll: true }); };
+  let panel = "buscar";
+  const verPanel = p => { panel = p; raiz.querySelectorAll("#coPanel [data-p]").forEach(b => b.setAttribute("aria-selected", b.dataset.p === p));
+    $("coPBuscar").hidden = p !== "buscar"; $("coEdit").hidden = p !== "tapa"; };
+  $("coPanel").onclick = ev => { const b = ev.target.closest("[data-p]"); if (b && !b.disabled) verPanel(b.dataset.p); };
+  verPanel("buscar");
+  $("coVolver").onclick = () => { $("coCarp").classList.remove("mesa"); $("coEst").querySelector(".item.sel")?.focus(); };
   /* Cambia la carpeta en pantalla al tiro y la guarda; el onValue repinta igual cuando vuelve. */
   const cambiar = (cambios, aviso) => { Object.assign(D.carpetas[sel], cambios); pintarEstante(); pintarAbierta(); pintarEditor();
     guardar(Object.fromEntries(Object.entries(cambios).map(([c, v]) => [`carpetas/${sel}/${c}`, v ?? null])), aviso); };
@@ -232,15 +260,15 @@ export async function montar(db, uid, raiz){
     if (ev.target.closest("#coNueva")){
       const k = nuevaClave(), o = carpetas().reduce((m, [, c]) => Math.max(m, c.o ?? 0), -1) + 1;
       D.carpetas = { ...D.carpetas, [k]: { n: "Carpeta nueva", d: "#1D1F24", z: "#7BD389", o } };
-      elegir(k); $("coNom").focus(); $("coNom").select();
+      elegir(k, true); verPanel("tapa"); $("coNom").focus(); $("coNom").select();
       guardar({ ["carpetas/" + k]: D.carpetas[k] }); return;
     }
     const m = ev.target.closest("[data-m]"), it = ev.target.closest(".item");
     if (m){ const l = carpetas().map(([k]) => k), i = l.indexOf(it.dataset.k), j = i + +m.dataset.m; [l[i], l[j]] = [l[j], l[i]];
       l.forEach((k, n) => D.carpetas[k].o = n); pintarEstante(); reordenar(l); return; }
-    if (it && !ordenando) elegir(it.dataset.k);
+    if (it && !ordenando) elegir(it.dataset.k, true);
   });
-  $("coEst").addEventListener("keydown", ev => { const it = ev.target.closest(".item"); if (it && (ev.key === "Enter" || ev.key === " ")){ ev.preventDefault(); elegir(it.dataset.k); } });
+  $("coEst").addEventListener("keydown", ev => { const it = ev.target.closest(".item"); if (it && (ev.key === "Enter" || ev.key === " ")){ ev.preventDefault(); elegir(it.dataset.k, true); } });
   /* arrastrar para reordenar; en el celular, el botón Ordenar */
   $("coEst").addEventListener("dragstart", ev => { const it = ev.target.closest(".item[data-k]"); if (!it || !it.dataset.k) return ev.preventDefault(); arr = it.dataset.k; it.classList.add("arrastrando"); ev.dataTransfer.effectAllowed = "move"; });
   $("coEst").addEventListener("dragover", ev => { const it = ev.target.closest(".item"); if (!arr || !it || !it.dataset.k) return; ev.preventDefault(); raiz.querySelectorAll(".destino").forEach(x => x.classList.remove("destino")); it.classList.add("destino"); });
@@ -296,8 +324,8 @@ export async function montar(db, uid, raiz){
     const S = porSet(D.cartas);
     for (const b of Object.values(D.busco || {})) S[setDe(b.id)] ??= { nombre: b.s || setDe(b.id), ids: {} };
     const ids = Object.keys(S);
-    if (!ids.length){ $("coSChips").innerHTML = ""; $("coSTit").textContent = ""; $("coNums").innerHTML = '<p class="nota">Cuando agregues cartas aparecen acá sus sets, con lo que tienes y lo que te falta.</p>'; $("coVer").hidden = true; return; }
-    $("coVer").hidden = false;
+    $("coSVacio").hidden = !!ids.length; $("coSCont").hidden = $("coVer").hidden = !ids.length;
+    if (!ids.length) return;
     if (!S[setSel]) setSel = ids[0];
     $("coSChips").innerHTML = ids.map(s => `<button type="button" data-s="${e(s)}" aria-pressed="${s === setSel}">${e(S[s].nombre)}</button>`).join("");
     const pedido = setSel, d = await setTcg(setSel);
@@ -370,66 +398,83 @@ export async function montar(db, uid, raiz){
   });
   $("coCambio").onclick = ev => { const b = ev.target.closest("[data-c]"); if (b) editarCarta(b.dataset.c); };
 
-  /* ═══ Agregar carta (búsqueda en TCGdex) ═══ */
-  let destino = "coleccion", busca = null, J = null;
+  /* ═══ Agregar carta (búsqueda en TCGdex) ═══
+     El mismo buscador sirve en dos lugares: el diálogo «Agregar carta» (elige carpeta o va al busco) y el panel al lado de
+     la carpeta abierta (todo queda en esa carpeta, y el buscador sigue abierto para agregar la siguiente). */
+  function agregar(J, a, n, f){
+    const fila = { id: J.id, n: String(J.name).slice(0, 80), s: String(J.set?.name || setDe(J.id)).slice(0, 80), img: rutaFoto(J.image), a, t: Date.now() };
+    const ya = mismaFila(D.cartas, J.id, a, f);
+    const r = ya ? { [`cartas/${ya}/c`]: Math.min(999, D.cartas[ya].c + n) } : { ["cartas/" + nuevaClave()]: { ...fila, c: n, ...(f ? { f } : {}) } };
+    /* Si estaba en el busco con esa exigencia, sale del busco. */
+    const b = Object.entries(D.busco || {}).find(([, x]) => x.id === J.id && (x.q !== "exacta" || !x.a || x.a === a));
+    if (b) r["busco/" + b[0]] = null;
+    if (f !== sel){ sel = f; hojaC = 0; }
+    alFinal = !ya;
+    guardar(r, [`${J.name} agregada${n > 1 ? " ×" + n : ""}`, (f ? `En «${D.carpetas[f]?.n}»` : "Sin carpeta") + ` · ${a}` + (b ? " · salió de tu busco" : "")]);
+  }
+  function aBusco(J, a, q){
+    if (Object.values(D.busco || {}).some(b => b.id === J.id)) return avisar("Ya está en tu busco", J.name);
+    guardar({ ["busco/" + nuevaClave()]: { id: J.id, n: String(J.name).slice(0, 80), s: String(J.set?.name || setDe(J.id)).slice(0, 80), img: rutaFoto(J.image), a, q, t: Date.now() } },
+      [`${J.name} está en tu busco`, QUIERO[q]]);
+  }
+  /* cajas: form, q (input), res (resultados), det (detalle). modo(): "coleccion" | "busco". fija(): la carpeta fija o undefined. */
+  function buscador({ form, q, res, det, modo, fija, listo: alListo, volver }){
+    let busca = null, J = null, pausa;
+    form.onsubmit = ev => { ev.preventDefault(); buscar(q.value.trim()); };
+    q.oninput = () => { clearTimeout(pausa); const t = q.value.trim(); if (t.length >= 3) pausa = setTimeout(() => buscar(t), 400); };
+    async function buscar(t){
+      if (t.length < 2) return;
+      busca?.abort(); busca = new AbortController();
+      volver?.(); res.innerHTML = '<p class="nota">Buscando…</p>';
+      let l, S;
+      try { [l, S] = await Promise.all([fetch(API + "cards?name=" + encodeURIComponent(t), { signal: busca.signal }).then(r => r.ok ? r.json() : []), sets()]); }
+      catch(err){ if (err.name !== "AbortError") res.innerHTML = '<p class="nota">No se pudo buscar en TCGdex. Revisa la conexión.</p>'; return; }
+      const orden = c => (S.get(setDe(c.id)) || { orden: -1 }).orden;
+      const r = l.filter(c => rutaFoto(c.image) && !esPocket(rutaFoto(c.image))).sort((a, b) => orden(b) - orden(a) || String(a.localId).localeCompare(String(b.localId), "es", { numeric: true }));
+      res.innerHTML = r.slice(0, 40).map(c => `<button type="button" data-id="${e(c.id)}" aria-pressed="false">${img(rutaFoto(c.image), "")}<span><b>${e(c.name)}</b>${e((S.get(setDe(c.id)) || {}).nombre || setDe(c.id))} · ${e(c.localId)}</span></button>`).join("")
+        + (r.length > 40 ? `<p class="nota">Hay ${r.length} resultados: escribe más para afinar (por ejemplo «charizard ex»).</p>` : "")
+        || '<p class="nota">No encontramos cartas con ese nombre. Prueba en inglés, como sale en la carta, o solo una parte («charizard»).</p>';
+    }
+    res.onclick = ev => { const b = ev.target.closest("[data-id]"); if (!b) return; res.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b)); detalle(b.dataset.id); };
+    async function detalle(id){
+      J = null; det.hidden = false; det.innerHTML = '<div class="vacio">Cargando la carta…</div>';
+      const j = await cartaTcg(id);
+      if (!j || !rutaFoto(j.image) || esPocket(rutaFoto(j.image))){ det.innerHTML = '<div class="vacio">No se pudo cargar la carta desde TCGdex.</div>'; return; }
+      J = j;
+      const fs = [...new Set((j.variants_detailed || []).map(acabado))], bus = modo() === "busco", f = fija();
+      det.innerHTML = `${volver ? '<button class="btn chico b-volver" type="button">‹ Resultados</button>' : ""}
+        <div class="b-cab">${img(rutaFoto(j.image), j.name, "high")}<div><h4>${e(j.name)}</h4><p class="meta">${e(j.set?.name || setDe(j.id))} · ${e(j.localId)}${j.rarity ? " · " + e(j.rarity) : ""}</p></div></div>
+        <label>Acabado</label><div class="chips b-ac">${(fs.length ? fs : ["Normal"]).map((x, i) => `<button type="button" aria-pressed="${i === 0}">${e(x)}</button>`).join("")}</div>
+        ${bus ? `<label>Me sirve<select class="b-qui">${Object.entries(QUIERO).map(([v, t]) => `<option value="${v}">${t}</option>`).join("")}</select></label>`
+          : `<div class="dos"><label>Cantidad<input class="b-ca" type="number" min="1" max="999" value="1"></label>
+            ${f === undefined ? `<label>Carpeta<select class="b-cp">${carpetas().map(([k, c]) => `<option value="${k}" ${k === sel ? "selected" : ""}>${e(c.n)}</option>`).join("")}<option value="" ${sel === "" ? "selected" : ""}>Sin carpeta</option></select></label>` : ""}</div>`}
+        <button class="btn primario b-ok" type="button">${bus ? "Agregar a mi busco" : f === undefined ? "Agregar a mi colección" : `Agregar a «${e((carpeta(f) || SIN).n)}»`}</button>`;
+    }
+    det.addEventListener("click", ev => {
+      if (ev.target.closest(".b-volver")) return volver();
+      const c = ev.target.closest(".b-ac button"); if (c){ det.querySelectorAll(".b-ac button").forEach(x => x.setAttribute("aria-pressed", x === c)); return; }
+      if (!ev.target.closest(".b-ok") || !J) return;
+      const a = det.querySelector(".b-ac [aria-pressed=true]").textContent.slice(0, 40);
+      if (modo() === "busco") aBusco(J, a, det.querySelector(".b-qui").value);
+      else { const f = fija(); agregar(J, a, Math.min(999, Math.max(1, Math.round(+det.querySelector(".b-ca").value) || 1)), f === undefined ? det.querySelector(".b-cp").value : f); }
+      alListo();
+    });
+    return { detalle, limpiar(){ J = null; det.innerHTML = '<div class="vacio">Elige una carta de la lista.</div>'; res.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", false)); } };
+  }
+  let destino = "coleccion";
+  const enDialogo = buscador({ form: $("coAgF"), q: $("coAgQ"), res: $("coAgRes"), det: $("coAgDet"), modo: () => destino, fija: () => undefined, listo: () => $("coAg").close() });
+  const verResultados = () => { $("coPDet").hidden = true; $("coPRes").hidden = false; };
+  const enPanel = buscador({ form: $("coPF"), q: $("coPQ"), res: $("coPRes"), det: $("coPDet"), modo: () => "coleccion", fija: () => sel, volver: verResultados,
+    listo: () => { verResultados(); $("coPQ").focus({ preventScroll: true }); } });
+  $("coPRes").addEventListener("click", ev => { if (ev.target.closest("[data-id]")) $("coPRes").hidden = true; });
   function abrirAgregar(modo, id){
-    destino = modo; J = null;
+    destino = modo;
     $("coAgTit").textContent = modo === "busco" ? "Agregar a tu busco" : "Agregar carta";
-    $("coAgDet").innerHTML = '<div class="vacio">Elige una carta de la lista.</div>';
-    $("coAg").showModal();
-    if (id){ raiz.querySelectorAll("#coAgRes button").forEach(x => x.setAttribute("aria-pressed", false)); detalle(id); }
-    else $("coAgQ").focus();
+    enDialogo.limpiar(); $("coAg").showModal();
+    if (id) enDialogo.detalle(id); else $("coAgQ").focus();
   }
   raiz.addEventListener("click", ev => { const a = ev.target.closest("[data-abrir]"); if (a) abrirAgregar(a.dataset.abrir); });
   raiz.querySelectorAll("dialog").forEach(d => d.addEventListener("click", ev => { if (ev.target === d || ev.target.closest("[data-cerrar]")) d.close(); }));
-  $("coAgF").onsubmit = ev => { ev.preventDefault(); buscar($("coAgQ").value.trim()); };
-  let pausa;
-  $("coAgQ").oninput = () => { clearTimeout(pausa); const q = $("coAgQ").value.trim(); if (q.length >= 3) pausa = setTimeout(() => buscar(q), 400); };
-  async function buscar(q){
-    if (q.length < 2) return;
-    busca?.abort(); busca = new AbortController();
-    $("coAgRes").innerHTML = '<p class="nota">Buscando…</p>';
-    let l, S;
-    try { [l, S] = await Promise.all([fetch(API + "cards?name=" + encodeURIComponent(q), { signal: busca.signal }).then(r => r.ok ? r.json() : []), sets()]); }
-    catch(err){ if (err.name !== "AbortError") $("coAgRes").innerHTML = '<p class="nota">No se pudo buscar en TCGdex. Revisa la conexión.</p>'; return; }
-    const orden = c => (S.get(setDe(c.id)) || { orden: -1 }).orden;
-    const r = l.filter(c => rutaFoto(c.image)).sort((a, b) => orden(b) - orden(a) || String(a.localId).localeCompare(String(b.localId), "es", { numeric: true }));
-    $("coAgRes").innerHTML = r.slice(0, 40).map(c => `<button type="button" data-id="${e(c.id)}" aria-pressed="false">${img(rutaFoto(c.image), "")}<span><b>${e(c.name)}</b>${e((S.get(setDe(c.id)) || {}).nombre || setDe(c.id))} · ${e(c.localId)}</span></button>`).join("")
-      + (r.length > 40 ? `<p class="nota">Hay ${r.length} resultados: escribe más para afinar (por ejemplo «charizard ex»).</p>` : "")
-      || '<p class="nota">No encontramos cartas con ese nombre. Prueba en inglés, como sale en la carta, o solo una parte («charizard»).</p>';
-  }
-  $("coAgRes").onclick = ev => { const b = ev.target.closest("[data-id]"); if (!b) return; raiz.querySelectorAll("#coAgRes button").forEach(x => x.setAttribute("aria-pressed", x === b)); detalle(b.dataset.id); };
-  async function detalle(id){
-    $("coAgDet").innerHTML = '<div class="vacio">Cargando la carta…</div>';
-    const j = await cartaTcg(id);
-    if (!j || !rutaFoto(j.image)){ $("coAgDet").innerHTML = '<div class="vacio">No se pudo cargar la carta desde TCGdex.</div>'; return; }
-    J = j;
-    const fs = [...new Set((j.variants_detailed || []).map(acabado))], bus = destino === "busco";
-    $("coAgDet").innerHTML = `${img(rutaFoto(j.image), j.name, "high")}<h4>${e(j.name)}</h4><p class="meta">${e(j.set?.name || setDe(j.id))} · ${e(j.localId)}${j.rarity ? " · " + e(j.rarity) : ""}</p>
-      <label>Acabado</label><div class="chips" id="coAgAc">${(fs.length ? fs : ["Normal"]).map((f, i) => `<button type="button" aria-pressed="${i === 0}">${e(f)}</button>`).join("")}</div>
-      ${bus ? `<label for="coAgQui">Me sirve</label><select id="coAgQui">${Object.entries(QUIERO).map(([v, t]) => `<option value="${v}">${t}</option>`).join("")}</select>`
-        : `<div class="dos"><div><label for="coAgCa">Cantidad</label><input id="coAgCa" type="number" min="1" max="999" value="1"></div>
-          <div><label for="coAgCp">Carpeta</label><select id="coAgCp">${carpetas().map(([k, c]) => `<option value="${k}" ${k === sel ? "selected" : ""}>${e(c.n)}</option>`).join("")}<option value="" ${sel === "" ? "selected" : ""}>Sin carpeta</option></select></div></div>`}
-      <button class="btn primario" type="button" id="coAgOk">${bus ? "Agregar a mi busco" : "Agregar a mi colección"}</button>`;
-  }
-  $("coAgDet").addEventListener("click", ev => {
-    const c = ev.target.closest("#coAgAc button"); if (c){ raiz.querySelectorAll("#coAgAc button").forEach(x => x.setAttribute("aria-pressed", x === c)); return; }
-    if (!ev.target.closest("#coAgOk") || !J) return;
-    const a = raiz.querySelector("#coAgAc [aria-pressed=true]").textContent.slice(0, 40), fila = { id: J.id, n: String(J.name).slice(0, 80), s: String(J.set?.name || setDe(J.id)).slice(0, 80), img: rutaFoto(J.image), a, t: Date.now() };
-    if (destino === "busco"){
-      if (Object.values(D.busco || {}).some(b => b.id === J.id)) return avisar("Ya está en tu busco", J.name);
-      guardar({ ["busco/" + nuevaClave()]: { ...fila, q: $("coAgQui").value } }, [`${J.name} está en tu busco`, QUIERO[$("coAgQui").value]]);
-    } else {
-      const n = Math.min(999, Math.max(1, Math.round(+$("coAgCa").value) || 1)), f = $("coAgCp").value, ya = mismaFila(D.cartas, J.id, a, f);
-      const r = ya ? { [`cartas/${ya}/c`]: Math.min(999, D.cartas[ya].c + n) } : { ["cartas/" + nuevaClave()]: { ...fila, c: n, ...(f ? { f } : {}) } };
-      /* Si estaba en el busco con esa exigencia, sale del busco. */
-      const b = Object.entries(D.busco || {}).find(([, x]) => x.id === J.id && (x.q !== "exacta" || !x.a || x.a === a));
-      if (b) r["busco/" + b[0]] = null;
-      guardar(r, [`${J.name} agregada`, (f ? `En «${D.carpetas[f]?.n}»` : "Sin carpeta") + ` · ${a}` + (b ? " · salió de tu busco" : "")]);
-      if (f !== sel){ sel = f; hojaC = 0; }
-    }
-    $("coAg").close();
-  });
 
   /* ── datos ── */
   function pintar(){
