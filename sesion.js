@@ -22,10 +22,10 @@ import { getDatabase, connectDatabaseEmulator, ref, get, update, increment }
   from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 import { initializeAuth, indexedDBLocalPersistence, browserLocalPersistence, browserSessionPersistence, connectAuthEmulator, createUserWithEmailAndPassword, updateProfile, sendEmailVerification, deleteUser, onAuthStateChanged }
   from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import { crearRegistro, perfilCompleto } from "./registro.js?v=876d0152d9a4";
+import { crearRegistro, perfilCompleto } from "./registro.js?v=a6fedbade62d";
 export { perfilCompleto };
-import { SALA } from "./sala.js?v=876d0152d9a4";
-import { vigilar } from "./mantenimiento.js?v=876d0152d9a4";
+import { SALA } from "./sala.js?v=a6fedbade62d";
+import { vigilar } from "./mantenimiento.js?v=a6fedbade62d";
 
 /* ▌BLOQUE 1 · Firebase y enlaces ════════════════════════════════════════════════
    app, db, auth compartidos; params() conserva ?emu y ?sala en los enlaces. */

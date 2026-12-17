@@ -162,6 +162,8 @@ export async function montar(db, uid, raiz){
         <div class="x-ctl" id="coXCtl"></div>
         <label class="x-id">Idioma de las que sumes<select id="coXL"></select></label>
         <div class="x-res"><span id="coXN"></span><button class="btn primario chico" type="button" id="coXTodas" hidden></button></div>
+        <div class="x-vista"><div class="seg" id="coXV" role="group" aria-label="Ver como"><button type="button" data-v="grilla">Grilla</button><button type="button" data-v="lista">Lista</button></div>
+          <label class="x-tam" id="coXTamL">Tamaño<input type="range" id="coXTam" min="60" max="200" step="10" aria-label="Tamaño de las cartas"></label></div>
         <div class="x-grid" id="coXG" aria-live="polite"></div>
         <p class="nota">Toca una carta para sumarla a tu busco; tócala de nuevo para sacarla.</p>
       </aside>
@@ -219,10 +221,13 @@ export async function montar(db, uid, raiz){
           <p class="rot">Plantilla</p><div class="chips" id="coImgP"></div>
           <p class="rot">Formato</p><div class="seg" id="coImgF"><button type="button" data-f="post" aria-pressed="true">Publicación</button><button type="button" data-f="historia" aria-pressed="false">Historia</button></div>
           <p class="rot">Cartas</p><div class="img-orden"><div class="seg" id="coImgO"><button type="button" data-o="grilla" aria-pressed="true">En grilla</button><button type="button" data-o="libre" aria-pressed="false">Libre</button></div><button class="btn chico" type="button" id="coImgRe" hidden>Volver a la grilla</button></div>
-          <p class="nota" id="coImgONota" hidden>Arrastra las cartas en la vista previa para dejarlas donde quieras.</p>
+          <p class="nota" id="coImgONota" hidden>Arrastra las cartas en la vista previa para dejarlas donde quieras. Toca una para cambiarle el tamaño (en computador, también con la rueda del mouse).</p>
+          <label class="img-tam">Tamaño de las cartas <output id="coImgTamV">100%</output><input type="range" id="coImgTam" min="40" max="200" step="5" value="100"></label>
+          <label class="img-tam" id="coImgUnaL" hidden>Tamaño de la carta que tocaste <output id="coImgUnaV">100%</output><input type="range" id="coImgUna" min="30" max="300" step="5" value="100"></label>
           <label>Título<input id="coImgTit" maxlength="40" autocomplete="off"></label>
           <label>Bajada<textarea id="coImgBaj" maxlength="200" rows="2"></textarea></label>
           <label>Pie<input id="coImgPie" maxlength="80" autocomplete="off"></label>
+          <label id="coImgRecL" hidden>«Recibes» si no tienes cartas para cambio<input id="coImgRec" maxlength="80" autocomplete="off"></label>
           <p class="nota">Vacío usa el texto de la plantilla; un espacio lo quita.</p>
           <p class="rot">Fondo</p>
           <div class="img-fondo"><label class="btn chico">Elegir imagen<input type="file" id="coImgFondo" accept="image/*" hidden></label><button class="btn chico" type="button" id="coImgSinF" hidden>Quitar</button></div>
@@ -621,11 +626,23 @@ export async function montar(db, uid, raiz){
     X.items = X.f !== "nom" && X.faltan ? ls.filter(c => !c.tiene) : ls;
     $("coXN").textContent = X.f === "nom" ? (X.q ? `${ls.length} resultados` : "") : `${ls.filter(c => c.tiene).length} de ${ls.length} las tienes`;
     $("coXTodas").hidden = X.f === "nom" || !faltan.length; $("coXTodas").textContent = `Sumar las ${faltan.length} que faltan`;
-    $("coXG").innerHTML = X.items.map((c, i) => `<button type="button" data-x="${i}" aria-pressed="${bus.has(c.id)}" class="${c.tiene ? "tiene" : ""}" title="${e(c.n)}">${img(c.img, c.n, "low", c.num)}<span>${e(c.num)} · ${e(c.n)}</span></button>`).join("")
+    $("coXG").innerHTML = X.items.map((c, i) => `<button type="button" data-x="${i}" aria-pressed="${bus.has(c.id)}" class="${c.tiene ? "tiene" : ""}" title="${e(c.n)}">${img(c.img, c.n, "low", c.num)}<span>${e(c.num)} · ${e(c.n)}</span><small>${e(c.s)}${c.a ? " · " + e(c.a) : ""} · ${bus.has(c.id) ? "En tu busco" : c.tiene ? "La tienes" : "Te falta"}</small></button>`).join("")
       || `<p class="nota">${X.f === "nom" ? (X.q ? "No encontramos cartas con ese nombre. Prueba en inglés, como sale en la carta." : "Escribe el nombre como sale en la carta (en inglés).") : X.f === "carp" ? "Esta carpeta no tiene cartas que te falten." : "Ya tienes todas las cartas de este set."}</p>`;
   }
   const filaBusco = c => ({ ["busco/" + nuevaClave()]: { id: c.id, n: String(c.n).slice(0, 80), s: String(c.s).slice(0, 80), img: c.img || "", q: c.a ? "exacta" : "acabado",
     ...(c.a ? { a: c.a } : {}), ...((c.l || $("coXL").value) ? { l: c.l || $("coXL").value } : {}), t: Date.now() } });
+  /* cómo se ven: grilla (con su tamaño) o lista; se recuerda en el teléfono */
+  const XV = (() => { try { return JSON.parse(localStorage.getItem("coleccion.sumarVista")) || {}; } catch(e){ return {}; } })();
+  function vistaX(){
+    const lista = XV.v === "lista";
+    $("coXV").querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", (b.dataset.v === "lista") === lista));
+    $("coXG").classList.toggle("lista", lista); $("coXTamL").hidden = lista;
+    $("coXTam").value = XV.t || 90; $("coXG").style.setProperty("--x-min", (XV.t || 90) + "px");
+    try { localStorage.setItem("coleccion.sumarVista", JSON.stringify(XV)); } catch(e){ /* sin almacenamiento: no se recuerda */ }
+  }
+  vistaX();
+  $("coXV").onclick = ev => { const b = ev.target.closest("[data-v]"); if (b){ XV.v = b.dataset.v; vistaX(); } };
+  $("coXTam").oninput = () => { XV.t = +$("coXTam").value; vistaX(); };
   $("coXF").onclick = ev => { const b = ev.target.closest("[data-f]"); if (b && b.dataset.f !== X.f){ X.f = b.dataset.f; ctlX(); } };
   $("coXCtl").addEventListener("change", ev => {
     if (ev.target.id === "coXSet") X.set = ev.target.value; else if (ev.target.id === "coXCarp") X.carp = ev.target.value; else if (ev.target.id === "coXFal") X.faltan = ev.target.checked; else return;
@@ -658,7 +675,7 @@ export async function montar(db, uid, raiz){
   const SET_NOMBRE = () => $("coXSet")?.selectedOptions[0]?.textContent;
 
   /* ═══ Proxies e imagen del busco ═══ */
-  const proxies = (cartas, titulo) => import("./proxies.js?v=876d0152d9a4").then(m => m.abrirProxies(cartas, titulo)).catch(() => avisar("No se pudo abrir la impresión", "Revisa la conexión."));
+  const proxies = (cartas, titulo) => import("./proxies.js?v=a6fedbade62d").then(m => m.abrirProxies(cartas, titulo)).catch(() => avisar("No se pudo abrir la impresión", "Revisa la conexión."));
   const aProxy = c => ({ foto: c.img ? foto(c.img, "high") : "", nombre: c.n, cant: 1 });
   $("coBPx").onclick = () => proxies(Object.values(D.busco || {}).map(aProxy), "Mi busco");
   $("coPx").onclick = () => proxies(deCarpeta(sel).filter(([, c]) => c.m).map(([, c]) => aProxy(c)), `Lo que falta en «${(carpeta(sel) || SIN).n}»`);
@@ -666,8 +683,8 @@ export async function montar(db, uid, raiz){
   /* La imagen del busco (buscoimg.js): plantilla, formato, textos, fondo propio y cartas en grilla o donde la persona las
      arrastre (mov: clave → [x, y] en pixeles de la imagen). Se vuelve a dibujar al cambiar algo; mientras arrastra, a cada cuadro. */
   const NOTA_Q = { acabado: "Cualquier acabado", impresion: "Cualquier impresión" };
-  const img_ = { p: (() => { try { return localStorage.getItem("coleccion.plantilla"); } catch(e){ return null; } })() || "byepass", fmt: "post", fondo: null, libre: false, mov: {}, cajas: [], lienzo: null, arr: null, espera: 0 };
-  const BI = () => import("./buscoimg.js?v=876d0152d9a4");
+  const img_ = { p: (() => { try { return localStorage.getItem("coleccion.plantilla"); } catch(e){ return null; } })() || "byepass", fmt: "post", fondo: null, libre: false, mov: {}, esc: {}, tam: 1, toca: null, cajas: [], lienzo: null, arr: null, espera: 0 };
+  const BI = () => import("./buscoimg.js?v=a6fedbade62d");
   async function verImagen(){
     const m = await BI().catch(() => null);
     if (!m){ $("coImgV").innerHTML = '<p class="nota">No se pudo cargar. Revisa la conexión.</p>'; return; }
@@ -675,16 +692,17 @@ export async function montar(db, uid, raiz){
     $("coImgP").innerHTML = Object.entries(m.PLANTILLAS).map(([k, P]) => `<button type="button" data-p="${k}" aria-pressed="${k === img_.p}">${e(P.nombre)}</button>`).join("");
     $("coImgF").querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b.dataset.f === img_.fmt));
     $("coImgO").querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", (b.dataset.o === "libre") === img_.libre));
-    $("coImgONota").hidden = !img_.libre; $("coImgRe").hidden = !img_.libre || !Object.keys(img_.mov).length;
+    $("coImgONota").hidden = !img_.libre; $("coImgUnaL").hidden = !img_.libre || !img_.toca; $("coImgRe").hidden = !img_.libre || !Object.keys(img_.mov).length;
     const busco = Object.entries(D.busco || {}).sort(([, a], [, b]) => (b.u ? 1 : 0) - (a.u ? 1 : 0) || (a.t || 0) - (b.t || 0))
       .map(([k, b]) => ({ k: "b:" + k, n: b.n, s: b.s || setDe(b.id), num: b.id.slice(b.id.lastIndexOf("-") + 1), img: b.img, nota: conIdioma(b.q === "exacta" ? b.a || "Esta versión" : NOTA_Q[b.q] || "", b.l) }));
     const cambio = Object.entries(D.cartas || {}).filter(([, c]) => c.x > 0).map(([k, c]) => ({ k: "c:" + k, n: c.n, img: c.img, x: c.x, nota: c.l ? SIGLA[c.l] : "" }));
     const def = m.PLANTILLAS[img_.p].def(busco.length);
     $("coImgTit").placeholder = def.titulo; $("coImgBaj").placeholder = def.bajada || "(sin bajada)"; $("coImgPie").placeholder = def.pie || "(sin pie)";
+    $("coImgRecL").hidden = !("recibes" in def) || cambio.length > 0; $("coImgRec").placeholder = def.recibes || "";
     if (!img_.lienzo) $("coImgV").innerHTML = '<p class="nota">Armando la imagen…</p>';
     if (!img_.arr) $("coImgV").classList.add("cargando");
-    const r = await m.dibujar({ plantilla: img_.p, fmt: img_.fmt, busco, cambio, fondo: img_.fondo, mov: img_.libre ? img_.mov : null, foto,
-      textos: { titulo: $("coImgTit").value, bajada: $("coImgBaj").value, pie: $("coImgPie").value } }).catch(() => null);
+    const r = await m.dibujar({ plantilla: img_.p, fmt: img_.fmt, busco, cambio, fondo: img_.fondo, mov: img_.libre ? img_.mov : null, esc: img_.libre ? img_.esc : null, tam: img_.tam, foto,
+      textos: { titulo: $("coImgTit").value, bajada: $("coImgBaj").value, pie: $("coImgPie").value, recibes: $("coImgRec").value } }).catch(() => null);
     $("coImgV").classList.remove("cargando");
     if (!r){ $("coImgV").innerHTML = '<p class="nota">No se pudo armar la imagen.</p>'; img_.lienzo = null; return; }
     let v = $("coImgV").querySelector("canvas");
@@ -695,7 +713,7 @@ export async function montar(db, uid, raiz){
   /* un dibujo a la vez: si llega otro cambio mientras dibuja, se dibuja una vez más al terminar */
   let enCurso = false, otra = false;
   async function armarImagen(){ if (enCurso){ otra = true; return; } enCurso = true; try { do { otra = false; await verImagen(); } while (otra); } finally { enCurso = false; } }
-  const deNuevo = () => { img_.mov = {}; armarImagen(); };   // otra plantilla u otro formato: las posiciones ya no calzan
+  const deNuevo = () => { img_.mov = {}; img_.esc = {}; img_.toca = null; armarImagen(); };   // otra plantilla u otro formato: las posiciones ya no calzan
   const otraVez = () => { clearTimeout(img_.espera); img_.espera = setTimeout(armarImagen, 350); };
   $("coBImg").onclick = () => {
     $("coImgD").showModal(); armarImagen();
@@ -705,7 +723,7 @@ export async function montar(db, uid, raiz){
   $("coImgP").onclick = ev => { const b = ev.target.closest("[data-p]"); if (b && b.dataset.p !== img_.p){ img_.p = b.dataset.p; try { localStorage.setItem("coleccion.plantilla", img_.p); } catch(e){ /* sin almacenamiento: no se recuerda */ } deNuevo(); } };
   $("coImgO").onclick = ev => { const b = ev.target.closest("[data-o]"); if (b){ img_.libre = b.dataset.o === "libre"; armarImagen(); } };
   $("coImgRe").onclick = deNuevo;
-  ["coImgTit", "coImgBaj", "coImgPie"].forEach(id => $(id).addEventListener("input", otraVez));
+  ["coImgTit", "coImgBaj", "coImgPie", "coImgRec"].forEach(id => $(id).addEventListener("input", otraVez));
   /* arrastrar en «Libre»: el punto del dedo pasado a pixeles de la imagen; se toma la carta de más arriba bajo el dedo */
   const punto = (ev, v) => { const r = v.getBoundingClientRect(); return [(ev.clientX - r.left) * v.width / r.width, (ev.clientY - r.top) * v.height / r.height]; };
   $("coImgV").addEventListener("pointerdown", ev => {
@@ -713,8 +731,26 @@ export async function montar(db, uid, raiz){
     const [px, py] = punto(ev, v), c = [...img_.cajas].reverse().find(c => px >= c.X && px <= c.X + c.w && py >= c.Y && py <= c.Y + c.h);
     if (!c) return;
     ev.preventDefault(); v.setPointerCapture(ev.pointerId);
-    img_.arr = { k: c.k, dx: px - c.X, dy: py - c.Y, w: c.w, h: c.h, v };
+    img_.arr = { k: c.k, dx: px - c.X, dy: py - c.Y, w: c.w, h: c.h, v }; tocar(c.k);
   });
+  /* el tamaño: de todas (también en grilla) o de la última que se tocó en «Libre», que crece desde su centro */
+  const pct = (id, s) => { $(id).value = Math.round(s * 100); $(id + "V").textContent = Math.round(s * 100) + "%"; };
+  const tocar = k => { img_.toca = k; $("coImgUnaL").hidden = false; pct("coImgUna", img_.esc[k] || 1); };
+  function escalar(k, s){
+    const c = img_.cajas.find(c => c.k === k), antes = img_.esc[k] || 1; s = Math.min(3, Math.max(.3, s));
+    if (!c || s === antes) return;
+    const w = c.w * s / antes, h = c.h * s / antes;
+    delete img_.mov[k]; img_.mov[k] = [c.X + (c.w - w) / 2, c.Y + (c.h - h) / 2];   // arriba de las demás, mismo centro
+    img_.esc[k] = s; pct("coImgUna", s); $("coImgRe").hidden = false; armarImagen();
+  }
+  $("coImgTam").oninput = () => { img_.tam = $("coImgTam").value / 100; pct("coImgTam", img_.tam); armarImagen(); };
+  $("coImgUna").oninput = () => { if (img_.toca) escalar(img_.toca, $("coImgUna").value / 100); };
+  $("coImgV").addEventListener("wheel", ev => {
+    const v = ev.target.closest("canvas"); if (!v || !img_.libre) return;
+    const [px, py] = punto(ev, v), c = [...img_.cajas].reverse().find(c => px >= c.X && px <= c.X + c.w && py >= c.Y && py <= c.Y + c.h);
+    if (!c) return;
+    ev.preventDefault(); tocar(c.k); escalar(c.k, (img_.esc[c.k] || 1) * (ev.deltaY < 0 ? 1.08 : 1 / 1.08));
+  }, { passive: false });
   $("coImgV").addEventListener("pointermove", ev => {
     const a = img_.arr; if (!a) return;
     const [px, py] = punto(ev, a.v);
