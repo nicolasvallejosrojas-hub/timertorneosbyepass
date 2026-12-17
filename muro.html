@@ -23,18 +23,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script src="tema.js?v=8b8a84c50f3d"></script>
+<script src="tema.js?v=4d5582bfdace"></script>
 <title>ByePass — Inicio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&family=Newsreader:opsz,wght@6..72,300&display=swap">
-<link rel="stylesheet" href="tokens.css?v=8b8a84c50f3d">
-<link rel="stylesheet" href="estilo.css?v=8b8a84c50f3d">
+<link rel="stylesheet" href="tokens.css?v=4d5582bfdace">
+<link rel="stylesheet" href="estilo.css?v=4d5582bfdace">
 <!-- ▌BLOQUE 1 · Estilos del muro — Rejilla de tres columnas, perfil, publicaciones, en vivo e insignias. -->
 
-<link rel="stylesheet" href="/paginas/muro.css?v=8b8a84c50f3d">
-<link rel="stylesheet" href="/sistema.css?v=8b8a84c50f3d">
-<script src="/sistema.js?v=8b8a84c50f3d" defer></script>
+<link rel="stylesheet" href="/paginas/muro.css?v=4d5582bfdace">
+<link rel="stylesheet" href="/paginas/coleccion.css?v=4d5582bfdace">
+<link rel="stylesheet" href="/sistema.css?v=4d5582bfdace">
+<script src="/sistema.js?v=4d5582bfdace" defer></script>
 </head>
 <body data-pagina="muro">
 
@@ -53,6 +54,7 @@
   <div class="dentro">
     <button data-tab="inicio" class="on">Inicio</button>
     <button data-tab="perfil">Mi perfil</button>
+    <button data-tab="coleccion">Mi colección</button>
     <button data-tab="vivo">En vivo</button>
   </div>
 </nav>
@@ -193,6 +195,9 @@
       </div>
     </section>
 
+    <!-- Mi colección: la arma coleccion.js la primera vez que se abre la pestaña (es privada: colecciones/<uid>). -->
+    <section id="tabColeccion" class="oculto" aria-label="Mi colección"></section>
+
     <section id="tabVivo" class="oculto" aria-labelledby="hVivo">
       <h1 class="solo-lector" id="hVivo">En vivo</h1>
       <div class="seg" id="vivoElegir" role="group" aria-label="Tienda en vivo" hidden></div>
@@ -230,25 +235,25 @@
 <dialog class="hojaIns" id="dlgIns" aria-labelledby="dlgTitulo"><div id="dlgCuerpo"></div></dialog>
 <dialog class="celebra" id="dlgNueva" aria-labelledby="celTitulo"><div class="rayos"></div><div id="celCuerpo"></div></dialog>
 
-<script src="config.js?v=8b8a84c50f3d"></script>
-<script src="noticias.js?v=8b8a84c50f3d"></script>
+<script src="config.js?v=4d5582bfdace"></script>
+<script src="noticias.js?v=4d5582bfdace"></script>
 <!-- ▌BLOQUE 3 · Módulos que usa el muro — Imports de Firebase y módulos compartidos. -->
 <script type="module">
-import { avisarError } from "./errores.js?v=8b8a84c50f3d";
+import { avisarError } from "./errores.js?v=4d5582bfdace";
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { getDatabase, connectDatabaseEmulator, ref, onValue, get, set, update, serverTimestamp, query, limitToLast }
   from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 import { initializeAuth, indexedDBLocalPersistence, browserLocalPersistence, browserSessionPersistence, connectAuthEmulator, signOut, onAuthStateChanged, sendEmailVerification }
   from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import { estaVigente, urlGoogle, fechaLegible, cuantoFalta, ordenar } from "./agenda.js?v=8b8a84c50f3d";
-import { TIENDA, nombreTienda, iniciales, COLOR_TIENDA } from "./sala.js?v=8b8a84c50f3d";
-import { nombreMes, claveJugador, porCategoria, CATEGORIAS } from "./clasificacion.js?v=8b8a84c50f3d";
-import { estoyEnLinea } from "./presencia.js?v=8b8a84c50f3d";
-import { perfilCompleto } from "./registro.js?v=8b8a84c50f3d";
-import { parecido } from "./jugadores.js?v=8b8a84c50f3d";
-import { leerHistorial } from "./historial.js?v=8b8a84c50f3d";
-import { vigilar } from "./mantenimiento.js?v=8b8a84c50f3d";
-import { permanentes, deTienda, medalla, parche, colorTienda, fechaLarga, norm } from "./insignias.js?v=8b8a84c50f3d";
+import { estaVigente, urlGoogle, fechaLegible, cuantoFalta, ordenar } from "./agenda.js?v=4d5582bfdace";
+import { TIENDA, nombreTienda, iniciales, COLOR_TIENDA } from "./sala.js?v=4d5582bfdace";
+import { nombreMes, claveJugador, porCategoria, CATEGORIAS } from "./clasificacion.js?v=4d5582bfdace";
+import { estoyEnLinea } from "./presencia.js?v=4d5582bfdace";
+import { perfilCompleto } from "./registro.js?v=4d5582bfdace";
+import { parecido } from "./jugadores.js?v=4d5582bfdace";
+import { leerHistorial } from "./historial.js?v=4d5582bfdace";
+import { vigilar } from "./mantenimiento.js?v=4d5582bfdace";
+import { permanentes, deTienda, medalla, parche, colorTienda, fechaLarga, norm } from "./insignias.js?v=4d5582bfdace";
 
 const $ = id => document.getElementById(id);
 /* El muro es el inicio de cada persona y no depende de una tienda. El ?sala= solo cuenta con #jugador=
@@ -298,7 +303,11 @@ let TIENDAS = null, errTienda = "";
 /* ------------------------------------------------------------
    Pestañas
    ------------------------------------------------------------ */
-const TABS = { inicio:"tabInicio", perfil:"tabPerfil", vivo:"tabVivo", jugador:"tabJugador" };
+const TABS = { inicio:"tabInicio", perfil:"tabPerfil", coleccion:"tabColeccion", vivo:"tabVivo", jugador:"tabJugador" };
+/* Mi colección se carga solo si se abre (coleccion.js), y necesita la sesión: si la pestaña se pide antes, espera a onAuthStateChanged. */
+let COLECCION = false;
+const abrirColeccion = () => { if (COLECCION || !usuario || $("tabColeccion").classList.contains("oculto")) return; COLECCION = true;
+  import("./coleccion.js?v=4d5582bfdace").then(m => m.montar(db, usuario.uid, $("tabColeccion"))).catch(e => { COLECCION = false; avisarError(e); }); };
 let JUGADOR = null;   // el nombre (normalizado) del jugador cuyo perfil se mira
 function verTab(t){
   if (!TABS[t] || (t === "jugador" && !JUGADOR)) t = "inicio";
@@ -313,7 +322,10 @@ function verTab(t){
      dice nombre y récord. */
   $("bFicha").classList.toggle("oculto", t === "perfil");
   document.querySelector(".hoja").classList.toggle("sinDerecha", t === "vivo");
+  /* La colección necesita el ancho entero (carpetas abiertas, sets): sin columnas a los lados. */
+  document.querySelector(".hoja").classList.toggle("ancha", t === "coleccion");
   if (location.hash.slice(1) !== t) history.replaceState(null, "", "#" + t);
+  abrirColeccion();
 }
 document.querySelectorAll("[data-tab]").forEach(b => b.onclick = () => verTab(b.dataset.tab));
 /* Un enlace #jugador=<nombre> abierto con el muro ya cargado solo cambia el #:
@@ -1353,6 +1365,7 @@ onAuthStateChanged(auth, async u => {
   }
   usuario = u;
   pintarCorreo(); revisarCorreo();
+  abrirColeccion();
   try { perfil = (await get(ref(db, "usuarios/" + u.uid))).val(); }
   catch(e){ location.replace("cuenta.html" + qs + "#ajustes"); return; }
   if (!perfilCompleto(perfil)){ location.replace("cuenta.html" + qs + "#ajustes"); return; }
