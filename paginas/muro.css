@@ -323,7 +323,10 @@
   .filaSw span{flex:1;}
   .filaSw small{display:block;font-size:var(--t2);color:var(--apagado);margin-top:2px;line-height:1.4;}
   a[data-jug]{color:inherit;}
-  #avisoCorreo .acc{display:flex;gap:var(--e2);flex-wrap:wrap;margin-top:var(--e2);}
+  #avisoCorreo .acc,main > .aviso .acc{display:flex;gap:var(--e2);flex-wrap:wrap;margin-top:var(--e2);}
+  /* Los avisos de arriba del muro quedaban pegados a lo que viene debajo
+     (en En vivo el rótulo «Ahora» tocaba el borde amarillo). */
+  main > .aviso{margin-bottom:var(--e4);}
 
   .vacio{padding:var(--e5) var(--e3);text-align:center;color:var(--apagado);
     font-size:var(--t3);line-height:1.6;}
@@ -371,3 +374,50 @@
 [data-pagina="muro"] dialog.celebra {background:radial-gradient(ellipse at 50% 25%,#304768,#1B2C49 65%);color:#F8F7F2}
 [data-pagina="muro"] dialog.celebra::backdrop {background:#121E30DD}
 @media(max-width:600px) {[data-pagina="muro"] .barra .dentro{padding:12px 16px;gap:10px;flex-wrap:wrap;min-height:68px}[data-pagina="muro"] #buscar{order:4;max-width:none;flex:1 1 100%}[data-pagina="muro"] .yo{margin-left:auto;font-size:11px}[data-pagina="muro"] .hoja{padding-top:22px;gap:18px}[data-pagina="muro"] .pestanas .dentro{padding-inline:16px;gap:15px}}
+
+/* --- menú del celular (☰), de CitriCool ---
+   En el teléfono la columna izquierda quedaba al final, debajo de todo el
+   muro: para llegar a Mis mazos había que bajar la página entera. Bajo los
+   900 px (cuando la rejilla se apila) la ficha y la lista se mudan a un panel
+   que sale desde la izquierda; en el computador no existe el botón. */
+.botonMenu,.botonBuscar{display:none;flex:none;width:44px;height:44px;padding:0;place-items:center;
+  background:transparent;color:var(--texto);border:1px solid var(--divider);border-radius:12px;}
+.botonMenu svg,.botonBuscar svg,.cajonCerrar svg{width:22px;height:22px;}
+/* Va con !important porque sistema.css pinta todos los diálogos como hoja
+   centrada (con un selector que lleva id) y se carga después. */
+[data-pagina="muro"] dialog.cajon{position:fixed;inset:0 auto 0 0;margin:0;height:100dvh;
+  max-height:none !important;width:min(320px,86vw);max-width:none !important;padding:0;
+  border:none !important;border-radius:0 18px 18px 0 !important;background:var(--pagina) !important;
+  color:var(--texto);overflow-y:auto;overscroll-behavior:contain;box-shadow:0 10px 40px rgba(0,0,0,.35) !important;}
+dialog.cajon:focus{outline:none;}
+dialog.cajon::backdrop{background:rgba(10,20,35,.5);}
+.cajonCab{position:sticky;top:0;z-index:1;display:flex;align-items:center;justify-content:space-between;
+  padding:12px 12px 12px 20px;padding-top:max(12px,env(safe-area-inset-top));background:var(--pagina);}
+.cajonCab h2{margin:0;font-size:var(--t5);font-weight:650;}
+.cajonCerrar{display:grid;place-items:center;width:44px;height:44px;padding:0;border:none;
+  border-radius:50%;background:transparent;color:var(--texto);}
+.cajonCerrar:hover{background:var(--sup-alta);}
+#cajonCuerpo{padding:0 12px max(16px,env(safe-area-inset-bottom));}
+#cajonCuerpo .bloque{margin-bottom:14px;}
+/* En Mi perfil la ficha se esconde en la columna (la cabecera ya la dice);
+   en el menú sí va, porque es la que dice con qué cuenta estás. */
+#cajonCuerpo #bFicha.oculto{display:block !important;}
+.menu a[aria-current]{color:var(--texto);font-weight:650;box-shadow:inset 3px 0 0 var(--accion);}
+@media (prefers-reduced-motion:no-preference){
+  dialog.cajon[open]{animation:cajonEntra .22s ease-out;}
+  @keyframes cajonEntra{from{transform:translateX(-100%);}to{transform:none;}}
+}
+@media (max-width:900px){
+  .botonMenu{display:inline-grid;}
+  /* El próximo torneo arriba del Inicio, solo si hay una fecha anunciada. */
+  #tabInicio > #bProximo{margin-bottom:var(--e3);}
+  #tabInicio > #bProximo:not(.hay){display:none;}
+}
+@media (max-width:600px){
+  /* El nombre ya va en la ficha del menú: en la barra quitaba el espacio del logo. */
+  [data-pagina="muro"] #miNombre{display:none;}
+  /* El buscador de jugadores es un ícono: la fila entera aparece solo al tocarlo. */
+  [data-pagina="muro"] .botonBuscar{display:inline-grid;margin-left:auto;}
+  [data-pagina="muro"] .barra:not(.buscando) #buscar{display:none;}
+  [data-pagina="muro"] .barra .yo{margin-left:0;}
+}

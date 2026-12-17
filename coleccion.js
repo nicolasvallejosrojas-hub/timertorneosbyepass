@@ -177,7 +177,7 @@ export async function montar(db, uid, raiz){
         <p class="nota">Toca una carta para sumarla a tu busco; tócala de nuevo para sacarla.</p>
       </aside>
     </div>
-    <div class="card cambio-c"><div class="tit"><h2>Para cambio <span id="coCN"></span></h2></div><div id="coCambio"></div>
+    <div class="card cambio-c"><div class="tit"><h2>Para cambio <span id="coCN"></span></h2><span class="acc-c"><button class="btn chico" type="button" id="coVPdf" hidden>PDF de venta</button></span></div><div id="coCambio"></div>
       <p class="nota">Toca una carta de tus carpetas y marca cuántas copias cambias.</p></div>
   </section>
 
@@ -249,6 +249,19 @@ export async function montar(db, uid, raiz){
 
   <dialog class="co-dlg chico" id="coEd" aria-labelledby="coEdN">
     <button class="cerrar" type="button" data-cerrar aria-label="Cerrar">${ICO.cerrar}</button><div class="dlg-der" id="coEdC"></div>
+  </dialog>
+
+  <dialog class="co-dlg chico" id="coVD" aria-labelledby="coVT">
+    <button class="cerrar" type="button" data-cerrar aria-label="Cerrar">${ICO.cerrar}</button>
+    <div class="dlg-der">
+      <h4 id="coVT">PDF de venta</h4><p class="co-baj">Para publicar en los grupos de compra y venta: tus cartas para cambio, con su foto y el valor que les pusiste.</p>
+      <label>Título<input id="coVTit" maxlength="60" autocomplete="off" placeholder="Venta y cambio"></label>
+      <label>Contacto<input id="coVCon" maxlength="80" autocomplete="off" placeholder="Ej: WhatsApp +56 9 1234 5678 · Santiago"></label>
+      <label>Nota al pie<input id="coVNota" maxlength="120" autocomplete="off" placeholder="Ej: Precios conversables. Entregas en metro."></label>
+      <p class="nota" id="coVInfo"></p>
+      <button class="btn primario" type="button" id="coVOk">Descargar PDF</button>
+      <button class="btn" type="button" id="coVComp" hidden>Compartir</button>
+    </div>
   </dialog>
 
   <datalist id="coAcabados">${["Normal", "Holo", "Reverse", "Cosmos Holo", "Cosmos Holo promo", "Holo con sello", "Promo con sello", "Reverse Poké Ball", "Reverse Master Ball", "Reverse Energía", "Full Art", "Arte alternativo", "1.ª edición"].map(x => `<option value="${x}">`).join("")}</datalist>
@@ -602,6 +615,7 @@ export async function montar(db, uid, raiz){
     $("coCN").textContent = cs.length + (vc ? " · " + pesos(vc) : "");
     if (!$("coXCtl").childElementCount) ctlX(); else pintarX();
     $("coBImg").hidden = $("coBPx").hidden = !bs.length;
+    $("coVPdf").hidden = !cs.length;
     $("coCambio").innerHTML = cs.map(([k, c]) => `<button type="button" class="fila-b" data-c="${k}">${img(c.img, c.n)}<span><b>${e(c.n)}</b><span>${e(c.s || setDe(c.id))} · ${e(conIdioma(c.a, c.l))}${c.v ? ` · <b class="valor">${pesos(c.v)}</b>` : ""}</span></span><span class="pill">×${c.x}</span></button>`).join("")
       || '<p class="vacia">Nada marcado para cambio.</p>';
   }
@@ -612,6 +626,35 @@ export async function montar(db, uid, raiz){
     const q = ev.target.closest("[data-quitar]"); if (q) guardar({ ["busco/" + q.dataset.quitar]: null }, ["Quitada de tu busco", D.busco[q.dataset.quitar]?.n]);
   });
   $("coCambio").onclick = ev => { const b = ev.target.closest("[data-c]"); if (b) editarCarta(b.dataset.c); };
+
+  /* PDF de venta (ventapdf.js, de CitriCool): las cartas para cambio, con el valor que les puso la persona.
+     Título, contacto y nota se recuerdan en este navegador, no en la base. */
+  const V_PDF = ["coVTit", "coVCon", "coVNota"];
+  const filasVenta = () => Object.values(D.cartas || {}).filter(c => c.x > 0).sort((a, b) => a.n.localeCompare(b.n, "es"))
+    .map(c => ({ n: c.n, c: c.x, precio: c.v || "Consultar", foto: c.img ? foto(c.img, "high") : "",
+      linea: [c.s || setDe(c.id), c.id.slice(c.id.lastIndexOf("-") + 1), c.a, c.l ? SIGLA[c.l] : ""].filter(Boolean).join(" · ") }));
+  let pdfV = null;
+  const nombrePdf = () => ($("coVTit").value.trim() || "venta-y-cambio").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^A-Za-z0-9]+/g, "-").replace(/^-|-$/g, "").toLowerCase() + ".pdf";
+  $("coVPdf").onclick = () => {
+    V_PDF.forEach(id => { try { $(id).value = localStorage.getItem("coleccion." + id) || ""; } catch(e){ /* sin almacenamiento */ } });
+    const l = filasVenta(), sin = l.filter(x => x.precio === "Consultar").length;
+    $("coVInfo").textContent = `${l.length} ${l.length === 1 ? "carta" : "cartas"}, ${Math.ceil(l.length / 12)} ${l.length > 12 ? "hojas" : "hoja"}.` + (sin ? ` ${sin} sin valor dirán «Consultar»: tócalas en la lista para ponérselo.` : "");
+    pdfV = null; $("coVComp").hidden = true; $("coVD").showModal();
+  };
+  $("coVOk").onclick = async () => {
+    V_PDF.forEach(id => { try { localStorage.setItem("coleccion." + id, $(id).value.trim()); } catch(e){ /* sin almacenamiento */ } });
+    $("coVOk").disabled = true;
+    try {
+      const m = await import("./ventapdf.js?v=064ce3915a36");
+      pdfV = await m.pdfVenta({ titulo: $("coVTit").value.trim() || "Venta y cambio", bajada: "Precios en pesos chilenos · " + new Date().toLocaleDateString("es-CL"),
+        contacto: $("coVCon").value.trim(), nota: $("coVNota").value.trim(), cartas: filasVenta() },
+        (h, de) => $("coVOk").textContent = de > 1 ? `Armando hoja ${h} de ${de}…` : "Armando el PDF…");
+    } catch(err){ console.warn("PDF de venta", err); avisar("No se pudo armar el PDF", "Revisa la conexión (las fotos vienen de TCGdex)."); return; }
+    finally { $("coVOk").disabled = false; $("coVOk").textContent = "Descargar PDF"; }
+    const a = document.createElement("a"); a.href = URL.createObjectURL(pdfV); a.download = nombrePdf(); a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+    $("coVComp").hidden = !navigator.canShare?.({ files: [new File([pdfV], nombrePdf(), { type: "application/pdf" })] });
+  };
+  $("coVComp").onclick = () => pdfV && navigator.share({ files: [new File([pdfV], nombrePdf(), { type: "application/pdf" })], title: $("coVTit").value }).catch(() => {});
 
   /* Sumar al busco, al lado de la lista (como el armador de mazos de Limitless): desde un set, desde una carpeta o buscando
      cualquier otra carta. Un toque suma o saca; «Sumar las que faltan» agrega de una vez lo que no tienes. */
@@ -699,7 +742,7 @@ export async function montar(db, uid, raiz){
   const SET_NOMBRE = () => $("coXSet")?.selectedOptions[0]?.textContent;
 
   /* ═══ Proxies e imagen del busco ═══ */
-  const proxies = (cartas, titulo) => import("./proxies.js?v=f3ba6f5cc7e9").then(m => m.abrirProxies(cartas, titulo)).catch(() => avisar("No se pudo abrir la impresión", "Revisa la conexión."));
+  const proxies = (cartas, titulo) => import("./proxies.js?v=064ce3915a36").then(m => m.abrirProxies(cartas, titulo)).catch(() => avisar("No se pudo abrir la impresión", "Revisa la conexión."));
   const aProxy = c => ({ foto: c.img ? foto(c.img, "high") : "", nombre: c.n, cant: 1 });
   $("coBPx").onclick = () => proxies(Object.values(D.busco || {}).map(aProxy), "Mi busco");
   $("coPx").onclick = () => proxies(deCarpeta(sel).filter(([, c]) => c.m).map(([, c]) => aProxy(c)), `Lo que falta en «${(carpeta(sel) || SIN).n}»`);
@@ -708,7 +751,7 @@ export async function montar(db, uid, raiz){
      arrastre (mov: clave → [x, y] en pixeles de la imagen). Se vuelve a dibujar al cambiar algo; mientras arrastra, a cada cuadro. */
   const NOTA_Q = { acabado: "Cualquier acabado", impresion: "Cualquier impresión" };
   const img_ = { p: (() => { try { return localStorage.getItem("coleccion.plantilla"); } catch(e){ return null; } })() || "byepass", fmt: "post", fondo: null, libre: false, mov: {}, esc: {}, tam: 1, toca: null, cajas: [], lienzo: null, arr: null, espera: 0 };
-  const BI = () => import("./buscoimg.js?v=f3ba6f5cc7e9");
+  const BI = () => import("./buscoimg.js?v=064ce3915a36");
   async function verImagen(){
     const m = await BI().catch(() => null);
     if (!m){ $("coImgV").innerHTML = '<p class="nota">No se pudo cargar. Revisa la conexión.</p>'; return; }

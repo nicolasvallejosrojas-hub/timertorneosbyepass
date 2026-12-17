@@ -162,3 +162,10 @@ button.enlace{background:none;border:0;padding:0;color:var(--accion-texto);font:
 .edOtra:disabled{opacity:.4;cursor:default;}
 /* con espacio, la ronda va en una sola línea */
 @media (min-width:600px){ .ed .rondas li{grid-template-columns:28px minmax(0,1fr) auto auto;grid-template-areas:"n op res det" ". mas mas mas";} }
+
+/* Celular angosto: en dos columnas «Liga / torneo» se cortaba en «Liga / tornec».
+   Bajo 420 px cada dato va en su propia fila. (CitriCool) */
+@media (max-width:420px){ .pt-datos{grid-template-columns:minmax(0,1fr);} .pt-datos .medio{grid-column:auto;} }
+/* El aviso de notificaciones quedaba centrado y pegado al párrafo de arriba. */
+#pushFila{margin-top:var(--e2);}
+#pushFila .enlace{text-align:left;padding-left:0;padding-right:0;}
