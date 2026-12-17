@@ -13,14 +13,14 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&family=Newsreader:opsz,wght@6..72,300&display=swap">
-<link rel="stylesheet" href="tokens.css?v=9cb734b0a3db">
-<link rel="stylesheet" href="estilo.css?v=9cb734b0a3db">
+<link rel="stylesheet" href="tokens.css?v=00fdd0668d36">
+<link rel="stylesheet" href="estilo.css?v=00fdd0668d36">
 <!-- ▌BLOQUE 1 · Estilos -->
 
-<link rel="stylesheet" href="/paginas/widget.css?v=9cb734b0a3db">
-<link rel="stylesheet" href="/sistema.css?v=9cb734b0a3db">
-<script src="/tema.js?v=9cb734b0a3db"></script>
-<script src="/sistema.js?v=9cb734b0a3db" defer></script>
+<link rel="stylesheet" href="/paginas/widget.css?v=00fdd0668d36">
+<link rel="stylesheet" href="/sistema.css?v=00fdd0668d36">
+<script src="/tema.js?v=00fdd0668d36"></script>
+<script src="/sistema.js?v=00fdd0668d36" defer></script>
 </head>
 <body data-pagina="widget">
 <main class="w" aria-live="polite">
@@ -30,17 +30,17 @@
   <div class="pie"><a id="pie" target="_blank" rel="noopener">Ver todo en <span class="marca">Bye<span>Pass</span></span></a></div>
 </main>
 
-<script src="config.js?v=9cb734b0a3db"></script>
+<script src="config.js?v=00fdd0668d36"></script>
 <!-- ▌BLOQUE 2 · Script — Lee una vez la agenda y el historial de la tienda, arma el ranking del mes y suelta
      la conexión. -->
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { getDatabase, connectDatabaseEmulator, ref, get, goOffline } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
-import { TIENDA, nombreTienda, iniciales } from "./sala.js?v=9cb734b0a3db";
-import { estaVigente, urlGoogle, ordenar } from "./agenda.js?v=9cb734b0a3db";
-import { clasificarPorCategoria, mesesDe, nombreMes, PUNTOS_DEF, deTimer } from "./clasificacion.js?v=9cb734b0a3db";
-import { historialUnaVez } from "./historial.js?v=9cb734b0a3db";
-import { contarVisita } from "./presencia.js?v=9cb734b0a3db";
+import { TIENDA, nombreTienda, iniciales } from "./sala.js?v=00fdd0668d36";
+import { estaVigente, urlGoogle, ordenar } from "./agenda.js?v=00fdd0668d36";
+import { clasificarPorCategoria, mesesDe, nombreMes, PUNTOS_DEF, deTimer } from "./clasificacion.js?v=00fdd0668d36";
+import { historialUnaVez } from "./historial.js?v=00fdd0668d36";
+import { contarVisita } from "./presencia.js?v=00fdd0668d36";
 
 const $ = id => document.getElementById(id);
 const db = getDatabase(initializeApp(FIREBASE_CONFIG));

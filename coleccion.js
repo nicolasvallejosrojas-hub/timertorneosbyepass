@@ -452,7 +452,9 @@ export async function montar(db, uid, raiz){
         <button class="btn primario" type="button" id="coEdOk">Ya la tengo</button><button class="btn peligro" type="button" id="coEdQ">Quitar de la carpeta</button>`;
       $("coEdOk").onclick = () => { $("coEd").close(); const b = Object.entries(D.busco || {}).find(([, x]) => x.id === c.id);
         guardar({ [`cartas/${k}/m`]: null, ...(b ? { ["busco/" + b[0]]: null } : {}) }, ["¡Conseguida!", c.n + (b ? " · salió de tu busco" : "")]); };
-      $("coEdQ").onclick = () => { $("coEd").close(); guardar({ ["cartas/" + k]: null }, ["Quitada de la carpeta", c.n]); };
+      $("coEdQ").onclick = () => { $("coEd").close();
+        const b = enBusco(c.id), otra = Object.entries(D.cartas).some(([o, x]) => o !== k && x.m && x.id === c.id);
+        guardar({ ["cartas/" + k]: null, ...(b && !otra ? { ["busco/" + b[0]]: null } : {}) }, ["Quitada de la carpeta", c.n + (b && !otra ? " · salió de tu busco" : "")]); };
       return $("coEd").showModal();
     }
     $("coEdC").innerHTML = `${img(c.img, c.n, "high")}<h4 id="coEdN">${e(c.n)}</h4><p class="meta">${e(c.s || setDe(c.id))} · ${e(c.id.slice(c.id.lastIndexOf("-") + 1))} · ${e(c.a)}</p>
@@ -547,7 +549,7 @@ export async function montar(db, uid, raiz){
   function pintarBusco(){
     const bs = Object.entries(D.busco || {}).sort((a, b) => (b[1].u ? 1 : 0) - (a[1].u ? 1 : 0) || (a[1].t || 0) - (b[1].t || 0));
     $("coBN").textContent = bs.length;
-    $("coBusco").innerHTML = bs.map(([k, b]) => `<tr><td class="c">${img(b.img, b.n)}<span><b>${e(b.n)}${b.u ? ' <span class="pill ce">Urgente</span>' : ""}</b><small>${e(b.s || setDe(b.id))} · ${e(b.id.slice(b.id.lastIndexOf("-") + 1))}${b.a ? " · " + e(b.a) : ""}</small></span></td>
+    $("coBusco").innerHTML = bs.map(([k, b]) => `<tr><td class="c">${img(b.img, b.n)}<span><b>${e(b.n)}${b.u ? ' <span class="pill ce">Urgente</span>' : ""}</b><small>${e(b.s || setDe(b.id))} · ${e(b.id.slice(b.id.lastIndexOf("-") + 1))}${b.a ? " · " + e(b.a) : ""}${(c => !c ? "" : c.f && carpeta(c.f) ? ` · falta en «${e(carpeta(c.f).n)}»` : " · te falta")(Object.values(D.cartas || {}).find(c => c.m && c.id === b.id))}</small></span></td>
       <td><select data-q="${k}" aria-label="Qué te sirve de ${e(b.n)}">${Object.entries(QUIERO).map(([v, t]) => `<option value="${v}" ${b.q === v ? "selected" : ""}>${t}</option>`).join("")}</select></td>
       <td class="acc"><button class="btn chico" type="button" data-u="${k}" aria-pressed="${!!b.u}">Urgente</button><button class="btn chico" type="button" data-quitar="${k}" aria-label="Quitar ${e(b.n)} de tu busco">${ICO.cerrar}</button></td></tr>`).join("")
       || '<tr><td colspan="3" class="vacia">Todavía no buscas ninguna carta. Agrega las que te faltan y quedan anotadas acá.</td></tr>';
@@ -565,7 +567,7 @@ export async function montar(db, uid, raiz){
   $("coCambio").onclick = ev => { const b = ev.target.closest("[data-c]"); if (b) editarCarta(b.dataset.c); };
 
   /* ═══ Proxies e imagen del busco ═══ */
-  const proxies = (cartas, titulo) => import("./proxies.js?v=9cb734b0a3db").then(m => m.abrirProxies(cartas, titulo)).catch(() => avisar("No se pudo abrir la impresión", "Revisa la conexión."));
+  const proxies = (cartas, titulo) => import("./proxies.js?v=00fdd0668d36").then(m => m.abrirProxies(cartas, titulo)).catch(() => avisar("No se pudo abrir la impresión", "Revisa la conexión."));
   const aProxy = c => ({ foto: c.img ? foto(c.img, "high") : "", nombre: c.n, cant: 1 });
   $("coBPx").onclick = () => proxies(Object.values(D.busco || {}).map(aProxy), "Mi busco");
   $("coPx").onclick = () => proxies(deCarpeta(sel).filter(([, c]) => c.m).map(([, c]) => aProxy(c)), `Lo que falta en «${(carpeta(sel) || SIN).n}»`);
@@ -574,7 +576,7 @@ export async function montar(db, uid, raiz){
      arrastre (mov: clave → [x, y] en pixeles de la imagen). Se vuelve a dibujar al cambiar algo; mientras arrastra, a cada cuadro. */
   const NOTA_Q = { acabado: "Cualquier acabado", impresion: "Cualquier impresión" };
   const img_ = { p: (() => { try { return localStorage.getItem("coleccion.plantilla"); } catch(e){ return null; } })() || "byepass", fmt: "post", fondo: null, libre: false, mov: {}, cajas: [], lienzo: null, arr: null, espera: 0 };
-  const BI = () => import("./buscoimg.js?v=9cb734b0a3db");
+  const BI = () => import("./buscoimg.js?v=00fdd0668d36");
   async function verImagen(){
     const m = await BI().catch(() => null);
     if (!m){ $("coImgV").innerHTML = '<p class="nota">No se pudo cargar. Revisa la conexión.</p>'; return; }
@@ -654,8 +656,8 @@ export async function montar(db, uid, raiz){
     let r, aviso, clave;
     if (falta){
       if (aqui.some(([, c]) => c.a === a)) return avisar("Ya está en esta carpeta", `${J.name} · ${a}`);
-      clave = nuevaClave(); r = { ["cartas/" + clave]: { ...fila, c: 1, m: true, ...(f ? { f } : {}) } };
-      aviso = [`Bolsillo reservado: ${J.name}`, `${donde} · ${a} · te falta`];
+      clave = nuevaClave(); r = { ["cartas/" + clave]: { ...fila, c: 1, m: true, ...(f ? { f } : {}) }, ...(enBusco(J.id) ? {} : aBuscoDe(fila)) };
+      aviso = [`Bolsillo reservado: ${J.name}`, `${donde} · ${a} · te falta` + (enBusco(J.id) ? "" : " · quedó en tu busco")];
     } else {
       /* Si tenía su bolsillo reservado («me falta»), la carta llega a ese bolsillo. */
       const ya = mismaFila(D.cartas, J.id, a, f), hueco = aqui.find(([, c]) => c.m && c.a === a) || (!ya && aqui.find(([, c]) => c.m));
@@ -673,6 +675,9 @@ export async function montar(db, uid, raiz){
     hojaC = Math.floor(i / POR_HOJA);
     guardar(r, aviso);
   }
+  /* Lo que falta en una carpeta va solo al busco (con ese acabado); al conseguirla sale de los dos lados. */
+  const aBuscoDe = c => ({ ["busco/" + nuevaClave()]: { id: c.id, n: c.n, ...(c.s ? { s: c.s } : {}), img: c.img, a: c.a, q: "exacta", t: Date.now() } });
+  const enBusco = id => Object.entries(D.busco || {}).find(([, b]) => b.id === id);
   function aBusco(J, a, q){
     if (Object.values(D.busco || {}).some(b => b.id === J.id)) return avisar("Ya está en tu busco", J.name);
     guardar({ ["busco/" + nuevaClave()]: { id: J.id, n: String(J.name).slice(0, 80), s: String(J.set?.name || setDe(J.id)).slice(0, 80), img: rutaFoto(J.image), a, q, t: Date.now() } },
@@ -753,7 +758,15 @@ export async function montar(db, uid, raiz){
     pintarCifras(); pintarEstante(); pintarAbierta(); pintarEditor(); pintarBusco();
     ir(vista);
   }
-  onValue(base, s => { const v = s.val() || {}; D = { cartas: v.cartas || {}, carpetas: v.carpetas || {}, busco: v.busco || {} }; pintar(); },
+  /* ponytail: se trae una sola vez por dispositivo (localStorage); en otro dispositivo podría volver una que sacaste a mano del busco. */
+  const TRAJO = "coleccion.faltaBusco." + uid;
+  function traerFaltas(){
+    try { if (localStorage.getItem(TRAJO)) return; localStorage.setItem(TRAJO, "1"); } catch(e){ return; }
+    const r = {}, ya = new Set(Object.values(D.busco).map(b => b.id));
+    for (const c of Object.values(D.cartas)) if (c.m && !ya.has(c.id)){ ya.add(c.id); Object.assign(r, aBuscoDe(c)); }
+    if (Object.keys(r).length) guardar(r, ["Lo que te falta está en tu busco", Object.keys(r).length + " de tus carpetas"]);
+  }
+  onValue(base, s => { const v = s.val() || {}; D = { cartas: v.cartas || {}, carpetas: v.carpetas || {}, busco: v.busco || {} }; pintar(); traerFaltas(); },
     err => { console.warn("Mi colección: no se pudo leer", err); $("coCarg").textContent = "No se pudo cargar tu colección. Revisa la conexión y vuelve a abrir la pestaña."; });
   ir("carpetas");
 }
