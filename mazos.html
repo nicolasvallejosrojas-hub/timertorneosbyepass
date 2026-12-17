@@ -10,20 +10,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#243B60">
-<script src="tema.js?v=7e55885e08ad"></script>
+<script src="tema.js?v=9cb734b0a3db"></script>
 <meta name="description" content="Tus listas de mazo guardadas, para usarlas al inscribirte en un torneo.">
 <title>Mis mazos — ByePass</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&family=Newsreader:opsz,wght@6..72,300&display=swap">
-<link rel="stylesheet" href="tokens.css?v=7e55885e08ad">
-<link rel="stylesheet" href="estilo.css?v=7e55885e08ad">
-<link rel="stylesheet" href="armador.css?v=7e55885e08ad">
+<link rel="stylesheet" href="tokens.css?v=9cb734b0a3db">
+<link rel="stylesheet" href="estilo.css?v=9cb734b0a3db">
+<link rel="stylesheet" href="armador.css?v=9cb734b0a3db">
 <!-- ▌BLOQUE 1 · Estilos — La lista de mazos y el editor (el armador trae los suyos en armador.css). -->
 
-<link rel="stylesheet" href="/paginas/mazos.css?v=7e55885e08ad">
-<link rel="stylesheet" href="/sistema.css?v=7e55885e08ad">
-<script src="/sistema.js?v=7e55885e08ad" defer></script>
+<link rel="stylesheet" href="/paginas/mazos.css?v=9cb734b0a3db">
+<link rel="stylesheet" href="/sistema.css?v=9cb734b0a3db">
+<script src="/sistema.js?v=9cb734b0a3db" defer></script>
 </head>
 <body data-pagina="mazos">
   <!-- ▌BLOQUE 2 · Marcado — La lista de mazos guardados y el editor de uno. -->
@@ -55,7 +55,7 @@
       <div class="acc"><button class="btn" type="button" id="verVolver">← Volver a la caja</button></div>
       <div class="caja verCab">
         <div class="verTit" id="verTit"></div>
-        <div class="acc"><button class="btn primario" type="button" id="verCopiar">Copiar para TCG Live</button><button class="btn" type="button" id="verTxt">Descargar .txt</button><button class="btn" type="button" id="verEditar">Editar</button><button class="btn" type="button" id="verProbar">Probar</button></div>
+        <div class="acc"><button class="btn primario" type="button" id="verCopiar">Copiar para TCG Live</button><button class="btn" type="button" id="verTxt">Descargar .txt</button><button class="btn" type="button" id="verEditar">Editar</button><button class="btn" type="button" id="verProbar">Probar</button><button class="btn" type="button" id="verProxies">Imprimir proxies</button></div>
         <p class="pista" id="verMsg" role="status"></p>
         <textarea class="oculto" id="verTexto" rows="8" readonly spellcheck="false" aria-label="La lista como texto"></textarea>
       </div>
@@ -97,19 +97,20 @@
     </section>
   </main>
 
-<script src="config.js?v=7e55885e08ad"></script>
+<script src="config.js?v=9cb734b0a3db"></script>
 <!-- ▌BLOQUE 3 · Módulos — Firebase, sesion, listamazo y el armador. -->
 <script type="module">
 import { ref, get, set, remove } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import { db, auth, params, urlCuenta, urlMuro } from "./sesion.js?v=7e55885e08ad";
-import { leerLista, cargarEstandar, imagenCarta } from "./listamazo.js?v=7e55885e08ad";
-import { montarComparar } from "./comparar.js?v=7e55885e08ad";
-import { montarProbar } from "./probar.js?v=7e55885e08ad";
-import { armador } from "./armador.js?v=7e55885e08ad";
-import { pokemonDe, clasificar } from "./arquetipos.js?v=7e55885e08ad";
-import { armarCartas } from "./analisis.js?v=7e55885e08ad";
-import { spr, respaldoSprites } from "./metaimg.js?v=7e55885e08ad";
+import { db, auth, params, urlCuenta, urlMuro } from "./sesion.js?v=9cb734b0a3db";
+import { abrirProxies } from "./proxies.js?v=9cb734b0a3db";
+import { leerLista, cargarEstandar, imagenCarta, esEnergiaBasica } from "./listamazo.js?v=9cb734b0a3db";
+import { montarComparar } from "./comparar.js?v=9cb734b0a3db";
+import { montarProbar } from "./probar.js?v=9cb734b0a3db";
+import { armador } from "./armador.js?v=9cb734b0a3db";
+import { pokemonDe, clasificar } from "./arquetipos.js?v=9cb734b0a3db";
+import { armarCartas } from "./analisis.js?v=9cb734b0a3db";
+import { spr, respaldoSprites } from "./metaimg.js?v=9cb734b0a3db";
 
 const $ = id => document.getElementById(id);
 /* ▌BLOQUE 4 · Mis mazos ═════════════════════════════════════════════════════════
@@ -208,6 +209,9 @@ $("verCartas").addEventListener("error", e => { const i = e.target; if (i.tagNam
 $("verVolver").onclick = () => ver(false);
 $("verEditar").onclick = () => abrir(VIENDO);
 $("verProbar").onclick = () => { const m = MAZOS[VIENDO]; if (m) probar(m.nombre, m.lista, VIENDO, "ver"); };
+/* Proxies del mazo (proxies.js): la foto grande de cada carta, tantas copias como tiene la lista; las Energías básicas, opcionales. */
+$("verProxies").onclick = async () => { const m = MAZOS[VIENDO]; if (!m) return; const b = BASE || await cargarEstandar();
+  abrirProxies(armarCartas(m.lista, b).CARTAS.map(c => ({ foto: c.set ? imagenCarta(b, c.set, c.num, "high") : "", nombre: c.nombre, cant: c.cant, basica: c.sec === "Energía" && esEnergiaBasica(c.nombre) })), m.nombre); };
 /* La lista en el formato de Pokémon TCG Live (nombres en inglés, «Trainer», «Energy», «Total Cards»): se pega allá y también
    aquí (el importador del armador la lee igual). */
 function textoLive(m){

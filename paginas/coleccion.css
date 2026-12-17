@@ -177,7 +177,7 @@
 
 /* ═══ Busco y cambio ═══ */
 #tabColeccion .b-dos{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:18px;align-items:start}
-#tabColeccion .tabla-mov{overflow-x:auto}
+#tabColeccion .tabla-mov{overflow-x:auto;position:relative}
 #tabColeccion .tabla{width:100%;border-collapse:collapse;font-size:14px}
 #tabColeccion .tabla th{font-size:11px;letter-spacing:1.2px;text-transform:uppercase;color:var(--rotulo);text-align:left;font-weight:700;padding:0 8px 10px}
 #tabColeccion .tabla td{padding:10px 8px;border-top:1px solid var(--divider);vertical-align:middle}
@@ -293,3 +293,33 @@
   #tabColeccion .acc-c{margin-left:0}
 }
 #tabColeccion .b-otroin{width:100%;margin-top:8px}
+#tabColeccion .carta.sin-foto{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:3px;aspect-ratio:63/88;padding:6px;text-align:center;border-radius:6px;background:linear-gradient(160deg,#2B3650,#1A2236);box-shadow:inset 0 0 0 1px #ffffff26;color:#DCE2EE;overflow:hidden}
+#tabColeccion .carta.sin-foto b{font-size:clamp(9px,.85vw,12px);line-height:1.15}
+#tabColeccion .carta.sin-foto small{font-size:10px;opacity:.8}
+#tabColeccion .carta.sin-foto i{font-style:normal;font-size:9px;opacity:.55}
+
+/* ═══ Ver cualquier set · imagen del busco ═══ */
+#tabColeccion .s-otro{display:flex;align-items:center;gap:10px;margin-bottom:16px;flex-wrap:wrap}
+#tabColeccion .s-otro label{font-size:13px;font-weight:600}
+#tabColeccion .s-otro select{flex:1;min-width:0;max-width:420px}
+#tabColeccion .b-dos .tit{flex-wrap:wrap;gap:8px}
+#tabColeccion dialog.img-dlg{width:min(1000px,96vw)}
+#tabColeccion .img-grid{display:grid;gap:18px;margin-top:14px}
+@media (min-width:760px){#tabColeccion .img-grid{grid-template-columns:minmax(0,1fr) 330px;align-items:start}}
+#tabColeccion .img-ctrl{display:flex;flex-direction:column;gap:8px}
+#tabColeccion .img-ctrl .rot{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;opacity:.7;margin-top:6px}
+#tabColeccion .img-ctrl label:not(.btn){display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:600}
+#tabColeccion .img-ctrl input:not([type=file]),#tabColeccion .img-ctrl textarea{width:100%;font:inherit;font-weight:400;resize:vertical}
+#tabColeccion .img-ctrl .nota{font-size:12px;opacity:.7;margin:0}
+#tabColeccion .img-ctrl .chips{display:flex;flex-wrap:wrap;gap:6px}
+#tabColeccion .img-fondo{display:flex;gap:8px}
+#tabColeccion .img-vista.cargando canvas{opacity:.55;transition:opacity .2s}
+#tabColeccion .img-orden{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+#tabColeccion .img-vista canvas.libre{cursor:grab;touch-action:none}
+#tabColeccion .img-vista canvas.libre:active{cursor:grabbing}
+#tabColeccion .img-cuerpo{padding:24px}
+#tabColeccion .img-cuerpo h2{font-size:22px;font-weight:700}
+#tabColeccion #coImgF{display:inline-grid;grid-auto-flow:column;justify-self:start;align-self:start}
+#tabColeccion .img-vista{display:grid;place-items:center;min-height:240px;background:#0A1220;border-radius:12px;padding:10px}
+#tabColeccion .img-vista canvas{display:block;max-width:100%;max-height:72vh;border-radius:6px}
+#tabColeccion .img-acc{display:flex;gap:8px;justify-content:flex-end;margin-top:14px}
