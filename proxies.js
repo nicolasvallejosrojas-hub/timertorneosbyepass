@@ -8,6 +8,7 @@
    ============================================================ */
 const POR_HOJA = 9;
 const PAPEL = { carta: "letter", a4: "A4" };
+const MEDIDA = { carta: [215.9, 279.4], a4: [210, 297] };   // mm, para la vista previa
 const CSS = `
 #proxiesHojas{display:none}
 @media print{
@@ -21,7 +22,12 @@ const CSS = `
 .pxC img{display:block;width:100%;height:100%;object-fit:cover}
 .pxC.txt{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:2mm;border:.3mm solid #000;font:700 11pt/1.2 Arial,Helvetica,sans-serif;color:#000;text-align:center;padding:4mm;box-sizing:border-box}
 .pxC.txt small{font-weight:400;font-size:8pt}
-dialog.pxDlg{max-width:min(420px,94vw);padding:22px 24px}
+dialog.pxDlg{width:min(640px,94vw);max-width:none;padding:22px 24px}
+.pxVista{display:flex;gap:14px;overflow-x:auto;padding:4px 2px 10px;margin:6px 0 2px;scroll-snap-type:x mandatory}
+.pxVista figure{margin:0;flex:none;scroll-snap-align:start;text-align:center;font-size:12px;opacity:.85}
+.pxVista figure>div{zoom:.27;background:#fff;box-shadow:0 6px 24px #0005;border-radius:4mm;overflow:hidden;margin-bottom:6px}
+.pxVista .pxHoja{break-after:auto}
+@media (max-width:520px){.pxVista figure>div{zoom:.22}}
 dialog.pxDlg h2{font-size:20px;margin:0 0 6px}
 dialog.pxDlg p{margin:0 0 12px;font-size:14px}
 dialog.pxDlg label{display:flex;gap:8px;align-items:center;margin:10px 0;font-size:14px}
@@ -48,6 +54,11 @@ function preparar(){
   return caja;
 }
 
+/* El HTML de una hoja (el mismo para imprimir y para la vista previa). */
+const hojaHtml = h => '<div class="pxHoja">' + h.map(c => c.foto
+  ? `<div class="pxC"><img src="${esc(c.foto)}" alt="${esc(c.nombre)}" loading="lazy"></div>`
+  : `<div class="pxC txt">${esc(c.nombre)}<small>Sin foto</small></div>`).join("") + "</div>";
+
 export function abrirProxies(cartas, titulo = "Proxies"){
   const caja = preparar(), d = document.getElementById("proxiesDlg");
   const hayBasicas = cartas.some(c => c.basica);
@@ -55,18 +66,22 @@ export function abrirProxies(cartas, titulo = "Proxies"){
   d.innerHTML = `<h2 id="pxTit">Imprimir proxies</h2><p><b>${esc(titulo)}</b> · <span id="pxRes">${resumen(false)}</span></p>
     ${hayBasicas ? '<label><input type="checkbox" id="pxBas"> Incluir las Energías básicas</label>' : ""}
     <label>Papel <select id="pxPapel"><option value="carta">Carta</option><option value="a4">A4</option></select></label>
+    <div class="pxVista" id="pxVista" aria-label="Vista previa de las hojas"></div>
     <p class="pxNota">Cartas de 63×88 mm, como la plantilla de justinbasil. Imprime al 100 % («Tamaño real»), sin ajustar a la página. Para probar en casa: los proxies no se permiten en torneos oficiales.</p>
     <div class="pxAcc"><button class="btn" type="button" id="pxNo">Cancelar</button><button class="btn primario" type="button" id="pxSi">Imprimir</button></div>`;
   const bas = () => !!d.querySelector("#pxBas")?.checked;
-  d.querySelector("#pxBas")?.addEventListener("change", () => { d.querySelector("#pxRes").textContent = resumen(bas()); });
+  /* Vista previa: cada hoja en su papel, a escala; las cartas, en el mismo lugar que al imprimir. */
+  const vista = () => { const hs = hojas(cartas, bas()), [w, h] = MEDIDA[d.querySelector("#pxPapel").value];
+    d.querySelector("#pxVista").innerHTML = hs.map((x, i) => `<figure><div style="width:${w}mm;height:${h}mm">${hojaHtml(x)}</div><figcaption>Hoja ${i + 1} de ${hs.length}</figcaption></figure>`).join("")
+      || '<p class="pxNota">No hay cartas para imprimir.</p>'; };
+  d.querySelector("#pxBas")?.addEventListener("change", () => { d.querySelector("#pxRes").textContent = resumen(bas()); vista(); });
+  d.querySelector("#pxPapel").onchange = vista; vista();
   d.querySelector("#pxNo").onclick = () => d.close();
   d.querySelector("#pxSi").onclick = async () => {
     const hs = hojas(cartas, bas());
     if (!hs.length) return d.close();
     document.getElementById("proxiesPagina").textContent = `@media print{@page{size:${PAPEL[d.querySelector("#pxPapel").value]};margin:0}}`;
-    caja.innerHTML = hs.map(h => '<div class="pxHoja">' + h.map(c => c.foto
-      ? `<div class="pxC"><img src="${esc(c.foto)}" alt="${esc(c.nombre)}"></div>`
-      : `<div class="pxC txt">${esc(c.nombre)}<small>Sin foto</small></div>`).join("") + "</div>").join("");
+    caja.innerHTML = hs.map(hojaHtml).join("").replace(/ loading="lazy"/g, "");
     const boton = d.querySelector("#pxSi"); boton.disabled = true; boton.textContent = "Cargando las fotos…";
     /* Que estén todas las fotos antes de imprimir (máximo 20 s; la que no cargue queda en blanco). */
     await Promise.race([Promise.all([...caja.querySelectorAll("img")].map(i => i.complete ? 0 : new Promise(ok => { i.onload = i.onerror = ok; }))), new Promise(ok => setTimeout(ok, 20000))]);

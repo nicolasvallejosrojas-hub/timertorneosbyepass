@@ -12,12 +12,12 @@
    Las diferencias van en verde si B queda mejor y en rojo si queda peor (en mulligan y en cosas «malas», bajar es mejor).
    esc() es la global de config.js.
    ============================================================ */
-import { armarCartas, motivoNoSePuede, simularMetaEn, metaAEn } from "./analisis.js?v=b6d65bab6d84";
-import { mulligan, alMenosUna, premios, distBasicos, energiasDist, mulligansPromedio } from "./probabilidad.js?v=b6d65bab6d84";
-import { idTcgdex, datoCarta } from "./tcgdex.js?v=b6d65bab6d84";
-import { calcularGrupos } from "./motores.js?v=b6d65bab6d84";
-import { pct, dif, num, TURNO, leerLS, ayuda } from "./probar-ui.js?v=b6d65bab6d84";
-import { esEnergiaBasica } from "./listamazo.js?v=b6d65bab6d84";
+import { armarCartas, motivoNoSePuede, simularMetaEn, metaAEn } from "./analisis.js?v=f3ba6f5cc7e9";
+import { mulligan, alMenosUna, premios, distBasicos, energiasDist, mulligansPromedio } from "./probabilidad.js?v=f3ba6f5cc7e9";
+import { idTcgdex, datoCarta } from "./tcgdex.js?v=f3ba6f5cc7e9";
+import { calcularGrupos } from "./motores.js?v=f3ba6f5cc7e9";
+import { pct, dif, num, TURNO, leerLS, ayuda } from "./probar-ui.js?v=f3ba6f5cc7e9";
+import { esEnergiaBasica } from "./listamazo.js?v=f3ba6f5cc7e9";
 
 /* ▌BLOQUE 1 · Qué cambió ═════════════════════════════════════════════════════════ */
 const SECS = ["Pokémon", "Entrenador", "Energía"];
