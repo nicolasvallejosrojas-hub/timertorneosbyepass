@@ -7,7 +7,7 @@
    Las cartas van en grilla o donde la persona las deje: mov = { clave: [x, y] } (esquina de arriba a la izquierda, en
    pixeles de la imagen); las movidas se dibujan encima, la última más arriba.
    dibujar({ plantilla, fmt, busco, cambio, textos, fondo, mov, foto }) → { canvas, cajas: [{ k, X, Y, w, h }] }
-     busco: [{ k, n, s, num, img, nota }]   cambio: [{ k, n, img, x }]   img = ruta TCGdex o ""   foto(ruta, "low"|"high") → url
+     busco: [{ k, n, s, num, img, nota }]   cambio: [{ k, n, img, x, nota }]   img = ruta TCGdex o ""   foto(ruta, "low"|"high") → url
    ============================================================ */
 const W = 1080, ALTO = { post: 1350, historia: 1920 };
 const MEM = new Map();
@@ -129,7 +129,7 @@ export const PLANTILLAS = {
         x.fillStyle = "#FFFFFF"; x.textAlign = "center"; x.font = "700 52px Inter"; x.fillText(rot, X0 + col / 2, y + 60);
         if (!ls.length){ x.fillStyle = "#E3D6FF"; x.font = "500 30px Inter"; x.fillText("Lo que tú me ofrezcas", X0 + col / 2, y + 280); continue; }
         await poner(x, ls, grilla(ls.length, X0, y + 90, col, bottom - y - 90, 14, 32), d,
-          { fondo: "#3A2470", tinta: "#F2EBFF", sombra: "rgba(0,0,0,.45)", etiqueta: b => b.x ? "×" + b.x : b.nota, color: "#E3D6FF", lab: 25 });
+          { fondo: "#3A2470", tinta: "#F2EBFF", sombra: "rgba(0,0,0,.45)", etiqueta: b => [b.x && "×" + b.x, b.nota].filter(Boolean).join(" · "), color: "#E3D6FF", lab: 25 });
       }
       if (t.pie){ x.fillStyle = "#FFFFFF"; ajustado(x, t.pie, W / 2, H - 92, W - 120, k => `700 ${k}px Inter`, 40, 24); }
       x.fillStyle = "rgba(227,214,255,.6)"; x.font = "500 22px Inter"; x.textAlign = "center"; x.fillText("byepass.cl", W / 2, H - 40);

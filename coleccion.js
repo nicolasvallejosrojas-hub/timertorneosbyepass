@@ -11,6 +11,10 @@
 const API = "https://api.tcgdex.net/v2/en/", FOTO = "https://assets.tcgdex.net/en/";
 export const TAPAS = { "#1D1F24":"Negro", "#1B2C49":"Navy", "#B4503B":"Coral", "#B88A27":"Mostaza", "#2F6F5F":"Menta", "#54498F":"Lila" };
 export const TIRADORES = { "#7BD389":"Verde", "#F58D76":"Coral", "#F3CF64":"Mostaza", "#8EC9F0":"Celeste", "#E9ECF2":"Blanco" };
+/* El idioma de la carta impresa (las fotos de TCGdex son siempre en inglés). Sin «l» = sin indicar / cualquier idioma. */
+export const IDIOMAS = { es: "Español", en: "Inglés", ja: "Japonés", otro: "Otro idioma" };
+const SIGLA = { es: "ES", en: "EN", ja: "JP", otro: "Otro idioma" };
+const conIdioma = (t, l) => l ? (t ? t + " · " : "") + SIGLA[l] : t;
 export const QUIERO = { exacta:"Solo esta (exacta)", acabado:"Cualquier acabado", impresion:"Cualquier impresión" };
 const POR_HOJA = 18;
 
@@ -24,8 +28,8 @@ export const rutaFoto = url => (url || "").startsWith(FOTO) ? url.slice(FOTO.len
 /* Solo el TCG físico: TCGdex mezcla las cartas de Pokémon TCG Pocket (la app), todas en la serie «tcgp». */
 export const esPocket = ruta => ruta.startsWith("tcgp/");
 const foto = (r, t = "low") => FOTO + r + "/" + t + ".webp";
-/* Agregar la misma carta con el mismo acabado a la misma carpeta suma copias en vez de repetir la fila (las «me falta» no cuentan). */
-export const mismaFila = (cartas, id, a, f) => Object.keys(cartas || {}).find(k => { const c = cartas[k]; return !c.m && c.id === id && c.a === a && (c.f || "") === (f || ""); });
+/* Agregar la misma carta con el mismo acabado (e idioma) a la misma carpeta suma copias en vez de repetir la fila (las «me falta» no cuentan). */
+export const mismaFila = (cartas, id, a, f, l) => Object.keys(cartas || {}).find(k => { const c = cartas[k]; return !c.m && c.id === id && c.a === a && (c.f || "") === (f || "") && (c.l || "") === (l || ""); });
 /* Los bolsillos de una carpeta: cada carta va en su lugar «o» (si dos piden el mismo, gana la primera);
    las que no tienen lugar llenan los vacíos en orden de llegada. filas = [[clave, carta]] ordenadas por t. Devuelve [clave | null]. */
 export function acomodar(filas){
@@ -152,9 +156,18 @@ export async function montar(db, uid, raiz){
       <div class="card"><div class="tit"><h2>Busco <span id="coBN"></span></h2><span class="acc-c"><button class="btn chico" type="button" id="coBImg">Imagen para compartir</button><button class="btn chico" type="button" id="coBPx">Imprimir proxies</button><button class="btn chico" type="button" data-abrir="busco">${ICO.mas}Agregar</button></span></div>
         <div class="tabla-mov"><table class="tabla"><thead><tr><th>Carta</th><th>Me sirve</th><th><span class="solo-lector">Acciones</span></th></tr></thead><tbody id="coBusco"></tbody></table></div>
         <p class="nota">«Me sirve» dice qué tan exacta tiene que ser: solo esta impresión con ese acabado, cualquier acabado de esta impresión, o cualquier impresión de la carta.</p></div>
-      <div class="card"><div class="tit"><h2>Para cambio <span id="coCN"></span></h2></div><div id="coCambio"></div>
-        <p class="nota">Toca una carta de tus carpetas y marca cuántas copias cambias.</p></div>
+      <aside class="card sumar" aria-labelledby="coXT">
+        <h2 id="coXT">Sumar a tu busco</h2>
+        <div class="seg" id="coXF" role="group" aria-label="Desde dónde"><button type="button" data-f="set" aria-pressed="true">Un set</button><button type="button" data-f="carp" aria-pressed="false">Mis carpetas</button><button type="button" data-f="nom" aria-pressed="false">Otra carta</button></div>
+        <div class="x-ctl" id="coXCtl"></div>
+        <label class="x-id">Idioma de las que sumes<select id="coXL"></select></label>
+        <div class="x-res"><span id="coXN"></span><button class="btn primario chico" type="button" id="coXTodas" hidden></button></div>
+        <div class="x-grid" id="coXG" aria-live="polite"></div>
+        <p class="nota">Toca una carta para sumarla a tu busco; tócala de nuevo para sacarla.</p>
+      </aside>
     </div>
+    <div class="card cambio-c"><div class="tit"><h2>Para cambio <span id="coCN"></span></h2></div><div id="coCambio"></div>
+      <p class="nota">Toca una carta de tus carpetas y marca cuántas copias cambias.</p></div>
   </section>
 
   <dialog class="co-dlg" id="coAg" aria-labelledby="coAgTit">
@@ -239,6 +252,8 @@ export async function montar(db, uid, raiz){
   const deCarpeta = f => Object.entries(D.cartas || {}).filter(([, c]) => (c.f || "") === (f || "")).sort((a, b) => (a[1].t || 0) - (b[1].t || 0));
   const total = f => deCarpeta(f).reduce((s, [, c]) => s + (c.m ? 0 : c.c), 0);
   const SIN = { n: "Sin carpeta", d: "#3A3F48", z: "#E9ECF2" };
+  const opIdioma = (l, nada) => `<option value="">${nada}</option>` + Object.entries(IDIOMAS).map(([v, t]) => `<option value="${v}" ${l === v ? "selected" : ""}>${t}</option>`).join("");
+  const idiomaUlt = () => { try { return localStorage.getItem("coleccion.idioma") || ""; } catch(e){ return ""; } };
   const carpeta = k => k ? D.carpetas?.[k] : SIN;
   const tapa = k => {
     const m = k.p ? k.m || "" : "";
@@ -282,7 +297,7 @@ export async function montar(db, uid, raiz){
     const d = [];
     for (let i = hojaC * POR_HOJA; i < (hojaC + 1) * POR_HOJA; i++){
       const key = bols[i], c = key && por[key], t = i === tomada ? " tomada" : "";
-      d.push(c ? { k: key, i, img: c.img, nom: c.n, num: c.id.slice(c.id.lastIndexOf("-") + 1), a: c.m ? "Me falta · " + c.a : c.a, x: c.m ? 0 : c.c, cls: (c.m ? "falta" : "") + t,
+      d.push(c ? { k: key, i, img: c.img, nom: c.n, num: c.id.slice(c.id.lastIndexOf("-") + 1), a: conIdioma(c.m ? "Me falta · " + c.a : c.a, c.l), x: c.m ? 0 : c.c, cls: (c.m ? "falta" : "") + t,
           alt: `${c.n}, ${c.m ? "te falta" : c.a + (c.c > 1 ? ", " + c.c + " copias" : "")}${moviendo && tomada === null ? ". Tócala para moverla" : ""}` }
         : { i, cls: t, lugar: moviendo && tomada !== null ? `Bolsillo vacío ${i + 1}: dejar la carta aquí` : "" });
     }
@@ -447,7 +462,7 @@ export async function montar(db, uid, raiz){
   function editarCarta(k){
     const c = D.cartas?.[k]; if (!c) return;
     if (c.m){
-      $("coEdC").innerHTML = `<div class="falta-img">${img(c.img, c.n, "high")}</div><h4 id="coEdN">${e(c.n)}</h4><p class="meta">${e(c.s || setDe(c.id))} · ${e(c.id.slice(c.id.lastIndexOf("-") + 1))} · ${e(c.a)}</p>
+      $("coEdC").innerHTML = `<div class="falta-img">${img(c.img, c.n, "high")}</div><h4 id="coEdN">${e(c.n)}</h4><p class="meta">${e(c.s || setDe(c.id))} · ${e(c.id.slice(c.id.lastIndexOf("-") + 1))} · ${e(conIdioma(c.a, c.l))}</p>
         <p class="nota">Te falta. Su bolsillo queda reservado en «${e((carpeta(c.f || "") || SIN).n)}».</p>
         <button class="btn primario" type="button" id="coEdOk">Ya la tengo</button><button class="btn peligro" type="button" id="coEdQ">Quitar de la carpeta</button>`;
       $("coEdOk").onclick = () => { $("coEd").close(); const b = Object.entries(D.busco || {}).find(([, x]) => x.id === c.id);
@@ -460,12 +475,13 @@ export async function montar(db, uid, raiz){
     $("coEdC").innerHTML = `${img(c.img, c.n, "high")}<h4 id="coEdN">${e(c.n)}</h4><p class="meta">${e(c.s || setDe(c.id))} · ${e(c.id.slice(c.id.lastIndexOf("-") + 1))} · ${e(c.a)}</p>
       <div class="dos"><div><label for="coEdCa">Cantidad</label><input id="coEdCa" type="number" min="1" max="999" value="${c.c}"></div>
         <div><label for="coEdX">Para cambio</label><input id="coEdX" type="number" min="0" max="999" value="${c.x || 0}"></div></div>
+      <label for="coEdL">Idioma</label><select id="coEdL">${opIdioma(c.l, "Sin indicar")}</select>
       <label for="coEdF">Carpeta</label><select id="coEdF">${carpetas().map(([f, x]) => `<option value="${f}" ${c.f === f ? "selected" : ""}>${e(x.n)}</option>`).join("")}<option value="" ${!c.f ? "selected" : ""}>Sin carpeta</option></select>
       <button class="btn primario" type="button" id="coEdOk">Guardar</button><button class="btn peligro" type="button" id="coEdQ">Ya no la tengo</button>`;
     $("coEdOk").onclick = () => {
-      const n = Math.min(999, Math.max(1, Math.round(+$("coEdCa").value) || 1)), x = Math.min(n, Math.max(0, Math.round(+$("coEdX").value) || 0)), f = $("coEdF").value;
-      const r = { [`cartas/${k}/c`]: n, [`cartas/${k}/x`]: x || null, [`cartas/${k}/f`]: f || null, ...(f !== (c.f || "") ? { [`cartas/${k}/o`]: null } : {}) };
-      const otra = mismaFila(D.cartas, c.id, c.a, f);   // si ya hay una fila igual en la carpeta de destino, se juntan
+      const n = Math.min(999, Math.max(1, Math.round(+$("coEdCa").value) || 1)), x = Math.min(n, Math.max(0, Math.round(+$("coEdX").value) || 0)), f = $("coEdF").value, l = $("coEdL").value;
+      const r = { [`cartas/${k}/c`]: n, [`cartas/${k}/x`]: x || null, [`cartas/${k}/f`]: f || null, [`cartas/${k}/l`]: l || null, ...(f !== (c.f || "") ? { [`cartas/${k}/o`]: null } : {}) };
+      const otra = mismaFila(D.cartas, c.id, c.a, f, l);   // si ya hay una fila igual en la carpeta de destino, se juntan
       if (otra && otra !== k){ const o = D.cartas[otra]; Object.assign(r, { [`cartas/${k}`]: null, [`cartas/${otra}/c`]: Math.min(999, o.c + n), [`cartas/${otra}/x`]: Math.min(999, (o.x || 0) + x) || null }); }
       $("coEd").close(); guardar(r, ["Guardado", c.n]);
     };
@@ -518,7 +534,7 @@ export async function montar(db, uid, raiz){
     const n = mias.reduce((s, [, x]) => s + x.c, 0);
     $("coVer").innerHTML = `${c.img ? img(c.img, c.nombre, "high") : '<div class="carta"></div>'}<h4>${e(c.nombre)}</h4>
       <p class="meta">${e(SET.nombre)} · ${e(c.n)} · ${n ? `La tienes${n > 1 ? " ×" + n : ""}` : bus ? "En tu busco" : "Te falta"}</p>
-      ${mias.length ? `<div class="mias">${mias.map(([k, x]) => `<button type="button" class="pill" data-c="${k}">${e(x.a)} ×${x.c} · ${e(carpeta(x.f || "")?.n || "Sin carpeta")}</button>`).join("")}</div>` : ""}
+      ${mias.length ? `<div class="mias">${mias.map(([k, x]) => `<button type="button" class="pill" data-c="${k}">${e(conIdioma(x.a, x.l))} ×${x.c} · ${e(carpeta(x.f || "")?.n || "Sin carpeta")}</button>`).join("")}</div>` : ""}
       <div class="acciones"><button class="btn primario chico" type="button" data-tengo="${e(id)}">${n ? "Agregar otra" : "La tengo"}</button>
         ${bus ? `<button class="btn chico" type="button" data-nobusco="${bus[0]}">Quitar de mi busco</button>` : `<button class="btn chico" type="button" data-abusco="${e(id)}">A mi busco</button>`}</div>`;
   }
@@ -550,24 +566,99 @@ export async function montar(db, uid, raiz){
     const bs = Object.entries(D.busco || {}).sort((a, b) => (b[1].u ? 1 : 0) - (a[1].u ? 1 : 0) || (a[1].t || 0) - (b[1].t || 0));
     $("coBN").textContent = bs.length;
     $("coBusco").innerHTML = bs.map(([k, b]) => `<tr><td class="c">${img(b.img, b.n)}<span><b>${e(b.n)}${b.u ? ' <span class="pill ce">Urgente</span>' : ""}</b><small>${e(b.s || setDe(b.id))} · ${e(b.id.slice(b.id.lastIndexOf("-") + 1))}${b.a ? " · " + e(b.a) : ""}${(c => !c ? "" : c.f && carpeta(c.f) ? ` · falta en «${e(carpeta(c.f).n)}»` : " · te falta")(Object.values(D.cartas || {}).find(c => c.m && c.id === b.id))}</small></span></td>
-      <td><select data-q="${k}" aria-label="Qué te sirve de ${e(b.n)}">${Object.entries(QUIERO).map(([v, t]) => `<option value="${v}" ${b.q === v ? "selected" : ""}>${t}</option>`).join("")}</select></td>
+      <td><div class="b-sel"><select data-q="${k}" aria-label="Qué te sirve de ${e(b.n)}">${Object.entries(QUIERO).map(([v, t]) => `<option value="${v}" ${b.q === v ? "selected" : ""}>${t}</option>`).join("")}</select><select data-l="${k}" aria-label="Idioma de ${e(b.n)}">${opIdioma(b.l, "Cualquier idioma")}</select></div></td>
       <td class="acc"><button class="btn chico" type="button" data-u="${k}" aria-pressed="${!!b.u}">Urgente</button><button class="btn chico" type="button" data-quitar="${k}" aria-label="Quitar ${e(b.n)} de tu busco">${ICO.cerrar}</button></td></tr>`).join("")
       || '<tr><td colspan="3" class="vacia">Todavía no buscas ninguna carta. Agrega las que te faltan y quedan anotadas acá.</td></tr>';
     const cs = Object.entries(D.cartas || {}).filter(([, c]) => c.x > 0);
     $("coCN").textContent = cs.length;
+    if (!$("coXCtl").childElementCount) ctlX(); else pintarX();
     $("coBImg").hidden = $("coBPx").hidden = !bs.length;
-    $("coCambio").innerHTML = cs.map(([k, c]) => `<button type="button" class="fila-b" data-c="${k}">${img(c.img, c.n)}<span><b>${e(c.n)}</b><span>${e(c.s || setDe(c.id))} · ${e(c.a)}</span></span><span class="pill">×${c.x}</span></button>`).join("")
+    $("coCambio").innerHTML = cs.map(([k, c]) => `<button type="button" class="fila-b" data-c="${k}">${img(c.img, c.n)}<span><b>${e(c.n)}</b><span>${e(c.s || setDe(c.id))} · ${e(conIdioma(c.a, c.l))}</span></span><span class="pill">×${c.x}</span></button>`).join("")
       || '<p class="vacia">Nada marcado para cambio.</p>';
   }
-  $("coBusco").addEventListener("change", ev => { const s = ev.target.closest("[data-q]"); if (s) guardar({ [`busco/${s.dataset.q}/q`]: s.value }, ["Busco actualizado", QUIERO[s.value]]); });
+  $("coBusco").addEventListener("change", ev => { const s = ev.target.closest("[data-q]"); if (s) guardar({ [`busco/${s.dataset.q}/q`]: s.value }, ["Busco actualizado", QUIERO[s.value]]);
+    const l = ev.target.closest("[data-l]"); if (l) guardar({ [`busco/${l.dataset.l}/l`]: l.value || null }, ["Busco actualizado", IDIOMAS[l.value] || "Cualquier idioma"]); });
   $("coBusco").addEventListener("click", ev => {
     const u = ev.target.closest("[data-u]"); if (u) return guardar({ [`busco/${u.dataset.u}/u`]: D.busco[u.dataset.u].u ? null : true });
     const q = ev.target.closest("[data-quitar]"); if (q) guardar({ ["busco/" + q.dataset.quitar]: null }, ["Quitada de tu busco", D.busco[q.dataset.quitar]?.n]);
   });
   $("coCambio").onclick = ev => { const b = ev.target.closest("[data-c]"); if (b) editarCarta(b.dataset.c); };
 
+  /* Sumar al busco, al lado de la lista (como el armador de mazos de Limitless): desde un set, desde una carpeta o buscando
+     cualquier otra carta. Un toque suma o saca; «Sumar las que faltan» agrega de una vez lo que no tienes. */
+  const X = { f: "set", set: null, carp: null, faltan: true, q: "", nom: [], items: [], vez: 0 };
+  $("coXL").innerHTML = opIdioma(idiomaUlt(), "Cualquier idioma");
+  const enBuscoId = () => new Set(Object.values(D.busco || {}).map(b => b.id));
+  function ctlX(){
+    $("coXF").querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b.dataset.f === X.f));
+    if (X.f === "carp" && (X.carp === null || (X.carp && !carpeta(X.carp)))) X.carp = sel ?? "";
+    const fal = `<label class="x-fal"><input type="checkbox" id="coXFal" ${X.faltan ? "checked" : ""}> Solo las que me faltan</label>`;
+    $("coXCtl").innerHTML = X.f === "set" ? `<select id="coXSet" aria-label="Set"><option value="">Cargando sets…</option></select>${fal}`
+      : X.f === "carp" ? `<select id="coXCarp" aria-label="Carpeta">${carpetas().map(([k, c]) => `<option value="${k}" ${k === X.carp ? "selected" : ""}>${e(c.n)}</option>`).join("")}<option value="" ${X.carp === "" ? "selected" : ""}>Sin carpeta</option></select>${fal}`
+      : `<form class="buscar" id="coXForm" role="search"><input id="coXQ" type="search" value="${e(X.q)}" placeholder="Ej: Eevee, Dragapult ex…" aria-label="Nombre de la carta" autocomplete="off"><button class="btn chico" type="submit">${ICO.lupa}Buscar</button></form>`;
+    if (X.f === "set") Promise.all([sets(), pocket()]).then(([L, P]) => {
+      const tuyos = new Set(Object.keys(porSet(D.cartas))), l = [...L].filter(([id]) => !P.has(id)).sort((a, b) => b[1].orden - a[1].orden);
+      X.set ??= (setSel && L.has(setSel) ? setSel : l.find(([id]) => tuyos.has(id))?.[0] || l[0]?.[0]);
+      const op = ([id, x]) => `<option value="${e(id)}" ${id === X.set ? "selected" : ""}>${e(x.nombre)}</option>`;
+      const sel_ = $("coXSet"); if (sel_) sel_.innerHTML = (tuyos.size ? `<optgroup label="Tus sets">${l.filter(([id]) => tuyos.has(id)).map(op).join("")}</optgroup><optgroup label="Todos">` : "") + l.map(op).join("") + (tuyos.size ? "</optgroup>" : "");
+      pintarX();
+    });
+    else pintarX();
+  }
+  async function pintarX(){
+    const vez = ++X.vez, bus = enBuscoId(); let ls = [], faltan = [];
+    if (X.f === "set"){
+      if (!X.set) return;
+      $("coXG").innerHTML = '<p class="nota">Cargando el set…</p>';
+      const d = await setTcg(X.set); if (vez !== X.vez) return;
+      if (!d){ $("coXG").innerHTML = '<p class="nota">No se pudo cargar el set desde TCGdex. Revisa la conexión.</p>'; $("coXN").textContent = ""; $("coXTodas").hidden = true; return; }
+      const tiene = porSet(D.cartas)[X.set]?.ids || {};
+      ls = d.cartas.map(c => ({ id: c.id, n: c.nombre, s: d.nombre, num: c.n, img: c.img, tiene: !!tiene[c.id] }));
+    } else if (X.f === "carp"){
+      ls = acomodar(deCarpeta(X.carp)).filter(Boolean).map(k => D.cartas[k]).map(c => ({ id: c.id, n: c.n, s: c.s || setDe(c.id), num: c.id.slice(c.id.lastIndexOf("-") + 1), img: c.img, a: c.a, l: c.l, tiene: !c.m }));
+    } else ls = X.nom;
+    faltan = ls.filter(c => !c.tiene && !bus.has(c.id));
+    X.items = X.f !== "nom" && X.faltan ? ls.filter(c => !c.tiene) : ls;
+    $("coXN").textContent = X.f === "nom" ? (X.q ? `${ls.length} resultados` : "") : `${ls.filter(c => c.tiene).length} de ${ls.length} las tienes`;
+    $("coXTodas").hidden = X.f === "nom" || !faltan.length; $("coXTodas").textContent = `Sumar las ${faltan.length} que faltan`;
+    $("coXG").innerHTML = X.items.map((c, i) => `<button type="button" data-x="${i}" aria-pressed="${bus.has(c.id)}" class="${c.tiene ? "tiene" : ""}" title="${e(c.n)}">${img(c.img, c.n, "low", c.num)}<span>${e(c.num)} · ${e(c.n)}</span></button>`).join("")
+      || `<p class="nota">${X.f === "nom" ? (X.q ? "No encontramos cartas con ese nombre. Prueba en inglés, como sale en la carta." : "Escribe el nombre como sale en la carta (en inglés).") : X.f === "carp" ? "Esta carpeta no tiene cartas que te falten." : "Ya tienes todas las cartas de este set."}</p>`;
+  }
+  const filaBusco = c => ({ ["busco/" + nuevaClave()]: { id: c.id, n: String(c.n).slice(0, 80), s: String(c.s).slice(0, 80), img: c.img || "", q: c.a ? "exacta" : "acabado",
+    ...(c.a ? { a: c.a } : {}), ...((c.l || $("coXL").value) ? { l: c.l || $("coXL").value } : {}), t: Date.now() } });
+  $("coXF").onclick = ev => { const b = ev.target.closest("[data-f]"); if (b && b.dataset.f !== X.f){ X.f = b.dataset.f; ctlX(); } };
+  $("coXCtl").addEventListener("change", ev => {
+    if (ev.target.id === "coXSet") X.set = ev.target.value; else if (ev.target.id === "coXCarp") X.carp = ev.target.value; else if (ev.target.id === "coXFal") X.faltan = ev.target.checked; else return;
+    pintarX();
+  });
+  $("coXCtl").addEventListener("submit", async ev => {
+    ev.preventDefault(); const t = $("coXQ").value.trim(); if (t.length < 2) return;
+    X.q = t; $("coXG").innerHTML = '<p class="nota">Buscando…</p>';
+    let l, S, P;
+    try { [l, S, P] = await Promise.all([fetch(API + "cards?name=" + encodeURIComponent(t)).then(r => r.ok ? r.json() : []), sets(), pocket()]); }
+    catch(err){ $("coXG").innerHTML = '<p class="nota">No se pudo buscar en TCGdex. Revisa la conexión.</p>'; return; }
+    const orden = c => (S.get(setDe(c.id)) || { orden: -1 }).orden;
+    X.nom = l.filter(c => !P.has(setDe(c.id)) && !esPocket(rutaFoto(c.image))).sort((a, b) => orden(b) - orden(a)).slice(0, 60)
+      .map(c => ({ id: c.id, n: c.name, s: (S.get(setDe(c.id)) || {}).nombre || setDe(c.id), num: c.localId, img: rutaFoto(c.image) }));
+    pintarX();
+  });
+  $("coXL").onchange = () => { try { localStorage.setItem("coleccion.idioma", $("coXL").value); } catch(e){ /* sin almacenamiento: no se recuerda */ } };
+  $("coXG").onclick = ev => {
+    const b = ev.target.closest("[data-x]"), c = b && X.items[+b.dataset.x]; if (!c) return;
+    const ya = enBusco(c.id);
+    guardar(ya ? { ["busco/" + ya[0]]: null } : filaBusco(c), ya ? ["Salió de tu busco", c.n] : [`${c.n} está en tu busco`, conIdioma(c.a || QUIERO.acabado, c.l || $("coXL").value)]);
+  };
+  $("coXTodas").onclick = () => {
+    const bus = enBuscoId(), r = {};
+    for (const c of X.items) if (!c.tiene && !bus.has(c.id)){ bus.add(c.id); Object.assign(r, filaBusco(c)); }
+    const n = Object.keys(r).length;
+    if (n > 30 && !confirm(`¿Sumar ${n} cartas a tu busco? Después las puedes sacar una por una.`)) return;
+    if (n) guardar(r, [`${n} ${n === 1 ? "carta sumada" : "cartas sumadas"} a tu busco`, X.f === "set" ? (SET_NOMBRE() || "") : (carpeta(X.carp) || SIN).n]);
+  };
+  const SET_NOMBRE = () => $("coXSet")?.selectedOptions[0]?.textContent;
+
   /* ═══ Proxies e imagen del busco ═══ */
-  const proxies = (cartas, titulo) => import("./proxies.js?v=00fdd0668d36").then(m => m.abrirProxies(cartas, titulo)).catch(() => avisar("No se pudo abrir la impresión", "Revisa la conexión."));
+  const proxies = (cartas, titulo) => import("./proxies.js?v=876d0152d9a4").then(m => m.abrirProxies(cartas, titulo)).catch(() => avisar("No se pudo abrir la impresión", "Revisa la conexión."));
   const aProxy = c => ({ foto: c.img ? foto(c.img, "high") : "", nombre: c.n, cant: 1 });
   $("coBPx").onclick = () => proxies(Object.values(D.busco || {}).map(aProxy), "Mi busco");
   $("coPx").onclick = () => proxies(deCarpeta(sel).filter(([, c]) => c.m).map(([, c]) => aProxy(c)), `Lo que falta en «${(carpeta(sel) || SIN).n}»`);
@@ -576,7 +667,7 @@ export async function montar(db, uid, raiz){
      arrastre (mov: clave → [x, y] en pixeles de la imagen). Se vuelve a dibujar al cambiar algo; mientras arrastra, a cada cuadro. */
   const NOTA_Q = { acabado: "Cualquier acabado", impresion: "Cualquier impresión" };
   const img_ = { p: (() => { try { return localStorage.getItem("coleccion.plantilla"); } catch(e){ return null; } })() || "byepass", fmt: "post", fondo: null, libre: false, mov: {}, cajas: [], lienzo: null, arr: null, espera: 0 };
-  const BI = () => import("./buscoimg.js?v=00fdd0668d36");
+  const BI = () => import("./buscoimg.js?v=876d0152d9a4");
   async function verImagen(){
     const m = await BI().catch(() => null);
     if (!m){ $("coImgV").innerHTML = '<p class="nota">No se pudo cargar. Revisa la conexión.</p>'; return; }
@@ -586,8 +677,8 @@ export async function montar(db, uid, raiz){
     $("coImgO").querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", (b.dataset.o === "libre") === img_.libre));
     $("coImgONota").hidden = !img_.libre; $("coImgRe").hidden = !img_.libre || !Object.keys(img_.mov).length;
     const busco = Object.entries(D.busco || {}).sort(([, a], [, b]) => (b.u ? 1 : 0) - (a.u ? 1 : 0) || (a.t || 0) - (b.t || 0))
-      .map(([k, b]) => ({ k: "b:" + k, n: b.n, s: b.s || setDe(b.id), num: b.id.slice(b.id.lastIndexOf("-") + 1), img: b.img, nota: b.q === "exacta" ? b.a || "Esta versión" : NOTA_Q[b.q] || "" }));
-    const cambio = Object.entries(D.cartas || {}).filter(([, c]) => c.x > 0).map(([k, c]) => ({ k: "c:" + k, n: c.n, img: c.img, x: c.x }));
+      .map(([k, b]) => ({ k: "b:" + k, n: b.n, s: b.s || setDe(b.id), num: b.id.slice(b.id.lastIndexOf("-") + 1), img: b.img, nota: conIdioma(b.q === "exacta" ? b.a || "Esta versión" : NOTA_Q[b.q] || "", b.l) }));
+    const cambio = Object.entries(D.cartas || {}).filter(([, c]) => c.x > 0).map(([k, c]) => ({ k: "c:" + k, n: c.n, img: c.img, x: c.x, nota: c.l ? SIGLA[c.l] : "" }));
     const def = m.PLANTILLAS[img_.p].def(busco.length);
     $("coImgTit").placeholder = def.titulo; $("coImgBaj").placeholder = def.bajada || "(sin bajada)"; $("coImgPie").placeholder = def.pie || "(sin pie)";
     if (!img_.lienzo) $("coImgV").innerHTML = '<p class="nota">Armando la imagen…</p>';
@@ -649,25 +740,27 @@ export async function montar(db, uid, raiz){
   /* ═══ Agregar carta (búsqueda en TCGdex) ═══
      El mismo buscador sirve en dos lugares: el diálogo «Agregar carta» (elige carpeta o va al busco) y el panel al lado de
      la carpeta abierta (todo queda en esa carpeta, y el buscador sigue abierto para agregar la siguiente). */
-  function agregar(J, a, n, f, falta){
-    const fila = { id: J.id, n: String(J.name).slice(0, 80), s: String(J.set?.name || setDe(J.id)).slice(0, 80), img: rutaFoto(J.image), a, t: Date.now() };
+  function agregar(J, a, n, f, falta, l){
+    const fila = { id: J.id, n: String(J.name).slice(0, 80), s: String(J.set?.name || setDe(J.id)).slice(0, 80), img: rutaFoto(J.image), a, ...(l ? { l } : {}), t: Date.now() };
     const aqui = Object.entries(D.cartas || {}).filter(([, c]) => c.id === J.id && (c.f || "") === (f || ""));
     const donde = f ? `En «${D.carpetas[f]?.n}»` : "Sin carpeta";
     let r, aviso, clave;
     if (falta){
-      if (aqui.some(([, c]) => c.a === a)) return avisar("Ya está en esta carpeta", `${J.name} · ${a}`);
+      if (aqui.some(([, c]) => c.a === a && (c.l || "") === (l || ""))) return avisar("Ya está en esta carpeta", `${J.name} · ${conIdioma(a, l)}`);
       clave = nuevaClave(); r = { ["cartas/" + clave]: { ...fila, c: 1, m: true, ...(f ? { f } : {}) }, ...(enBusco(J.id) ? {} : aBuscoDe(fila)) };
-      aviso = [`Bolsillo reservado: ${J.name}`, `${donde} · ${a} · te falta` + (enBusco(J.id) ? "" : " · quedó en tu busco")];
+      aviso = [`Bolsillo reservado: ${J.name}`, `${donde} · ${conIdioma(a, l)} · te falta` + (enBusco(J.id) ? "" : " · quedó en tu busco")];
     } else {
       /* Si tenía su bolsillo reservado («me falta»), la carta llega a ese bolsillo. */
-      const ya = mismaFila(D.cartas, J.id, a, f), hueco = aqui.find(([, c]) => c.m && c.a === a) || (!ya && aqui.find(([, c]) => c.m));
+      /* el bolsillo que espera esa carta: mismo acabado, y mismo idioma si los dos lo dicen */
+      const calza = c => c.m && (!c.l || !l || c.l === l);
+      const ya = mismaFila(D.cartas, J.id, a, f, l), hueco = aqui.find(([, c]) => calza(c) && c.a === a) || (!ya && aqui.find(([, c]) => calza(c)));
       clave = hueco?.[0] || ya || nuevaClave();
-      r = hueco ? { [`cartas/${clave}/m`]: null, [`cartas/${clave}/a`]: a, [`cartas/${clave}/c`]: n }
+      r = hueco ? { [`cartas/${clave}/m`]: null, [`cartas/${clave}/a`]: a, [`cartas/${clave}/c`]: n, [`cartas/${clave}/l`]: l || hueco[1].l || null }
         : ya ? { [`cartas/${ya}/c`]: Math.min(999, D.cartas[ya].c + n) } : { ["cartas/" + clave]: { ...fila, c: n, ...(f ? { f } : {}) } };
       /* Si estaba en el busco con esa exigencia, sale del busco. */
-      const b = Object.entries(D.busco || {}).find(([, x]) => x.id === J.id && (x.q !== "exacta" || !x.a || x.a === a));
+      const b = Object.entries(D.busco || {}).find(([, x]) => x.id === J.id && (x.q !== "exacta" || !x.a || x.a === a) && (!x.l || x.l === l));
       if (b) r["busco/" + b[0]] = null;
-      aviso = [`${J.name} ${hueco ? "llegó a su bolsillo" : "agregada"}${n > 1 ? " ×" + n : ""}`, `${donde} · ${a}` + (b ? " · salió de tu busco" : "")];
+      aviso = [`${J.name} ${hueco ? "llegó a su bolsillo" : "agregada"}${n > 1 ? " ×" + n : ""}`, `${donde} · ${conIdioma(a, l)}` + (b ? " · salió de tu busco" : "")];
     }
     /* Que se vea la hoja donde quedó. */
     if (f !== sel) sel = f;
@@ -676,12 +769,12 @@ export async function montar(db, uid, raiz){
     guardar(r, aviso);
   }
   /* Lo que falta en una carpeta va solo al busco (con ese acabado); al conseguirla sale de los dos lados. */
-  const aBuscoDe = c => ({ ["busco/" + nuevaClave()]: { id: c.id, n: c.n, ...(c.s ? { s: c.s } : {}), img: c.img, a: c.a, q: "exacta", t: Date.now() } });
+  const aBuscoDe = c => ({ ["busco/" + nuevaClave()]: { id: c.id, n: c.n, ...(c.s ? { s: c.s } : {}), img: c.img, a: c.a, q: "exacta", ...(c.l ? { l: c.l } : {}), t: Date.now() } });
   const enBusco = id => Object.entries(D.busco || {}).find(([, b]) => b.id === id);
-  function aBusco(J, a, q){
+  function aBusco(J, a, q, l){
     if (Object.values(D.busco || {}).some(b => b.id === J.id)) return avisar("Ya está en tu busco", J.name);
-    guardar({ ["busco/" + nuevaClave()]: { id: J.id, n: String(J.name).slice(0, 80), s: String(J.set?.name || setDe(J.id)).slice(0, 80), img: rutaFoto(J.image), a, q, t: Date.now() } },
-      [`${J.name} está en tu busco`, QUIERO[q]]);
+    guardar({ ["busco/" + nuevaClave()]: { id: J.id, n: String(J.name).slice(0, 80), s: String(J.set?.name || setDe(J.id)).slice(0, 80), img: rutaFoto(J.image), a, q, ...(l ? { l } : {}), t: Date.now() } },
+      [`${J.name} está en tu busco`, conIdioma(QUIERO[q], l)]);
   }
   /* cajas: form, q (input), res (resultados), det (detalle). modo(): "coleccion" | "busco". fija(): la carpeta fija o undefined. */
   function buscador({ form, q, res, det, modo, fija, listo: alListo, volver }){
@@ -712,6 +805,7 @@ export async function montar(db, uid, raiz){
         <div class="b-cab">${img(rutaFoto(j.image), j.name, "high")}<div><h4>${e(j.name)}</h4><p class="meta">${e(j.set?.name || setDe(j.id))} · ${e(j.localId)}${j.rarity ? " · " + e(j.rarity) : ""}</p></div></div>
         <label>Acabado</label><div class="chips b-ac">${(fs.length ? fs : ["Normal"]).map((x, i) => `<button type="button" aria-pressed="${i === 0}">${e(x)}</button>`).join("")}<button type="button" class="b-otro" aria-pressed="false">Otro…</button></div>
         <input class="b-otroin" type="text" list="coAcabados" maxlength="40" placeholder="Ej: Cosmos Holo promo" aria-label="Escribe el acabado" hidden>
+        <label>Idioma<select class="b-id">${opIdioma(idiomaUlt(), bus ? "Cualquier idioma" : "Sin indicar")}</select></label>
         ${bus ? `<label>Me sirve<select class="b-qui">${Object.entries(QUIERO).map(([v, t]) => `<option value="${v}">${t}</option>`).join("")}</select></label>`
           : `${f === undefined ? "" : '<label>¿La tienes?</label><div class="seg b-est" role="group" aria-label="¿La tienes?"><button type="button" data-e="tengo" aria-pressed="true">La tengo</button><button type="button" data-e="falta" aria-pressed="false">Me falta</button></div>'}
             <div class="dos"><label>Cantidad<input class="b-ca" type="number" min="1" max="999" value="1"></label>
@@ -729,9 +823,10 @@ export async function montar(db, uid, raiz){
       if (!ev.target.closest(".b-ok") || !J) return;
       const pul = det.querySelector(".b-ac [aria-pressed=true]"), a = (pul.classList.contains("b-otro") ? det.querySelector(".b-otroin").value.trim() : pul.textContent).slice(0, 40);
       if (!a) return avisar("Escribe el acabado", "Por ejemplo «Cosmos Holo promo».");
-      if (modo() === "busco") aBusco(J, a, det.querySelector(".b-qui").value);
+      const l = det.querySelector(".b-id").value; try { localStorage.setItem("coleccion.idioma", l); } catch(e){ /* sin almacenamiento: no se recuerda */ }
+      if (modo() === "busco") aBusco(J, a, det.querySelector(".b-qui").value, l);
       else { const f = fija(); agregar(J, a, Math.min(999, Math.max(1, Math.round(+det.querySelector(".b-ca").value) || 1)), f === undefined ? det.querySelector(".b-cp").value : f,
-        det.querySelector(".b-est [aria-pressed=true]")?.dataset.e === "falta"); }
+        det.querySelector(".b-est [aria-pressed=true]")?.dataset.e === "falta", l); }
       alListo();
     });
     return { detalle, limpiar(){ J = null; det.innerHTML = '<div class="vacio">Elige una carta de la lista.</div>'; res.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", false)); } };
