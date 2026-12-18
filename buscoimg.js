@@ -7,7 +7,9 @@
    Las cartas van en grilla o donde la persona las deje: mov = { clave: [x, y] } (esquina de arriba a la izquierda, en
    pixeles de la imagen); las movidas se dibujan encima, la última más arriba. tam = tamaño de todas (1 = el que cabe);
    esc = { clave: factor } el de una carta en particular.
-   dibujar({ plantilla, fmt, busco, cambio, textos, fondo, mov, foto }) → { canvas, cajas: [{ k, X, Y, w, h }] }
+   dibujar({ plantilla, fmt, busco, cambio, textos, fondo, mov, foto, modo }) → { canvas, cajas: [{ k, X, Y, w, h }] }
+   modo "venta": las cartas para cambio con su precio (van en busco; la plantilla Oferta no aplica). max = cuántas caben
+   en una imagen: el PDF las reparte en hojas de ese tamaño.
      busco: [{ k, n, s, num, img, nota }]   cambio: [{ k, n, img, x, nota }]   img = ruta TCGdex o ""   foto(ruta, "low"|"high") → url
    ============================================================ */
 const W = 1080, ALTO = { post: 1350, historia: 1920 };
@@ -78,8 +80,8 @@ const cuantas = n => `${n} ${n === 1 ? "carta" : "cartas"}`;
 /* ── las plantillas: def = textos por defecto (n cartas), velo = sobre el fondo propio ── */
 export const PLANTILLAS = {
   byepass: {
-    nombre: "ByePass", velo: "rgba(16,26,44,.72)",
-    def: n => ({ titulo: "Busco", bajada: cuantas(n), pie: "" }),
+    nombre: "ByePass", velo: "rgba(16,26,44,.72)", max: 36,
+    def: (n, modo) => ({ titulo: modo === "venta" ? "Vendo" : "Busco", bajada: cuantas(n), pie: "" }),
     async dibujar(x, H, t, d){
       const top = H > 1400 ? 330 : 240, bottom = H - (H > 1400 ? 170 : 96), ls = celdas(d.busco, 36, "b:mas");
       if (!d.fondo){ x.fillStyle = "#101A2C"; x.fillRect(0, 0, W, H); }
@@ -92,8 +94,9 @@ export const PLANTILLAS = {
   },
 
   sebusca: {
-    nombre: "Se busca", velo: "rgba(234,219,192,.8)",
-    def: () => ({ titulo: "SE BUSCA", bajada: "Viva o en cualquier acabado", pie: "Efectivo o cambio" }),
+    nombre: "Se busca", nombreVenta: "Se vende", velo: "rgba(234,219,192,.8)", max: 24,
+    def: (n, modo) => modo === "venta" ? { titulo: "SE VENDE", bajada: "Precios en pesos", pie: "" }
+      : { titulo: "SE BUSCA", bajada: "Viva o en cualquier acabado", pie: "Efectivo o cambio" },
     async dibujar(x, H, t, d){
       const tinta = "#3B2A1E";
       if (!d.fondo){   // papel con los bordes tostados
@@ -112,7 +115,7 @@ export const PLANTILLAS = {
         { fondo: "#CDBB98", tinta, marco: "#FBF5E8", sombra: "rgba(60,40,20,.3)", etiqueta: b => b.nota && b.nota.toUpperCase(), color: tinta, lab: 34 });
       if (t.pie){
         y = bottom + 20; raya(y);
-        x.fillStyle = tinta; x.font = "34px Rye"; x.textAlign = "center"; x.fillText("RECOMPENSA", W / 2, y + 62);
+        x.fillStyle = tinta; x.font = "34px Rye"; x.textAlign = "center"; x.fillText(d.modo === "venta" ? "CONTACTO" : "RECOMPENSA", W / 2, y + 62);
         ajustado(x, t.pie.toUpperCase(), W / 2, y + (H > 1400 ? 180 : 150), W - 180, k => `${k}px Rye`, 88, 36);
       }
       x.fillStyle = "rgba(59,42,30,.7)"; x.font = "500 21px Inter"; x.textAlign = "center"; x.fillText("byepass.cl", W / 2, H - 50);
@@ -120,7 +123,7 @@ export const PLANTILLAS = {
   },
 
   trato: {
-    nombre: "Oferta", velo: "rgba(30,12,60,.72)",
+    nombre: "Oferta", velo: "rgba(30,12,60,.72)", soloBusco: true,
     def: () => ({ titulo: "Oferta de cambio", bajada: "", pie: "¿Trato? Hablemos por interno", recibes: "Efectivo o cambio" }),
     async dibujar(x, H, t, d){
       if (!d.fondo){ const g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, "#2B1657"); g.addColorStop(1, "#140C2C"); x.fillStyle = g; x.fillRect(0, 0, W, H); }
@@ -147,15 +150,15 @@ export const PLANTILLAS = {
   },
 };
 
-export async function dibujar({ plantilla = "byepass", fmt = "post", busco, cambio = [], textos = {}, fondo = null, mov = null, esc = null, tam = 1, foto }){
+export async function dibujar({ plantilla = "byepass", fmt = "post", busco, cambio = [], textos = {}, fondo = null, mov = null, esc = null, tam = 1, foto, modo = "busco" }){
   await letras();
-  const P = PLANTILLAS[plantilla] || PLANTILLAS.byepass, H = ALTO[fmt] || ALTO.post, def = P.def(busco.length);
+  const P = PLANTILLAS[plantilla] || PLANTILLAS.byepass, H = ALTO[fmt] || ALTO.post, def = P.def(busco.length, modo);
   /* vacío = el texto de la plantilla; solo espacios = sin ese texto */
   const t = Object.fromEntries(["titulo", "bajada", "pie", "recibes"].map(k => [k, textos[k] ? textos[k].trim() : def[k]]));
   if (!t.titulo) t.titulo = " ";
   const canvas = document.createElement("canvas"); canvas.width = W; canvas.height = H; const x = canvas.getContext("2d"), cajas = [];
   x.textBaseline = "alphabetic";
   if (fondo) fondoPropio(x, fondo, H, P.velo);
-  await P.dibujar(x, H, t, { busco, cambio, fondo, mov, esc, tam, foto, cajas });
+  await P.dibujar(x, H, t, { busco, cambio, fondo, mov, esc, tam, foto, cajas, modo });
   return { canvas, cajas };
 }

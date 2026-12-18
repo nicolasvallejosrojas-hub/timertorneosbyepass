@@ -177,7 +177,7 @@ export async function montar(db, uid, raiz){
         <p class="nota">Toca una carta para sumarla a tu busco; tócala de nuevo para sacarla.</p>
       </aside>
     </div>
-    <div class="card cambio-c"><div class="tit"><h2>Para cambio <span id="coCN"></span></h2><span class="acc-c"><button class="btn chico" type="button" id="coVPdf" hidden>PDF de venta</button></span></div><div id="coCambio"></div>
+    <div class="card cambio-c"><div class="tit"><h2>Para cambio <span id="coCN"></span></h2><span class="acc-c"><button class="btn chico" type="button" id="coVPdf" hidden>Imagen o PDF de venta</button></span></div><div id="coCambio"></div>
       <p class="nota">Toca una carta de tus carpetas y marca cuántas copias cambias.</p></div>
   </section>
 
@@ -223,7 +223,7 @@ export async function montar(db, uid, raiz){
   <dialog class="co-dlg img-dlg" id="coImgD" aria-labelledby="coImgT">
     <button class="cerrar" type="button" data-cerrar aria-label="Cerrar">${ICO.cerrar}</button>
     <div class="img-cuerpo">
-      <h2 id="coImgT">Imagen de tu busco</h2><p class="co-baj">Para compartir en los grupos de la comunidad: las cartas que buscas y qué te sirve de cada una.</p>
+      <h2 id="coImgT">Imagen de tu busco</h2><p class="co-baj" id="coImgB">Para compartir en los grupos de la comunidad: las cartas que buscas y qué te sirve de cada una.</p>
       <div class="img-grid">
         <div class="img-vista" id="coImgV" aria-live="polite"></div>
         <div class="img-ctrl">
@@ -241,7 +241,8 @@ export async function montar(db, uid, raiz){
           <p class="rot">Fondo</p>
           <div class="img-fondo"><label class="btn chico">Elegir imagen<input type="file" id="coImgFondo" accept="image/*" hidden></label><button class="btn chico" type="button" id="coImgSinF" hidden>Quitar</button></div>
           <p class="nota">Tu imagen de fondo no se sube a ningún lado: se usa solo en este dispositivo.</p>
-          <div class="img-acc"><button class="btn primario" type="button" id="coImgDesc">Descargar</button><button class="btn" type="button" id="coImgComp" hidden>Compartir</button></div>
+          <div class="img-acc"><button class="btn primario" type="button" id="coImgDesc">Descargar PNG</button><button class="btn" type="button" id="coImgPdf">Descargar PDF</button><button class="btn" type="button" id="coImgComp" hidden>Compartir</button></div>
+          <p class="nota" id="coImgPdfN"></p>
         </div>
       </div>
     </div>
@@ -249,19 +250,6 @@ export async function montar(db, uid, raiz){
 
   <dialog class="co-dlg chico" id="coEd" aria-labelledby="coEdN">
     <button class="cerrar" type="button" data-cerrar aria-label="Cerrar">${ICO.cerrar}</button><div class="dlg-der" id="coEdC"></div>
-  </dialog>
-
-  <dialog class="co-dlg chico" id="coVD" aria-labelledby="coVT">
-    <button class="cerrar" type="button" data-cerrar aria-label="Cerrar">${ICO.cerrar}</button>
-    <div class="dlg-der">
-      <h4 id="coVT">PDF de venta</h4><p class="co-baj">Para publicar en los grupos de compra y venta: tus cartas para cambio, con su foto y el valor que les pusiste.</p>
-      <label>Título<input id="coVTit" maxlength="60" autocomplete="off" placeholder="Venta y cambio"></label>
-      <label>Contacto<input id="coVCon" maxlength="80" autocomplete="off" placeholder="Ej: WhatsApp +56 9 1234 5678 · Santiago"></label>
-      <label>Nota al pie<input id="coVNota" maxlength="120" autocomplete="off" placeholder="Ej: Precios conversables. Entregas en metro."></label>
-      <p class="nota" id="coVInfo"></p>
-      <button class="btn primario" type="button" id="coVOk">Descargar PDF</button>
-      <button class="btn" type="button" id="coVComp" hidden>Compartir</button>
-    </div>
   </dialog>
 
   <datalist id="coAcabados">${["Normal", "Holo", "Reverse", "Cosmos Holo", "Cosmos Holo promo", "Holo con sello", "Promo con sello", "Reverse Poké Ball", "Reverse Master Ball", "Reverse Energía", "Full Art", "Arte alternativo", "1.ª edición"].map(x => `<option value="${x}">`).join("")}</datalist>
@@ -616,7 +604,7 @@ export async function montar(db, uid, raiz){
     if (!$("coXCtl").childElementCount) ctlX(); else pintarX();
     $("coBImg").hidden = $("coBPx").hidden = !bs.length;
     $("coVPdf").hidden = !cs.length;
-    $("coCambio").innerHTML = cs.map(([k, c]) => `<button type="button" class="fila-b" data-c="${k}">${img(c.img, c.n)}<span><b>${e(c.n)}</b><span>${e(c.s || setDe(c.id))} · ${e(conIdioma(c.a, c.l))}${c.v ? ` · <b class="valor">${pesos(c.v)}</b>` : ""}</span></span><span class="pill">×${c.x}</span></button>`).join("")
+    $("coCambio").innerHTML = cs.map(([k, c]) => `<button type="button" class="fila-b" data-c="${k}">${img(c.img, c.n)}<span><b>${e(c.n)}</b><span>${e(c.s || setDe(c.id))} · ${e(conIdioma(c.a, c.l))}${c.v ? `<b class="valor">${pesos(c.v)}</b>` : ""}</span></span><span class="pill">×${c.x}</span></button>`).join("")
       || '<p class="vacia">Nada marcado para cambio.</p>';
   }
   $("coBusco").addEventListener("change", ev => { const s = ev.target.closest("[data-q]"); if (s) guardar({ [`busco/${s.dataset.q}/q`]: s.value }, ["Busco actualizado", QUIERO[s.value]]);
@@ -626,35 +614,6 @@ export async function montar(db, uid, raiz){
     const q = ev.target.closest("[data-quitar]"); if (q) guardar({ ["busco/" + q.dataset.quitar]: null }, ["Quitada de tu busco", D.busco[q.dataset.quitar]?.n]);
   });
   $("coCambio").onclick = ev => { const b = ev.target.closest("[data-c]"); if (b) editarCarta(b.dataset.c); };
-
-  /* PDF de venta (ventapdf.js, de CitriCool): las cartas para cambio, con el valor que les puso la persona.
-     Título, contacto y nota se recuerdan en este navegador, no en la base. */
-  const V_PDF = ["coVTit", "coVCon", "coVNota"];
-  const filasVenta = () => Object.values(D.cartas || {}).filter(c => c.x > 0).sort((a, b) => a.n.localeCompare(b.n, "es"))
-    .map(c => ({ n: c.n, c: c.x, precio: c.v || "Consultar", foto: c.img ? foto(c.img, "high") : "",
-      linea: [c.s || setDe(c.id), c.id.slice(c.id.lastIndexOf("-") + 1), c.a, c.l ? SIGLA[c.l] : ""].filter(Boolean).join(" · ") }));
-  let pdfV = null;
-  const nombrePdf = () => ($("coVTit").value.trim() || "venta-y-cambio").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^A-Za-z0-9]+/g, "-").replace(/^-|-$/g, "").toLowerCase() + ".pdf";
-  $("coVPdf").onclick = () => {
-    V_PDF.forEach(id => { try { $(id).value = localStorage.getItem("coleccion." + id) || ""; } catch(e){ /* sin almacenamiento */ } });
-    const l = filasVenta(), sin = l.filter(x => x.precio === "Consultar").length;
-    $("coVInfo").textContent = `${l.length} ${l.length === 1 ? "carta" : "cartas"}, ${Math.ceil(l.length / 12)} ${l.length > 12 ? "hojas" : "hoja"}.` + (sin ? ` ${sin} sin valor dirán «Consultar»: tócalas en la lista para ponérselo.` : "");
-    pdfV = null; $("coVComp").hidden = true; $("coVD").showModal();
-  };
-  $("coVOk").onclick = async () => {
-    V_PDF.forEach(id => { try { localStorage.setItem("coleccion." + id, $(id).value.trim()); } catch(e){ /* sin almacenamiento */ } });
-    $("coVOk").disabled = true;
-    try {
-      const m = await import("./ventapdf.js?v=064ce3915a36");
-      pdfV = await m.pdfVenta({ titulo: $("coVTit").value.trim() || "Venta y cambio", bajada: "Precios en pesos chilenos · " + new Date().toLocaleDateString("es-CL"),
-        contacto: $("coVCon").value.trim(), nota: $("coVNota").value.trim(), cartas: filasVenta() },
-        (h, de) => $("coVOk").textContent = de > 1 ? `Armando hoja ${h} de ${de}…` : "Armando el PDF…");
-    } catch(err){ console.warn("PDF de venta", err); avisar("No se pudo armar el PDF", "Revisa la conexión (las fotos vienen de TCGdex)."); return; }
-    finally { $("coVOk").disabled = false; $("coVOk").textContent = "Descargar PDF"; }
-    const a = document.createElement("a"); a.href = URL.createObjectURL(pdfV); a.download = nombrePdf(); a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
-    $("coVComp").hidden = !navigator.canShare?.({ files: [new File([pdfV], nombrePdf(), { type: "application/pdf" })] });
-  };
-  $("coVComp").onclick = () => pdfV && navigator.share({ files: [new File([pdfV], nombrePdf(), { type: "application/pdf" })], title: $("coVTit").value }).catch(() => {});
 
   /* Sumar al busco, al lado de la lista (como el armador de mazos de Limitless): desde un set, desde una carpeta o buscando
      cualquier otra carta. Un toque suma o saca; «Sumar las que faltan» agrega de una vez lo que no tienes. */
@@ -742,7 +701,7 @@ export async function montar(db, uid, raiz){
   const SET_NOMBRE = () => $("coXSet")?.selectedOptions[0]?.textContent;
 
   /* ═══ Proxies e imagen del busco ═══ */
-  const proxies = (cartas, titulo) => import("./proxies.js?v=064ce3915a36").then(m => m.abrirProxies(cartas, titulo)).catch(() => avisar("No se pudo abrir la impresión", "Revisa la conexión."));
+  const proxies = (cartas, titulo) => import("./proxies.js?v=5efe48ccc748").then(m => m.abrirProxies(cartas, titulo)).catch(() => avisar("No se pudo abrir la impresión", "Revisa la conexión."));
   const aProxy = c => ({ foto: c.img ? foto(c.img, "high") : "", nombre: c.n, cant: 1 });
   $("coBPx").onclick = () => proxies(Object.values(D.busco || {}).map(aProxy), "Mi busco");
   $("coPx").onclick = () => proxies(deCarpeta(sel).filter(([, c]) => c.m).map(([, c]) => aProxy(c)), `Lo que falta en «${(carpeta(sel) || SIN).n}»`);
@@ -750,26 +709,30 @@ export async function montar(db, uid, raiz){
   /* La imagen del busco (buscoimg.js): plantilla, formato, textos, fondo propio y cartas en grilla o donde la persona las
      arrastre (mov: clave → [x, y] en pixeles de la imagen). Se vuelve a dibujar al cambiar algo; mientras arrastra, a cada cuadro. */
   const NOTA_Q = { acabado: "Cualquier acabado", impresion: "Cualquier impresión" };
-  const img_ = { p: (() => { try { return localStorage.getItem("coleccion.plantilla"); } catch(e){ return null; } })() || "byepass", fmt: "post", fondo: null, libre: false, mov: {}, esc: {}, tam: 1, toca: null, cajas: [], lienzo: null, arr: null, espera: 0 };
-  const BI = () => import("./buscoimg.js?v=064ce3915a36");
+  const img_ = { p: (() => { try { return localStorage.getItem("coleccion.plantilla"); } catch(e){ return null; } })() || "byepass", fmt: "post", modo: "busco", fondo: null, libre: false, mov: {}, esc: {}, tam: 1, toca: null, cajas: [], lienzo: null, arr: null, espera: 0 };
+  const BI = () => import("./buscoimg.js?v=5efe48ccc748");
   async function verImagen(){
     const m = await BI().catch(() => null);
     if (!m){ $("coImgV").innerHTML = '<p class="nota">No se pudo cargar. Revisa la conexión.</p>'; return; }
-    if (!m.PLANTILLAS[img_.p]) img_.p = "byepass";
-    $("coImgP").innerHTML = Object.entries(m.PLANTILLAS).map(([k, P]) => `<button type="button" data-p="${k}" aria-pressed="${k === img_.p}">${e(P.nombre)}</button>`).join("");
+    const venta = img_.modo === "venta", PL = Object.entries(m.PLANTILLAS).filter(([, P]) => !venta || !P.soloBusco);
+    if (!PL.some(([k]) => k === img_.p)) img_.p = "byepass";
+    $("coImgP").innerHTML = PL.map(([k, P]) => `<button type="button" data-p="${k}" aria-pressed="${k === img_.p}">${e(venta && P.nombreVenta || P.nombre)}</button>`).join("");
     $("coImgF").querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b.dataset.f === img_.fmt));
     $("coImgO").querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", (b.dataset.o === "libre") === img_.libre));
     $("coImgONota").hidden = !img_.libre; $("coImgUnaL").hidden = !img_.libre || !img_.toca; $("coImgRe").hidden = !img_.libre || !Object.keys(img_.mov).length;
     const busco = Object.entries(D.busco || {}).sort(([, a], [, b]) => (b.u ? 1 : 0) - (a.u ? 1 : 0) || (a.t || 0) - (b.t || 0))
       .map(([k, b]) => ({ k: "b:" + k, n: b.n, s: b.s || setDe(b.id), num: b.id.slice(b.id.lastIndexOf("-") + 1), img: b.img, nota: conIdioma(b.q === "exacta" ? b.a || "Esta versión" : NOTA_Q[b.q] || "", b.l) }));
     const cambio = Object.entries(D.cartas || {}).filter(([, c]) => c.x > 0).map(([k, c]) => ({ k: "c:" + k, n: c.n, img: c.img, x: c.x, nota: c.l ? SIGLA[c.l] : "" }));
-    const def = m.PLANTILLAS[img_.p].def(busco.length);
+    const lista = venta ? listaVenta() : busco, def = m.PLANTILLAS[img_.p].def(lista.length, img_.modo);
     $("coImgTit").placeholder = def.titulo; $("coImgBaj").placeholder = def.bajada || "(sin bajada)"; $("coImgPie").placeholder = def.pie || "(sin pie)";
     $("coImgRecL").hidden = !("recibes" in def) || cambio.length > 0; $("coImgRec").placeholder = def.recibes || "";
     if (!img_.lienzo) $("coImgV").innerHTML = '<p class="nota">Armando la imagen…</p>';
     if (!img_.arr) $("coImgV").classList.add("cargando");
-    const r = await m.dibujar({ plantilla: img_.p, fmt: img_.fmt, busco, cambio, fondo: img_.fondo, mov: img_.libre ? img_.mov : null, esc: img_.libre ? img_.esc : null, tam: img_.tam, foto,
-      textos: { titulo: $("coImgTit").value, bajada: $("coImgBaj").value, pie: $("coImgPie").value, recibes: $("coImgRec").value } }).catch(() => null);
+    const max = m.PLANTILLAS[img_.p].max, hojas = max && lista.length > max ? Math.ceil(lista.length / max) : 1;
+    $("coImgPdfN").textContent = hojas > 1 ? `La imagen muestra ${max - 1} y «+${lista.length - max + 1} más»; el PDF lleva todas en ${hojas} hojas.` : "";
+    img_.op = { m, max, lista, cambio: venta ? [] : cambio };
+    bajado = null;   // cambió algo: «Compartir» manda la imagen nueva
+    const r = await m.dibujar(opImagen(lista)).catch(() => null);
     $("coImgV").classList.remove("cargando");
     if (!r){ $("coImgV").innerHTML = '<p class="nota">No se pudo armar la imagen.</p>'; img_.lienzo = null; return; }
     let v = $("coImgV").querySelector("canvas");
@@ -777,15 +740,30 @@ export async function montar(db, uid, raiz){
     v.width = r.canvas.width; v.height = r.canvas.height; v.getContext("2d").drawImage(r.canvas, 0, 0); v.classList.toggle("libre", img_.libre);
     img_.lienzo = r.canvas; img_.cajas = r.cajas;
   }
+  /* lo que necesita buscoimg.dibujar para una lista de cartas (la imagen o una hoja del PDF) */
+  const opImagen = lista => ({ plantilla: img_.p, fmt: img_.fmt, busco: lista, cambio: img_.op.cambio, modo: img_.modo, fondo: img_.fondo,
+    mov: img_.libre ? img_.mov : null, esc: img_.libre ? img_.esc : null, tam: img_.tam, foto,
+    textos: { titulo: $("coImgTit").value, bajada: $("coImgBaj").value, pie: $("coImgPie").value, recibes: $("coImgRec").value } });
+  /* venta: las cartas para cambio con cantidad y precio (el valor que les puso la persona) */
+  const listaVenta = () => Object.entries(D.cartas || {}).filter(([, c]) => c.x > 0).sort(([, a], [, b]) => a.n.localeCompare(b.n, "es"))
+    .map(([k, c]) => ({ k: "c:" + k, n: c.n, s: c.s || setDe(c.id), num: c.id.slice(c.id.lastIndexOf("-") + 1), img: c.img,
+      nota: [c.x > 1 && "×" + c.x, c.v ? pesos(c.v) : "Consultar", c.l && SIGLA[c.l]].filter(Boolean).join(" · ") }));
   /* un dibujo a la vez: si llega otro cambio mientras dibuja, se dibuja una vez más al terminar */
   let enCurso = false, otra = false;
   async function armarImagen(){ if (enCurso){ otra = true; return; } enCurso = true; try { do { otra = false; await verImagen(); } while (otra); } finally { enCurso = false; } }
   const deNuevo = () => { img_.mov = {}; img_.esc = {}; img_.toca = null; armarImagen(); };   // otra plantilla u otro formato: las posiciones ya no calzan
   const otraVez = () => { clearTimeout(img_.espera); img_.espera = setTimeout(armarImagen, 350); };
-  $("coBImg").onclick = () => {
+  const abrirImagen = modo => {
+    if (img_.modo !== modo){ img_.modo = modo; ["coImgTit", "coImgBaj", "coImgPie"].forEach(id => $(id).value = ""); img_.mov = {}; img_.esc = {}; img_.toca = null; img_.lienzo = null; }
+    const venta = modo === "venta";
+    $("coImgT").textContent = venta ? "Imagen o PDF de venta" : "Imagen de tu busco";
+    $("coImgB").textContent = venta ? "Para publicar en los grupos de compra y venta: tus cartas para cambio, con la cantidad y el valor que les pusiste. Pon tu contacto en el pie."
+      : "Para compartir en los grupos de la comunidad: las cartas que buscas y qué te sirve de cada una.";
     $("coImgD").showModal(); armarImagen();
     $("coImgComp").hidden = !navigator.canShare?.({ files: [new File([""], "busco.png", { type: "image/png" })] });
   };
+  $("coBImg").onclick = () => abrirImagen("busco");
+  $("coVPdf").onclick = () => abrirImagen("venta");
   $("coImgF").onclick = ev => { const b = ev.target.closest("[data-f]"); if (b && b.dataset.f !== img_.fmt){ img_.fmt = b.dataset.f; deNuevo(); } };
   $("coImgP").onclick = ev => { const b = ev.target.closest("[data-p]"); if (b && b.dataset.p !== img_.p){ img_.p = b.dataset.p; try { localStorage.setItem("coleccion.plantilla", img_.p); } catch(e){ /* sin almacenamiento: no se recuerda */ } deNuevo(); } };
   $("coImgO").onclick = ev => { const b = ev.target.closest("[data-o]"); if (b){ img_.libre = b.dataset.o === "libre"; armarImagen(); } };
@@ -836,9 +814,34 @@ export async function montar(db, uid, raiz){
   };
   $("coImgSinF").onclick = () => { if (img_.fondo) URL.revokeObjectURL(img_.fondo.src); img_.fondo = null; $("coImgSinF").hidden = true; armarImagen(); };
   const png = () => new Promise(ok => img_.lienzo ? img_.lienzo.toBlob(ok, "image/png") : ok(null));
-  $("coImgDesc").onclick = async () => { const b = await png(); if (!b) return;
-    const a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = "busco-byepass.png"; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); };
-  $("coImgComp").onclick = async () => { const b = await png(); if (b) navigator.share({ files: [new File([b], "busco-byepass.png", { type: "image/png" })], title: "Busco" }).catch(() => {}); };
+  const nombreImg = ext => (img_.modo === "venta" ? "venta" : "busco") + "-byepass." + ext;
+  const bajar = (b, nombre) => { const a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = nombre; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); };
+  let bajado = null;   // lo último que se descargó, para «Compartir»
+  $("coImgDesc").onclick = async () => { const b = await png(); if (!b) return; bajado = new File([b], nombreImg("png"), { type: "image/png" }); bajar(b, bajado.name); };
+  /* PDF: una hoja por imagen. Si las cartas no caben en una (max de la plantilla), van repartidas en varias hojas con el
+     mismo diseño; con una sola hoja, es justo la imagen de la vista previa (también si se movieron a mano). */
+  $("coImgPdf").onclick = async () => {
+    const o = img_.op; if (!o || !img_.lienzo) return;
+    $("coImgPdf").disabled = true;
+    try {
+      const { armarPdf } = await import("./ventapdf.js?v=5efe48ccc748");
+      const grupos = o.max && o.lista.length > o.max ? Array.from({ length: Math.ceil(o.lista.length / o.max) }, (_, i) => o.lista.slice(i * o.max, (i + 1) * o.max)) : [null];
+      const hojas = [];
+      for (const [i, g] of grupos.entries()){
+        $("coImgPdf").textContent = grupos.length > 1 ? `Armando hoja ${i + 1} de ${grupos.length}…` : "Armando el PDF…";
+        const c = g ? (await o.m.dibujar(opImagen(g))).canvas : img_.lienzo;
+        /* JPEG sobre blanco: el PDF no lleva transparencia */
+        const j = document.createElement("canvas"); j.width = c.width; j.height = c.height; const x = j.getContext("2d"); x.fillStyle = "#fff"; x.fillRect(0, 0, j.width, j.height); x.drawImage(c, 0, 0);
+        const b = await new Promise(ok => j.toBlob(ok, "image/jpeg", .9));
+        hojas.push({ jpeg: new Uint8Array(await b.arrayBuffer()), w: c.width, h: c.height });
+      }
+      bajado = new File([armarPdf(hojas, $("coImgTit").value.trim() || $("coImgTit").placeholder)], nombreImg("pdf"), { type: "application/pdf" });
+      bajar(bajado, bajado.name);
+    } catch(err){ console.warn("PDF", err); avisar("No se pudo armar el PDF", "Revisa la conexión (las fotos vienen de TCGdex)."); }
+    finally { $("coImgPdf").disabled = false; $("coImgPdf").textContent = "Descargar PDF"; }
+  };
+  $("coImgComp").onclick = async () => { if (!bajado){ const b = await png(); if (b) bajado = new File([b], nombreImg("png"), { type: "image/png" }); }
+    if (bajado) navigator.share({ files: [bajado], title: $("coImgT").textContent }).catch(() => {}); };
 
   /* ═══ Agregar carta (búsqueda en TCGdex) ═══
      El mismo buscador sirve en dos lugares: el diálogo «Agregar carta» (elige carpeta o va al busco) y el panel al lado de

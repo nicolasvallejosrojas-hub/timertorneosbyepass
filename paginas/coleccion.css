@@ -322,7 +322,7 @@
 #tabColeccion #coImgF{display:inline-grid;grid-auto-flow:column;justify-self:start;align-self:start}
 #tabColeccion .img-vista{display:grid;place-items:center;min-height:240px;background:#0A1220;border-radius:12px;padding:10px}
 #tabColeccion .img-vista canvas{display:block;max-width:100%;max-height:72vh;border-radius:6px}
-#tabColeccion .img-acc{display:flex;gap:8px;justify-content:flex-end;margin-top:14px}
+#tabColeccion .img-acc{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin-top:14px}
 #tabColeccion .b-sel{display:flex;flex-direction:column;gap:6px}
 
 /* Sumar a tu busco: panel al lado de la lista */
