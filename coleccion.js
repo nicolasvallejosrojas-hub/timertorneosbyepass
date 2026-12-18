@@ -89,7 +89,7 @@ const ICO = {
 
 export async function montar(db, uid, raiz){
   /* Firebase se importa acá y no arriba: así las cuentas de este módulo se prueban en node (pruebas/probar-coleccion.mjs). */
-  const { ref, onValue, update, push } = await import("https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js");
+  const F = await import("https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js"), { ref, onValue, update, push } = F;
   const base = ref(db, "colecciones/" + uid);
   const $ = id => raiz.querySelector("#" + id);
   const e = s => esc(String(s ?? ""));
@@ -161,6 +161,7 @@ export async function montar(db, uid, raiz){
   </section>
 
   <section data-vista="busco" hidden aria-label="Busco y cambio">
+    <div class="card qr-c" id="coQR"></div>
     <div class="b-dos">
       <div class="card"><div class="tit"><h2>Busco <span id="coBN"></span></h2><span class="acc-c"><button class="btn chico" type="button" id="coBImg">Imagen para compartir</button><button class="btn chico" type="button" id="coBPx">Imprimir proxies</button><button class="btn chico" type="button" data-abrir="busco">${ICO.mas}Agregar</button></span></div>
         <div class="tabla-mov"><table class="tabla"><thead><tr><th>Carta</th><th>Me sirve</th><th><span class="solo-lector">Acciones</span></th></tr></thead><tbody id="coBusco"></tbody></table></div>
@@ -250,6 +251,12 @@ export async function montar(db, uid, raiz){
 
   <dialog class="co-dlg chico" id="coEd" aria-labelledby="coEdN">
     <button class="cerrar" type="button" data-cerrar aria-label="Cerrar">${ICO.cerrar}</button><div class="dlg-der" id="coEdC"></div>
+  </dialog>
+
+  <dialog class="co-dlg cr-dlg" id="coCr" aria-labelledby="coCrT">
+    <button class="cerrar" type="button" data-cerrar aria-label="Cerrar">${ICO.cerrar}</button>
+    <div class="cr-cuerpo"><h2 id="coCrT">Cruce</h2><p class="co-baj">Toca las cartas que se cambian. La cuenta usa el valor que cada uno le puso a sus cartas.</p>
+      <div class="cr-dos" id="coCrC"></div><div class="cr-pie" id="coCrS"></div></div>
   </dialog>
 
   <datalist id="coAcabados">${["Normal", "Holo", "Reverse", "Cosmos Holo", "Cosmos Holo promo", "Holo con sello", "Promo con sello", "Reverse Poké Ball", "Reverse Master Ball", "Reverse Energía", "Full Art", "Arte alternativo", "1.ª edición"].map(x => `<option value="${x}">`).join("")}</datalist>
@@ -701,7 +708,7 @@ export async function montar(db, uid, raiz){
   const SET_NOMBRE = () => $("coXSet")?.selectedOptions[0]?.textContent;
 
   /* ═══ Proxies e imagen del busco ═══ */
-  const proxies = (cartas, titulo) => import("./proxies.js?v=5efe48ccc748").then(m => m.abrirProxies(cartas, titulo)).catch(() => avisar("No se pudo abrir la impresión", "Revisa la conexión."));
+  const proxies = (cartas, titulo) => import("./proxies.js?v=5a6d9eb87b77").then(m => m.abrirProxies(cartas, titulo)).catch(() => avisar("No se pudo abrir la impresión", "Revisa la conexión."));
   const aProxy = c => ({ foto: c.img ? foto(c.img, "high") : "", nombre: c.n, cant: 1 });
   $("coBPx").onclick = () => proxies(Object.values(D.busco || {}).map(aProxy), "Mi busco");
   $("coPx").onclick = () => proxies(deCarpeta(sel).filter(([, c]) => c.m).map(([, c]) => aProxy(c)), `Lo que falta en «${(carpeta(sel) || SIN).n}»`);
@@ -710,7 +717,7 @@ export async function montar(db, uid, raiz){
      arrastre (mov: clave → [x, y] en pixeles de la imagen). Se vuelve a dibujar al cambiar algo; mientras arrastra, a cada cuadro. */
   const NOTA_Q = { acabado: "Cualquier acabado", impresion: "Cualquier impresión" };
   const img_ = { p: (() => { try { return localStorage.getItem("coleccion.plantilla"); } catch(e){ return null; } })() || "byepass", fmt: "post", modo: "busco", fondo: null, libre: false, mov: {}, esc: {}, tam: 1, toca: null, cajas: [], lienzo: null, arr: null, espera: 0 };
-  const BI = () => import("./buscoimg.js?v=5efe48ccc748");
+  const BI = () => import("./buscoimg.js?v=5a6d9eb87b77");
   async function verImagen(){
     const m = await BI().catch(() => null);
     if (!m){ $("coImgV").innerHTML = '<p class="nota">No se pudo cargar. Revisa la conexión.</p>'; return; }
@@ -824,7 +831,7 @@ export async function montar(db, uid, raiz){
     const o = img_.op; if (!o || !img_.lienzo) return;
     $("coImgPdf").disabled = true;
     try {
-      const { armarPdf } = await import("./ventapdf.js?v=5efe48ccc748");
+      const { armarPdf } = await import("./ventapdf.js?v=5a6d9eb87b77");
       const grupos = o.max && o.lista.length > o.max ? Array.from({ length: Math.ceil(o.lista.length / o.max) }, (_, i) => o.lista.slice(i * o.max, (i + 1) * o.max)) : [null];
       const hojas = [];
       for (const [i, g] of grupos.entries()){
@@ -956,7 +963,7 @@ export async function montar(db, uid, raiz){
   function pintar(){
     listo = true; $("coCarg").hidden = true;
     if (sel === null) sel = carpetas()[0]?.[0] ?? "";
-    pintarCifras(); pintarEstante(); pintarAbierta(); pintarEditor(); pintarBusco();
+    pintarCifras(); pintarEstante(); pintarAbierta(); pintarEditor(); pintarBusco(); CR?.pintar();
     ir(vista);
   }
   /* ponytail: se trae una sola vez por dispositivo (localStorage); en otro dispositivo podría volver una que sacaste a mano del busco. */
@@ -967,7 +974,15 @@ export async function montar(db, uid, raiz){
     for (const c of Object.values(D.cartas)) if (c.m && !ya.has(c.id)){ ya.add(c.id); Object.assign(r, aBuscoDe(c)); }
     if (Object.keys(r).length) guardar(r, ["Lo que te falta está en tu busco", Object.keys(r).length + " de tus carpetas"]);
   }
-  onValue(base, s => { const v = s.val() || {}; D = { cartas: v.cartas || {}, carpetas: v.carpetas || {}, busco: v.busco || {} }; pintar(); traerFaltas(); },
+  /* Mi QR de cambio y el cruce (cruce.js). Si se llegó escaneando un QR (?cruce=), se abre una vez y se saca de la dirección. */
+  let CR = null;
+  const PEDIDO = new URLSearchParams(location.search).get("cruce");
+  const cruce = import("./cruce.js?v=5a6d9eb87b77").then(m => CR = m.montarCruce({ db, uid, F, datos: () => D, guardar, nuevaClave, avisar, img, e, pesos, ICO, mismaFila, setDe }))
+    .catch(err => console.warn("Mi colección: no se pudo cargar el QR de cambio", err));
+  onValue(base, s => { const v = s.val() || {}; D = { cartas: v.cartas || {}, carpetas: v.carpetas || {}, busco: v.busco || {}, qr: v.qr || null }; pintar(); traerFaltas();
+    if (PEDIDO && /^[A-Za-z0-9_-]{20}$/.test(PEDIDO) && !cruce.hecho){ cruce.hecho = true; ir("busco");
+      history.replaceState(null, "", location.pathname + (new URLSearchParams(location.search).get("emu") ? "?emu=1" : "") + "#coleccion");
+      cruce.then(() => CR?.abrir(PEDIDO)); } },
     err => { console.warn("Mi colección: no se pudo leer", err); $("coCarg").textContent = "No se pudo cargar tu colección. Revisa la conexión y vuelve a abrir la pestaña."; });
   ir("carpetas");
 }

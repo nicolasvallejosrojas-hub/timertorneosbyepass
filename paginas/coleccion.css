@@ -397,3 +397,35 @@
 }
 /* En el celular los botones chicos y las pestañas llegan a 44 px de alto, para el dedo */
 @media (max-width:640px){#tabColeccion .btn.chico,#tabColeccion .co-sub button{min-height:44px}}
+
+/* ═══ Mi QR de cambio y el cruce (cruce.js) ═══ */
+#tabColeccion .qr-c{margin-bottom:18px}
+#tabColeccion .qr-c .tit{display:flex;align-items:center;gap:10px}
+#tabColeccion .qr-c .co-baj{max-width:62ch;margin-bottom:12px}
+#tabColeccion .pill.ok{background:color-mix(in srgb,var(--ok) 18%,transparent);color:var(--ok)}
+#tabColeccion .qr-pase{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+#tabColeccion .qr-pase img{width:180px;height:180px;border-radius:12px;background:#fff;padding:8px;flex:none}
+#tabColeccion .qr-pase>div{flex:1 1 260px;min-width:0}
+#tabColeccion .qr-pase .acc-c{display:flex;gap:8px;flex-wrap:wrap}
+#tabColeccion dialog.cr-dlg{width:min(900px,94vw)}
+#tabColeccion .cr-cuerpo{padding:26px}
+#tabColeccion .cr-cuerpo h2{font-size:21px;font-weight:700;letter-spacing:-.6px;padding-right:40px}
+#tabColeccion .cr-dos{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;margin-top:16px}
+#tabColeccion .cr-lado h3{font-size:14px;font-weight:700;margin-bottom:8px}
+#tabColeccion .cr-lado h3 span{color:var(--apagado);font-weight:500}
+#tabColeccion .cr-c{display:grid;grid-template-columns:46px minmax(0,1fr);gap:12px;align-items:center;width:100%;padding:8px;margin-bottom:6px;border:1.5px solid var(--divider);border-radius:12px;background:none;color:inherit;text-align:left;cursor:pointer}
+#tabColeccion .cr-c[aria-pressed="true"]{border-color:var(--accion);background:color-mix(in srgb,var(--accion) 10%,transparent)}
+#tabColeccion .cr-c b{display:block;font-size:14px}
+#tabColeccion .cr-c small{display:block;font-size:12px;color:var(--apagado)}
+#tabColeccion .cr-c small.ex{color:var(--ok)}
+#tabColeccion .cr-c .valor{color:var(--ok);font-weight:700;font-size:13.5px;margin-top:2px}
+#tabColeccion .cr-pie{margin-top:16px;padding-top:14px;border-top:1px solid var(--divider)}
+#tabColeccion .cr-tot{display:flex;gap:10px 22px;flex-wrap:wrap;align-items:baseline;font-size:15px}
+#tabColeccion .cr-tot b{font-variant-numeric:tabular-nums}
+#tabColeccion .cr-tot .parejo{padding:4px 12px;border-radius:999px;background:color-mix(in srgb,var(--franja,#f3cf64) 22%,transparent)}
+#tabColeccion .cr-pie .btn{margin-top:12px}
+@media (max-width:640px){
+  #tabColeccion .cr-dos{grid-template-columns:minmax(0,1fr)}
+  #tabColeccion .cr-cuerpo{padding:22px 16px}
+  #tabColeccion .qr-pase img{margin:0 auto}
+}
