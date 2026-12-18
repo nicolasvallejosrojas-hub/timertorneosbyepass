@@ -1,0 +1,84 @@
+/* organizadores.html: la página del programa. Usa portada.css (encabezado, pie, botones, .organizer) y los tokens. */
+.og-hero{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center;padding:72px 0 64px}
+.og-hero h1{font-size:clamp(42px,5vw,68px);font-weight:700;line-height:1.03;letter-spacing:-.04em;max-width:10ch;text-wrap:balance}
+.og-hero h1 em,.og-sec h2 em{font-family:var(--fuente-reloj);font-weight:300;font-style:normal;color:var(--accion-texto)}
+.og-hero h1 em{display:block;font-size:1.1em;line-height:1.08;letter-spacing:-.035em}
+.og-bajada{font-size:var(--t4);color:var(--apagado);line-height:1.7;max-width:46ch;margin-top:22px}
+.og-acc{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.og-nota{display:flex;gap:8px;align-items:center;color:var(--rotulo);font-size:var(--t2);margin-top:18px}
+.og-nota .icon{width:16px;height:16px;color:var(--ok)}
+.icon{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+/* el carnet: lo que tendrías (sin datos inventados) */
+.og-carnet-zona{position:relative;justify-self:center;width:min(420px,100%);padding-bottom:58px}
+.og-carnet{position:relative;background:var(--lienzo);color:var(--sobre-lienzo);border-radius:22px;padding:28px 26px 26px;box-shadow:var(--sombra-flotante);transform:rotate(-2.5deg);overflow:hidden}
+.og-carnet::before{content:"";position:absolute;inset:0 0 auto;height:7px;background:repeating-linear-gradient(90deg,var(--amarillo) 0 22px,#F58D76 22px 44px)}
+.og-carnet-top{display:flex;justify-content:space-between;align-items:center}
+.og-marca{font-weight:700;letter-spacing:-.02em}
+.og-carnet-top small{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--amarillo);font-weight:700}
+.og-persona{display:flex;gap:16px;align-items:center;margin-top:22px}
+.og-avatar{width:60px;height:60px;border-radius:18px;background:#C74432;color:#fff;display:grid;place-items:center;font-weight:800;font-size:20px;flex:none}
+.og-persona b{display:block;font-size:21px;letter-spacing:-.02em}
+.og-persona div span{color:var(--sobre-lienzo-2);font-size:var(--t2)}
+.og-ruta{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);margin:26px 0 0;padding:0;position:relative}
+.og-ruta::before,.og-ruta::after{content:"";position:absolute;left:12.5%;top:11px;height:2px}
+.og-ruta::before{right:12.5%;background:#33466A}
+.og-ruta::after{width:50%;background:var(--amarillo)}
+.og-ruta li{position:relative;z-index:1;text-align:center;font-size:12px;color:var(--sobre-lienzo-2);line-height:1.3}
+.og-ruta i{display:block;width:24px;height:24px;margin:0 auto 8px;border-radius:50%;background:var(--lienzo);border:2px solid #33466A}
+.og-ruta .hecho i{background:var(--amarillo);border-color:var(--amarillo)}
+.og-ruta .ahora i{border-color:var(--amarillo);box-shadow:0 0 0 5px #F3CF6426}
+.og-ruta .ahora{color:#fff;font-weight:650}
+.og-reloj{position:absolute;right:-18px;bottom:0;background:var(--sup);border:1px solid var(--divider);border-radius:16px;padding:10px 16px;box-shadow:var(--sombra-flotante);transform:rotate(3deg)}
+.og-reloj small{display:block;font-size:12px;color:var(--rotulo);text-transform:uppercase;letter-spacing:.06em}
+.og-reloj b{font-family:var(--fuente-reloj);font-weight:300;font-size:38px;line-height:1}
+
+.og-sec{padding:60px 0;border-top:1px solid var(--divider)}
+.og-sec>h2{font-size:34px;font-weight:700;letter-spacing:-.035em;line-height:1.12}
+.og-sec>p{color:var(--apagado);max-width:60ch;margin-top:12px;line-height:1.7}
+.og-quienes{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);margin-top:32px;border:1px solid var(--divider);border-radius:18px;overflow:hidden}
+.og-quienes>div{padding:30px 32px}
+.og-quienes>div+div{border-left:1px solid var(--divider);background:var(--relleno)}
+.og-quienes h3{font-size:21px;letter-spacing:-.02em;display:flex;align-items:center;gap:10px}
+.og-quienes h3 .icon{width:22px;height:22px;color:var(--accion)}
+.og-quienes p{color:var(--apagado);margin-top:8px;line-height:1.65}
+.og-quienes ul{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:9px}
+.og-quienes li{display:flex;gap:10px;align-items:flex-start}
+.og-quienes li .icon{width:17px;height:17px;margin-top:3px;color:var(--ok)}
+.og-pasos{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;margin:40px 0 0;padding:0;counter-reset:p}
+.og-pasos li{counter-increment:p;position:relative;padding-top:58px}
+.og-pasos li::before{content:counter(p);position:absolute;top:0;left:0;font-family:var(--fuente-reloj);font-weight:300;font-size:52px;line-height:1;color:var(--accion)}
+.og-pasos b{display:block;font-size:var(--t4)}
+.og-pasos p{color:var(--apagado);line-height:1.6;margin-top:6px}
+.og-tienes{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:40px;margin-top:32px;align-items:start}
+.og-lista{list-style:none;margin:0;padding:0}
+.og-lista li{display:grid;grid-template-columns:28px 1fr;gap:12px;padding:15px 0;border-bottom:1px solid var(--divider)}
+.og-lista li:last-child{border-bottom:0}
+.og-lista .icon{width:22px;height:22px;color:var(--accion)}
+.og-lista b{display:block}
+.og-lista span{color:var(--apagado)}
+.og-insignia{background:var(--sup);border:1px solid var(--divider);border-radius:18px;padding:28px;text-align:center}
+.og-medalla{width:100px;height:100px;margin:0 auto;border-radius:50%;display:grid;place-items:center;background:linear-gradient(160deg,#4B5D8A,#26324F);color:#fff}
+.og-medalla .icon{width:46px;height:46px;stroke-width:1.8}
+.og-insignia b{display:block;margin-top:16px;font-size:19px}
+.og-insignia p{color:var(--apagado);margin-top:6px;line-height:1.6}
+.og-pide{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:32px}
+.og-pide div{border-top:2px solid var(--accion);padding-top:16px}
+.og-pide p{color:var(--apagado);line-height:1.6;margin-top:6px}
+.og-faq{margin-top:28px;max-width:760px}
+.og-faq details{border-bottom:1px solid var(--divider)}
+.og-faq summary{cursor:pointer;padding:18px 0;font-weight:600;list-style-position:outside}
+.og-faq p{color:var(--apagado);padding:0 0 18px;line-height:1.65;max-width:62ch}
+.organizer{margin-bottom:56px}
+
+@media (max-width:860px){
+  .og-hero{grid-template-columns:1fr;gap:48px;padding:48px 0}
+  .og-quienes,.og-tienes,.og-pide{grid-template-columns:1fr}
+  .og-quienes>div+div{border-left:0;border-top:1px solid var(--divider)}
+  .og-pasos{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:520px){
+  .og-pasos{grid-template-columns:1fr}
+  .og-sec>h2{font-size:28px}
+  .og-reloj{right:-4px}
+}

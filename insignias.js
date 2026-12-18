@@ -26,7 +26,7 @@
    Lo usan el muro (perfil propio y ajeno) y el panel (las de evento). No lee
    nada del navegador al cargarse, así que se puede probar con node.
    ============================================================ */
-import { clasificarPorCategoria, mesDe, nombreMes, PUNTOS_DEF, timerDe, deTimer, claveJugador } from "./clasificacion.js?v=41627c47dfac";
+import { clasificarPorCategoria, mesDe, nombreMes, PUNTOS_DEF, timerDe, deTimer, claveJugador } from "./clasificacion.js?v=5ce6db57d12f";
 
 /* ▌BLOQUE 1 · Catálogo e íconos ═════════════════════════════════════════════════
    Íconos SVG, medallas (permanentes) y parches (de tienda). */
@@ -155,6 +155,8 @@ function progreso(niveles, r){
 export const PERMANENTES = [
   { id: "beta", nombre: "Beta tester", tono: "beta", ico: "beta",
     como: "Ser de los primeros " + BETA_CUPOS + " en registrarse o entrar con invitación" },
+  { id: "organizador", nombre: "Organizador", tono: "noche", ico: "local",
+    como: "Organiza torneos en una tienda o comunidad: postula en Ajustes" },
   { id: "debut", nombre: "Debut", tono: "menta", ico: "debut", niveles: [1], serie: "torneos",
     como: "Juega tu primer torneo", logro: () => "Primer torneo jugado" },
   { id: "veterano", nombre: "Veterano", tono: "plata", ico: "veterano", niveles: [10, 25, 50], serie: "torneos",
@@ -226,7 +228,7 @@ export function series(tiendas, esDe, alta){
 
 /* Las permanentes de un jugador, como fichas listas para dibujar. `alta` y
    `numero` (su orden de registro) solo se conocen si se sabe su uid. */
-export function permanentes({ tiendas, esDe, alta = null, numero = null, tester = false, partidas = null }){
+export function permanentes({ tiendas, esDe, alta = null, numero = null, tester = false, partidas = null, organizador = false }){
   const s = { ...series(tiendas, esDe, alta), ...(partidas ? seriesPartidas(partidas) : {}) };
   return PERMANENTES.map(def => {
     const base = { key: "p:" + def.id, tipo: "perm", ico: def.ico, tono: def.tono, como: def.como };
@@ -237,6 +239,9 @@ export function permanentes({ tiendas, esDe, alta = null, numero = null, tester 
       return ok ? { ...base, ok, marca: base.key, anillo: 0, titulo: def.nombre, texto: primero ? "Registro Nº " + numero : "Entró por invitación",
                     rareza: "Solo en la beta", fecha: alta ? isoLocal(new Date(alta)) : null } : null;
     }
+    /* Organizador: está a cargo de una tienda o comunidad (sale de sus miembros, que solo escribe quien la maneja). */
+    if (def.id === "organizador")
+      return { ...base, ok: organizador, marca: base.key, anillo: 0, titulo: def.nombre, texto: organizador ? "Organiza torneos en ByePass" : def.como, fecha: null };
     if (def.conAlta && !alta) return null;
     if (def.propia && !partidas) return null;
     const r = evaluar(def.niveles, s[def.serie]), conNiveles = def.niveles.length > 1;

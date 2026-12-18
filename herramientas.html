@@ -20,19 +20,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#243B60">
-<script src="tema.js?v=41627c47dfac"></script>
+<script src="tema.js?v=5ce6db57d12f"></script>
 <meta name="robots" content="noindex">
 <title>Herramientas de administrador — ByePass</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&family=Newsreader:opsz,wght@6..72,300&display=swap">
-<link rel="stylesheet" href="tokens.css?v=41627c47dfac">
-<link rel="stylesheet" href="estilo.css?v=41627c47dfac">
+<link rel="stylesheet" href="tokens.css?v=5ce6db57d12f">
+<link rel="stylesheet" href="estilo.css?v=5ce6db57d12f">
 <!-- ▌BLOQUE 1 · Estilos — Mantenimiento, beta, tiendas, cifras, buzón, cuentas y borrar. -->
 
-<link rel="stylesheet" href="/paginas/herramientas.css?v=41627c47dfac">
-<link rel="stylesheet" href="/sistema.css?v=41627c47dfac">
-<script src="/sistema.js?v=41627c47dfac" defer></script>
+<link rel="stylesheet" href="/paginas/herramientas.css?v=5ce6db57d12f">
+<link rel="stylesheet" href="/sistema.css?v=5ce6db57d12f">
+<script src="/sistema.js?v=5ce6db57d12f" defer></script>
 </head>
 <body data-pagina="herramientas">
   <header class="sup vidrio">
@@ -94,9 +94,9 @@
         <p class="nota" style="margin:var(--e2) var(--e3) 0">Una franja arriba de la portada, las cuentas, las tiendas, el muro y el panel. Cada persona la puede cerrar. El timer de pantalla no la muestra.</p>
       </section>
       <section class="hpanel oculto" role="tabpanel" id="hp-tiendas" aria-labelledby="ht-tiendas">
-        <h2 class="gtit">Solicitudes de tienda <span id="solResumen"></span></h2>
+        <h2 class="gtit">Postulaciones de organizador <span id="solResumen"></span></h2>
         <div class="grupo" id="solLista"><div class="nota" style="padding:var(--e4)">Cargando…</div></div>
-        <p class="nota" style="margin:var(--e2) var(--e3) 0">Aprobada, quien la pidió la crea desde su cuenta y queda de dueño. «Avisarle» le manda el aviso por
+        <p class="nota" style="margin:var(--e2) var(--e3) 0">Aprobada, quien postuló la crea desde su cuenta, queda a cargo y hace torneos; sale en el directorio cuando la verificas abajo. «Avisarle» le manda el aviso por
           correo, desde contacto@byepass.cl. Rechazada, ve tu nota y puede mandarla de nuevo.</p>
         <div class="barraAcc"><button class="btn" id="postAbrir">Crear el post de Instagram de una tienda nueva</button></div>
         <h2 class="gtit">Todas las tiendas <span id="resumen"></span></h2>
@@ -223,16 +223,16 @@
       <button class="btn" id="dbSi" disabled>Descargar respaldo y eliminar</button></div>
   </dialog>
 
-<script src="config.js?v=41627c47dfac"></script>
+<script src="config.js?v=5ce6db57d12f"></script>
 <!-- ▌BLOQUE 3 · Módulos — Imports. -->
 <script type="module">
-import { avisarError } from "./errores.js?v=41627c47dfac";
+import { avisarError } from "./errores.js?v=5ce6db57d12f";
 import { ref, onValue, get, set, update, remove, push, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import { db, auth, enEmulador, urlCuenta, urlMuro } from "./sesion.js?v=41627c47dfac";
-import { nombreTienda, iniciales, salaDeTimer, MAX_TIMERS } from "./sala.js?v=41627c47dfac";
-import { estoyEnLinea, contarEnLinea } from "./presencia.js?v=41627c47dfac";
-import { mensajeAceptada, asuntoAceptada, canalDe, mensajeRespuesta, asuntoRespuesta } from "./avisotienda.js?v=41627c47dfac";
+import { db, auth, enEmulador, urlCuenta, urlMuro } from "./sesion.js?v=5ce6db57d12f";
+import { nombreTienda, iniciales, salaDeTimer, MAX_TIMERS } from "./sala.js?v=5ce6db57d12f";
+import { estoyEnLinea, contarEnLinea } from "./presencia.js?v=5ce6db57d12f";
+import { mensajeAceptada, asuntoAceptada, canalDe, mensajeRespuesta, asuntoRespuesta } from "./avisotienda.js?v=5ce6db57d12f";
 estoyEnLinea(db, "herramientas");
 
 const $ = id => document.getElementById(id);
@@ -621,6 +621,7 @@ async function pintarTiendas(){
   try { TODAS = (await get(ref(db, "tiendas"))).val() || {}; }
   catch(e){ $("lista").innerHTML = '<div class="nota" style="padding:var(--e4)">No se pudo cargar la lista.</div>'; return; }
   pintarCuentas();   // quién es dueño de qué, para la lista de cuentas
+  if (solEscuchando) pintarSolicitudes();   // los nombres parecidos
   pintarEscribir();  // a quién le llega «Escribir a las tiendas»
   const filas = Object.entries(TODAS).map(([id, t]) => ({ id, t, p: t.perfil || {} }))
     .sort((a, b) => ESTADO(a.t) - ESTADO(b.t) || nombreTienda(a.p, a.id).localeCompare(nombreTienda(b.p, b.id)));
@@ -685,7 +686,7 @@ function escucharCifras(){
     $("cfCuentas").textContent = ids.length;
     $("cfCuentasDet").textContent = (semana ? semana + " en los últimos 7 días · " : "") +
       ids.filter(u => CU[u].playerId).length + " con ID de jugador";
-    pintarCuentas(); pintarCodigos();
+    pintarCuentas(); pintarCodigos(); if (solEscuchando) pintarSolicitudes();
   }, () => { $("cfCuentas").textContent = "—"; $("cuLista").innerHTML = '<div class="nota" style="padding:var(--e4)">No se pudo leer. ¿Publicaste las reglas nuevas?</div>'; });
   onValue(ref(db, "buzon"), s => { BZ = s.val() || {}; pintarBuzon(); },
     () => { $("cfBuzon").textContent = "—"; $("bzLista").innerHTML = '<div class="nota" style="padding:var(--e4)">No se pudo leer. ¿Publicaste las reglas nuevas?</div>'; });
@@ -776,7 +777,7 @@ $("dcCierra").onclick = () => $("dlgCorreo").close();
 
 /* El post: la imagen se vuelve a dibujar con cada cambio (la última manda); el texto se rehace solo mientras no lo hayas editado a mano. */
 let POST_N = 0, POST_LOGO = null, POST_EDITADO = false, POST_MOD = null;
-const postMod = () => POST_MOD || (POST_MOD = import("./postnuevatienda.js?v=41627c47dfac"));
+const postMod = () => POST_MOD || (POST_MOD = import("./postnuevatienda.js?v=5ce6db57d12f"));
 const datosPost = () => ({ nombre: $("dpNombre").value, comuna: $("dpComuna").value, instagram: $("dpIg").value, logo: POST_LOGO, tema: $("dpTema").value });
 async function pintarPost(){
   const n = ++POST_N, m = await postMod(), d = datosPost();
@@ -879,19 +880,36 @@ function escucharSolicitudes(){
     () => { $("solLista").innerHTML = '<div class="nota" style="padding:var(--e4)">No se pudo cargar. ¿Publicaste las reglas nuevas?</div>'; });
 }
 const ESTADO_SOL = x => x.aprobada ? 1 : x.rechazada ? 2 : 0;
+const ROL_SOL = { dueno: "dueño", organizador: "organiza con permiso", juez: "juez" };
+const MES_SOL = { 0: "menos de 1", 1: "1", 2: "2 o 3", 4: "4 o más" };
+/* Tiendas que ya existen con una palabra propia en común con el nombre pedido («Club Los Jueves» ~ «Juegos Los Jueves»).
+   ponytail: compara palabras sueltas; si da muchos falsos avisos, comparar por distancia entre nombres. */
+const COMUNES = new Set(["tienda", "juegos", "juego", "club", "store", "cards", "cartas", "games", "comunidad", "liga", "pokemon"]);
+const palabras = v => new Set((v || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").split(/[^a-z0-9]+/).filter(w => w.length >= 4 && !COMUNES.has(w)));
+const parecidas = (nombre, id) => { const mias = palabras(nombre);
+  return Object.entries(TODAS).filter(([k, t]) => k !== id && [...palabras(nombreTienda(t.perfil, k))].some(w => mias.has(w)))
+    .map(([k, t]) => ({ nombre: nombreTienda(t.perfil, k), verificada: t.verificada === true })); };
 function pintarSolicitudes(){
   const filas = Object.entries(SOL).sort(([, a], [, b]) => (ESTADO_SOL(a) > 0) - (ESTADO_SOL(b) > 0) || (a.creada || 0) - (b.creada || 0));
   const pend = filas.filter(([, x]) => !ESTADO_SOL(x)).length;
   $("solResumen").textContent = pend ? pend + " por revisar" : "";
   contar("tiendas", pend);
   $("solLista").innerHTML = filas.map(([uid, x]) => {
-    const e = ESTADO_SOL(x);
-    const datos = [x.id, x.comuna, x.quien && "la pide " + x.quien,
+    const e = ESTADO_SOL(x), cu = CU[uid] || {};
+    const datos = [x.tipo === "comunidad" ? "Comunidad" : "Tienda", x.id, x.comuna, x.quien && "postula " + x.quien + (x.rol ? " (" + ROL_SOL[x.rol] + ")" : ""),
       x.creada && "el " + new Date(x.creada).toLocaleDateString("es-CL")].filter(Boolean).join(" · ");
+    /* Lo que ByePass ya sabe de la cuenta. El correo verificado lo exigen las reglas; la edad solo se ve acá. */
+    const edad = /^\d{4}-\d{2}-\d{2}$/.test(cu.nacimiento || "") ? Math.floor((Date.now() - new Date(cu.nacimiento + "T12:00:00")) / 31557600000) : null;
+    const cuenta = [edad == null ? "sin fecha de nacimiento" : edad + " años" + (edad < 18 ? " (menor de edad)" : ""), cu.playerId ? "con ID de jugador" : "sin ID de jugador",
+      cu.creado && "cuenta desde " + new Date(cu.creado).toLocaleDateString("es-CL", { month: "short", year: "numeric" })].filter(Boolean).join(" · ");
+    const pares = e ? [] : parecidas(x.nombre, x.id);
     return '<div class="tfila"><span class="logoT" aria-hidden="true">' + esc(iniciales(x.nombre)) + "</span>" +
       "<div><b>" + esc(x.nombre) + "</b><small>" + esc(datos) + "</small>" +
       (x.correo ? "<small>Correo de su cuenta: " + esc(x.correo) + "</small>" : "") +
-      "<small>Contacto: " + esc(x.contacto) + "</small>" +
+      "<small>Contacto: " + esc(x.contacto) + (x.instagram ? " · Instagram: " + esc(x.instagram) : "") + "</small>" +
+      (x.torneosMes || x.sabe != null ? "<small>" + [x.torneosMes && "Torneos al mes: " + MES_SOL[x.torneosMes], x.sabe && (x.tipo === "comunidad" ? "el lugar sabe" : "la tienda sabe")].filter(Boolean).join(" · ") + "</small>" : "") +
+      (CU[uid] ? '<small style="color:' + (edad == null || edad < 18 || !cu.playerId ? "var(--negativo)" : "inherit") + '">En ByePass: ' + esc(cuenta) + "</small>" : "") +
+      (pares.length ? '<small style="color:var(--negativo)">Nombre parecido a ' + pares.map(t => "«" + esc(t.nombre) + "»" + (t.verificada ? " (verificada)" : "")).join(", ") + ". Revisa que no sea la misma.</small>" : "") +
       (x.mensaje ? "<small>«" + esc(x.mensaje) + "»</small>" : "") +
       (x.nota ? "<small>Tu nota: " + esc(x.nota) + "</small>" : "") +
       (x.avisada ? '<small style="color:var(--ok)">Avisada por correo el ' + esc(fechaHora(x.avisada)) + "</small>" : "") + "</div>" +
@@ -1018,10 +1036,10 @@ $("dbSi").onclick = async () => {
    Compara el ?v= que piden las páginas de byepass.cl con la versión de cada archivo, y prueba si
    las reglas nuevas ya están publicadas. */
 const PAGS_SITIO = ["index.html", "cuenta.html", "muro.html", "tienda.html", "timer-view.html", "tele.html", "tv.html", "tutorial-probar.html", "admin.html", "inscripcion.html",
-                 "invitado.html", "estadisticas.html", "herramientas.html", "widget.html", "privacidad.html", "terminos.html", "rifa.html", "staff.html", "afiche.html", "mazos.html", "partidas.html", "meta-chile.html", "temporada.html", "rulings.html", "404.html"];
+                 "invitado.html", "estadisticas.html", "herramientas.html", "widget.html", "privacidad.html", "terminos.html", "rifa.html", "staff.html", "afiche.html", "mazos.html", "partidas.html", "meta-chile.html", "temporada.html", "organizadores.html", "rulings.html", "404.html"];
 /* El archivo tal como está publicado ahora (sin copias guardadas). */
 const bajar = archivo => fetch(archivo + (archivo.includes("?") ? "&" : "?") + "revisar=" + Date.now(), { cache: "no-store" }).then(r => r.ok ? r.text() : null).catch(() => null);
-/* Lo que pide un archivo: «./clasificacion.js?v=41627c47dfac», «estilo.css?v=41627c47dfac»… → [archivo, versión]. */
+/* Lo que pide un archivo: «./clasificacion.js?v=5ce6db57d12f», «estilo.css?v=5ce6db57d12f»… → [archivo, versión]. */
 const pide = txt => [...String(txt).matchAll(/["'(]\.?\/?([a-z0-9-]+\.(?:js|css))\?v=(\d+)/g)].map(m => [m[1], +m[2]]);
 const versionDe = txt => { const m = /Versión actual: v=(\d+)/.exec(txt || ""); return m ? +m[1] : null; };
 const lineaPub = (tipo, titulo, det) => '<div class="linea ' + tipo + '"><i>' + (tipo === "ok" ? "✓" : tipo === "mal" ? "✗" : "!") + "</i><b>" + esc(titulo) + "</b>" + (det ? "<small>" + esc(det) + "</small>" : "") + "</div>";

@@ -12,8 +12,10 @@ const API = "https://api.tcgdex.net/v2/en/", FOTO = "https://assets.tcgdex.net/e
 export const TAPAS = { "#1D1F24":"Negro", "#1B2C49":"Navy", "#B4503B":"Coral", "#B88A27":"Mostaza", "#2F6F5F":"Menta", "#54498F":"Lila" };
 export const TIRADORES = { "#7BD389":"Verde", "#F58D76":"Coral", "#F3CF64":"Mostaza", "#8EC9F0":"Celeste", "#E9ECF2":"Blanco" };
 /* El idioma de la carta impresa (las fotos de TCGdex son siempre en inglés). Sin «l» = sin indicar / cualquier idioma. */
-export const IDIOMAS = { es: "Español", en: "Inglés", ja: "Japonés", otro: "Otro idioma" };
-const SIGLA = { es: "ES", en: "EN", ja: "JP", otro: "Otro idioma" };
+/* Los idiomas en que se imprimen cartas (de CitriCool). Para sumar uno: aquí, en SIGLA y en las reglas (los cuatro «l»). */
+export const IDIOMAS = { es: "Español", en: "Inglés", pt: "Portugués", ja: "Japonés", de: "Alemán", fr: "Francés", it: "Italiano",
+  ko: "Coreano", zhs: "Chino simplificado", zht: "Chino tradicional", id: "Indonesio", th: "Tailandés", otro: "Otro idioma" };
+const SIGLA = { es: "ES", en: "EN", pt: "PT", ja: "JP", de: "DE", fr: "FR", it: "IT", ko: "KR", zhs: "ZH-S", zht: "ZH-T", id: "ID", th: "TH", otro: "Otro idioma" };
 const conIdioma = (t, l) => l ? (t ? t + " · " : "") + SIGLA[l] : t;
 export const QUIERO = { exacta:"Solo esta (exacta)", acabado:"Cualquier acabado", impresion:"Cualquier impresión" };
 const POR_HOJA = 18;
@@ -710,7 +712,7 @@ export async function montar(db, uid, raiz){
   const SET_NOMBRE = () => $("coXSet")?.selectedOptions[0]?.textContent;
 
   /* ═══ Proxies e imagen del busco ═══ */
-  const proxies = (cartas, titulo) => import("./proxies.js?v=41627c47dfac").then(m => m.abrirProxies(cartas, titulo)).catch(() => avisar("No se pudo abrir la impresión", "Revisa la conexión."));
+  const proxies = (cartas, titulo) => import("./proxies.js?v=5ce6db57d12f").then(m => m.abrirProxies(cartas, titulo)).catch(() => avisar("No se pudo abrir la impresión", "Revisa la conexión."));
   const aProxy = c => ({ foto: c.img ? foto(c.img, "high") : "", nombre: c.n, cant: 1 });
   $("coBPx").onclick = () => proxies(Object.values(D.busco || {}).map(aProxy), "Mi busco");
   $("coPx").onclick = () => proxies(deCarpeta(sel).filter(([, c]) => c.m).map(([, c]) => aProxy(c)), `Lo que falta en «${(carpeta(sel) || SIN).n}»`);
@@ -720,7 +722,7 @@ export async function montar(db, uid, raiz){
   const NOTA_Q = { acabado: "Cualquier acabado", impresion: "Cualquier impresión" };
   const img_ = { p: (() => { try { return localStorage.getItem("coleccion.plantilla"); } catch(e){ return null; } })() || "byepass", fmt: "post", modo: "busco", fondo: null, libre: false, mov: {}, esc: {}, tam: 1, toca: null, cajas: [], lienzo: null, arr: null, espera: 0,
     qr: (() => { try { return localStorage.getItem("coleccion.qrImg") !== "0"; } catch(e){ return true; } })(), qrm: null };
-  const BI = () => import("./buscoimg.js?v=41627c47dfac");
+  const BI = () => import("./buscoimg.js?v=5ce6db57d12f");
   async function verImagen(){
     const m = await BI().catch(() => null);
     if (!m){ $("coImgV").innerHTML = '<p class="nota">No se pudo cargar. Revisa la conexión.</p>'; return; }
@@ -743,7 +745,7 @@ export async function montar(db, uid, raiz){
     img_.op = { m, max, lista, cambio: venta ? [] : cambio };
     const conQR = !!(img_.qr && D.qr && CR);   // el QR (permanente) a la colección, si la persona lo comparte
     $("coImgQR").checked = conQR; $("coImgQR").disabled = !D.qr || !CR; $("coImgQRN").hidden = !!D.qr;
-    img_.qrm = conQR ? await import("./qr.js?v=41627c47dfac").then(q => q.qrMatriz(CR.url(D.qr))).catch(() => null) : null;
+    img_.qrm = conQR ? await import("./qr.js?v=5ce6db57d12f").then(q => q.qrMatriz(CR.url(D.qr))).catch(() => null) : null;
     bajado = null;   // cambió algo: «Compartir» manda la imagen nueva
     const r = await m.dibujar(opImagen(lista)).catch(() => null);
     $("coImgV").classList.remove("cargando");
@@ -759,7 +761,7 @@ export async function montar(db, uid, raiz){
     textos: { titulo: $("coImgTit").value, bajada: $("coImgBaj").value, pie: $("coImgPie").value, recibes: $("coImgRec").value } });
   /* venta: las cartas para cambio con cantidad y precio (el valor que les puso la persona) */
   const listaVenta = () => Object.entries(D.cartas || {}).filter(([, c]) => c.x > 0).sort(([, a], [, b]) => a.n.localeCompare(b.n, "es"))
-    .map(([k, c]) => ({ k: "c:" + k, n: c.n, s: c.s || setDe(c.id), num: c.id.slice(c.id.lastIndexOf("-") + 1), img: c.img,
+    .map(([k, c]) => ({ k: "c:" + k, n: c.n, s: c.s || setDe(c.id), num: c.id.slice(c.id.lastIndexOf("-") + 1), img: c.img, l: c.l,
       nota: [c.x > 1 && "×" + c.x, c.v ? pesos(c.v) : "Consultar", c.l && SIGLA[c.l]].filter(Boolean).join(" · ") }));
   /* un dibujo a la vez: si llega otro cambio mientras dibuja, se dibuja una vez más al terminar */
   let enCurso = false, otra = false;
@@ -838,7 +840,7 @@ export async function montar(db, uid, raiz){
     const o = img_.op; if (!o || !img_.lienzo) return;
     $("coImgPdf").disabled = true;
     try {
-      const { armarPdf } = await import("./ventapdf.js?v=41627c47dfac");
+      const { armarPdf } = await import("./ventapdf.js?v=5ce6db57d12f");
       const grupos = o.max && o.lista.length > o.max ? Array.from({ length: Math.ceil(o.lista.length / o.max) }, (_, i) => o.lista.slice(i * o.max, (i + 1) * o.max)) : [null];
       const hojas = [];
       for (const [i, g] of grupos.entries()){
@@ -985,7 +987,7 @@ export async function montar(db, uid, raiz){
   /* Mi QR y el cruce (cruce.js). Si se llegó escaneando un QR (?cruce=), se abre una vez y se saca de la dirección. */
   let CR = null;
   const PEDIDO = new URLSearchParams(location.search).get("cruce");
-  const cruce = import("./cruce.js?v=41627c47dfac").then(m => CR = m.montarCruce({ db, uid, F, datos: () => D, guardar, nuevaClave, avisar, img, e, pesos, ICO, mismaFila, setDe }))
+  const cruce = import("./cruce.js?v=5ce6db57d12f").then(m => CR = m.montarCruce({ db, uid, F, datos: () => D, guardar, nuevaClave, avisar, img, e, pesos, ICO, mismaFila, setDe }))
     .catch(err => console.warn("Mi colección: no se pudo cargar el QR de cambio", err));
   onValue(base, s => { const v = s.val() || {}; D = { cartas: v.cartas || {}, carpetas: v.carpetas || {}, busco: v.busco || {}, qr: v.qr || null }; pintar(); traerFaltas();
     if (PEDIDO && /^[A-Za-z0-9_-]{20}$/.test(PEDIDO) && !cruce.hecho){ cruce.hecho = true; ir("busco");

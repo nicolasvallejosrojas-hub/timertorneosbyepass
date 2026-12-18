@@ -18,18 +18,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script src="tema.js?v=41627c47dfac"></script>
+<script src="tema.js?v=5ce6db57d12f"></script>
 <title>ByePass — Cuenta</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&family=Newsreader:opsz,wght@6..72,300&display=swap">
-<link rel="stylesheet" href="tokens.css?v=41627c47dfac">
-<link rel="stylesheet" href="estilo.css?v=41627c47dfac">
+<link rel="stylesheet" href="tokens.css?v=5ce6db57d12f">
+<link rel="stylesheet" href="estilo.css?v=5ce6db57d12f">
 <!-- ▌BLOQUE 1 · Estilos de la cuenta — Barra, pasos, campos, medidor de contraseña, vitrina y ajustes. -->
 
-<link rel="stylesheet" href="/paginas/cuenta.css?v=41627c47dfac">
-<link rel="stylesheet" href="/sistema.css?v=41627c47dfac">
-<script src="/sistema.js?v=41627c47dfac" defer></script>
+<link rel="stylesheet" href="/paginas/cuenta.css?v=5ce6db57d12f">
+<link rel="stylesheet" href="/sistema.css?v=5ce6db57d12f">
+<script src="/sistema.js?v=5ce6db57d12f" defer></script>
 </head>
 <body data-pagina="cuenta">
 
@@ -386,25 +386,39 @@
     </div>
 
     <div class="grupo" id="grTienda">
-      <h2>Tu tienda</h2>
+      <h2>Organizar torneos</h2>
       <div class="filas oculto" id="tdMias"></div>
       <div class="tarjetaForm">
-        <p class="pista" style="margin:0" id="tdTxt">¿Organizas torneos en una tienda? Pide su cuenta. Cuando la aprobemos,
-          la creas acá, quedas de dueño y se abre el panel del organizador.</p>
+        <p class="pista" style="margin:0" id="tdTxt">¿Organizas torneos en una tienda o en tu comunidad? Postula como organizador: te revisamos,
+          te avisamos por correo y, si quedas, se abre tu panel. <a href="organizadores.html">Cómo funciona</a>.</p>
         <div class="aviso oculto" id="tdEstado" role="status"></div>
+        <div class="aviso oculto" id="tdMenor" role="status"><b>Postular pide 18 años o más.</b> Puedes ayudar como staff del día si quien organiza te invita.</div>
         <form class="tarjetaForm oculto" id="formTienda" novalidate style="padding:0">
-          <label class="campo"><span>Nombre de la tienda</span>
+          <div class="seg" id="tdTipo" role="group" aria-label="Postulas por">
+            <button type="button" data-tipo="tienda" aria-pressed="true">Tienda</button>
+            <button type="button" data-tipo="comunidad" aria-pressed="false">Comunidad</button></div>
+          <label class="campo"><span id="tdNombreL">Nombre de la tienda</span>
             <input type="text" id="tdNombre" maxlength="60" autocomplete="organization"></label>
-          <label class="campo tdPedir"><span>Comuna</span>
-            <input type="text" id="tdComuna" maxlength="60"></label>
-          <label class="campo tdPedir"><span>Instagram, WhatsApp o correo</span>
+          <label class="campo"><span id="tdComunaL">Comuna</span>
+            <input type="text" id="tdComuna" maxlength="60">
+            <span class="pista oculto" id="tdComunaP">Si cambian de lugar, cuéntalo en «Algo más».</span></label>
+          <label class="campo tdPedir tdTienda"><span>Tu rol ahí</span>
+            <select id="tdRol"><option value="dueno">Soy dueño o dueña</option><option value="organizador">Organizo con permiso de la tienda</option><option value="juez">Soy juez</option></select></label>
+          <label class="campo tdPedir"><span id="tdInstaL">Instagram de la tienda</span>
+            <input type="text" id="tdInsta" maxlength="120" placeholder="@"></label>
+          <label class="campo tdPedir"><span>Torneos al mes</span>
+            <select id="tdMes"><option value="0">Menos de 1</option><option value="1">1</option><option value="2" selected>2 o 3</option><option value="4">4 o más</option></select></label>
+          <label class="tdChk tdPedir" id="tdSabeF"><input type="checkbox" id="tdSabe"> <span id="tdSabeL"></span></label>
+          <label class="campo tdPedir"><span>Tu contacto</span>
             <input type="text" id="tdContacto" maxlength="120">
-            <span class="pista">Para contactarte y verificar que la tienda es tuya.</span></label>
-          <label class="campo tdPedir"><span>Algo más que debamos saber <span class="opcional">— opcional</span></span>
+            <span class="pista">WhatsApp o correo. Solo lo ve quien revisa.</span></label>
+          <label class="campo tdPedir"><span>Algo más <span class="opcional">— opcional</span></span>
             <input type="text" id="tdMensaje" maxlength="500" placeholder="Qué juegan, qué días, dónde queda…"></label>
-          <p class="pista tdPedir" style="margin:0">Al pedir una tienda aceptas los <a href="terminos.html#tiendas">Términos y condiciones</a>.</p>
+          <ul class="tdReq tdPedir" id="tdReq" aria-label="Requisitos"></ul>
+          <p class="pista tdPedir" style="margin:0">Al postular aceptas los <a href="terminos.html#tiendas">Términos y condiciones</a> y
+            <a href="organizadores.html#pedimos">lo que pedimos a quien organiza</a>.</p>
           <div class="aviso mal oculto" id="errTienda" role="alert"></div>
-          <button class="btn primario ancho" type="submit" id="btnTienda">Enviar solicitud</button>
+          <button class="btn primario ancho" type="submit" id="btnTienda">Enviar postulación</button>
         </form>
       </div>
     </div>
@@ -447,21 +461,21 @@
 </div>
 </main>
 
-<script src="config.js?v=41627c47dfac"></script>
+<script src="config.js?v=5ce6db57d12f"></script>
 <!-- ▌BLOQUE 3 · Módulos — Imports de Firebase y de sesion.js. -->
 <script type="module">
 import { ref, get, set, remove, update, onValue, push, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 import { EmailAuthProvider, reauthenticateWithCredential, deleteUser } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import { signInWithEmailAndPassword, signOut, onAuthStateChanged, updateProfile, sendPasswordResetEmail,
-         verifyPasswordResetCode, confirmPasswordReset, applyActionCode, checkActionCode, verifyBeforeUpdateEmail } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import { fechaLegible, ordenar, MES_LARGO } from "./agenda.js?v=41627c47dfac";
-import { BASE, BASE_T, nombreTienda, slug } from "./sala.js?v=41627c47dfac";   // BASE: el timer; BASE_T: su tienda
+         verifyPasswordResetCode, confirmPasswordReset, applyActionCode, checkActionCode, verifyBeforeUpdateEmail, sendEmailVerification } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { fechaLegible, ordenar, MES_LARGO } from "./agenda.js?v=5ce6db57d12f";
+import { BASE, BASE_T, nombreTienda, slug } from "./sala.js?v=5ce6db57d12f";   // BASE: el timer; BASE_T: su tienda
 /* La conexión, los enlaces con ?emu y ?sala, los errores en castellano, la
    contraseña y el registro viven en sesion.js: la portada registra igual. */
 import { db, auth, urlPanel, urlMuro, urlCuenta, decir, ID_OK, CORREO_OK, revisarClave, claveOk,
          textoFalta, errorNacimiento, registrar, params, codigoInvitacion, betaActiva, revisarCodigo,
-         normCodigo, CODIGO_OK, consultarPerfil, perfilCompleto, reanudarRegistro, registroPendiente } from "./sesion.js?v=41627c47dfac";
-import { estoyEnLinea } from "./presencia.js?v=41627c47dfac";
+         normCodigo, CODIGO_OK, consultarPerfil, perfilCompleto, reanudarRegistro, registroPendiente } from "./sesion.js?v=5ce6db57d12f";
+import { estoyEnLinea } from "./presencia.js?v=5ce6db57d12f";
 estoyEnLinea(db, "cuenta");
 
 const $ = id => document.getElementById(id);
@@ -819,6 +833,7 @@ async function crearCuenta(){
    ------------------------------------------------------------ */
 function pintarAjustes(){
   if (!usuario) return;
+  pintarReq();
   /* Para que puedan contestarle: su correo, que puede borrar si no quiere. */
   if (!$("bzContacto").value) $("bzContacto").value = usuario.email || "";
   /* Sesión sin perfil = cuenta huérfana: pasa si el set falló al registrarse
@@ -1210,9 +1225,11 @@ async function pintarTienda(){
       esc(nombreTienda(perfiles[i], id)) + "<small>" + (mias[id] === "dueno" ? "Dueño" : "Organizador") +
       " · abrir el panel del organizador</small></span></a>").join("");
     $("tdMias").classList.remove("oculto");
-    $("tdTxt").textContent = "¿Organizas en otra tienda más? Pide su cuenta abajo.";
+    $("tdTxt").textContent = "¿Organizas en otro lugar más? Postula por él abajo.";
   }
+  ADMIN_T = admin;
   document.querySelectorAll(".tdPedir").forEach(e => e.classList.toggle("oculto", admin));
+  tdCampos(); pintarReq();
   if (admin){
     $("tdTxt").textContent = "Como administras, creas tiendas sin pedirlas y quedas de dueño.";
     $("btnTienda").textContent = "Crear la tienda";
@@ -1220,19 +1237,31 @@ async function pintarTienda(){
   }
   $("formTienda").onsubmit = async e => {
     e.preventDefault();
-    const nombre = $("tdNombre").value.trim().replace(/\s+/g, " "), id = slug(nombre);
+    const nombre = $("tdNombre").value.trim().replace(/\s+/g, " "), id = slug(nombre), tipo = tdTipo();
     const comuna = $("tdComuna").value.trim(), contacto = $("tdContacto").value.trim(), mensaje = $("tdMensaje").value.trim();
+    const instagram = $("tdInsta").value.trim(), rol = tipo === "tienda" ? $("tdRol").value : null;
     aviso("errTienda", "");
     $("btnTienda").disabled = true;
     try {
-      const falla = await revisarTienda(nombre, id);
+      const falla = await revisarTienda(nombre, id, tipo);
       if (falla) return aviso("errTienda", falla);
-      if (admin) return await crearTienda(u, { id, nombre, comuna }, false);
-      if (contacto.length < 3) return aviso("errTienda", "Deja un Instagram, WhatsApp o correo para contactarte.");
-      const sol = { id, nombre, quien: ((perfil && perfil.nombre) || u.displayName || "").slice(0, 80), contacto, creada: Date.now() };
+      if (admin) return await crearTienda(u, { id, nombre, comuna, tipo }, false);
+      /* El correo pudo verificarse en otra pestaña: se relee, y el token nuevo lleva email_verified para las reglas. */
+      if (!u.emailVerified){ await u.reload(); if (u.emailVerified) await u.getIdToken(true); pintarReq(); }
+      const req = requisitos();
+      if (req.some(r => !r.ok)) return aviso("errTienda", "Antes de postular completa lo que falta en la lista de requisitos.");
+      if (tipo === "tienda" && instagram.length < 2) return aviso("errTienda", "Deja el Instagram de la tienda.");
+      if (!$("tdSabeF").classList.contains("oculto") && !$("tdSabe").checked)
+        return aviso("errTienda", tipo === "tienda" ? "La tienda tiene que saber que organizas ahí con ByePass." : "El lugar donde juegan tiene que saber que organizas ahí.");
+      if (contacto.length < 3) return aviso("errTienda", "Deja un WhatsApp o correo para contactarte.");
+      const sol = { id, nombre, tipo, quien: ((perfil && perfil.nombre) || u.displayName || "").slice(0, 80), contacto,
+                    torneosMes: $("tdMes").value, creada: Date.now() };
       if (u.email) sol.correo = u.email;   // el de su cuenta: las reglas exigen que sea el verdadero, así la administración sabe a dónde avisarle
       if (comuna) sol.comuna = comuna;
       if (mensaje) sol.mensaje = mensaje;
+      if (instagram) sol.instagram = instagram;
+      if (rol) sol.rol = rol;
+      if (!$("tdSabeF").classList.contains("oculto")) sol.sabe = true;
       await set(ref(db, "solicitudes/" + u.uid), sol);
     } catch(err){ aviso("errTienda", admin ? "No se pudo crear. Revisa la conexión y vuelve a intentar." : "No se pudo enviar. Revisa la conexión y vuelve a intentar."); }
     finally { $("btnTienda").disabled = false; }
@@ -1245,12 +1274,13 @@ async function pintarTienda(){
     const sol = s.val(), est = $("tdEstado");
     est.classList.toggle("oculto", !sol);
     $("formTienda").classList.toggle("oculto", !!sol && !sol.rechazada);
-    if (!sol){ $("btnTienda").textContent = "Enviar solicitud"; return; }
-    const nom = "«" + esc(sol.nombre) + "»";
+    $("tdMenor").classList.toggle("oculto", !!sol || !menor());
+    if (!sol){ $("btnTienda").textContent = "Enviar postulación"; $("formTienda").classList.toggle("oculto", menor()); return; }
+    const nom = "«" + esc(sol.nombre) + "»", com = sol.tipo === "comunidad";
     if (sol.aprobada){
       est.className = "aviso accion";
-      est.innerHTML = "<b>Aprobamos " + nom + ".</b> Créala ahora: quedas de dueño y se abre el panel del organizador." +
-        '<div style="margin-top:8px">Para <b>verificarla</b> y que aparezca en el buscador de tiendas, escríbenos un mensaje por Instagram a <a href="https://instagram.com/' + INSTAGRAM_BYEPASS + '" target="_blank" rel="noopener">@' + INSTAGRAM_BYEPASS + "</a> contándonos cuál es tu tienda.</div>" +
+      est.innerHTML = "<b>¡Aprobada!</b> Crea " + nom + ": quedas a cargo, se abre el panel del organizador y ganas la insignia de Organizador." +
+        '<div style="margin-top:8px">Ya puedes hacer torneos. Para que ' + (com ? "tu comunidad" : "tu tienda") + ' salga en el directorio de Tiendas la <b>verificamos</b>: escríbenos por Instagram a <a href="https://instagram.com/' + INSTAGRAM_BYEPASS + '" target="_blank" rel="noopener">@' + INSTAGRAM_BYEPASS + "</a> contándonos cuál es.</div>" +
         '<div style="margin-top:12px"><button class="btn primario ancho" type="button" id="tdCrear">Crear ' + nom + "</button></div>";
       $("tdCrear").onclick = async () => {
         $("tdCrear").disabled = true;
@@ -1259,28 +1289,75 @@ async function pintarTienda(){
       };
     } else if (sol.rechazada){
       est.className = "aviso";
-      est.innerHTML = "<b>No aprobamos " + nom + ".</b>" + (sol.nota ? " " + esc(sol.nota) : "") + " Puedes corregirla y mandarla de nuevo.";
-      $("btnTienda").textContent = "Mandar de nuevo";
+      est.innerHTML = "<b>No aprobamos " + nom + ".</b>" + (sol.nota ? " Nota de quien revisó: «" + esc(sol.nota) + "»." : "") + " Puedes corregirla y mandarla de nuevo.";
+      $("btnTienda").textContent = "Corregir y mandar de nuevo";
       /* Se rellena una vez, sin pisar lo que se esté corrigiendo. */
       if (!$("tdNombre").value){
+        tdTipo(sol.tipo || "tienda");
         $("tdNombre").value = sol.nombre; $("tdComuna").value = sol.comuna || "";
         $("tdContacto").value = sol.contacto; $("tdMensaje").value = sol.mensaje || "";
+        $("tdInsta").value = sol.instagram || ""; if (sol.rol) $("tdRol").value = sol.rol;
+        if (sol.torneosMes) $("tdMes").value = sol.torneosMes; $("tdSabe").checked = !!sol.sabe; tdCampos();
       }
     } else {
       est.className = "aviso";
-      est.innerHTML = "<b>Tu solicitud de " + nom + " está en revisión.</b> Te contactamos por " + esc(sol.contacto) + "." +
-        '<div style="margin-top:12px"><button class="btn chico" type="button" id="tdRetirar">Retirar la solicitud</button></div>';
+      const datos = [com ? "Comunidad" : "Tienda", sol.comuna, sol.rol && ROLES[sol.rol], sol.instagram,
+        sol.torneosMes && MESES_T[sol.torneosMes] + " al mes", sol.creada && "enviada el " + new Date(sol.creada).toLocaleDateString("es-CL", { day: "numeric", month: "short" })];
+      est.innerHTML = "<b>Tu postulación por " + nom + " está en revisión.</b> La estamos mirando; si hace falta, te escribimos a " + esc(sol.contacto) +
+        (com ? "" : " o le escribimos a la tienda") + ". Te avisamos por correo." +
+        '<div class="pista" style="margin-top:6px">' + esc(datos.filter(Boolean).join(" · ")) + "</div>" +
+        '<div style="margin-top:12px"><button class="btn chico" type="button" id="tdRetirar">Retirar la postulación</button></div>';
       $("tdRetirar").onclick = async () => {
-        if (!confirm("¿Retirar la solicitud de «" + sol.nombre + "»?")) return;
+        if (!confirm("¿Retirar la postulación por «" + sol.nombre + "»?")) return;
         try { await remove(ref(db, "solicitudes/" + u.uid)); }
         catch(err){ aviso("errTienda", "No se pudo retirar. Revisa la conexión."); }
       };
     }
   }, () => $("formTienda").classList.remove("oculto"));
 }
+/* La postulación: tienda o comunidad cambia los textos y qué se pide. «La tienda sabe» no se le pide al dueño. */
+let ADMIN_T = false;   // quien administra crea sin postular: no ve lo de la postulación
+const ROLES = { dueno: "Dueño o dueña", organizador: "Organiza con permiso", juez: "Juez" };
+const MESES_T = { 0: "Menos de 1", 1: "1 torneo", 2: "2 o 3 torneos", 4: "4 o más torneos" };
+function tdTipo(t){
+  if (t) document.querySelectorAll("#tdTipo button").forEach(b => b.setAttribute("aria-pressed", b.dataset.tipo === t));
+  return document.querySelector('#tdTipo button[aria-pressed="true"]').dataset.tipo;
+}
+function tdCampos(){
+  const com = tdTipo() === "comunidad";
+  $("tdNombreL").textContent = com ? "Nombre de la comunidad" : "Nombre de la tienda";
+  $("tdComunaL").textContent = com ? "Dónde juegan" : "Comuna";
+  $("tdComunaP").classList.toggle("oculto", !com);
+  $("tdInstaL").innerHTML = com ? 'Instagram o grupo <span class="opcional">— opcional</span>' : "Instagram de la tienda";
+  document.querySelectorAll(".tdTienda").forEach(e => e.classList.toggle("oculto", com || ADMIN_T));
+  $("tdSabeL").textContent = com ? "El lugar donde jugamos sabe que organizo ahí." : "La tienda sabe que postulo y está de acuerdo con que organice ahí con ByePass.";
+  $("tdSabeF").classList.toggle("oculto", ADMIN_T || (!com && $("tdRol").value === "dueno"));
+}
+document.querySelectorAll("#tdTipo button").forEach(b => b.onclick = () => { tdTipo(b.dataset.tipo); tdCampos(); });
+$("tdRol").onchange = tdCampos;
+/* Requisitos: se leen del perfil, no se preguntan. La edad la revisa también quien aprueba (las reglas no pueden). */
+const edad = () => perfil && /^\d{4}-\d{2}-\d{2}$/.test(perfil.nacimiento || "") ? (Date.now() - new Date(perfil.nacimiento + "T12:00:00")) / 31557600000 : null;
+const menor = () => edad() != null && edad() < 18;
+const requisitos = () => [
+  { ok: edad() != null && !menor(), si: "18 años o más, según tu perfil", no: "Falta tu fecha de nacimiento", ir: "edNac" },
+  { ok: !!(perfil && ID_OK(perfil.playerId || "")), si: "Tu ID de jugador está puesto", no: "Falta tu ID de jugador", ir: "edId" },
+  { ok: !!(usuario && usuario.emailVerified), si: "Correo verificado", no: "Falta verificar tu correo", correo: true }];
+function pintarReq(){
+  if (!usuario) return;
+  $("tdReq").innerHTML = requisitos().map(r => '<li class="' + (r.ok ? "" : "falta") + '">' + (r.ok ? esc(r.si) : esc(r.no) + " · " +
+    (r.correo ? '<button type="button" class="enlace" id="tdReenviar">Reenviar el correo</button>' : '<a href="#' + r.ir + '" data-ir="' + r.ir + '">Ponerla</a>')) + "</li>").join("");
+  $("tdReq").querySelectorAll("[data-ir]").forEach(a => {
+    if (a.dataset.ir === "edId") a.textContent = "Ponerlo";
+    a.onclick = ev => { ev.preventDefault(); $(a.dataset.ir).scrollIntoView({ block: "center" }); const b = $(a.dataset.ir).querySelector("button, .filaj"); if (b) b.click(); };
+  });
+  if ($("tdReenviar")) $("tdReenviar").onclick = async () => {
+    try { await sendEmailVerification(usuario); aviso("errTienda", "Te mandamos el correo. Ábrelo, toca el enlace y vuelve a postular."); }
+    catch(err){ aviso("errTienda", decir(err)); }
+  };
+}
 /* «principal» y los nombres con forma de timer (…-t2) están reservados. */
-async function revisarTienda(nombre, id){
-  if (nombre.length < 2 || !id) return "Escribe el nombre de la tienda.";
+async function revisarTienda(nombre, id, tipo = "tienda"){
+  if (nombre.length < 2 || !id) return tipo === "comunidad" ? "Escribe el nombre de la comunidad." : "Escribe el nombre de la tienda.";
   if (id === "principal" || /-t[0-9]+$/.test(id)) return "Ese nombre está reservado. Prueba con otro.";
   const [own, t] = await Promise.all([get(ref(db, "salas/" + id + "/owner")), get(ref(db, "tiendas/" + id))]);
   if (own.exists() || t.exists()) return "Ya hay una tienda con ese nombre. Prueba agregándole la comuna: «" + nombre + " Temuco».";
@@ -1288,9 +1365,10 @@ async function revisarTienda(nombre, id){
 }
 /* Crear la tienda es reclamar su sala, escribir su perfil y quedar de dueño,
    todo en una escritura. Con una solicitud aprobada, se gasta en la misma. */
-async function crearTienda(u, { id, nombre, comuna }, gastar){
+async function crearTienda(u, { id, nombre, comuna, tipo }, gastar){
   const perfilT = { nombre, creada: Date.now() };
   if (comuna) perfilT.comuna = comuna;
+  if (tipo === "comunidad") perfilT.tipo = "comunidad";
   const quien = ((perfil && perfil.nombre) || u.displayName || "").slice(0, 80);
   const rutas = {
     ["salas/" + id + "/owner"]: u.uid,

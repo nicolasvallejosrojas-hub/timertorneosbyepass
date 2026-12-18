@@ -11,7 +11,7 @@
    dibujar({ plantilla, fmt, busco, cambio, textos, fondo, mov, foto, modo, qr }) → { canvas, cajas: [{ k, X, Y, w, h }] }
    modo "venta": las cartas para cambio con su precio (van en busco; la plantilla Oferta no aplica). max = cuántas caben
    en una imagen: el PDF las reparte en hojas de ese tamaño.
-     busco: [{ k, n, s, num, img, nota }]   cambio: [{ k, n, img, x, nota }]   img = ruta TCGdex o ""   foto(ruta, "low"|"high") → url
+     busco: [{ k, n, s, num, img, l?, nota }]   cambio: [{ k, n, img, x, nota }]   img = ruta TCGdex o ""   foto(ruta, "low"|"high") → url
    ============================================================ */
 const W = 1080, ALTO = { post: 1350, historia: 1920 };
 const MEM = new Map();
@@ -46,7 +46,11 @@ function grilla(n, X0, Y0, ancho, alto, gap, lab, tam = 1){
 }
 /* hasta max celdas; si sobran, la última es «+N más» */
 const celdas = (l, max, k) => l.length <= max ? l : [...l.slice(0, max - 1), { k, mas: l.length - max + 1 }];
-const fotos = (ls, w, foto) => Promise.all(ls.map(b => b.img ? traer(foto(b.img, w > 200 ? "high" : "low")) : null));
+/* Con idioma (venta), la foto de TCGdex en ese idioma si la hay; si no, la inglesa. De CitriCool: estos idiomas numeran igual que la edición en inglés. */
+const FOTO_IDIOMA = { es: 1, fr: 1, de: 1, it: 1, pt: 1 };
+const fotos = (ls, w, foto) => Promise.all(ls.map(async b => { if (!b.img) return null;
+  const u = foto(b.img, w > 200 ? "high" : "low");
+  return (FOTO_IDIOMA[b.l] && await traer(u.replace("/en/", "/" + b.l + "/"))) || traer(u); }));
 /* una carta: su foto con esquinas redondas o, sin foto (o la celda «+N»), un recuadro con texto */
 function carta(x, b, im, X, Y, w, h, fondo, tinta){
   x.save(); caja(x, X, Y, w, h, w * .045); x.clip();
