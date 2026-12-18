@@ -7,7 +7,8 @@
    Las cartas van en grilla o donde la persona las deje: mov = { clave: [x, y] } (esquina de arriba a la izquierda, en
    pixeles de la imagen); las movidas se dibujan encima, la última más arriba. tam = tamaño de todas (1 = el que cabe);
    esc = { clave: factor } el de una carta en particular.
-   dibujar({ plantilla, fmt, busco, cambio, textos, fondo, mov, foto, modo }) → { canvas, cajas: [{ k, X, Y, w, h }] }
+   qr = matriz de qr.js (qrMatriz) o null: el QR permanente a la colección de la persona, en un recuadro blanco.
+   dibujar({ plantilla, fmt, busco, cambio, textos, fondo, mov, foto, modo, qr }) → { canvas, cajas: [{ k, X, Y, w, h }] }
    modo "venta": las cartas para cambio con su precio (van en busco; la plantilla Oferta no aplica). max = cuántas caben
    en una imagen: el PDF las reparte en hojas de ese tamaño.
      busco: [{ k, n, s, num, img, nota }]   cambio: [{ k, n, img, x, nota }]   img = ruta TCGdex o ""   foto(ruta, "low"|"high") → url
@@ -75,6 +76,14 @@ async function poner(x, ls, g, d, { fondo = "#26324A", tinta = "#DCE2EE", marco 
     d.cajas.push({ k: b.k, X, Y, w, h });
   }
 }
+/* el QR en un recuadro blanco de ~S de ancho (módulos enteros, con 4 de margen) y «Mi colección» abajo; mide lado(m, S) × lado(m, S) + 34 */
+const lado = (m, S) => Math.max(3, Math.floor(S / (m.length + 8))) * (m.length + 8);
+function sello(x, m, X, Y, S, tinta = "#101A2C"){
+  const B = lado(m, S), k = B / (m.length + 8);
+  x.fillStyle = "#FFFFFF"; caja(x, X, Y, B, B + 34, 12); x.fill(); x.fillStyle = "#000000";
+  m.forEach((f, i) => f.forEach((o, j) => { if (o) x.fillRect(X + (j + 4) * k, Y + (i + 4) * k, k, k); }));
+  x.fillStyle = tinta; x.font = "700 18px Inter"; x.textAlign = "center"; x.fillText("Mi colección", X + B / 2, Y + B + 18);
+}
 const cuantas = n => `${n} ${n === 1 ? "carta" : "cartas"}`;
 
 /* ── las plantillas: def = textos por defecto (n cartas), velo = sobre el fondo propio ── */
@@ -83,10 +92,12 @@ export const PLANTILLAS = {
     nombre: "ByePass", velo: "rgba(16,26,44,.72)", max: 36,
     def: (n, modo) => ({ titulo: modo === "venta" ? "Vendo" : "Busco", bajada: cuantas(n), pie: "" }),
     async dibujar(x, H, t, d){
-      const top = H > 1400 ? 330 : 240, bottom = H - (H > 1400 ? 170 : 96), ls = celdas(d.busco, 36, "b:mas");
+      const B = d.qr ? lado(d.qr, 150) : 0, top = (H > 1400 ? 330 : 240) + (B && H < 1400 ? 40 : 0), bottom = H - (H > 1400 ? 170 : 96), ls = celdas(d.busco, 36, "b:mas");
+      const ancho = W - 120 - (B ? B + 40 : 0);
       if (!d.fondo){ x.fillStyle = "#101A2C"; x.fillRect(0, 0, W, H); }
-      x.fillStyle = "#F58D76"; ajustado(x, t.titulo, 60, top - 80, W - 120, k => `800 ${k}px Inter`, H > 1400 ? 120 : 104, 50, "left");
-      if (t.bajada){ x.fillStyle = "#C9D1DF"; ajustado(x, t.bajada, 60, top - 30, W - 120, k => `500 ${k}px Inter`, 34, 20, "left"); }
+      x.fillStyle = "#F58D76"; ajustado(x, t.titulo, 60, top - 80, ancho, k => `800 ${k}px Inter`, H > 1400 ? 120 : 104, 50, "left");
+      if (t.bajada){ x.fillStyle = "#C9D1DF"; ajustado(x, t.bajada, 60, top - 30, ancho, k => `500 ${k}px Inter`, 34, 20, "left"); }
+      if (B) sello(x, d.qr, W - 60 - B, top - 24 - B - 34, 150);
       await poner(x, ls, grilla(ls.length, 60, top, W - 120, bottom - top, 18, 40, d.tam), d, { etiqueta: b => b.nota, color: "#E7EBF2", lab: 29 });
       x.font = "500 28px Inter"; x.fillStyle = "#C9D1DF"; x.textAlign = "left"; if (t.pie) x.fillText(corto(x, t.pie, 600), 60, H - 44);
       x.fillStyle = "#6F7C93"; x.textAlign = "right"; x.fillText("byepass.cl", W - 60, H - 44);
@@ -110,13 +121,17 @@ export const PLANTILLAS = {
       let y = h1 + 34;
       if (t.bajada){ ajustado(x, t.bajada.toUpperCase(), W / 2, y + 42, W - 180, k => `${k}px Rye`, 38, 22); y += 70; }
       raya(y); y += 26;
-      const bottom = H - (t.pie ? (H > 1400 ? 340 : 280) : 110), ls = celdas(d.busco, 24, "b:mas");
+      const B = d.qr ? lado(d.qr, 130) : 0, bottom = H - (t.pie || B ? (H > 1400 ? 340 : 280) : 110), ls = celdas(d.busco, 24, "b:mas");
       await poner(x, ls, grilla(ls.length, 80, y, W - 160, bottom - y, 24, 40, d.tam), d,
         { fondo: "#CDBB98", tinta, marco: "#FBF5E8", sombra: "rgba(60,40,20,.3)", etiqueta: b => b.nota && b.nota.toUpperCase(), color: tinta, lab: 34 });
-      if (t.pie){
+      if (t.pie || B){
         y = bottom + 20; raya(y);
-        x.fillStyle = tinta; x.font = "34px Rye"; x.textAlign = "center"; x.fillText(d.modo === "venta" ? "CONTACTO" : "RECOMPENSA", W / 2, y + 62);
-        ajustado(x, t.pie.toUpperCase(), W / 2, y + (H > 1400 ? 180 : 150), W - 180, k => `${k}px Rye`, 88, 36);
+        const cx = B ? (80 + W - 80 - B - 24) / 2 : W / 2, an = B ? W - 160 - B - 48 : W - 180;
+        if (t.pie){
+          x.fillStyle = tinta; x.font = "34px Rye"; x.textAlign = "center"; x.fillText(d.modo === "venta" ? "CONTACTO" : "RECOMPENSA", cx, y + 62);
+          ajustado(x, t.pie.toUpperCase(), cx, y + (H > 1400 ? 180 : 150), an, k => `${k}px Rye`, 88, 36);
+        }
+        if (B) sello(x, d.qr, t.pie ? W - 80 - B : (W - B) / 2, y + 22, 130, tinta);
       }
       x.fillStyle = "rgba(59,42,30,.7)"; x.font = "500 21px Inter"; x.textAlign = "center"; x.fillText("byepass.cl", W / 2, H - 50);
     },
@@ -135,7 +150,7 @@ export const PLANTILLAS = {
       x.fillStyle = "#FFFFFF"; ajustado(x, T, W / 2, y0 + 67, tw, k => `800 ${k}px Inter`, 54, 30);
       let y = y0 + 130;
       if (t.bajada){ x.fillStyle = "#E3D6FF"; ajustado(x, t.bajada, W / 2, y + 30, W - 120, k => `500 ${k}px Inter`, 30, 20); y += 56; }
-      const col = (W - 120 - 40) / 2, bottom = H - (t.pie ? 150 : 90);
+      const B = d.qr ? lado(d.qr, 150) : 0, col = (W - 120 - 40) / 2, bottom = H - (t.pie ? 150 : 90) - (B ? B + 58 : 0);
       for (const [rot, ls, X0] of [["Recibo:", celdas(d.busco, 12, "b:mas"), 60], ["Recibes:", celdas(d.cambio, 12, "c:mas"), 60 + col + 40]]){
         x.fillStyle = "#FFFFFF"; x.textAlign = "center"; x.font = "700 52px Inter"; x.fillText(rot, X0 + col / 2, y + 60);
         if (!ls.length){   // sin cartas para cambio: el texto que escribió la persona (o el de la plantilla)
@@ -144,13 +159,14 @@ export const PLANTILLAS = {
         await poner(x, ls, grilla(ls.length, X0, y + 90, col, bottom - y - 90, 14, 32, d.tam), d,
           { fondo: "#3A2470", tinta: "#F2EBFF", sombra: "rgba(0,0,0,.45)", etiqueta: b => [b.x && "×" + b.x, b.nota].filter(Boolean).join(" · "), color: "#E3D6FF", lab: 25 });
       }
+      if (B) sello(x, d.qr, (W - B) / 2, bottom + 12, 150, "#2B1657");
       if (t.pie){ x.fillStyle = "#FFFFFF"; ajustado(x, t.pie, W / 2, H - 92, W - 120, k => `700 ${k}px Inter`, 40, 24); }
       x.fillStyle = "rgba(227,214,255,.6)"; x.font = "500 22px Inter"; x.textAlign = "center"; x.fillText("byepass.cl", W / 2, H - 40);
     },
   },
 };
 
-export async function dibujar({ plantilla = "byepass", fmt = "post", busco, cambio = [], textos = {}, fondo = null, mov = null, esc = null, tam = 1, foto, modo = "busco" }){
+export async function dibujar({ plantilla = "byepass", fmt = "post", busco, cambio = [], textos = {}, fondo = null, mov = null, esc = null, tam = 1, foto, modo = "busco", qr = null }){
   await letras();
   const P = PLANTILLAS[plantilla] || PLANTILLAS.byepass, H = ALTO[fmt] || ALTO.post, def = P.def(busco.length, modo);
   /* vacío = el texto de la plantilla; solo espacios = sin ese texto */
@@ -159,6 +175,6 @@ export async function dibujar({ plantilla = "byepass", fmt = "post", busco, camb
   const canvas = document.createElement("canvas"); canvas.width = W; canvas.height = H; const x = canvas.getContext("2d"), cajas = [];
   x.textBaseline = "alphabetic";
   if (fondo) fondoPropio(x, fondo, H, P.velo);
-  await P.dibujar(x, H, t, { busco, cambio, fondo, mov, esc, tam, foto, cajas, modo });
+  await P.dibujar(x, H, t, { busco, cambio, fondo, mov, esc, tam, foto, cajas, modo, qr });
   return { canvas, cajas };
 }

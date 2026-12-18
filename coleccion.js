@@ -108,7 +108,7 @@ export async function montar(db, uid, raiz){
 
   raiz.innerHTML = `
   <div class="co-cab">
-    <div><h1>Mi <em>colección</em></h1><p class="co-baj">Tus carpetas, el avance de cada set, lo que buscas y lo que puedes cambiar. Solo tú la ves.</p></div>
+    <div><h1>Mi <em>colección</em></h1><p class="co-baj">Tus carpetas, el avance de cada set, lo que buscas y lo que puedes cambiar. <span id="coQuien">Solo tú la ves.</span></p></div>
     <div class="co-acc"><button class="btn" type="button" data-abrir="busco">Agregar a mi busco</button><button class="btn primario" type="button" data-abrir="coleccion">${ICO.mas}Agregar carta</button></div>
   </div>
   <div class="co-cifras" id="coCif"></div>
@@ -239,6 +239,8 @@ export async function montar(db, uid, raiz){
           <label>Pie<input id="coImgPie" maxlength="80" autocomplete="off"></label>
           <label id="coImgRecL" hidden>«Recibes» si no tienes cartas para cambio<input id="coImgRec" maxlength="80" autocomplete="off"></label>
           <p class="nota">Vacío usa el texto de la plantilla; un espacio lo quita.</p>
+          <label class="img-qr"><input type="checkbox" id="coImgQR"> Poner mi QR (lleva a tu colección)</label>
+          <p class="nota" id="coImgQRN" hidden>Para ponerlo, activa «Compartir mi colección» en «Mi QR», arriba de tu busco.</p>
           <p class="rot">Fondo</p>
           <div class="img-fondo"><label class="btn chico">Elegir imagen<input type="file" id="coImgFondo" accept="image/*" hidden></label><button class="btn chico" type="button" id="coImgSinF" hidden>Quitar</button></div>
           <p class="nota">Tu imagen de fondo no se sube a ningún lado: se usa solo en este dispositivo.</p>
@@ -708,7 +710,7 @@ export async function montar(db, uid, raiz){
   const SET_NOMBRE = () => $("coXSet")?.selectedOptions[0]?.textContent;
 
   /* ═══ Proxies e imagen del busco ═══ */
-  const proxies = (cartas, titulo) => import("./proxies.js?v=5a6d9eb87b77").then(m => m.abrirProxies(cartas, titulo)).catch(() => avisar("No se pudo abrir la impresión", "Revisa la conexión."));
+  const proxies = (cartas, titulo) => import("./proxies.js?v=41627c47dfac").then(m => m.abrirProxies(cartas, titulo)).catch(() => avisar("No se pudo abrir la impresión", "Revisa la conexión."));
   const aProxy = c => ({ foto: c.img ? foto(c.img, "high") : "", nombre: c.n, cant: 1 });
   $("coBPx").onclick = () => proxies(Object.values(D.busco || {}).map(aProxy), "Mi busco");
   $("coPx").onclick = () => proxies(deCarpeta(sel).filter(([, c]) => c.m).map(([, c]) => aProxy(c)), `Lo que falta en «${(carpeta(sel) || SIN).n}»`);
@@ -716,8 +718,9 @@ export async function montar(db, uid, raiz){
   /* La imagen del busco (buscoimg.js): plantilla, formato, textos, fondo propio y cartas en grilla o donde la persona las
      arrastre (mov: clave → [x, y] en pixeles de la imagen). Se vuelve a dibujar al cambiar algo; mientras arrastra, a cada cuadro. */
   const NOTA_Q = { acabado: "Cualquier acabado", impresion: "Cualquier impresión" };
-  const img_ = { p: (() => { try { return localStorage.getItem("coleccion.plantilla"); } catch(e){ return null; } })() || "byepass", fmt: "post", modo: "busco", fondo: null, libre: false, mov: {}, esc: {}, tam: 1, toca: null, cajas: [], lienzo: null, arr: null, espera: 0 };
-  const BI = () => import("./buscoimg.js?v=5a6d9eb87b77");
+  const img_ = { p: (() => { try { return localStorage.getItem("coleccion.plantilla"); } catch(e){ return null; } })() || "byepass", fmt: "post", modo: "busco", fondo: null, libre: false, mov: {}, esc: {}, tam: 1, toca: null, cajas: [], lienzo: null, arr: null, espera: 0,
+    qr: (() => { try { return localStorage.getItem("coleccion.qrImg") !== "0"; } catch(e){ return true; } })(), qrm: null };
+  const BI = () => import("./buscoimg.js?v=41627c47dfac");
   async function verImagen(){
     const m = await BI().catch(() => null);
     if (!m){ $("coImgV").innerHTML = '<p class="nota">No se pudo cargar. Revisa la conexión.</p>'; return; }
@@ -738,6 +741,9 @@ export async function montar(db, uid, raiz){
     const max = m.PLANTILLAS[img_.p].max, hojas = max && lista.length > max ? Math.ceil(lista.length / max) : 1;
     $("coImgPdfN").textContent = hojas > 1 ? `La imagen muestra ${max - 1} y «+${lista.length - max + 1} más»; el PDF lleva todas en ${hojas} hojas.` : "";
     img_.op = { m, max, lista, cambio: venta ? [] : cambio };
+    const conQR = !!(img_.qr && D.qr && CR);   // el QR (permanente) a la colección, si la persona lo comparte
+    $("coImgQR").checked = conQR; $("coImgQR").disabled = !D.qr || !CR; $("coImgQRN").hidden = !!D.qr;
+    img_.qrm = conQR ? await import("./qr.js?v=41627c47dfac").then(q => q.qrMatriz(CR.url(D.qr))).catch(() => null) : null;
     bajado = null;   // cambió algo: «Compartir» manda la imagen nueva
     const r = await m.dibujar(opImagen(lista)).catch(() => null);
     $("coImgV").classList.remove("cargando");
@@ -749,7 +755,7 @@ export async function montar(db, uid, raiz){
   }
   /* lo que necesita buscoimg.dibujar para una lista de cartas (la imagen o una hoja del PDF) */
   const opImagen = lista => ({ plantilla: img_.p, fmt: img_.fmt, busco: lista, cambio: img_.op.cambio, modo: img_.modo, fondo: img_.fondo,
-    mov: img_.libre ? img_.mov : null, esc: img_.libre ? img_.esc : null, tam: img_.tam, foto,
+    mov: img_.libre ? img_.mov : null, esc: img_.libre ? img_.esc : null, tam: img_.tam, foto, qr: img_.qrm,
     textos: { titulo: $("coImgTit").value, bajada: $("coImgBaj").value, pie: $("coImgPie").value, recibes: $("coImgRec").value } });
   /* venta: las cartas para cambio con cantidad y precio (el valor que les puso la persona) */
   const listaVenta = () => Object.entries(D.cartas || {}).filter(([, c]) => c.x > 0).sort(([, a], [, b]) => a.n.localeCompare(b.n, "es"))
@@ -776,6 +782,7 @@ export async function montar(db, uid, raiz){
   $("coImgO").onclick = ev => { const b = ev.target.closest("[data-o]"); if (b){ img_.libre = b.dataset.o === "libre"; armarImagen(); } };
   $("coImgRe").onclick = deNuevo;
   ["coImgTit", "coImgBaj", "coImgPie", "coImgRec"].forEach(id => $(id).addEventListener("input", otraVez));
+  $("coImgQR").onchange = ev => { img_.qr = ev.target.checked; try { localStorage.setItem("coleccion.qrImg", img_.qr ? "1" : "0"); } catch(e){ /* no se recuerda */ } armarImagen(); };
   /* arrastrar en «Libre»: el punto del dedo pasado a pixeles de la imagen; se toma la carta de más arriba bajo el dedo */
   const punto = (ev, v) => { const r = v.getBoundingClientRect(); return [(ev.clientX - r.left) * v.width / r.width, (ev.clientY - r.top) * v.height / r.height]; };
   $("coImgV").addEventListener("pointerdown", ev => {
@@ -831,7 +838,7 @@ export async function montar(db, uid, raiz){
     const o = img_.op; if (!o || !img_.lienzo) return;
     $("coImgPdf").disabled = true;
     try {
-      const { armarPdf } = await import("./ventapdf.js?v=5a6d9eb87b77");
+      const { armarPdf } = await import("./ventapdf.js?v=41627c47dfac");
       const grupos = o.max && o.lista.length > o.max ? Array.from({ length: Math.ceil(o.lista.length / o.max) }, (_, i) => o.lista.slice(i * o.max, (i + 1) * o.max)) : [null];
       const hojas = [];
       for (const [i, g] of grupos.entries()){
@@ -964,6 +971,7 @@ export async function montar(db, uid, raiz){
     listo = true; $("coCarg").hidden = true;
     if (sel === null) sel = carpetas()[0]?.[0] ?? "";
     pintarCifras(); pintarEstante(); pintarAbierta(); pintarEditor(); pintarBusco(); CR?.pintar();
+    $("coQuien").textContent = D.qr ? "La ve quien tenga tu QR (en Busco y cambio)." : "Solo tú la ves.";
     ir(vista);
   }
   /* ponytail: se trae una sola vez por dispositivo (localStorage); en otro dispositivo podría volver una que sacaste a mano del busco. */
@@ -974,10 +982,10 @@ export async function montar(db, uid, raiz){
     for (const c of Object.values(D.cartas)) if (c.m && !ya.has(c.id)){ ya.add(c.id); Object.assign(r, aBuscoDe(c)); }
     if (Object.keys(r).length) guardar(r, ["Lo que te falta está en tu busco", Object.keys(r).length + " de tus carpetas"]);
   }
-  /* Mi QR de cambio y el cruce (cruce.js). Si se llegó escaneando un QR (?cruce=), se abre una vez y se saca de la dirección. */
+  /* Mi QR y el cruce (cruce.js). Si se llegó escaneando un QR (?cruce=), se abre una vez y se saca de la dirección. */
   let CR = null;
   const PEDIDO = new URLSearchParams(location.search).get("cruce");
-  const cruce = import("./cruce.js?v=5a6d9eb87b77").then(m => CR = m.montarCruce({ db, uid, F, datos: () => D, guardar, nuevaClave, avisar, img, e, pesos, ICO, mismaFila, setDe }))
+  const cruce = import("./cruce.js?v=41627c47dfac").then(m => CR = m.montarCruce({ db, uid, F, datos: () => D, guardar, nuevaClave, avisar, img, e, pesos, ICO, mismaFila, setDe }))
     .catch(err => console.warn("Mi colección: no se pudo cargar el QR de cambio", err));
   onValue(base, s => { const v = s.val() || {}; D = { cartas: v.cartas || {}, carpetas: v.carpetas || {}, busco: v.busco || {}, qr: v.qr || null }; pintar(); traerFaltas();
     if (PEDIDO && /^[A-Za-z0-9_-]{20}$/.test(PEDIDO) && !cruce.hecho){ cruce.hecho = true; ir("busco");

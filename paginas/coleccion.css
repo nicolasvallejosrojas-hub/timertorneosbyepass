@@ -429,3 +429,4 @@
   #tabColeccion .cr-cuerpo{padding:22px 16px}
   #tabColeccion .qr-pase img{margin:0 auto}
 }
+#tabColeccion .img-qr{display:flex;gap:8px;align-items:center;margin-top:var(--e3,12px)}

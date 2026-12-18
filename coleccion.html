@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<!-- ▌ÍNDICE de coleccion.html — la colección que alguien comparte con su QR (cruce.js → qrCambio/<código>).
+      1. Estilos
+      2. Contenido
+      3. Script
+-->
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#243B60">
+<meta name="robots" content="noindex">
+<script src="tema.js?v=41627c47dfac"></script>
+<meta name="description" content="La colección de cartas que alguien comparte con su QR de ByePass.">
+<title>Colección — ByePass</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&family=Newsreader:opsz,wght@6..72,300&display=swap">
+<link rel="stylesheet" href="tokens.css?v=41627c47dfac">
+<link rel="stylesheet" href="estilo.css?v=41627c47dfac">
+<link rel="stylesheet" href="/sistema.css?v=41627c47dfac">
+<script src="/sistema.js?v=41627c47dfac" defer></script>
+<!-- ▌BLOQUE 1 · Estilos -->
+<style>
+  .sup{display:flex;align-items:center;min-height:56px;padding:0 var(--e4)}
+  main{max-width:1100px;margin:0 auto;padding:var(--e5) var(--e4) var(--e6);box-sizing:border-box}
+  h1{font-size:clamp(30px,5vw,44px);font-weight:700;letter-spacing:-.022em;line-height:1.1;margin:0}
+  h1 em{font-style:normal;color:var(--accion-texto,var(--accion))}
+  .bajada{color:var(--apagado);margin:10px 0 0;line-height:1.6}
+  .acc{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+  .barra{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:28px 0 8px;position:sticky;top:0;z-index:2;background:var(--pagina);padding:10px 0}
+  .barra input{flex:1 1 220px;min-height:40px;border:1px solid var(--divider);border-radius:10px;padding:0 12px;background:var(--sup);color:var(--texto);font:inherit}
+  .seg{display:flex;gap:6px;flex-wrap:wrap}
+  .seg button{min-height:36px;border:1px solid var(--divider);border-radius:999px;background:var(--sup);color:var(--texto);padding:0 14px;font:inherit;font-size:14px;cursor:pointer}
+  .seg button[aria-pressed="true"]{background:var(--texto);color:var(--pagina);border-color:transparent}
+  h2{font-size:20px;margin:28px 0 12px;display:flex;gap:8px;align-items:baseline}
+  h2 span{font-size:14px;color:var(--apagado);font-weight:500}
+  .grilla{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:18px 14px}
+  .ficha{min-width:0}
+  .carta{aspect-ratio:63/88;border-radius:4.6%/3.3%;overflow:hidden;background:var(--sup-alta);display:grid;place-items:center;text-align:center;padding:0;font-size:13px}
+  .carta img{display:block;width:100%;height:100%;object-fit:cover}
+  .carta.sin{padding:10px;color:var(--apagado)}
+  .ficha b{display:block;font-size:14px;margin-top:8px;line-height:1.3;overflow-wrap:anywhere}
+  .ficha small{display:block;color:var(--apagado);font-size:12.5px;line-height:1.45}
+  .ficha .v{display:inline-block;margin-top:4px;font-weight:650;font-size:14px}
+  .ficha .x{color:var(--ok)}
+  .vacia,.msg{color:var(--apagado)}
+  .nota{font-size:13px;color:var(--apagado);margin-top:40px;line-height:1.6}
+  @media(max-width:600px){ main{padding-top:24px} .grilla{grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:14px 10px} }
+</style>
+</head>
+<body data-pagina="coleccion">
+  <header class="sup"><a class="marca bp-brand" href="index.html" aria-label="ByePass, inicio"><span class="bp-symbol" aria-hidden="true"><svg viewBox="-3.85 -0.01 41.15 41.15" aria-hidden="true"><g fill="var(--bp-logo-fondo,var(--pagina))" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="17" y="9" width="19" height="27" rx="3.6" transform="rotate(-42 18 38)"/><rect x="17" y="9" width="19" height="27" rx="3.6" transform="rotate(-28 18 38)"/><rect x="17" y="9" width="19" height="27" rx="3.6" transform="rotate(-14 18 38)"/><g><rect x="17" y="9" width="19" height="27" rx="3.6"/><path fill="none" stroke-width="1.9" stroke-linecap="round" d="M22.6 15.5v13h4.9a3.3 3.3 0 0 0 0-6.6h-4.9h4.2a3.2 3.2 0 0 0 0-6.4z"/></g></g></svg></span><span class="bp-word" aria-hidden="true">ye<span>Pass</span></span></a></header>
+<!-- ▌BLOQUE 2 · Contenido -->
+  <main>
+    <h1 id="tit">Colección</h1>
+    <p class="bajada" id="baj" role="status">Cargando…</p>
+    <div class="acc" id="acc"></div>
+    <div id="todo" hidden>
+      <div class="barra"><div class="seg" id="ver" role="group" aria-label="Qué ver"></div>
+        <input id="q" type="search" placeholder="Buscar una carta…" aria-label="Buscar una carta" autocomplete="off"></div>
+      <div id="lista" aria-live="polite"></div>
+    </div>
+    <p class="nota">Los valores los pone cada jugador; no son un precio de referencia. Las fotos de las cartas vienen de TCGdex.
+      Más en la <a href="privacidad.html">política de privacidad</a>.</p>
+  </main>
+
+<script src="config.js?v=41627c47dfac"></script>
+<!-- ▌BLOQUE 3 · Script — Lee el pase (se lee sin sesión; no se puede listar) y lo muestra. Con sesión, lleva al cruce del muro. -->
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getDatabase, connectDatabaseEmulator, ref, get } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+import { initializeAuth, indexedDBLocalPersistence, browserLocalPersistence, browserSessionPersistence, connectAuthEmulator, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { IDIOMAS, setDe } from "./coleccion.js?v=41627c47dfac";
+
+const app = initializeApp(FIREBASE_CONFIG);   // la misma app que el muro: comparte la sesión
+const db = getDatabase(app), auth = initializeAuth(app, { persistence: [indexedDBLocalPersistence, browserLocalPersistence, browserSessionPersistence] });
+if (typeof EMULADOR !== "undefined" && EMULADOR){
+  connectAuthEmulator(auth, "http://" + EMULADOR.host + ":" + EMULADOR.auth, { disableWarnings: true });
+  connectDatabaseEmulator(db, EMULADOR.host, EMULADOR.db);
+}
+const $ = id => document.getElementById(id);
+const e = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+const pesos = v => "$" + Math.round(v).toLocaleString("es-CL");
+const P = new URLSearchParams(location.search), C = P.get("c") || "", EMU = P.get("emu") ? "emu=1&" : "";
+const CRUCE = "muro.html?" + EMU + "cruce=" + C;
+let S = null, U, vista = "cambio";
+
+const ficha = (c, extra) => `<div class="ficha">${c.img ? `<div class="carta"><img src="https://assets.tcgdex.net/en/${e(c.img)}/low.webp" alt="${e(c.n)}" loading="lazy"></div>` : `<div class="carta sin">${e(c.n)}<br>Sin foto</div>`}
+  <b>${e(c.n)}</b><small>${e(c.s || setDe(c.id))} · ${e(c.a || "Cualquier acabado")}${c.l ? " · " + e(IDIOMAS[c.l] || c.l) : ""}</small>${extra || ""}</div>`;
+const grilla = (cs, extra) => cs.length ? `<div class="grilla">${cs.map(c => ficha(c, extra(c))).join("")}</div>` : `<p class="vacia">Nada por aquí.</p>`;
+const porNombre = (a, b) => a.n.localeCompare(b.n, "es");
+
+function pintar(){
+  const q = $("q").value.trim().toLowerCase(), sirve = c => !q || c.n.toLowerCase().includes(q);
+  const cartas = Object.values(S.c || {}), busco = Object.values(S.b || {});
+  const cambio = cartas.filter(c => c.x > 0), total = cartas.reduce((a, c) => a + (c.c || 1), 0);
+  const VISTAS = { cambio: ["Para cambio", cambio.length], busco: ["Busca", busco.length], todo: ["Colección", total] };
+  $("ver").innerHTML = Object.entries(VISTAS).map(([k, [t, n]]) => `<button type="button" data-v="${k}" aria-pressed="${k === vista}">${t} (${n})</button>`).join("");
+  const valor = c => `<span class="v">${c.v ? pesos(c.v) : "Sin valor"}</span>`;
+  let h;
+  if (vista === "cambio") h = grilla(cambio.filter(sirve).sort(porNombre), c => `<small class="x">Cambia ${c.x} de ${c.c || c.x}</small>${valor(c)}`);
+  else if (vista === "busco") h = grilla(busco.filter(sirve).sort(porNombre), c => c.q === "impresion" ? "<small>Cualquier impresión</small>" : c.q === "acabado" ? "<small>Cualquier acabado</small>" : "");
+  else {
+    /* por carpeta (las carpetas por nombre), y al final las que no tienen */
+    const grupos = Object.entries(S.p || {}).sort(([, a], [, b]) => porNombre(a, b)).map(([k, f]) => [f.n, cartas.filter(c => c.f === k)]);
+    grupos.push(["Sin carpeta", cartas.filter(c => !c.f || !S.p?.[c.f])]);
+    h = grupos.map(([n, cs]) => [n, cs.filter(sirve).sort(porNombre)]).filter(([, cs]) => cs.length)
+      .map(([n, cs]) => `<h2>${e(n)} <span>${cs.reduce((a, c) => a + (c.c || 1), 0)}</span></h2>` + grilla(cs, c => `${c.c > 1 ? `<small>×${c.c}</small>` : ""}${c.v ? valor(c) : ""}`)).join("") || `<p class="vacia">Nada por aquí.</p>`;
+  }
+  $("lista").innerHTML = h;
+}
+function acciones(){
+  if (!S || U === undefined) return;
+  $("acc").innerHTML = U && U.uid === S.u ? `<a class="btn" href="muro.html${EMU ? "?emu=1" : ""}#coleccion">Volver a Mi colección</a><p class="msg">Así ven tu colección quienes escanean tu QR.</p>`
+    : U ? `<a class="btn primario" href="${e(CRUCE)}">Ver qué podemos cambiar</a>`
+    : `<a class="btn primario" href="cuenta.html?${EMU}volver=${encodeURIComponent(CRUCE)}">Inicia sesión para ver qué podemos cambiar</a><a class="btn" href="cuenta.html#crear">Crear una cuenta</a>`;
+}
+onAuthStateChanged(auth, u => { U = u && !u.isAnonymous ? u : null; acciones(); });
+
+$("ver").onclick = ev => { const b = ev.target.closest("[data-v]"); if (b){ vista = b.dataset.v; pintar(); } };
+$("q").oninput = () => pintar();
+
+(async () => {
+  if (!/^[A-Za-z0-9_-]{20}$/.test(C)){ $("baj").textContent = "Este enlace no está completo. Vuelve a escanear el QR."; return; }
+  try { S = (await get(ref(db, "qrCambio/" + C))).val(); }
+  catch(err){ console.warn("Colección compartida", err); $("baj").textContent = "No se pudo cargar. Revisa la conexión y vuelve a intentarlo."; return; }
+  if (!S){ $("baj").textContent = "Este QR ya no sirve: la persona dejó de compartir su colección o cambió su código."; return; }
+  document.title = "Colección de " + S.n + " — ByePass";
+  $("tit").innerHTML = `Colección de <em>${e(S.n)}</em>`;
+  $("baj").textContent = "Sus carpetas, lo que busca y lo que tiene para cambio, con el valor que les puso.";
+  if (!Object.values(S.c || {}).some(c => c.x > 0)) vista = Object.keys(S.b || {}).length ? "busco" : "todo";
+  $("todo").hidden = false; pintar(); acciones();
+})();
+</script>
+</body>
+</html>

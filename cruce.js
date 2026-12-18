@@ -1,11 +1,13 @@
 /* ============================================================
    cruce.js — «Mi QR de cambio» y el cruce que se abre al escanearlo (Mi colección → Busco y cambio).
    ------------------------------------------------------------
-   Opción A, «El pase»: quien activa «Compartir para cambio» publica en qrCambio/<código> lo mínimo para cruzar:
-     { u: uid, n: nombre corto («Nicolás V.»), t, b: su busco, c: sus cartas marcadas para cambio (cantidad x y valor v) }.
-   Lo lee solo quien tiene sesión y el código (no se puede listar: reglas-firebase.json). El QR es un enlace a
-   muro.html?cruce=<código>; se escanea con la cámara del celular, el sitio no necesita lector.
-   «Cambiar código» borra el pase viejo y publica uno nuevo; «Dejar de compartir» lo borra.
+   «El pase»: quien activa «Compartir mi colección» publica en qrCambio/<código> su colección para mostrar:
+     { u: uid, n: nombre corto («Nicolás V.»), t, b: su busco, c: sus cartas (copias c, para cambio x, valor v, carpeta f),
+       p: nombres de sus carpetas }. Las «me falta» no van.
+   Lo lee cualquiera con el código, sin sesión (no se puede listar: reglas-firebase.json). El QR es permanente y lleva a
+   coleccion.html?c=<código> (la vista pública); con sesión, desde ahí se abre el cruce en muro.html?cruce=<código>.
+   El QR también puede ir en la imagen y el PDF del busco o de venta (coleccion.js → buscoimg.js).
+   «Cambiar código» borra el pase viejo y publica uno nuevo (los QR ya compartidos dejan de servir); «Dejar de compartir» lo borra.
    El código vigente se guarda en colecciones/<uid>/qr. El pase se pone al día cuando la persona abre Mi colección.
    El cruce: lo que el otro tiene para cambio y está en mi busco, y lo mío para cambio que está en su busco.
    Se mide en plata con el valor que cada uno le puso a sus cartas. Anotarlo es opcional y solo toca MI colección.
@@ -40,7 +42,7 @@ const solo = (o, ks) => Object.fromEntries(ks.filter(k => o[k] !== undefined && 
 export function montarCruce({ db, uid, F, datos, guardar, nuevaClave, avisar, img, e, pesos, ICO, mismaFila, setDe }){
   const { ref, get, set, remove } = F;
   const caja = document.getElementById("coQR"), dlg = document.getElementById("coCr");
-  const url = c => location.origin + location.pathname + "?" + (new URLSearchParams(location.search).get("emu") ? "emu=1&" : "") + "cruce=" + c;
+  const url = c => new URL("coleccion.html?" + (new URLSearchParams(location.search).get("emu") ? "emu=1&" : "") + "c=" + c, location.href).href;
   let nombre = null, ultimo = "";
   const miNombre = async () => nombre ??= corto((await get(ref(db, "usuarios/" + uid + "/nombre")).catch(() => null))?.val());
 
@@ -49,10 +51,12 @@ export function montarCruce({ db, uid, F, datos, guardar, nuevaClave, avisar, im
     const D = datos();
     const pase = { u: uid, n: await miNombre(),
       b: Object.fromEntries(Object.entries(D.busco || {}).map(([k, b]) => [k, { ...solo(b, ["id", "n", "s", "a", "l", "q"]), img: b.img || "" }])),
-      c: Object.fromEntries(Object.entries(D.cartas || {}).filter(([, x]) => x.x > 0).map(([k, x]) => [k, { ...solo(x, ["id", "n", "s", "a", "l", "x", "v"]), img: x.img || "" }])) };
+      c: Object.fromEntries(Object.entries(D.cartas || {}).filter(([, x]) => !x.m).map(([k, x]) => [k, { ...solo(x, ["id", "n", "s", "a", "l", "c", "v"]), ...(x.x > 0 && { x: x.x }), ...(D.carpetas?.[x.f] && { f: x.f }), img: x.img || "" }])),
+      p: Object.fromEntries(Object.entries(D.carpetas || {}).map(([k, f]) => [k, { n: f.n }])) };
     const firma = c + JSON.stringify(pase);
     if (!fuerza && firma === ultimo) return;
     ultimo = firma;
+    // ponytail: reescribe el pase entero en cada cambio; con colecciones de miles de cartas, mandar solo lo que cambió (update).
     await set(ref(db, "qrCambio/" + c), { ...pase, t: Date.now() });
   }
   async function activar(){
@@ -69,29 +73,34 @@ export function montarCruce({ db, uid, F, datos, guardar, nuevaClave, avisar, im
   function pintar(){
     const c = datos().qr;
     if (!c){
-      caja.innerHTML = `<div class="tit"><h2>Mi QR de cambio</h2></div>
-        <p class="co-baj">Muéstralo en la mesa: quien lo escanee con su cámara (y su sesión iniciada) ve qué cartas tuyas le sirven y cuáles suyas te sirven a ti, con el valor que les pusiste.
-        Solo comparte tu nombre corto, tu busco y lo que marcaste para cambio. Nada más de tu colección.</p>
-        <button class="btn primario" type="button" data-qr="on">Compartir para cambio</button>`;
+      caja.innerHTML = `<div class="tit"><h2>Mi QR</h2></div>
+        <p class="co-baj">Un QR fijo que lleva a tu colección: tus carpetas con sus cartas, lo que buscas y lo que tienes para cambio, con el valor que les pusiste.
+        Lo puede abrir cualquiera que lo escanee, aunque no tenga cuenta; con su sesión iniciada además ve qué cartas pueden cambiar. Puedes ponerlo en tus imágenes y PDF.
+        Se muestra tu nombre corto, nunca tu correo ni tus datos de contacto.</p>
+        <button class="btn primario" type="button" data-qr="on">Compartir mi colección</button>`;
       return;
     }
     publicar(c).catch(err => console.warn("QR de cambio: no se pudo poner al día", err));
-    caja.innerHTML = `<div class="tit"><h2>Mi QR de cambio</h2><span class="pill ok">Compartiendo</span></div>
-      <div class="qr-pase"><img src="${e(qrImgDe(url(c)))}" alt="QR para cruzar cartas contigo" width="180" height="180">
-        <div><p class="co-baj">Te ven como <b>${e(nombre || "…")}</b>, con tu busco (${Object.keys(datos().busco || {}).length}) y tus cartas para cambio (${Object.values(datos().cartas || {}).filter(x => x.x > 0).length}). Se pone al día cuando abres Mi colección.</p>
-        <div class="acc-c"><button class="btn chico" type="button" data-qr="copiar">Copiar enlace</button><button class="btn chico" type="button" data-qr="nuevo">Cambiar código</button><button class="btn chico" type="button" data-qr="off">Dejar de compartir</button></div>
-        <p class="nota">«Cambiar código» deja inútil el QR anterior (por si alguien le sacó foto).</p></div></div>`;
+    const cs = Object.values(datos().cartas || {}).filter(x => !x.m);
+    const n = cs.reduce((a, x) => a + (x.c || 1), 0);
+    caja.innerHTML = `<div class="tit"><h2>Mi QR</h2><span class="pill ok">Compartiendo</span></div>
+      <div class="qr-pase"><img src="${e(qrImgDe(url(c)))}" alt="QR que lleva a tu colección" width="180" height="180">
+        <div><p class="co-baj">Te ven como <b>${e(nombre || "…")}</b>: ${n} ${n === 1 ? "carta" : "cartas"}, tu busco (${Object.keys(datos().busco || {}).length}) y para cambio (${cs.filter(x => x.x > 0).length}). Se pone al día cuando abres Mi colección; el QR no cambia.</p>
+        <div class="acc-c"><a class="btn chico" href="${e(url(c))}" target="_blank" rel="noopener">Ver como la ven</a><button class="btn chico" type="button" data-qr="copiar">Copiar enlace</button><button class="btn chico" type="button" data-qr="bajar">Descargar QR</button></div>
+        <div class="acc-c"><button class="btn chico" type="button" data-qr="nuevo">Cambiar código</button><button class="btn chico" type="button" data-qr="off">Dejar de compartir</button></div></div></div>`;
     if (nombre === null) miNombre().then(pintar);
   }
-  let qrImgDe = () => "";
-  import("./qr.js?v=5a6d9eb87b77").then(m => { qrImgDe = m.qrImg; pintar(); });
+  let qrImgDe = () => "", QR = null;
+  import("./qr.js?v=41627c47dfac").then(m => { QR = m; qrImgDe = m.qrImg; pintar(); });
+  const AVISO = "Las imágenes, PDF y QR que ya compartiste van a dejar de funcionar.";
   caja.onclick = ev => {
     const b = ev.target.closest("[data-qr]"); if (!b) return;
     const q = b.dataset.qr;
     if (q === "on") activar();
-    else if (q === "off") apagar(false);
-    else if (q === "nuevo") apagar(true);
-    else if (q === "copiar") navigator.clipboard?.writeText(url(datos().qr)).then(() => avisar("Enlace copiado", "Pégalo en un chat para cruzar sin QR."), () => {});
+    else if (q === "off"){ if (confirm("¿Dejar de compartir tu colección? " + AVISO)) apagar(false); }
+    else if (q === "nuevo"){ if (confirm("¿Cambiar el código de tu QR? " + AVISO)) apagar(true); }
+    else if (q === "copiar") navigator.clipboard?.writeText(url(datos().qr)).then(() => avisar("Enlace copiado", "Pégalo en un chat: lleva a tu colección."), () => {});
+    else if (q === "bajar" && QR) QR.qrPng(url(datos().qr)).then(b => { const a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = "mi-qr-byepass.png"; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); });
   };
 
   /* ── el cruce, al llegar con ?cruce=<código> ── */
@@ -145,5 +154,5 @@ export function montarCruce({ db, uid, F, datos, guardar, nuevaClave, avisar, im
     }
     guardar(r, ["Cambio anotado", "Tu colección y tu busco quedaron al día."]).then(() => dlg.close());
   }
-  return { pintar, abrir };
+  return { pintar, abrir, url };
 }
