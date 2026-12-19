@@ -7,8 +7,9 @@
    Versión actual: v=2   (subir el ?v= al tocar este archivo)
 
    La tienda elige (salas/<tienda>/vistaJugadores = { pos, pts, rec, pct }):
-     · pos: la pestaña «Posiciones». Apagada, la clasificación NO se publica (no solo se esconde: quien abra la consola
-       del navegador tampoco la encuentra), así los jugadores no calculan desempates.
+     · pos: la pestaña «Posiciones». Desde el 19-12-2026 no la elige la tienda: el panel la pasa prendida solo cuando
+       terminó el torneo. Apagada, la clasificación NO se publica (no solo se esconde: quien abra la consola del
+       navegador tampoco la encuentra), así los jugadores no calculan desempates.
      · pts: los puntos de cada jugador (en las mesas y en las posiciones). Apagados, no se publican: así los jugadores no
        pueden ordenarse entre ellos mesa a mesa.
      · rec: el récord (G-P-E) de cada jugador. Apagado, no se publica.

@@ -1,40 +1,40 @@
-import { montarIdentidad, aplicarMarca } from './identidad.js?v=894de30a35fa';
-import { planPublicacion } from "./admin-publicacion.js?v=894de30a35fa";
-import { avisarError } from "./errores.js?v=894de30a35fa";
+import { montarIdentidad, aplicarMarca } from './identidad.js?v=e0a3029681ed';
+import { planPublicacion } from "./admin-publicacion.js?v=e0a3029681ed";
+import { avisarError } from "./errores.js?v=e0a3029681ed";
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { getDatabase, connectDatabaseEmulator, ref, onValue, set, get, push, remove, update, query, limitToLast, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 import { initializeAuth, indexedDBLocalPersistence, browserLocalPersistence, browserSessionPersistence, connectAuthEmulator, signInWithEmailAndPassword, signOut, onAuthStateChanged, signInAnonymously } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import { aEpoch, estaVigente, urlGoogle, bajarIcs, fechaLegible, cuantoFalta, ordenar,
-         MES_LARGO, DOWS, mesDesplazado, celdasDelMes, porFecha } from "./agenda.js?v=894de30a35fa";
-import { activarPush, renovarPush, pushActivo } from "./push.js?v=894de30a35fa";
-import { qrImg, qrPng } from "./qr.js?v=894de30a35fa";
-import { slug, SALA, BASE, TIENDA, BASE_T, MAX_TIMERS, numTimer, salaDeTimer, nombreTienda, iniciales, COLOR_TIENDA, INVITADO, PERSONAL, SIN_TIENDA } from "./sala.js?v=894de30a35fa";
-import { vigilar } from "./mantenimiento.js?v=894de30a35fa";
-import { estoyEnLinea } from "./presencia.js?v=894de30a35fa";
-import { barras } from "./graficos.js?v=894de30a35fa";
-import { AUTO, ICONOS, ICONOS_EVENTO, parche, repartoEvento, claveFila, norm as normNombre } from "./insignias.js?v=894de30a35fa";
-import { claveJugador, porCategoria } from "./clasificacion.js?v=894de30a35fa";
-import { planClaves, parecido } from "./jugadores.js?v=894de30a35fa";
-import { importarArchivo, importarTexto, PLANTILLA } from "./importar.js?v=894de30a35fa";
+         MES_LARGO, DOWS, mesDesplazado, celdasDelMes, porFecha } from "./agenda.js?v=e0a3029681ed";
+import { activarPush, renovarPush, pushActivo } from "./push.js?v=e0a3029681ed";
+import { qrImg, qrPng } from "./qr.js?v=e0a3029681ed";
+import { slug, SALA, BASE, TIENDA, BASE_T, MAX_TIMERS, numTimer, salaDeTimer, nombreTienda, iniciales, COLOR_TIENDA, INVITADO, PERSONAL, SIN_TIENDA } from "./sala.js?v=e0a3029681ed";
+import { vigilar } from "./mantenimiento.js?v=e0a3029681ed";
+import { estoyEnLinea } from "./presencia.js?v=e0a3029681ed";
+import { barras } from "./graficos.js?v=e0a3029681ed";
+import { AUTO, ICONOS, ICONOS_EVENTO, parche, repartoEvento, claveFila, norm as normNombre } from "./insignias.js?v=e0a3029681ed";
+import { claveJugador, porCategoria } from "./clasificacion.js?v=e0a3029681ed";
+import { planClaves, parecido } from "./jugadores.js?v=e0a3029681ed";
+import { importarArchivo, importarTexto, PLANTILLA } from "./importar.js?v=e0a3029681ed";
 import { rondasDe, resumen, tabla, emparejar, rondasSugeridas, aPairings, aHistorial,
          delCorte, emparejarCorte, clasificacion, tamanoCorte, corteTerminado, nombreCorte, CORTES,
-         GANA_A, GANA_B, EMPATE, DOBLE } from "./torneo.js?v=894de30a35fa";
+         GANA_A, GANA_B, EMPATE, DOBLE } from "./torneo.js?v=e0a3029681ed";
 import { MAPA as PAL_MAPA, TOKENS as PAL_TOKENS, DEF as PAL_DEF, PRESETS as PAL_SETS,
          leerColor, formatear, extraerColores, contraste, derivar, resolver,
-         revisar, esOriginal, aplicar as palAplicarEn, alDia } from "./paleta.js?v=894de30a35fa";
+         revisar, esOriginal, aplicar as palAplicarEn, alDia } from "./paleta.js?v=e0a3029681ed";
 /* Los módulos de las imágenes (tabla final, calendario, fondo) pesan y solo se usan al apretar un botón: se bajan entonces. */
-const tablaFinal = () => import("./tablafinal.js?v=894de30a35fa");
-const entregarCalendario = datos => import("./calendarioimg.js?v=894de30a35fa").then(m => m.entregarCalendario(datos));
-const dibujarCalendario = datos => import("./calendarioimg.js?v=894de30a35fa").then(m => m.dibujarCalendario(datos));
-const entregarFechas = datos => import("./calendarioimg.js?v=894de30a35fa").then(m => m.entregarFechas(datos));
-const dibujarFechas = datos => import("./calendarioimg.js?v=894de30a35fa").then(m => m.dibujarFechas(datos));
+const tablaFinal = () => import("./tablafinal.js?v=e0a3029681ed");
+const entregarCalendario = datos => import("./calendarioimg.js?v=e0a3029681ed").then(m => m.entregarCalendario(datos));
+const dibujarCalendario = datos => import("./calendarioimg.js?v=e0a3029681ed").then(m => m.dibujarCalendario(datos));
+const entregarFechas = datos => import("./calendarioimg.js?v=e0a3029681ed").then(m => m.entregarFechas(datos));
+const dibujarFechas = datos => import("./calendarioimg.js?v=e0a3029681ed").then(m => m.dibujarFechas(datos));
 let FONDO_DEF = null;   // fondoimg.js: se carga al abrir la pestaña Tienda (fiAbrir)
-import { celdaCsv } from "./csv.js?v=894de30a35fa";
-import { vistaDe, publicable } from "./vistapub.js?v=894de30a35fa";
-import { leerLista, division, hoja, imprimir, ddmmaaaa, cargarEstandar, usarTemporadaDe } from "./listamazo.js?v=894de30a35fa";
-import { pokemonDe, clasificar, hash } from "./arquetipos.js?v=894de30a35fa";
-import { rondasDesde, tipoDe, vocabulario, pokemonTodos, canonica } from "./partidas.js?v=894de30a35fa";
-import { opciones as selOpciones, montar as selMontar, refrescar as selRefrescar } from "./selpoke.js?v=894de30a35fa";
+import { celdaCsv } from "./csv.js?v=e0a3029681ed";
+import { vistaDe, publicable } from "./vistapub.js?v=e0a3029681ed";
+import { leerLista, division, hoja, imprimir, ddmmaaaa, cargarEstandar, usarTemporadaDe } from "./listamazo.js?v=e0a3029681ed";
+import { pokemonDe, clasificar, hash } from "./arquetipos.js?v=e0a3029681ed";
+import { rondasDesde, tipoDe, vocabulario, pokemonTodos, canonica } from "./partidas.js?v=e0a3029681ed";
+import { opciones as selOpciones, montar as selMontar, refrescar as selRefrescar } from "./selpoke.js?v=e0a3029681ed";
 
 /* ▌BLOQUE 11 · Arranque: Firebase, sala y utilidades ════════════════════════════
    Conecta Firebase (app «invitado» si la sala es de invitado), apunta al emulador si corresponde,
@@ -1161,7 +1161,7 @@ function renderClock(){
 let latidoPagina = null;
 const latidoDePagina = () => { if (!latidoPagina) latidoPagina = setInterval(() => { try { renderClock(); } catch(e){ console.warn("No se pudo completar una operación opcional", e); } }, 250); };
 try {
-  const w = new Worker("reloj-worker.js?v=894de30a35fa");
+  const w = new Worker("reloj-worker.js?v=e0a3029681ed");
   w.onmessage = () => { try { renderClock(); } catch(e){ console.warn("No se pudo completar una operación opcional", e); } };
   w.onerror = latidoDePagina;
 } catch(e){ latidoDePagina(); }
@@ -1798,13 +1798,17 @@ function diferencias(viejo, nuevo, ruta, out){
   }
   return out;
 }
+/* «Posiciones» no se elige: se publica solo al final del torneo. Desde archivo, cuando la ronda leída llega a las rondas
+   suizas con todos sus resultados, o cuando se archiva ese torneo. */
+let ARCHIVADO_ARCH = "";
+const finArchivo = () => !!parsed && (ARCHIVADO_ARCH === parsed.name ||
+  ((parseInt($("rondasTot").value, 10) || 0) > 0 && parsed.lastRound >= parseInt($("rondasTot").value, 10) && parsed.phase === "results"));
 async function publicarPairings(nuevo){
   const base = BASE + "/pairings";
   if (!nuevo) return;
-  nuevo = publicable(nuevo, VISTA);   // lo que la tienda decidió no mostrar (posiciones, récord) ni se publica
+  nuevo = publicable(nuevo, { ...VISTA, pos: finArchivo() });   // lo que la tienda decidió no mostrar (récord, puntos) ni se publica
   /* La primera vez (o después de borrar) no hay con qué comparar: va entera, una vez. */
   if (!PUB) return set(ref(db, base), nuevo);
-  if (VISTA.pos && nuevo.pendientes > 0 && PUB.standings) nuevo = Object.assign({}, nuevo, { standings: PUB.standings });
   const rutas = diferencias(PUB, nuevo, base, {}), n = Object.keys(rutas).length;
   if (!n) return;
   /* Si cambió casi todo (otro torneo, otro archivo), la hoja entera pesa lo mismo. */
@@ -1832,7 +1836,7 @@ $("publishBtn").onclick = publishPairings;
 $("clearBtn").onclick = async () => {
   if (!confirm("¿Borrar los emparejamientos publicados?\n\n" +
                "La pestaña de los jugadores queda en blanco y los nombres se " +
-               "eliminan de Firebase.\n\nLos torneos archivados NO se tocan."))
+               "dejan de estar publicados.\n\nLos torneos archivados NO se tocan."))
     return;
   $("clearMsg").textContent = "Borrando…";
   try {
@@ -2092,14 +2096,14 @@ $("prCopiar").onclick = () => navigator.clipboard.writeText(PR_TXT).then(() => {
   () => prompt("Copia el reparto:", PR_TXT));
 
 function pintarVista(){
-  $("vistaPos").checked = VISTA.pos; $("vistaPts").checked = VISTA.pts; $("vistaRec").checked = VISTA.rec;
+  $("vistaPts").checked = VISTA.pts; $("vistaRec").checked = VISTA.rec;
   $("vistaPct").checked = VISTA.pct && VISTA.rec; $("vistaPct").disabled = !VISTA.rec;
 }
 async function guardarVista(){
-  const rec = $("vistaRec").checked, v = { pos: $("vistaPos").checked, pts: $("vistaPts").checked, rec, pct: rec && $("vistaPct").checked };
+  const rec = $("vistaRec").checked, v = { pts: $("vistaPts").checked, rec, pct: rec && $("vistaPct").checked };
   $("vistaMsg").textContent = "Guardando…";
   try {
-    await set(ref(db, BASE + "/vistaJugadores"), v); VISTA = v; pintarVista();
+    await set(ref(db, BASE + "/vistaJugadores"), v); VISTA = vistaDe(v); pintarVista();
     /* Lo ya publicado se pone al día: con la fuente a mano se vuelve a publicar entera; sin ella solo se puede QUITAR lo que se apagó. */
     if (PUB){
       const fuente = parsed || (TN && rondasDe(TN).length ? aPairings(TN) : null);
@@ -2110,12 +2114,12 @@ async function guardarVista(){
       }
     }
     $("vistaMsg").innerHTML = '<span class="ok">Guardado ✓ ' + horaCorta() + "</span>" +
-      (PUB && !(parsed || (TN && rondasDe(TN).length)) && (v.pos || v.pts || v.rec) ? " · Para volver a mostrar algo que estaba apagado, carga el torneo y publica de nuevo." : "");
+      (PUB && !(parsed || (TN && rondasDe(TN).length)) && (v.pts || v.rec) ? " · Para volver a mostrar algo que estaba apagado, carga el torneo y publica de nuevo." : "");
   } catch(e){ $("vistaMsg").innerHTML = '<span class="err">' + esc(mensajeConexion(e)) + "</span>"; }
 }
-["vistaPos", "vistaPts", "vistaRec", "vistaPct"].forEach(id => $(id).onchange = guardarVista);
-/* Al archivar, la tabla final queda a la vista aunque «Posiciones» estuviera apagada durante el torneo. */
-function posicionesAlCerrar(){ if (!VISTA.pos){ $("vistaPos").checked = true; guardarVista(); } }
+["vistaPts", "vistaRec", "vistaPct"].forEach(id => $(id).onchange = guardarVista);
+/* Al archivar se vuelve a publicar: ahí la tabla final («Posiciones») queda a la vista aunque faltara algo. */
+function posicionesAlCerrar(){ if (MODO === "pagina") publicarTorneo(); else if (parsed){ ARCHIVADO_ARCH = parsed.name; publishPairings(); } }
 onValue(ref(db, BASE + "/vistaJugadores"), s => { VISTA = vistaDe(s.val()); pintarVista(); }, () => {});
 
 onValue(ref(db, BASE + "/pairings"), snap => {
@@ -2747,7 +2751,7 @@ function pintarHist(){
       const p = pend[+(b.dataset.confid ?? b.dataset.rechid)];
       b.disabled = true;
       set(ref(db, "enlacesOk/" + TIENDA + "/" + p.uid), { id: p.id, por, t: serverTimestamp() }).catch(e => { b.disabled = false;
-        alert(/permission/i.test(e.code || e.message || "") ? "No se pudo guardar: falta publicar las reglas nuevas de Firebase (enlacesOk)." : mensajeConexion(e)); });
+        alert(/permission/i.test(e.code || e.message || "") ? "No se pudo guardar: falta actualizar los permisos del sitio. Avisa a ByePass." : mensajeConexion(e)); });
     };
     caja.querySelectorAll("[data-confid]").forEach(b => b.onclick = () => marcar(b, "tienda"));
     caja.querySelectorAll("[data-rechid]").forEach(b => b.onclick = () => marcar(b, "rechazo"));
@@ -2781,7 +2785,7 @@ function pintarHist(){
     sf.value = t.fm || fmDeNombre(t.nombre);
     sf.onchange = async () => {
       try { await update(ref(db, BASE_T), { ["historial/" + id + "/fm"]: sf.value, historialVer: Date.now() }); }
-      catch(e){ sf.value = t.fm || fmDeNombre(t.nombre); avisarError(e, "No se pudo cambiar el formato (¿están publicadas las reglas nuevas?)."); }
+      catch(e){ sf.value = t.fm || fmDeNombre(t.nombre); avisarError(e, "No se pudo cambiar el formato. Revisa la conexión e inténtalo de nuevo."); }
     };
     row.appendChild(sf);
     const b = document.createElement("button");
@@ -2815,7 +2819,7 @@ function pintarHist(){
       bp.onclick = async () => {
         bp.disabled = true;
         try { const n = await enviarPartidas(id, t); bp.textContent = n ? "Enviadas a " + n : "Nadie con cuenta"; }
-        catch(e){ bp.disabled = false; alert(mensajeConexion(e) + " (¿publicaste las reglas nuevas?)"); }
+        catch(e){ bp.disabled = false; alert(mensajeConexion(e)); }
       };
       row.insertBefore(bp, b);
     }
@@ -2962,9 +2966,9 @@ function escucharTorneoPagina(){
     if (!modoLeido && TN && !TN.archivado) elegirModo("pagina");
     modoLeido = true;
     pintarTorneo(); pintarBaseJ();
-  }, () => { $("tnPrep").innerHTML = '<div class="muted">No se pudo leer el torneo. ¿Publicaste las reglas nuevas?</div>'; });
+  }, () => { $("tnPrep").innerHTML = '<div class="muted">No se pudo leer el torneo. Revisa la conexión y recarga la página.</div>'; });
   onValue(ref(db, rutaJ()), s => { BASEJ = s.val() || {}; pintarBaseJ(); pintarHist(); },
-    () => { $("bjLista").innerHTML = '<div class="muted">No se pudo leer la base. ¿Publicaste las reglas nuevas?</div>'; });
+    () => { $("bjLista").innerHTML = '<div class="muted">No se pudo leer la lista de jugadores. Revisa la conexión y recarga la página.</div>'; });
 }
 
 /* Cada cambio del torneo se publica al tiro: los jugadores ven su mesa apenas
@@ -2985,9 +2989,7 @@ async function escribirT(rutas, publicar = true){
   guardandoTorneo = true; let enviada = false; $("tnMsg").textContent = "";
   try {
     const cambios = publicar ? planPublicacion(TN, rutas, BASE, t => {
-      let p = publicable(aPairings(t), VISTA);
-      if (VISTA.pos && p.pendientes > 0 && PUB?.standings) p = { ...p, standings: PUB.standings };
-      return p;
+      return publicable(aPairings(t), { ...VISTA, pos: terminoTn(t) });
     }) : rutas;
     if (publicar) estadoPublicacion(true, "Guardando torneo y publicación…");
     const escritura = update(ref(db), cambios); enviada = true;
@@ -3011,6 +3013,16 @@ async function publicarTorneo(){
 }
 
 /* ------------------------------------------------------------ el torneo */
+/* ¿Terminó? (la última ronda, o la final del corte, con todos sus resultados; o ya archivado). Solo entonces se
+   publica «Posiciones»: durante el torneo los jugadores no ven la clasificación. Mismo criterio que pintarTorneo. */
+function terminoTn(t){
+  if (!t) return false;
+  if (t.archivado) return true;
+  const rs = rondasDe(t), n = rs.length;
+  if (!n || rs[n - 1].mesas.some(m => m.b && m.r == null)) return false;
+  if (delCorte(t).length) return corteTerminado(t);
+  return n >= (t.rondas || rondasSugeridas(Object.keys(t.jugadores || {}).length)) && !tamanoCorte(t);
+}
 /* Las rondas del corte van después de las suizas y se nombran por cuántos quedan. */
 const esDelCorte = r => TN.rondas > 0 && r.n > TN.rondas;
 const nomRonda = r => esDelCorte(r) ? nombreCorte(r.mesas.length * 2) : "Ronda " + r.n;
@@ -3118,10 +3130,10 @@ function pintarTorneo(){
       '<div style="margin-top:8px;font-weight:600">' + nomRonda(r) + "</div>" + r.mesas.map((m, i) => mesaHtml(m, i, resumen(TN, r.n - 1), false, esDelCorte(r))).join("")).join("") + "</details>";
   }
 
-  /* Cerrar: lo que falta, archivar y la imagen. «Posiciones» se prende sola al archivar. */
+  /* Cerrar: lo que falta, archivar y la imagen. Los jugadores ya ven «Posiciones» (terminoTn). */
   const imgBtn = '<button class="sec" id="tnTablaImg2">Imagen de la tabla final</button>';
   if (TN.archivado){
-    cierre = '<div class="ok">Archivado ✓ Ya suma a la clasificación del mes y «Posiciones» quedó a la vista de los jugadores.</div>' +
+    cierre = '<div class="ok">Archivado ✓ Ya suma a la clasificación del mes y los jugadores ven la tabla final en «Posiciones».</div>' +
       '<div class="row" style="margin-top:12px">' + imgBtn + '<span style="flex:1"></span><button id="tnCerrar">Cerrar el torneo</button></div>';
   } else if (fin){
     const faltan = orden(ids.filter(id => !barajaTn(id)));
@@ -3133,7 +3145,7 @@ function pintarTorneo(){
         '<label style="margin:0;white-space:nowrap">Formato <select id="tnArchFm" style="width:auto">' + FM_OPC.map(([v, t]) => '<option value="' + v + '"' + (v === fmDeNombre(TN.nombre) ? " selected" : "") + ">" + t + "</option>").join("") + "</select></label>" +
         '<button id="tnArchivar">Terminar y archivar</button>' + imgBtn + "</div>" +
         '<div class="muted" style="margin-top:8px">Suma a la clasificación del mes y llega a Mis partidas de quien tiene cuenta. ' +
-        "<b>«Posiciones» se prende sola</b> para que los jugadores vean la tabla final, aunque la hayas tenido apagada.</div>");
+        "Los jugadores ya ven la tabla final en «Posiciones».</div>");
   } else cierre = '<div class="muted">Se abre al terminar la última ronda: lo que falta, archivar y la imagen de la tabla final.</div>';
 
   ETAPA_TN = !n ? 1 : fin ? 3 : 2;
@@ -4878,7 +4890,7 @@ async function fiAbrir(){
   const h = new Date(), a = mesVista ? mesVista.a : h.getFullYear(), m = mesVista ? mesVista.m : h.getMonth();
   if (!fiMes || fiMes.ym !== ymDe(a, m) && !fiMes.cambio){ const d = await imagenDelMes(a, m); fiMes = { ym: ymDe(a, m), a, m, datos: d ? { ...d } : null, cambio: false }; if (fiBorrador) fiControles(); }
   if (fiBorrador) { fiVista(); return; }   // ya cargado: solo refresca la vista (la agenda pudo cambiar)
-  FONDO_DEF = (await import("./fondoimg.js?v=894de30a35fa")).FONDO_DEF;
+  FONDO_DEF = (await import("./fondoimg.js?v=e0a3029681ed")).FONDO_DEF;
   fiBorrador = { ...FONDO_DEF, ...(await estiloImagenes()) }; fiControles(); fiVista();
 }
 $("fiTipo").onchange = e => { fiBorrador.tipo = e.target.value; fiCambio(); };
@@ -4917,7 +4929,7 @@ $("fiCentrar").onclick = () => { const x = fiEncuadrable(); if (!x) return; Obje
   const prev = $("fiPrev");
   prev.addEventListener("pointerdown", async e => {
     const x = fiEncuadrable(), cv = prev.querySelector("canvas"); if (!x || !cv) return;
-    const { cargarImagen, encuadre } = await import("./fondoimg.js?v=894de30a35fa"), img = await cargarImagen(x.fondo); if (!img) return;
+    const { cargarImagen, encuadre } = await import("./fondoimg.js?v=e0a3029681ed"), img = await cargarImagen(x.fondo); if (!img) return;
     const p = encuadre(cv.width, cv.height, img, x);
     ini = { x: e.clientX, y: e.clientY, fx: x.focoX || 0, fy: x.focoY || 0, k: cv.width / cv.getBoundingClientRect().width, sobraX: p.w - cv.width, sobraY: p.h - cv.height, obj: x };
     prev.setPointerCapture(e.pointerId); prev.classList.add("arrastrando");
