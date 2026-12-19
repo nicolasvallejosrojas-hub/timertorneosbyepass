@@ -82,3 +82,16 @@
   .og-sec>h2{font-size:28px}
   .og-reloj{right:-4px}
 }
+
+/* Etapa 2: la tienda confirma y los jugadores piden su tienda */
+.og-confirmar{background:var(--sup);border-top:0;border-bottom:1px solid var(--divider);padding-inline:clamp(20px,4vw,48px);border-radius:0 0 22px 22px}
+.og-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 18px;max-width:640px;margin-top:24px}
+.og-form label{display:grid;gap:6px;font-weight:600;font-size:var(--t2)}
+.og-form .ancho{grid-column:1/-1}
+.og-form .chk{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:var(--t3)}
+.og-form .chk input{margin-top:4px;flex:none}
+.og-chica{color:var(--rotulo);font-size:var(--t2);line-height:1.6}
+.og-msg{margin-top:14px;color:var(--apagado);max-width:60ch}
+.og-msg:empty{display:none}
+@media (max-width:520px){.og-form{grid-template-columns:1fr}}
+.og-form[hidden]{display:none}

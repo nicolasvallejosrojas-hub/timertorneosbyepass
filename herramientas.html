@@ -20,19 +20,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#243B60">
-<script src="tema.js?v=e0a3029681ed"></script>
+<script src="tema.js?v=dc0e0efa707d"></script>
 <meta name="robots" content="noindex">
 <title>Herramientas de administrador — ByePass</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&family=Newsreader:opsz,wght@6..72,300&display=swap">
-<link rel="stylesheet" href="tokens.css?v=e0a3029681ed">
-<link rel="stylesheet" href="estilo.css?v=e0a3029681ed">
+<link rel="stylesheet" href="tokens.css?v=dc0e0efa707d">
+<link rel="stylesheet" href="estilo.css?v=dc0e0efa707d">
 <!-- ▌BLOQUE 1 · Estilos — Mantenimiento, beta, tiendas, cifras, buzón, cuentas y borrar. -->
 
-<link rel="stylesheet" href="/paginas/herramientas.css?v=e0a3029681ed">
-<link rel="stylesheet" href="/sistema.css?v=e0a3029681ed">
-<script src="/sistema.js?v=e0a3029681ed" defer></script>
+<link rel="stylesheet" href="/paginas/herramientas.css?v=dc0e0efa707d">
+<link rel="stylesheet" href="/sistema.css?v=dc0e0efa707d">
+<script src="/sistema.js?v=dc0e0efa707d" defer></script>
 </head>
 <body data-pagina="herramientas">
   <header class="sup vidrio">
@@ -99,10 +99,18 @@
         <p class="nota" style="margin:var(--e2) var(--e3) 0">Aprobada, quien postuló la crea desde su cuenta, queda a cargo y hace torneos; sale en el directorio cuando la verificas abajo. «Avisarle» le manda el aviso por
           correo, desde contacto@byepass.cl. Rechazada, ve tu nota y puede mandarla de nuevo.</p>
         <div class="barraAcc"><button class="btn" id="postAbrir">Crear el post de Instagram de una tienda nueva</button></div>
+        <h2 class="gtit">Dueños que piden su tienda <span id="trResumen"></span></h2>
+        <div class="grupo" id="trLista"><div class="nota" style="padding:var(--e4)">Cargando…</div></div>
+        <p class="nota" style="margin:var(--e2) var(--e3) 0">Llegan desde el perfil de la tienda («¿Eres el dueño?»). Antes de traspasar, confírmalo con la tienda
+          (su Instagram o el contacto que dejó). «Traspasar» la deja a su cargo y quien la llevaba sigue como organizador; después se abre el correo para avisarle.</p>
         <h2 class="gtit">Todas las tiendas <span id="resumen"></span></h2>
         <div class="grupo" id="lista"><div class="nota" style="padding:var(--e4)">Cargando…</div></div>
         <p class="nota" style="margin:var(--e2) var(--e3) 0">Verificada: sale en el directorio y puede subir banner y logo.
-          «Panel» entra al panel del organizador de esa tienda.</p>
+          «Panel» entra al panel del organizador de esa tienda. «La tienda confirmó» es la respuesta al enlace que le mandó quien la lleva (Ajustes → Organizar torneos).</p>
+        <h2 class="gtit">Tiendas que piden los jugadores <span id="nmResumen"></span></h2>
+        <div class="grupo" id="nmLista"><div class="nota" style="padding:var(--e4)">Cargando…</div></div>
+        <p class="nota" style="margin:var(--e2) var(--e3) 0">Desde organizadores.html («¿Juegas donde todavía no hay ByePass?»), una por cuenta. Sirve para saber a qué
+          tiendas invitar y para mostrarles cuántos de sus jugadores lo piden.</p>
         <h2 class="gtit">Marcas de organizador</h2>
         <div class="grupo"><p class="nota" id="orgEstado" style="padding:var(--e4)">Revisando…</p></div>
         <h2 class="gtit">Salas de invitado</h2>
@@ -223,16 +231,16 @@
       <button class="btn" id="dbSi" disabled>Descargar respaldo y eliminar</button></div>
   </dialog>
 
-<script src="config.js?v=e0a3029681ed"></script>
+<script src="config.js?v=dc0e0efa707d"></script>
 <!-- ▌BLOQUE 3 · Módulos — Imports. -->
 <script type="module">
-import { avisarError } from "./errores.js?v=e0a3029681ed";
+import { avisarError } from "./errores.js?v=dc0e0efa707d";
 import { ref, onValue, get, set, update, remove, push, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import { db, auth, enEmulador, urlCuenta, urlMuro } from "./sesion.js?v=e0a3029681ed";
-import { nombreTienda, iniciales, salaDeTimer, MAX_TIMERS } from "./sala.js?v=e0a3029681ed";
-import { estoyEnLinea, contarEnLinea } from "./presencia.js?v=e0a3029681ed";
-import { mensajeAceptada, asuntoAceptada, canalDe, mensajeRespuesta, asuntoRespuesta } from "./avisotienda.js?v=e0a3029681ed";
+import { db, auth, enEmulador, urlCuenta, urlMuro } from "./sesion.js?v=dc0e0efa707d";
+import { nombreTienda, iniciales, salaDeTimer, MAX_TIMERS } from "./sala.js?v=dc0e0efa707d";
+import { estoyEnLinea, contarEnLinea } from "./presencia.js?v=dc0e0efa707d";
+import { mensajeAceptada, asuntoAceptada, canalDe, mensajeRespuesta, asuntoRespuesta } from "./avisotienda.js?v=dc0e0efa707d";
 estoyEnLinea(db, "herramientas");
 
 const $ = id => document.getElementById(id);
@@ -615,13 +623,14 @@ $("etReintentar").onclick = async () => {
    Las que nadie ha revisado, primero. verificada: true sale en el directorio;
    false, revisada y no; sin el campo, por revisar. */
 const ESTADO = t => t.verificada === true ? 1 : t.verificada === false ? 2 : 0;
-let TODAS = {};
+let TODAS = {}, CONF = {};   // CONF: confirmaciones/<tienda> = { codigo, creado, resp: { nombre, cargo, contacto, creado } }
+const CARGO_CONF = { dueno: "dueño", encargado: "encargado", staff: "trabaja ahí" };
 const LOGOS = {};
 async function pintarTiendas(){
-  try { TODAS = (await get(ref(db, "tiendas"))).val() || {}; }
+  try { [TODAS, CONF] = await Promise.all([get(ref(db, "tiendas")).then(s => s.val() || {}), get(ref(db, "confirmaciones")).then(s => s.val() || {}, () => ({}))]); }
   catch(e){ $("lista").innerHTML = '<div class="nota" style="padding:var(--e4)">No se pudo cargar la lista.</div>'; return; }
   pintarCuentas();   // quién es dueño de qué, para la lista de cuentas
-  if (solEscuchando) pintarSolicitudes();   // los nombres parecidos
+  if (solEscuchando){ pintarSolicitudes(); pintarNominaciones(); pintarTraspasos(); }   // los nombres parecidos y las tiendas al día
   pintarEscribir();  // a quién le llega «Escribir a las tiendas»
   const filas = Object.entries(TODAS).map(([id, t]) => ({ id, t, p: t.perfil || {} }))
     .sort((a, b) => ESTADO(a.t) - ESTADO(b.t) || nombreTienda(a.p, a.id).localeCompare(nombreTienda(b.p, b.id)));
@@ -631,7 +640,7 @@ async function pintarTiendas(){
   $("resumen").textContent = filas.length + (filas.length === 1 ? " tienda" : " tiendas") +
     (porRevisar ? " · " + porRevisar + " por revisar" : "");
   $("lista").innerHTML = filas.map(({ id, t, p }) => {
-    const mm = Object.values(t.miembros || {}), dueno = mm.find(m => m.rol === "dueno"), e = ESTADO(t);
+    const mm = Object.values(t.miembros || {}), dueno = mm.find(m => m.rol === "dueno"), e = ESTADO(t), cf = CONF[id] || {};
     const orgs = mm.length - (dueno ? 1 : 0);
     const datos = [p.comuna, dueno && "dueño: " + dueno.nombre,
       orgs && orgs + (orgs === 1 ? " organizador" : " organizadores"),
@@ -641,7 +650,9 @@ async function pintarTiendas(){
       "<div><b>" + esc(nombreTienda(p, id)) + "</b><small>" + esc(datos || "Sin datos todavía") + "</small>" +
       '<small><a href="' + aTienda(id) + '" target="_blank" rel="noopener">Ver el perfil</a>' +
       (p.instagram ? '<a href="https://instagram.com/' + encodeURIComponent(p.instagram) + '" target="_blank" rel="noopener">@' + esc(p.instagram) + "</a>" : "") +
-      "</small></div>" +
+      "</small>" + (cf.resp ? '<small style="color:var(--ok)">✓ La tienda confirmó el ' + esc(fechaHora(cf.resp.creado)) + ": " + esc(cf.resp.nombre) +
+        " (" + esc(CARGO_CONF[cf.resp.cargo] || cf.resp.cargo) + ") · " + esc(cf.resp.contacto) + "</small>"
+        : cf.codigo && e !== 1 ? "<small>Le mandó a la tienda el enlace para confirmar el " + esc(fechaHora(cf.creado)) + "; todavía sin respuesta.</small>" : "") + "</div>" +
       '<span class="estado e' + e + '">' + ["Por revisar", "Verificada", "No verificada"][e] + "</span>" +
       '<div class="acc">' +
       (e !== 1 ? '<button class="btn chico primario" data-verif="' + esc(id) + '" data-v="1">Verificar</button>' : "") +
@@ -777,7 +788,7 @@ $("dcCierra").onclick = () => $("dlgCorreo").close();
 
 /* El post: la imagen se vuelve a dibujar con cada cambio (la última manda); el texto se rehace solo mientras no lo hayas editado a mano. */
 let POST_N = 0, POST_LOGO = null, POST_EDITADO = false, POST_MOD = null;
-const postMod = () => POST_MOD || (POST_MOD = import("./postnuevatienda.js?v=e0a3029681ed"));
+const postMod = () => POST_MOD || (POST_MOD = import("./postnuevatienda.js?v=dc0e0efa707d"));
 const datosPost = () => ({ nombre: $("dpNombre").value, comuna: $("dpComuna").value, instagram: $("dpIg").value, logo: POST_LOGO, tema: $("dpTema").value });
 async function pintarPost(){
   const n = ++POST_N, m = await postMod(), d = datosPost();
@@ -872,10 +883,76 @@ async function eliminarCuenta(uid){
    Quien quiere una tienda la pide desde el panel. Aprobarla deja que esa
    cuenta reclame ESE id (lo exigen las reglas); rechazarla le muestra la nota.
    Las por revisar primero, las más antiguas arriba. */
-let SOL = {}, solEscuchando = false;
+let SOL = {}, solEscuchando = false, TRAS = {}, NOM = {}, PIDEN = {}, PEND_SOL = 0, PEND_TR = 0;
+const normN = s => String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]/g, "");
+
+/* Tiendas que piden los jugadores (nominaciones/<uid> = { tienda, region, creado }): juntas por nombre, las más pedidas arriba. */
+function pintarNominaciones(){
+  PIDEN = {};
+  Object.values(NOM).forEach(n => { const k = normN(n.tienda), x = PIDEN[k] || (PIDEN[k] = { tienda: n.tienda, region: n.region, n: 0, ult: 0 });
+    x.n++; x.ult = Math.max(x.ult, n.creado || 0); });
+  const enBP = new Set(Object.entries(TODAS).map(([id, t]) => normN(nombreTienda(t.perfil, id))));
+  const filas = Object.entries(PIDEN).sort(([, a], [, b]) => b.n - a.n || b.ult - a.ult);
+  $("nmResumen").textContent = filas.length ? Object.keys(NOM).length + " pedidos" : "";
+  $("nmLista").innerHTML = filas.map(([k, x]) => '<div class="tfila"><span class="logoT" aria-hidden="true">' + x.n + "</span><div><b>" + esc(x.tienda) + "</b><small>" +
+    esc([x.region, x.n + (x.n === 1 ? " jugador la pide" : " jugadores la piden"), x.ult && "último pedido el " + fechaHora(x.ult)].filter(Boolean).join(" · ")) + "</small>" +
+    (enBP.has(k) ? '<small style="color:var(--ok)">Ya está en ByePass</small>' : "") + "</div></div>").join("") ||
+    '<div class="nota" style="padding:var(--e4)">Todavía nadie pide una tienda.</div>';
+}
+
+/* Dueños que piden su tienda (traspasos/<tienda>/<uid>). «Traspasar»: queda de dueño (salas/<t>/owner, miembros y organiza) y quien
+   la llevaba pasa a organizador; se borran los pedidos de esa tienda y se abre el correo para avisarle. */
+const CARGO_TR = { dueno: "dueño", encargado: "encargado" };
+function pintarTraspasos(){
+  const filas = Object.entries(TRAS).flatMap(([t, us]) => Object.entries(us || {}).map(([uid, x]) => ({ t, uid, x }))).sort((a, b) => (a.x.creado || 0) - (b.x.creado || 0));
+  PEND_TR = filas.length; contar("tiendas", PEND_SOL + PEND_TR);
+  $("trResumen").textContent = filas.length ? filas.length + " por revisar" : "";
+  $("trLista").innerHTML = filas.map(({ t, uid, x }) => { const ti = TODAS[t] || {}, mm = Object.values(ti.miembros || {}), cu = CU[uid] || {};
+    return '<div class="tfila"><span class="logoT" aria-hidden="true">' + esc(iniciales(nombreTienda(ti.perfil, t))) + "</span>" +
+      "<div><b>" + esc(nombreTienda(ti.perfil, t)) + "</b><small>" + esc(x.nombre + " (" + (CARGO_TR[x.cargo] || x.cargo) + ") · el " + fechaHora(x.creado)) + "</small>" +
+      "<small>Contacto: " + esc(x.contacto) + "</small>" + (x.mensaje ? "<small>«" + esc(x.mensaje) + "»</small>" : "") +
+      "<small>Hoy la llevan: " + esc(mm.map(m => m.nombre + " (" + (m.rol === "dueno" ? "dueño" : "organizador") + ")").join(", ") || "nadie") + "</small>" +
+      (cu.creado ? "<small>Su cuenta: desde " + esc(new Date(cu.creado).toLocaleDateString("es-CL", { month: "short", year: "numeric" })) + (cu.playerId ? " · con ID de jugador" : "") + "</small>" : "") +
+      '<small><a href="' + aTienda(t) + '" target="_blank" rel="noopener">Ver el perfil</a></small></div>' +
+      '<div class="acc"><button class="btn chico primario" data-traspasar="' + esc(t + "/" + uid) + '">Traspasar</button>' +
+      '<button class="btn chico" data-descartar="' + esc(t + "/" + uid) + '">Descartar</button></div></div>';
+  }).join("") || '<div class="nota" style="padding:var(--e4)">No hay pedidos.</div>';
+  $("trLista").querySelectorAll("[data-descartar]").forEach(b => b.onclick = async () => {
+    if (!confirm("¿Descartar este pedido? La persona puede volver a pedirlo.")) return;
+    b.disabled = true;
+    try { await remove(ref(db, "traspasos/" + b.dataset.descartar)); } catch(e){ b.disabled = false; $("trResumen").textContent = "No se pudo. Revisa la conexión."; }
+  });
+  $("trLista").querySelectorAll("[data-traspasar]").forEach(b => b.onclick = async () => {
+    const [t, uid] = b.dataset.traspasar.split("/"), x = TRAS[t][uid], ti = TODAS[t] || {}, nom = nombreTienda(ti.perfil, t);
+    if (!confirm("¿Traspasar «" + nom + "» a " + x.nombre + "? Queda de dueño y quien la llevaba sigue como organizador.")) return;
+    b.disabled = true;
+    try {
+      const viejo = (await get(ref(db, "salas/" + t + "/owner"))).val();
+      const rutas = { ["tiendas/" + t + "/miembros/" + uid]: { rol: "dueno", nombre: x.nombre, desde: Date.now() }, ["organiza/" + uid + "/" + t]: "dueno", ["traspasos/" + t]: null };
+      if (viejo) rutas["salas/" + t + "/owner"] = uid;
+      /* quien la llevaba (el dueño de la sala y cualquier otro «dueno» de miembros) sigue como organizador */
+      new Set([viejo, ...Object.keys(ti.miembros || {}).filter(u => ti.miembros[u].rol === "dueno")].filter(u => u && u !== uid)).forEach(u => {
+        if (ti.miembros?.[u]) rutas["tiendas/" + t + "/miembros/" + u + "/rol"] = "organizador";
+        else rutas["tiendas/" + t + "/miembros/" + u] = { rol: "organizador", nombre: ((CU[u] || {}).nombre || "Organizador").slice(0, 80) };
+        rutas["organiza/" + u + "/" + t] = "organizador";
+      });
+      await update(ref(db), rutas);
+      pintarTiendas();
+      abrirCorreo({ titulo: "Avisarle a " + x.nombre, cuenta: uid, asunto: "Ya administras " + nom + " en ByePass",
+        texto: "Hola " + x.nombre + ". Ya administras «" + nom + "» en ByePass.\n\nEntra con tu cuenta a " + location.origin + "/cuenta.html#tienda: ahí está la tienda y, desde ella, " +
+          "el panel del organizador (timer, emparejamientos, inscripciones y la tabla del mes).\n\nQuienes organizaban siguen como organizadores; " +
+          "los ves y los puedes quitar o invitar a otros desde el panel.\n\nCualquier duda, responde este mensaje.",
+        nota: "Va al correo con que se registró. Dejó este contacto: " + x.contacto + ". " });
+    } catch(e){ b.disabled = false; $("trResumen").textContent = "No se pudo traspasar. ¿Publicaste las reglas nuevas?"; }
+  });
+}
 function escucharSolicitudes(){
   if (solEscuchando) return;
   solEscuchando = true;
+  onValue(ref(db, "traspasos"), s => { TRAS = s.val() || {}; pintarTraspasos(); },
+    () => { $("trLista").innerHTML = '<div class="nota" style="padding:var(--e4)">No se pudo cargar. ¿Publicaste las reglas nuevas?</div>'; });
+  onValue(ref(db, "nominaciones"), s => { NOM = s.val() || {}; pintarNominaciones(); pintarSolicitudes(); },
+    () => { $("nmLista").innerHTML = '<div class="nota" style="padding:var(--e4)">No se pudo cargar. ¿Publicaste las reglas nuevas?</div>'; });
   onValue(ref(db, "solicitudes"), s => { SOL = s.val() || {}; pintarSolicitudes(); },
     () => { $("solLista").innerHTML = '<div class="nota" style="padding:var(--e4)">No se pudo cargar. ¿Publicaste las reglas nuevas?</div>'; });
 }
@@ -893,7 +970,7 @@ function pintarSolicitudes(){
   const filas = Object.entries(SOL).sort(([, a], [, b]) => (ESTADO_SOL(a) > 0) - (ESTADO_SOL(b) > 0) || (a.creada || 0) - (b.creada || 0));
   const pend = filas.filter(([, x]) => !ESTADO_SOL(x)).length;
   $("solResumen").textContent = pend ? pend + " por revisar" : "";
-  contar("tiendas", pend);
+  PEND_SOL = pend; contar("tiendas", PEND_SOL + PEND_TR);
   $("solLista").innerHTML = filas.map(([uid, x]) => {
     const e = ESTADO_SOL(x), cu = CU[uid] || {};
     const datos = [x.tipo === "comunidad" ? "Comunidad" : "Tienda", x.id, x.comuna, x.quien && "postula " + x.quien + (x.rol ? " (" + ROL_SOL[x.rol] + ")" : ""),
@@ -911,6 +988,7 @@ function pintarSolicitudes(){
       (CU[uid] ? '<small style="color:' + (edad == null || edad < 18 || !cu.playerId ? "var(--negativo)" : "inherit") + '">En ByePass: ' + esc(cuenta) + "</small>" : "") +
       (pares.length ? '<small style="color:var(--negativo)">Nombre parecido a ' + pares.map(t => "«" + esc(t.nombre) + "»" + (t.verificada ? " (verificada)" : "")).join(", ") + ". Revisa que no sea la misma.</small>" : "") +
       (x.mensaje ? "<small>«" + esc(x.mensaje) + "»</small>" : "") +
+      (PIDEN[normN(x.nombre)] ? '<small style="color:var(--ok)">' + PIDEN[normN(x.nombre)].n + (PIDEN[normN(x.nombre)].n === 1 ? " jugador la pide" : " jugadores la piden") + " en ByePass</small>" : "") +
       (x.nota ? "<small>Tu nota: " + esc(x.nota) + "</small>" : "") +
       (x.avisada ? '<small style="color:var(--ok)">Avisada por correo el ' + esc(fechaHora(x.avisada)) + "</small>" : "") + "</div>" +
       '<span class="estado e' + e + '">' + ["Por revisar", "Aprobada", "Rechazada"][e] + "</span>" +
@@ -1039,7 +1117,7 @@ const PAGS_SITIO = ["index.html", "cuenta.html", "muro.html", "tienda.html", "ti
                  "invitado.html", "estadisticas.html", "herramientas.html", "widget.html", "privacidad.html", "terminos.html", "rifa.html", "staff.html", "afiche.html", "mazos.html", "partidas.html", "meta-chile.html", "temporada.html", "organizadores.html", "rulings.html", "404.html"];
 /* El archivo tal como está publicado ahora (sin copias guardadas). */
 const bajar = archivo => fetch(archivo + (archivo.includes("?") ? "&" : "?") + "revisar=" + Date.now(), { cache: "no-store" }).then(r => r.ok ? r.text() : null).catch(() => null);
-/* Lo que pide un archivo: «./clasificacion.js?v=e0a3029681ed», «estilo.css?v=e0a3029681ed»… → [archivo, versión]. */
+/* Lo que pide un archivo: «./clasificacion.js?v=dc0e0efa707d», «estilo.css?v=dc0e0efa707d»… → [archivo, versión]. */
 const pide = txt => [...String(txt).matchAll(/["'(]\.?\/?([a-z0-9-]+\.(?:js|css))\?v=(\d+)/g)].map(m => [m[1], +m[2]]);
 const versionDe = txt => { const m = /Versión actual: v=(\d+)/.exec(txt || ""); return m ? +m[1] : null; };
 const lineaPub = (tipo, titulo, det) => '<div class="linea ' + tipo + '"><i>' + (tipo === "ok" ? "✓" : tipo === "mal" ? "✗" : "!") + "</i><b>" + esc(titulo) + "</b>" + (det ? "<small>" + esc(det) + "</small>" : "") + "</div>";

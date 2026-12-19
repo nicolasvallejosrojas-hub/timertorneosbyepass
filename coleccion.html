@@ -10,16 +10,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#243B60">
 <meta name="robots" content="noindex">
-<script src="tema.js?v=e0a3029681ed"></script>
+<script src="tema.js?v=dc0e0efa707d"></script>
 <meta name="description" content="La colección de cartas que alguien comparte con su QR de ByePass.">
 <title>Colección — ByePass</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&family=Newsreader:opsz,wght@6..72,300&display=swap">
-<link rel="stylesheet" href="tokens.css?v=e0a3029681ed">
-<link rel="stylesheet" href="estilo.css?v=e0a3029681ed">
-<link rel="stylesheet" href="/sistema.css?v=e0a3029681ed">
-<script src="/sistema.js?v=e0a3029681ed" defer></script>
+<link rel="stylesheet" href="tokens.css?v=dc0e0efa707d">
+<link rel="stylesheet" href="estilo.css?v=dc0e0efa707d">
+<link rel="stylesheet" href="/sistema.css?v=dc0e0efa707d">
+<script src="/sistema.js?v=dc0e0efa707d" defer></script>
 <!-- ▌BLOQUE 1 · Estilos -->
 <style>
   .sup{display:flex;align-items:center;min-height:56px;padding:0 var(--e4)}
@@ -65,13 +65,13 @@
       Más en la <a href="privacidad.html">política de privacidad</a>.</p>
   </main>
 
-<script src="config.js?v=e0a3029681ed"></script>
+<script src="config.js?v=dc0e0efa707d"></script>
 <!-- ▌BLOQUE 3 · Script — Lee el pase (se lee sin sesión; no se puede listar) y lo muestra. Con sesión, lleva al cruce del muro. -->
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { getDatabase, connectDatabaseEmulator, ref, get } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 import { initializeAuth, indexedDBLocalPersistence, browserLocalPersistence, browserSessionPersistence, connectAuthEmulator, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import { IDIOMAS, setDe } from "./coleccion.js?v=e0a3029681ed";
+import { IDIOMAS, setDe } from "./coleccion.js?v=dc0e0efa707d";
 
 const app = initializeApp(FIREBASE_CONFIG);   // la misma app que el muro: comparte la sesión
 const db = getDatabase(app), auth = initializeAuth(app, { persistence: [indexedDBLocalPersistence, browserLocalPersistence, browserSessionPersistence] });

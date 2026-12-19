@@ -25,8 +25,9 @@ export function mensajeAceptada(sol, origen, instagram){
   const s = sol || {}, quien = norm(s.quien) || "equipo de " + norm(s.nombre), tienda = norm(s.nombre) || "tu tienda";
   return "Hola " + quien + ". Tu tienda «" + tienda + "» fue aceptada en ByePass.\n\n" +
     "Ya puedes crearla: entra con tu cuenta" + (norm(s.correo) ? " (" + norm(s.correo) + ")" : "") + " a " + origen + "/cuenta.html#tienda y toca «Crear " + tienda + "». Quedas de dueño y se abre tu panel de organizador.\n\n" +
-    "Para que aparezca en el buscador de tiendas necesitamos verificarla: escríbenos un mensaje por Instagram a @" + instagram +
-    " (https://instagram.com/" + instagram + ") contándonos cuál es tu tienda.\n\n" +
+    "Para que aparezca en el buscador de tiendas necesitamos verificarla: en esa misma página crea «el enlace para la tienda» y mándaselo; " +
+    "lo abren sin crear cuenta y confirman que organizas ahí. Si prefieres, escríbenos por Instagram a @" + instagram +
+    " (https://instagram.com/" + instagram + ").\n\n" +
     "Cualquier duda, responde este mensaje. ¡Gracias por sumarte!";
 }
 export const asuntoAceptada = sol => "Tu tienda " + (norm(sol && sol.nombre) || "") + " fue aceptada en ByePass";

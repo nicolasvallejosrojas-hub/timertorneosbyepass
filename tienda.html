@@ -19,18 +19,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#243B60">
-<script src="tema.js?v=e0a3029681ed"></script>
+<script src="tema.js?v=dc0e0efa707d"></script>
 <title>Tiendas — ByePass</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&family=Newsreader:opsz,wght@6..72,300&display=swap">
-<link rel="stylesheet" href="tokens.css?v=e0a3029681ed">
-<link rel="stylesheet" href="estilo.css?v=e0a3029681ed">
+<link rel="stylesheet" href="tokens.css?v=dc0e0efa707d">
+<link rel="stylesheet" href="estilo.css?v=dc0e0efa707d">
 <!-- ▌BLOQUE 1 · Estilos — Perfil de la tienda, directorio y edición de fotos. -->
 
-<link rel="stylesheet" href="/paginas/tienda.css?v=e0a3029681ed">
-<link rel="stylesheet" href="/sistema.css?v=e0a3029681ed">
-<script src="/sistema.js?v=e0a3029681ed" defer></script>
+<link rel="stylesheet" href="/paginas/tienda.css?v=dc0e0efa707d">
+<link rel="stylesheet" href="/sistema.css?v=dc0e0efa707d">
+<script src="/sistema.js?v=dc0e0efa707d" defer></script>
 </head>
 <body data-pagina="tienda">
   <header class="sup vidrio">
@@ -154,6 +154,22 @@
     <input type="file" accept="image/*" id="dfArchivo" hidden>
   </dialog>
 
+  <!-- ================================================= ¿ERES EL DUEÑO?
+       Pide administrar una tienda que creó otra persona (traspasos/<tienda>/<uid>). Se revisa en Herramientas. -->
+  <dialog class="hoja" id="dlgReclamar" aria-labelledby="drTit">
+    <h2 id="drTit">¿Eres el dueño de esta tienda?</h2>
+    <p class="nota">Cuéntanos quién eres. Lo revisamos (podemos escribirte a ese contacto) y te traspasamos la tienda:
+      quedas a cargo del panel y quienes organizaban siguen como organizadores.</p>
+    <form id="drForm">
+      <label>Tu nombre<input id="drNombre" maxlength="80" required autocomplete="name"></label>
+      <label>Tu cargo<select id="drCargo"><option value="dueno">Dueño o dueña</option><option value="encargado">Encargado o encargada</option></select></label>
+      <label>Un contacto de la tienda<input id="drContacto" maxlength="120" required placeholder="Instagram, WhatsApp o correo" autocomplete="off"></label>
+      <label>Algo más (opcional)<textarea id="drMensaje" maxlength="300"></textarea></label>
+      <p class="nota" id="drMsg" role="status"></p>
+      <div class="drBtns"><button class="btn" type="button" id="drCerrar">Cancelar</button><button class="btn primario" type="submit" id="drEnviar">Enviar</button></div>
+    </form>
+  </dialog>
+
   <!-- ================================================= NO EXISTE -->
   <main class="ancho oculto" id="vNada">
     <div class="vacio" style="padding-top:var(--e6)"><b style="display:block;font-size:var(--t5);color:var(--texto)">Esa tienda no existe</b>
@@ -163,7 +179,7 @@
     <a href="terminos.html">Términos</a> ·
     <a href="privacidad.html">Privacidad</a> · ByePass © 2026</p></footer>
 
-<script src="config.js?v=e0a3029681ed"></script>
+<script src="config.js?v=dc0e0efa707d"></script>
 <!-- ▌BLOQUE 3 · Módulos — Imports. -->
 <script>
 /* pestañas que no caben (celular): el borde derecho se desvanece mientras quede algo por deslizar */
@@ -172,17 +188,17 @@
   t.addEventListener("scroll", ver, { passive: true }); addEventListener("resize", ver); ver(); })();
 </script>
 <script type="module">
-import { aplicarMarca } from "./identidad.js?v=e0a3029681ed";
+import { aplicarMarca } from "./identidad.js?v=dc0e0efa707d";
 import { ref, onValue, get, set, update, remove, query, orderByChild, equalTo, push, serverTimestamp }
   from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import { db, auth, enEmulador, urlCuenta, urlMuro, urlPanel } from "./sesion.js?v=e0a3029681ed";
-import { slug, tiendaDe, salaDeTimer, MAX_TIMERS, nombreTienda, iniciales } from "./sala.js?v=e0a3029681ed";
-import { ordenar, estaVigente, fechaLegible, cuantoFalta, urlGoogle, MES_LARGO } from "./agenda.js?v=e0a3029681ed";
-import { nombreMes, mesDe, mesesDe, clasificarPorCategoria, rankingDelMes, VISTA_RANKING, PUNTOS_DEF, timerDe, deTimer, claveGlobal } from "./clasificacion.js?v=e0a3029681ed";
-import { norm } from "./insignias.js?v=e0a3029681ed";
-import { estoyEnLinea } from "./presencia.js?v=e0a3029681ed";
-import { leerHistorial, historialUnaVez } from "./historial.js?v=e0a3029681ed";
+import { db, auth, enEmulador, urlCuenta, urlMuro, urlPanel } from "./sesion.js?v=dc0e0efa707d";
+import { slug, tiendaDe, salaDeTimer, MAX_TIMERS, nombreTienda, iniciales } from "./sala.js?v=dc0e0efa707d";
+import { ordenar, estaVigente, fechaLegible, cuantoFalta, urlGoogle, MES_LARGO } from "./agenda.js?v=dc0e0efa707d";
+import { nombreMes, mesDe, mesesDe, clasificarPorCategoria, rankingDelMes, VISTA_RANKING, PUNTOS_DEF, timerDe, deTimer, claveGlobal } from "./clasificacion.js?v=dc0e0efa707d";
+import { norm } from "./insignias.js?v=dc0e0efa707d";
+import { estoyEnLinea } from "./presencia.js?v=dc0e0efa707d";
+import { leerHistorial, historialUnaVez } from "./historial.js?v=dc0e0efa707d";
 
 const $ = id => document.getElementById(id);
 /* ▌BLOQUE 4 · Arranque ══════════════════════════════════════════════════════════
@@ -775,10 +791,40 @@ function pintarInfo(){
       (datos || '<div class="vacio" style="padding:var(--e4)">La tienda todavía no completa su información.</div>') + "</div>" +
     (orgs.length ? '<h2 class="gtit">Organizadores</h2><div class="grupo">' + orgs.map(o =>
       '<div class="fila"><span class="logoT org" aria-hidden="true">' + esc(iniciales(o.nombre)) + "</span>" +
-      '<div class="txt"><b>' + esc(o.nombre) + "</b><small>" + (o.rol === "dueno" ? "Dueño" : "Organizador") + "</small></div></div>").join("") + "</div>" : "");
+      '<div class="txt"><b>' + esc(o.nombre) + "</b><small>" + (o.rol === "dueno" ? "Dueño" : "Organizador") + "</small></div></div>").join("") + "</div>" : "") +
+    (p.tipo === "comunidad" ? "" : '<p class="reclamo">¿Eres el dueño de esta tienda? <button class="enlace" type="button" data-reclamar>Pide administrarla</button></p>');
   $("infoLado").innerHTML = h;
   $("infoTab").innerHTML = h;
 }
+
+/* ¿Eres el dueño? (traspasos/<tienda>/<uid>): el dueño real pide administrar una tienda que creó otra persona. Lo revisa quien
+   administra ByePass en Herramientas y hace el traspaso; quien la llevaba sigue como organizador. Pide cuenta con correo verificado. */
+document.addEventListener("click", async e => {
+  if (!e.target.closest("[data-reclamar]")) return;
+  if (!usuario || usuario.isAnonymous) return void (location.href = urlCuenta("ingresar"));
+  $("drMsg").textContent = ""; $("drEnviar").disabled = false; $("drForm").hidden = false;
+  if (soyDeLaTienda()){ $("drMsg").textContent = "Ya estás en el equipo de esta tienda: lo de dueño lo ve quien la lleva en el panel."; $("drForm").querySelectorAll("label").forEach(l => l.hidden = true); $("drEnviar").hidden = true; }
+  else {
+    $("drForm").querySelectorAll("label").forEach(l => l.hidden = false); $("drEnviar").hidden = false;
+    const ya = (await get(ref(db, "traspasos/" + ID + "/" + usuario.uid)).catch(() => null))?.val();
+    $("drNombre").value = ya ? ya.nombre : ((PERFIL && PERFIL.nombre) || usuario.displayName || "");
+    if (ya){ $("drContacto").value = ya.contacto; $("drCargo").value = ya.cargo; $("drMensaje").value = ya.mensaje || "";
+      $("drMsg").textContent = "Ya lo pediste el " + new Date(ya.creado).toLocaleDateString("es-CL", { day: "numeric", month: "short" }) + ". Lo estamos revisando; si cambias algo, se reemplaza."; }
+    if (!usuario.emailVerified) $("drMsg").textContent = "Primero confirma tu correo (te llegó un enlace al crear la cuenta; lo reenvías en Mi cuenta).";
+  }
+  $("dlgReclamar").showModal();
+});
+$("drCerrar").onclick = () => $("dlgReclamar").close();
+$("drForm").onsubmit = async e => {
+  e.preventDefault();
+  const v = { nombre: $("drNombre").value.trim(), cargo: $("drCargo").value, contacto: $("drContacto").value.trim(), creado: serverTimestamp() };
+  const m = $("drMensaje").value.trim(); if (m) v.mensaje = m.slice(0, 300);
+  if (v.nombre.length < 2 || v.contacto.length < 3) return void ($("drMsg").textContent = "Escribe tu nombre y un contacto de la tienda.");
+  $("drEnviar").disabled = true;
+  try { await set(ref(db, "traspasos/" + ID + "/" + usuario.uid), v);
+    $("drMsg").textContent = "¡Listo! Lo revisamos y te escribimos al correo de tu cuenta."; $("drEnviar").hidden = true; }
+  catch(err){ $("drEnviar").disabled = false; $("drMsg").textContent = usuario.emailVerified ? "No se pudo enviar. Revisa la conexión." : "Primero confirma tu correo: te llegó un enlace al crear la cuenta."; }
+};
 
 /* ▌BLOQUE 13 · Pestañas ═════════════════════════════════════════════════════════
    Cambio de pestaña del perfil. */

@@ -138,6 +138,14 @@
   .dfBtns{display:flex;gap:var(--e2);flex:none;}
   .dfLogo{width:64px;height:64px;font-size:var(--t4);}
   #dfMsg{min-height:1.5em;}
+  /* ---------------------------------------------------------- ¿eres el dueño? */
+  .reclamo{margin:var(--e3) var(--e3) 0;font-size:var(--t2);color:var(--apagado);}
+  button.enlace{background:none;border:0;padding:0;color:var(--accion-texto);font:inherit;text-decoration:underline;cursor:pointer;}
+  #drForm label{display:block;margin-top:var(--e3);font-size:var(--t2);color:var(--apagado);}
+  #drForm input,#drForm select,#drForm textarea{display:block;width:100%;margin-top:6px;font:inherit;font-size:var(--t3);box-sizing:border-box;}
+  #drForm textarea{min-height:72px;resize:vertical;}
+  #dlgReclamar{max-width:480px;}
+  .drBtns{display:flex;gap:var(--e2);justify-content:flex-end;margin-top:var(--e4);}
   @media (max-width:600px){
     dialog.hoja{margin:auto 0 0;width:100%;max-width:none;border-radius:var(--radio-hoja) var(--radio-hoja) 0 0;padding:var(--e3) var(--e4) var(--e5);}
     .dfFila{flex-wrap:wrap;} .dfBtns{width:100%;} .dfBtns .btn{flex:1;}
