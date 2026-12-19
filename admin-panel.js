@@ -1,40 +1,40 @@
-import { montarIdentidad, aplicarMarca } from './identidad.js?v=5ce6db57d12f';
-import { planPublicacion } from "./admin-publicacion.js?v=5ce6db57d12f";
-import { avisarError } from "./errores.js?v=5ce6db57d12f";
+import { montarIdentidad, aplicarMarca } from './identidad.js?v=894de30a35fa';
+import { planPublicacion } from "./admin-publicacion.js?v=894de30a35fa";
+import { avisarError } from "./errores.js?v=894de30a35fa";
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { getDatabase, connectDatabaseEmulator, ref, onValue, set, get, push, remove, update, query, limitToLast, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 import { initializeAuth, indexedDBLocalPersistence, browserLocalPersistence, browserSessionPersistence, connectAuthEmulator, signInWithEmailAndPassword, signOut, onAuthStateChanged, signInAnonymously } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import { aEpoch, estaVigente, urlGoogle, bajarIcs, fechaLegible, cuantoFalta, ordenar,
-         MES_LARGO, DOWS, mesDesplazado, celdasDelMes, porFecha } from "./agenda.js?v=5ce6db57d12f";
-import { activarPush, renovarPush, pushActivo } from "./push.js?v=5ce6db57d12f";
-import { qrImg, qrPng } from "./qr.js?v=5ce6db57d12f";
-import { slug, SALA, BASE, TIENDA, BASE_T, MAX_TIMERS, numTimer, salaDeTimer, nombreTienda, iniciales, COLOR_TIENDA, INVITADO, PERSONAL, SIN_TIENDA } from "./sala.js?v=5ce6db57d12f";
-import { vigilar } from "./mantenimiento.js?v=5ce6db57d12f";
-import { estoyEnLinea } from "./presencia.js?v=5ce6db57d12f";
-import { barras } from "./graficos.js?v=5ce6db57d12f";
-import { AUTO, ICONOS, ICONOS_EVENTO, parche, repartoEvento, claveFila, norm as normNombre } from "./insignias.js?v=5ce6db57d12f";
-import { claveJugador, porCategoria } from "./clasificacion.js?v=5ce6db57d12f";
-import { planClaves, parecido } from "./jugadores.js?v=5ce6db57d12f";
-import { importarArchivo, importarTexto, PLANTILLA } from "./importar.js?v=5ce6db57d12f";
+         MES_LARGO, DOWS, mesDesplazado, celdasDelMes, porFecha } from "./agenda.js?v=894de30a35fa";
+import { activarPush, renovarPush, pushActivo } from "./push.js?v=894de30a35fa";
+import { qrImg, qrPng } from "./qr.js?v=894de30a35fa";
+import { slug, SALA, BASE, TIENDA, BASE_T, MAX_TIMERS, numTimer, salaDeTimer, nombreTienda, iniciales, COLOR_TIENDA, INVITADO, PERSONAL, SIN_TIENDA } from "./sala.js?v=894de30a35fa";
+import { vigilar } from "./mantenimiento.js?v=894de30a35fa";
+import { estoyEnLinea } from "./presencia.js?v=894de30a35fa";
+import { barras } from "./graficos.js?v=894de30a35fa";
+import { AUTO, ICONOS, ICONOS_EVENTO, parche, repartoEvento, claveFila, norm as normNombre } from "./insignias.js?v=894de30a35fa";
+import { claveJugador, porCategoria } from "./clasificacion.js?v=894de30a35fa";
+import { planClaves, parecido } from "./jugadores.js?v=894de30a35fa";
+import { importarArchivo, importarTexto, PLANTILLA } from "./importar.js?v=894de30a35fa";
 import { rondasDe, resumen, tabla, emparejar, rondasSugeridas, aPairings, aHistorial,
          delCorte, emparejarCorte, clasificacion, tamanoCorte, corteTerminado, nombreCorte, CORTES,
-         GANA_A, GANA_B, EMPATE, DOBLE } from "./torneo.js?v=5ce6db57d12f";
+         GANA_A, GANA_B, EMPATE, DOBLE } from "./torneo.js?v=894de30a35fa";
 import { MAPA as PAL_MAPA, TOKENS as PAL_TOKENS, DEF as PAL_DEF, PRESETS as PAL_SETS,
          leerColor, formatear, extraerColores, contraste, derivar, resolver,
-         revisar, esOriginal, aplicar as palAplicarEn, alDia } from "./paleta.js?v=5ce6db57d12f";
+         revisar, esOriginal, aplicar as palAplicarEn, alDia } from "./paleta.js?v=894de30a35fa";
 /* Los módulos de las imágenes (tabla final, calendario, fondo) pesan y solo se usan al apretar un botón: se bajan entonces. */
-const tablaFinal = () => import("./tablafinal.js?v=5ce6db57d12f");
-const entregarCalendario = datos => import("./calendarioimg.js?v=5ce6db57d12f").then(m => m.entregarCalendario(datos));
-const dibujarCalendario = datos => import("./calendarioimg.js?v=5ce6db57d12f").then(m => m.dibujarCalendario(datos));
-const entregarFechas = datos => import("./calendarioimg.js?v=5ce6db57d12f").then(m => m.entregarFechas(datos));
-const dibujarFechas = datos => import("./calendarioimg.js?v=5ce6db57d12f").then(m => m.dibujarFechas(datos));
+const tablaFinal = () => import("./tablafinal.js?v=894de30a35fa");
+const entregarCalendario = datos => import("./calendarioimg.js?v=894de30a35fa").then(m => m.entregarCalendario(datos));
+const dibujarCalendario = datos => import("./calendarioimg.js?v=894de30a35fa").then(m => m.dibujarCalendario(datos));
+const entregarFechas = datos => import("./calendarioimg.js?v=894de30a35fa").then(m => m.entregarFechas(datos));
+const dibujarFechas = datos => import("./calendarioimg.js?v=894de30a35fa").then(m => m.dibujarFechas(datos));
 let FONDO_DEF = null;   // fondoimg.js: se carga al abrir la pestaña Tienda (fiAbrir)
-import { celdaCsv } from "./csv.js?v=5ce6db57d12f";
-import { vistaDe, publicable } from "./vistapub.js?v=5ce6db57d12f";
-import { leerLista, division, hoja, imprimir, ddmmaaaa, cargarEstandar, usarTemporadaDe } from "./listamazo.js?v=5ce6db57d12f";
-import { pokemonDe, clasificar, hash } from "./arquetipos.js?v=5ce6db57d12f";
-import { rondasDesde, tipoDe, vocabulario, pokemonTodos, canonica } from "./partidas.js?v=5ce6db57d12f";
-import { opciones as selOpciones, montar as selMontar, refrescar as selRefrescar } from "./selpoke.js?v=5ce6db57d12f";
+import { celdaCsv } from "./csv.js?v=894de30a35fa";
+import { vistaDe, publicable } from "./vistapub.js?v=894de30a35fa";
+import { leerLista, division, hoja, imprimir, ddmmaaaa, cargarEstandar, usarTemporadaDe } from "./listamazo.js?v=894de30a35fa";
+import { pokemonDe, clasificar, hash } from "./arquetipos.js?v=894de30a35fa";
+import { rondasDesde, tipoDe, vocabulario, pokemonTodos, canonica } from "./partidas.js?v=894de30a35fa";
+import { opciones as selOpciones, montar as selMontar, refrescar as selRefrescar } from "./selpoke.js?v=894de30a35fa";
 
 /* ▌BLOQUE 11 · Arranque: Firebase, sala y utilidades ════════════════════════════
    Conecta Firebase (app «invitado» si la sala es de invitado), apunta al emulador si corresponde,
@@ -202,7 +202,7 @@ if (SIN_TIENDA){
   $("fLogo").closest("section").hidden = true;
   ["archiveBtn", "archFechaLbl", "archJuegoLbl", "archFmLbl"].forEach(id => $(id).hidden = true);
   /* Sin tienda no se archiva ni hay clasificación del mes: fuera los torneos archivados y los puntos por puesto. */
-  ["archCard", "ptsCard"].forEach(id => $(id).hidden = true);
+  $("archCard").hidden = true;
   $("bjTit").textContent = "Jugadores";
   $("archTxt").textContent = "Cuando termine el torneo, descarga la tabla final como imagen para compartirla.";
 }
@@ -1161,7 +1161,7 @@ function renderClock(){
 let latidoPagina = null;
 const latidoDePagina = () => { if (!latidoPagina) latidoPagina = setInterval(() => { try { renderClock(); } catch(e){ console.warn("No se pudo completar una operación opcional", e); } }, 250); };
 try {
-  const w = new Worker("reloj-worker.js?v=5ce6db57d12f");
+  const w = new Worker("reloj-worker.js?v=894de30a35fa");
   w.onmessage = () => { try { renderClock(); } catch(e){ console.warn("No se pudo completar una operación opcional", e); } };
   w.onerror = latidoDePagina;
 } catch(e){ latidoDePagina(); }
@@ -2114,6 +2114,8 @@ async function guardarVista(){
   } catch(e){ $("vistaMsg").innerHTML = '<span class="err">' + esc(mensajeConexion(e)) + "</span>"; }
 }
 ["vistaPos", "vistaPts", "vistaRec", "vistaPct"].forEach(id => $(id).onchange = guardarVista);
+/* Al archivar, la tabla final queda a la vista aunque «Posiciones» estuviera apagada durante el torneo. */
+function posicionesAlCerrar(){ if (!VISTA.pos){ $("vistaPos").checked = true; guardarVista(); } }
 onValue(ref(db, BASE + "/vistaJugadores"), s => { VISTA = vistaDe(s.val()); pintarVista(); }, () => {});
 
 onValue(ref(db, BASE + "/pairings"), snap => {
@@ -2390,15 +2392,17 @@ const R_BZ = ref(db, "barajasTorneo/" + TIENDA + "/" + SALA);   // aparte de sal
 let BZ = { torneo: "", b: {} }, BZ_VOC = null, BZ_BASE = null, BZ_L = null, BZ_FIRMA = "", BZ_DELISTA = {};   // BZ_DELISTA: clave → la baraja de su lista inscrita
 const claveBz = (p, i, id0 = ID_POR_PUESTO[i]) => { const id = String(id0 || ""); return /^[0-9]{6,8}$/.test(id) ? "i" + id : "n" + hash(normNombre(p.name)); };
 const bzDe = () => parsed && BZ.torneo === parsed.name ? BZ.b : {};
-function escucharBarajas(){ onValue(R_BZ, s => { const v = s.val() || {}; BZ = { torneo: v.torneo || "", b: v.b || {} }; pintarBarajas(); }, () => {}); }
+function escucharBarajas(){ onValue(R_BZ, s => { const v = s.val() || {}; BZ = { torneo: v.torneo || "", b: v.b || {} }; pintarBarajas(); refrescarBzTn(); }, () => {}); }
+/* El vocabulario de Pokémon (para elegir la baraja) se carga una sola vez, para los dos modos. */
+let BZ_CARGA = null;
+const cargarVocBz = () => BZ_CARGA ??= (async () => { const todos = pokemonTodos(); BZ_BASE = await cargarEstandar().catch(() => null); BZ_VOC = vocabulario(BZ_BASE, await todos); selOpciones(BZ_VOC); })();
 async function pintarBarajas(){
   const card = $("bzCard");
-  if (!parsed || SIN_TIENDA){ card.hidden = true; BZ_FIRMA = ""; return; }
+  if (!parsed || SIN_TIENDA){ card.hidden = true; BZ_FIRMA = ""; pintarEtapas(); return; }
   card.hidden = false;
   if (!BZ_VOC){
     $("bzLista").innerHTML = '<li class="muted">Cargando los Pokémon…</li>';
-    const todos = pokemonTodos(); BZ_BASE = await cargarEstandar().catch(() => null); BZ_VOC = vocabulario(BZ_BASE, await todos); selOpciones(BZ_VOC);
-    BZ_FIRMA = "";
+    await cargarVocBz(); BZ_FIRMA = "";
   }
   if (!BZ_L){ BZ_L = {}; listasCerca($("archDate").value || parsed.fecha || new Date().toISOString().slice(0, 10)).then(L => { BZ_L = L; BZ_FIRMA = ""; pintarBarajas(); }).catch(() => {}); }
   const filas = parsed.standings.map((p, i) => {
@@ -2421,13 +2425,17 @@ async function pintarBarajas(){
   });
   const n = filas.filter(f => b[f.k] || f.deLista).length;
   $("bzCuenta").textContent = n + " de " + filas.length + " con baraja";
+  pintarEtapas();
 }
-async function guardarBaraja(k, v){
+/* torneo: el nombre del archivo, o «pagina:<creado>» para el torneo de la página (un sábado y el siguiente se llaman igual). */
+async function guardarBaraja(k, v, torneo = parsed && parsed.name){
+  const caja = torneo && torneo.startsWith("pagina:") ? $("tnMsg") : $("bzMsg");
+  if (!torneo) return;
   try {
-    if (BZ.torneo !== parsed.name) await set(R_BZ, { torneo: parsed.name, ...(v ? { b: { [k]: v } } : {}) });
+    if (BZ.torneo !== torneo) await set(R_BZ, { torneo, ...(v ? { b: { [k]: v } } : {}) });
     else await update(R_BZ, { ["b/" + k]: v || null });
-    $("bzMsg").textContent = "";
-  } catch(e){ $("bzMsg").innerHTML = '<span class="err">No se guardó: ' + esc(mensajeConexion(e)) + "</span>"; }
+    caja.textContent = "";
+  } catch(e){ caja.innerHTML = '<span class="err">No se guardó la baraja: ' + esc(mensajeConexion(e)) + "</span>"; }
 }
 
 /* El formato que sugiere el nombre del torneo («GLC», «Expandido»); la tienda lo corrige con el selector. */
@@ -2488,6 +2496,7 @@ async function archivarTorneo(){
     if (BZ.torneo) set(R_BZ, null).catch(() => {});   // ya quedaron en cada fila
     anotarJugo(registro.standings.map(f => f.uid));
     enviarPartidas(clave, registro, ids).catch(e => console.warn("No se pudieron dejar las partidas para Mis partidas", e));
+    posicionesAlCerrar();
     $("archMsg").innerHTML = '<span class="ok">Archivado ✓ ' + esc(parsed.name) +
                              ' &middot; ' + fechaLarga(f) +
                              (enlazadas ? ' &middot; ' + enlazadas +
@@ -2537,8 +2546,8 @@ async function tfDibujar(){
 async function abrirTabla(datos){
   TF.datos = datos; TF.cv = null;
   const n = datos.filas.filter(f => f.baraja).length;
-  $("tfNota").textContent = n ? "Con la baraja de " + n + " de " + datos.filas.length + " jugadores (las que se anotaron en «Barajas de los jugadores» o venían en su lista)."
-    : datos.barajas ? "Si anotas con qué baraja jugó cada uno (en «Barajas de los jugadores»), sale en la imagen." : "";
+  $("tfNota").textContent = n ? "Con la baraja de " + n + " de " + datos.filas.length + " jugadores (las anotadas en Preparar o las de su lista)."
+    : datos.barajas ? "Si anotas con qué baraja jugó cada uno (en Preparar), sale en la imagen." : "";
   $("tfPrev").replaceChildren();
   $("tfDlg").showModal();
   const e = await estiloImagenes();
@@ -2857,17 +2866,85 @@ const R_TN = ref(db, BASE + "/torneo");
 const rutaT = k => BASE + "/torneo" + (k ? "/" + k : "");
 const rutaJ = id => "jugadores/" + TIENDA + (id ? "/" + id : "");
 let TN = null, BASEJ = {}, MODO = "archivo", modoLeido = false;
+
+/* ── Las tres etapas (Preparar, Jugar, Cerrar). La barra se marca sola según cómo va el torneo y, cuando cambia la
+   etapa, abre esa y pliega las otras; si la persona abre o cierra una a mano, se respeta hasta el próximo cambio.
+   Desde archivo no se sabe cuál es la última ronda: se da por terminada cuando la ronda leída llega a las rondas
+   suizas y tiene todos los resultados (Cerrar se puede abrir igual antes). */
+let ETAPA_TN = 1, RES_TN = ["", "", ""], ET_ULT = "";
+function pintarEtapas(){
+  let e, res;
+  if (MODO === "pagina"){ e = ETAPA_TN; res = RES_TN; }
+  else {
+    const tot = parseInt($("rondasTot").value, 10) || 0, bz = $("bzCard").hidden ? "" : $("bzCuenta").textContent;
+    e = !parsed ? 1 : tot && parsed.lastRound >= tot && parsed.phase === "results" ? 3 : 2;
+    res = [!parsed ? "Carga el archivo del torneo" : parsed.standings.length + " jugadores" + (bz ? " · " + bz : ""),
+           !parsed ? "Todavía no empieza" : "Ronda " + parsed.lastRound + (tot ? " de " + tot : "") + (parsed.phase === "results" ? " · con todos los resultados" : " · en juego"),
+           SIN_TIENDA ? "La imagen de la tabla final" : e === 3 ? "Archivar e imagen final" : "Cuando termine la última ronda"];
+  }
+  const NOM = ["Preparar", "Jugar", "Cerrar"];
+  $("etapas").innerHTML = NOM.map((t, i) => '<li class="' + (i + 1 < e ? "hecha" : i + 1 === e ? "ahora" : "") + '"><button type="button" data-et="' + (i + 1) + '"' +
+    (i + 1 === e ? ' aria-current="step"' : "") + '><span class="num">' + (i + 1 < e ? "✓" : i + 1) + "</span><b>" + t + "</b><small>" + esc(res[i]) + "</small></button></li>").join("");
+  [1, 2, 3].forEach(i => { $("et" + i + "Res").textContent = res[i - 1]; $("et" + i).classList.toggle("hecha", i < e); $("et" + i).classList.toggle("ahora", i === e);
+    $("et" + i).querySelector(".num").textContent = i < e ? "✓" : i; });
+  if (MODO + e !== ET_ULT){ ET_ULT = MODO + e; [1, 2, 3].forEach(i => $("et" + i).open = i === e); }
+}
+$("etapas").onclick = ev => {
+  const b = ev.target.closest("[data-et]"); if (!b) return;
+  const d = $("et" + b.dataset.et); d.open = true;
+  d.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+};
+$("rondasTot").addEventListener("change", () => pintarEtapas());
+
+/* ── Barajas del torneo de la página: en las mismas barajasTorneo que desde archivo (solo las lee el staff: en salas/
+   las vería cualquiera, también el rival de la mesa). Clave «j» + hash del jugador de la base. La anotada vale más que
+   la de su lista inscrita (como desde archivo). Al archivar, la anotada pasa a cada fila (`b`). */
+const tnClaveBz = () => TN ? ("pagina:" + (TN.creado || TN.nombre)).slice(0, 200) : "";
+const claveBzJ = id => "j" + hash(id);
+const bzTn = () => TN && BZ.torneo === tnClaveBz() ? BZ.b : {};
+let BZ_LT = { clave: "", L: null };   // las listas inscritas de la semana del torneo
+function deListaTn(id){
+  if (!TN || !BZ_BASE) return "";
+  const clave = tnClaveBz();
+  if (BZ_LT.clave !== clave){ BZ_LT = { clave, L: null };
+    listasCerca(TN.fecha).then(L => { if (BZ_LT.clave === clave){ BZ_LT.L = L; pintarTorneo(); } }).catch(() => {}); }
+  if (!BZ_LT.L) return "";
+  const j = (TN.jugadores || {})[id] || {};
+  return arquetipoDe(listaDe(BZ_LT.L, { name: j.nombre || "", uid: (BASEJ[id] || {}).uid }, ""), BZ_BASE);
+}
+const barajaTn = id => bzTn()[claveBzJ(id)] || deListaTn(id);
+function filasBzTn(ids, quitar){
+  return '<ul class="bzLista">' + ids.map(id => {
+    const J = TN.jugadores[id], dl = deListaTn(id);
+    return '<li><div class="bzNom">' + esc(J.nombre) + (quitar ? ' <button class="bzQuitar" type="button" data-quitar="' + esc(id) + '" aria-label="Quitar a ' + esc(J.nombre) + '">×</button>' : "") +
+      "<small>" + (dl ? "De su lista: " + esc(dl) : "Sin lista: escríbela a mano") + '</small></div><input data-bzt="' + claveBzJ(id) + '" aria-label="Baraja de ' + esc(J.nombre) +
+      '" placeholder="' + (dl ? "Otra que la de su lista" : "Baraja") + '"></li>';
+  }).join("") + "</ul>";
+}
+async function montarBzTn(){
+  if (!document.querySelector("#panelP input[data-bzt]")) return;
+  const primera = !BZ_VOC; await cargarVocBz();
+  if (primera) return pintarTorneo();   // ahora se pueden leer las de su lista
+  const b = bzTn(), clave = tnClaveBz();
+  document.querySelectorAll("#panelP input[data-bzt]").forEach(inp => {
+    if (inp.dataset.listo) return; inp.dataset.listo = "1";
+    inp.value = b[inp.dataset.bzt] || ""; selMontar(inp);
+    inp.addEventListener("change", () => guardarBaraja(inp.dataset.bzt, canonica(inp.value, BZ_VOC), clave));
+  });
+}
+/* Llega una baraja (de este u otro celular del staff): se vuelve a pintar, salvo mientras se escribe una. */
+function refrescarBzTn(){ if (TN && !document.activeElement?.matches?.("input[data-bzt]")) pintarTorneo(); }
 /* Lo recordado antes de que el modo se llamara «archivo» también abre acá. */
 try { MODO = localStorage.getItem(LS("modoTorneo")) === "pagina" ? "pagina" : "archivo"; } catch(e){ console.warn("No se pudo completar una operación opcional", e); }
 function elegirModo(m){
   MODO = m;
   try { localStorage.setItem(LS("modoTorneo"), m); } catch(e){ console.warn("No se pudo completar una operación opcional", e); }
   document.querySelectorAll("[data-modo]").forEach(b => b.setAttribute("aria-selected", String(b.dataset.modo === m)));
-  $("modoArchivo").hidden = m !== "archivo";
-  $("modoPagina").hidden = m !== "pagina";
+  document.querySelectorAll("#panelP [data-solo]").forEach(x => x.hidden = x.dataset.solo !== m);
   $("modoTxt").textContent = m === "archivo"
     ? "Cargas el archivo del torneo (el que guarda tu programa de torneos, un CSV, el bloc de notas o celdas pegadas desde Excel) y acá se ven y se publican las mesas, los resultados y la tabla."
     : "La página corre el torneo: inscribes a los jugadores por nombre, empareja en suizo, anotas quién ganó cada mesa y la tabla se arma sola, con los desempates del manual.";
+  pintarEtapas();
 }
 document.querySelectorAll("[data-modo]").forEach(b => b.onclick = () => elegirModo(b.dataset.modo));
 elegirModo(MODO);
@@ -2885,7 +2962,7 @@ function escucharTorneoPagina(){
     if (!modoLeido && TN && !TN.archivado) elegirModo("pagina");
     modoLeido = true;
     pintarTorneo(); pintarBaseJ();
-  }, () => { $("tnCuerpo").innerHTML = '<div class="muted">No se pudo leer el torneo. ¿Publicaste las reglas nuevas?</div>'; });
+  }, () => { $("tnPrep").innerHTML = '<div class="muted">No se pudo leer el torneo. ¿Publicaste las reglas nuevas?</div>'; });
   onValue(ref(db, rutaJ()), s => { BASEJ = s.val() || {}; pintarBaseJ(); pintarHist(); },
     () => { $("bjLista").innerHTML = '<div class="muted">No se pudo leer la base. ¿Publicaste las reglas nuevas?</div>'; });
 }
@@ -2942,95 +3019,131 @@ const conArticulo = nombre => (/s$/.test(nombre) ? "los " : "la ") + nombre.toLo
 const opcionesCorte = v => CORTES.map(k => '<option value="' + k + '"' + (k === (v || 0) ? " selected" : "") + ">" +
   (k ? "Top " + k : "Sin top cut") + "</option>").join("");
 const selCorte = () => '<label style="margin:0">Top cut <select id="tnCorteSel" style="margin-left:6px">' + opcionesCorte(TN.corte) + "</select></label>";
+/* El torneo de la página, repartido en las tres etapas: Preparar (inscritos y sus barajas), Jugar (la ronda, la tabla,
+   los jugadores) y Cerrar (lo que falta, archivar, la imagen). Descartar va a la zona de peligro. */
 function pintarTorneo(){
-  if (!TN) return pintarNuevo();
+  if (!TN){
+    ETAPA_TN = 1; RES_TN = ["Crea el torneo", "Todavía no empieza", "Cuando termine la última ronda"];
+    pintarNuevo();
+    $("tnJuego").innerHTML = '<div class="muted">Empieza cuando crees el torneo y emparejes la ronda 1.</div>';
+    $("tnCierre").innerHTML = '<div class="muted">Se abre al terminar la última ronda.</div>';
+    $("tnPeligro").innerHTML = '<div class="muted">No hay un torneo en curso.</div>';
+    return pintarEtapas();
+  }
   const rs = rondasDe(TN), J = TN.jugadores || {}, ids = Object.keys(J), n = rs.length;
   const tot = TN.rondas || rondasSugeridas(ids.length);
-  let h = '<div class="row"><h2 class="h2p" style="margin:0;flex:1">' + esc(TN.nombre) + '</h2><span class="muted">' +
+  const orden = l => l.sort((a, b) => J[a].nombre.localeCompare(J[b].nombre, "es"));
+  const conBz = ids.filter(id => barajaTn(id)).length;
+  const cuentaBz = ids.length ? '<div class="muted" style="margin-top:10px"><b>' + conBz + " de " + ids.length + "</b> con baraja. Quien subió lista trae la suya; " +
+    "a quien no, escríbesela (también puedes corregir la de la lista). Solo la ven ustedes: sale en la imagen y en Mis partidas al archivar.</div>" : "";
+  let prep = '<div class="row"><h2 class="h2p" style="margin:0;flex:1">' + esc(TN.nombre) + '</h2><span class="muted">' +
     esc(fechaLarga(TN.fecha)) + (TN.minutos ? " · rondas de " + TN.minutos + " min" : "") + "</span></div>";
+  let juego = "", cierre = "", fin = !!TN.archivado, r2 = "Todavía no empieza";
 
   if (!n){
     /* Inscripción: todavía no hay rondas. */
     const k = ids.length, sug = rondasSugeridas(k);
-    h += '<div class="rondasBox"><label>Rondas suizas <input type="number" id="tnRondas" min="1" max="20" placeholder="' + sug + '" value="' + (TN.rondas || "") + '"></label>' +
-      '<span class="muted">' + (TN.rondas ? "Fijas en " + TN.rondas + ". Bórralas para que se calculen solas." : "Automático: " + sug + " para " + k + (k === 1 ? " jugador" : " jugadores") + ", como pide el manual. Escribe otro número si tu torneo tiene otras.") + "</span></div>";
-    h += '<div class="muted" style="margin-top:4px">' + k + (k === 1 ? " inscrito" : " inscritos") +
-      ". Búscalos abajo, en los jugadores de la tienda.</div>" +
-      (k ? '<div class="chips">' + ids.sort((a, b) => J[a].nombre.localeCompare(J[b].nombre)).map(id =>
-        '<span class="chip">' + esc(J[id].nombre) + '<button data-quitar="' + esc(id) + '" aria-label="Quitar a ' + esc(J[id].nombre) + '">×</button></span>').join("") + "</div>" : "") +
+    prep += '<div class="rondasBox"><label>Rondas suizas <input type="number" id="tnRondas" min="1" max="20" placeholder="' + sug + '" value="' + (TN.rondas || "") + '"></label>' +
+      '<span class="muted">' + (TN.rondas ? "Fijas en " + TN.rondas + ". Bórralas para que se calculen solas." : "Automático: " + sug + " para " + k + (k === 1 ? " jugador" : " jugadores") + ", como pide el manual. Escribe otro número si tu torneo tiene otras.") + "</span></div>" +
       eventosConInscritos().map(ev => '<div class="row" style="margin-top:8px"><button class="small sec" data-insc="' + esc(ev.id) + '">Agregar los inscritos de «' +
-        esc(ev.titulo) + "»</button><span class=\"muted\" style=\"flex:1\">Entran con su cuenta: su resultado llega a su perfil.</span></div>").join("") +
+        esc(ev.titulo) + "»</button><span class=\"muted\" style=\"flex:1\">Entran con su cuenta y su lista: su resultado llega a su perfil.</span></div>").join("") +
       '<div class="row" style="margin-top:8px">' + selCorte() + '<span class="muted" style="flex:1">' +
       (TN.corte ? "Después del suizo, los " + TN.corte + " primeros de la tabla juegan eliminación directa." : "Se puede cambiar hasta que termine el suizo.") + "</span></div>" +
-      '<div class="row" style="margin-top:12px"><button id="tnEmparejar"' + (k < 2 ? " disabled" : "") + ">Emparejar la ronda 1</button>" +
-      '<button class="sec small" id="tnDescartar">Descartar torneo</button></div>';
+      '<div class="muted" style="margin-top:10px">' + k + (k === 1 ? " inscrito" : " inscritos") + ". Búscalos abajo, en los jugadores de la tienda.</div>" +
+      cuentaBz + (k ? filasBzTn(orden(ids.slice()), true) : "") +
+      '<div class="row" style="margin-top:12px"><button id="tnEmparejar"' + (k < 2 ? " disabled" : "") + ">Emparejar la ronda 1</button></div>";
+    juego = '<div class="muted">Empieza cuando emparejes la ronda 1.</div>';
   } else {
+    prep += '<div class="muted" style="margin-top:4px">' + ids.length + " jugadores. Para retirar a alguien, ve a «Jugadores» en Jugar.</div>" +
+      cuentaBz + filasBzTn(orden(ids.slice()), false);
     const act = rs[n - 1], antes = resumen(TN, n - 1), pend = act.mesas.filter(m => m.b && m.r == null).length;
     const cortes = delCorte(TN), enCorte = cortes.length > 0, corteAct = esDelCorte(act);
     const titulo = corteAct ? "Top " + cortes[0].mesas.length * 2 + " · " + nombreCorte(act.mesas.length * 2) : "Ronda " + n + " de " + tot;
+    r2 = titulo + (pend ? " · " + pend + (pend === 1 ? " mesa" : " mesas") + " sin resultado" : "");
     /* Durante el suizo las rondas se pueden corregir (no menos que las ya jugadas). */
-    if (!enCorte && !TN.archivado) h += '<div class="rondasBox"><label>Rondas suizas <input type="number" id="tnRondas" min="' + n + '" max="20" value="' + tot + '"></label>' +
+    if (!enCorte && !TN.archivado) juego += '<div class="rondasBox"><label>Rondas suizas <input type="number" id="tnRondas" min="' + n + '" max="20" value="' + tot + '"></label>' +
       '<span class="muted">El manual pide ' + rondasSugeridas(ids.length) + " para " + ids.length + " jugadores. Si te equivocaste, cámbialas acá.</span></div>";
-    h += '<div style="margin-top:6px;font-size:var(--t3)"><b>' + titulo + "</b> · " +
+    juego += '<div style="margin-top:6px;font-size:var(--t3)"><b>' + titulo + "</b> · " +
       (pend ? '<span class="warnc">' + pend + (pend === 1 ? " mesa sin resultado" : " mesas sin resultado") + "</span>"
             : '<span class="ok">todos los resultados anotados</span>') + "</div>" +
       (TN.archivado ? "" : '<div class="muted" style="margin-top:2px">Toca al ganador de cada mesa. Tocarlo de nuevo borra el resultado.' +
         (corteAct ? " En el top cut no hay empate: se juega hasta que alguien gane." : "") + "</div>") +
       '<div style="margin-top:8px">' + act.mesas.map((m, i) => mesaHtml(m, i, antes, !TN.archivado, corteAct)).join("") + "</div>";
 
-    h += '<div class="row" style="margin-top:14px">';
+    juego += '<div class="row" style="margin-top:14px">';
     if (TN.archivado){
-      h += '<span class="ok" style="flex:1">Archivado ✓ Ya suma a la clasificación del mes.</span>' +
-        '<button id="tnCerrar">Cerrar el torneo</button>';
+      juego += '<span class="ok" style="flex:1">Archivado ✓ Míralo en Cerrar.</span>';
     } else if (pend){
       /* Falta anotar: nada que emparejar todavía. */
     } else if (!enCorte && n < tot){
-      h += '<button id="tnEmparejar">Emparejar la ronda ' + (n + 1) + "</button>";
+      juego += '<button id="tnEmparejar">Emparejar la ronda ' + (n + 1) + "</button>";
     } else if (!enCorte && tamanoCorte(TN)){
       /* Terminó el suizo y hay corte: se empieza, o se juega otra suiza. */
       const k = tamanoCorte(TN);
-      h += '<button id="tnEmparejar">Empezar el top ' + k + "</button>" + selCorte() +
+      juego += '<button id="tnEmparejar">Empezar el top ' + k + "</button>" + selCorte() +
         '<button class="sec small" id="tnOtra">Jugar una ronda suiza más</button>';
     } else if (enCorte && !corteTerminado(TN)){
-      h += '<button id="tnEmparejar">Emparejar ' + conArticulo(nombreCorte(act.mesas.length)) + "</button>";
+      juego += '<button id="tnEmparejar">Emparejar ' + conArticulo(nombreCorte(act.mesas.length)) + "</button>";
     } else {
-      h += (SIN_TIENDA ? '<span class="ok">Terminó el torneo. Descarga la tabla final abajo.</span>' :
-        '<label style="margin:0;white-space:nowrap">Fecha <input type="date" id="tnArchFecha" value="' + esc(TN.fecha) + '" style="width:auto"></label>' +
-        '<label style="margin:0;white-space:nowrap">Formato <select id="tnArchFm" style="width:auto">' + FM_OPC.map(([v, t]) => '<option value="' + v + '"' + (v === fmDeNombre(TN.nombre) ? " selected" : "") + ">" + t + "</option>").join("") + "</select></label>" +
-        '<button id="tnArchivar">Terminar y archivar</button>') +
+      fin = true;
+      juego += '<span class="ok">Terminó el torneo: ciérralo en el paso 3.</span>' +
         (enCorte ? "" : selCorte() + '<button class="sec small" id="tnOtra">Jugar una ronda suiza más</button>');
     }
-    if (!TN.archivado) h += '<span style="flex:1"></span><button class="sec small" id="tnDeshacer">Deshacer ' +
-      (corteAct ? conArticulo(nombreCorte(act.mesas.length * 2)) : "la ronda " + n) + "</button>" +
-      '<button class="sec small" id="tnDescartar">Descartar torneo</button>';
-    h += "</div>";
+    if (!TN.archivado) juego += '<span style="flex:1"></span><button class="sec small" id="tnDeshacer">Deshacer ' +
+      (corteAct ? conArticulo(nombreCorte(act.mesas.length * 2)) : "la ronda " + n) + "</button>";
+    juego += "</div>";
 
-    /* La tabla, con los desempates a la vista. Con el corte empezado, son las
+    /* La tabla, con los desempates y la baraja a la vista. Con el corte empezado, son las
        posiciones finales: arriba los del corte, según hasta dónde llegaron. */
     const tab = clasificacion(TN);
-    h += '<details class="plegable" open><summary>' + (enCorte ? "Posiciones" : "Tabla") + '</summary><table><tr><th>#</th><th>Jugador</th>' +
+    juego += '<details class="plegable" open><summary>' + (enCorte ? "Posiciones" : "Tabla") + '</summary><div class="tablaScroll"><table><tr><th>#</th><th>Jugador</th><th>Baraja</th>' +
       (enCorte ? "<th>Top cut</th>" : "") + '<th class="num">Pts</th>' +
       '<th class="num">V-D-E</th><th class="num">% rivales</th><th class="num">% riv. de riv.</th></tr>' +
       tab.map(p => "<tr" + (p.drop ? ' class="retirado"' : "") + "><td>" + p.puesto + "</td><td>" + esc(p.nombre) +
-        (p.drop ? " · se retiró" : "") + "</td>" + (enCorte ? "<td>" + esc(p.etapa || "") + "</td>" : "") +
+        (p.drop ? " · se retiró" : "") + '</td><td class="muted">' + esc(barajaTn(p.id) || "—") + "</td>" + (enCorte ? "<td>" + esc(p.etapa || "") + "</td>" : "") +
         '<td class="num">' + p.pts + '</td><td class="num">' + p.w + "-" + p.l + "-" + p.e +
         '</td><td class="num">' + (p.owp * 100).toFixed(2) + '%</td><td class="num">' + (p.oowp * 100).toFixed(2) + "%</td></tr>").join("") +
-      "</table></details>" +
-      '<div class="row" style="margin-top:8px"><button class="sec small" id="tnTablaImg">Imagen de la tabla final</button></div>';
+      "</table></div></details>" +
+      '<div class="row" style="margin-top:8px"><button class="sec small" id="tnTablaImg">Imagen de la tabla</button></div>';
 
     /* Los jugadores: retirar a quien se va, o devolverlo. */
-    if (!TN.archivado && !enCorte) h += '<details class="plegable"><summary>Jugadores (' + ids.filter(id => !J[id].drop).length + " siguen)</summary>" +
-      ids.sort((a, b) => J[a].nombre.localeCompare(J[b].nombre)).map(id => '<div class="miembro"><div class="txt"><b>' + esc(J[id].nombre) + "</b><small>" +
+    if (!TN.archivado && !enCorte) juego += '<details class="plegable"><summary>Jugadores (' + ids.filter(id => !J[id].drop).length + " siguen)</summary>" +
+      orden(ids.slice()).map(id => '<div class="miembro"><div class="txt"><b>' + esc(J[id].nombre) + "</b><small>" +
         (J[id].drop ? "Se retiró después de la ronda " + J[id].drop : (J[id].desde || 1) > 1 ? "Entró en la ronda " + J[id].desde : "Desde la ronda 1") +
         "</small></div>" + (J[id].drop ? '<button class="small sec" data-volver="' + esc(id) + '">Volver a emparejarlo</button>'
                                       : '<button class="small sec" data-retirar="' + esc(id) + '">Retirar</button>') + "</div>").join("") + "</details>";
 
     /* Las rondas anteriores, para revisar. */
-    if (n > 1) h += '<details class="plegable"><summary>Rondas anteriores</summary>' + rs.slice(0, -1).reverse().map(r =>
+    if (n > 1) juego += '<details class="plegable"><summary>Rondas anteriores</summary>' + rs.slice(0, -1).reverse().map(r =>
       '<div style="margin-top:8px;font-weight:600">' + nomRonda(r) + "</div>" + r.mesas.map((m, i) => mesaHtml(m, i, resumen(TN, r.n - 1), false, esDelCorte(r))).join("")).join("") + "</details>";
   }
-  $("tnCuerpo").innerHTML = h;
-  enlazarTorneo();
+
+  /* Cerrar: lo que falta, archivar y la imagen. «Posiciones» se prende sola al archivar. */
+  const imgBtn = '<button class="sec" id="tnTablaImg2">Imagen de la tabla final</button>';
+  if (TN.archivado){
+    cierre = '<div class="ok">Archivado ✓ Ya suma a la clasificación del mes y «Posiciones» quedó a la vista de los jugadores.</div>' +
+      '<div class="row" style="margin-top:12px">' + imgBtn + '<span style="flex:1"></span><button id="tnCerrar">Cerrar el torneo</button></div>';
+  } else if (fin){
+    const faltan = orden(ids.filter(id => !barajaTn(id)));
+    cierre = (faltan.length && !SIN_TIENDA ? '<div class="tnFalta"><b>' + faltan.length + (faltan.length === 1 ? " jugador sin baraja." : " jugadores sin baraja.") + "</b> " +
+        "Anótala ahora y sale en la imagen y en Mis partidas; si no, se archiva igual." + filasBzTn(faltan, false) + "</div>" : "") +
+      (SIN_TIENDA ? '<div class="ok">Terminó el torneo. Descarga la tabla final como imagen para compartirla.</div><div class="row" style="margin-top:10px">' + imgBtn + "</div>" :
+        '<div class="row" style="align-items:flex-end">' +
+        '<label style="margin:0;white-space:nowrap">Fecha <input type="date" id="tnArchFecha" value="' + esc(TN.fecha) + '" style="width:auto"></label>' +
+        '<label style="margin:0;white-space:nowrap">Formato <select id="tnArchFm" style="width:auto">' + FM_OPC.map(([v, t]) => '<option value="' + v + '"' + (v === fmDeNombre(TN.nombre) ? " selected" : "") + ">" + t + "</option>").join("") + "</select></label>" +
+        '<button id="tnArchivar">Terminar y archivar</button>' + imgBtn + "</div>" +
+        '<div class="muted" style="margin-top:8px">Suma a la clasificación del mes y llega a Mis partidas de quien tiene cuenta. ' +
+        "<b>«Posiciones» se prende sola</b> para que los jugadores vean la tabla final, aunque la hayas tenido apagada.</div>");
+  } else cierre = '<div class="muted">Se abre al terminar la última ronda: lo que falta, archivar y la imagen de la tabla final.</div>';
+
+  ETAPA_TN = !n ? 1 : fin ? 3 : 2;
+  RES_TN = [ids.length + (ids.length === 1 ? " jugador" : " jugadores") + " · " + conBz + " con baraja", fin ? n + (n === 1 ? " ronda jugada" : " rondas jugadas") : r2,
+    TN.archivado ? "Archivado ✓" : SIN_TIENDA ? "La imagen de la tabla final" : fin ? "Archivar e imagen final" : "Cuando termine la última ronda"];
+  $("tnPrep").innerHTML = prep; $("tnJuego").innerHTML = juego; $("tnCierre").innerHTML = cierre;
+  $("tnPeligro").innerHTML = TN.archivado ? '<div class="muted">El torneo ya está archivado: para empezar otro, usa «Cerrar el torneo» en Cerrar.</div>' :
+    '<div class="row"><div class="muted" style="flex:1;min-width:200px">Borra «' + esc(TN.nombre) + "» sin archivarlo" + (n ? " y los jugadores dejan de ver sus mesas" : "") +
+    '.</div><button class="mal small" id="tnDescartar">Descartar torneo</button></div>';
+  enlazarTorneo(); montarBzTn(); pintarEtapas();
 }
 
 /* Los eventos de la agenda con inscripción de la semana del torneo (7 días antes o después). */
@@ -3067,7 +3180,7 @@ async function inscritosAlTorneo(ev, boton){
 /* Una mesa. El bye no tiene rival: gana solo. */
 function mesaHtml(m, i, antes, editable, corte = false){
   const J = TN.jugadores || {}, nom = id => (J[id] || {}).nombre || "?";
-  const rec = id => { const p = antes[id]; return p ? p.w + "-" + p.l + "-" + p.e + " · " + p.pts + " pts" : ""; };
+  const rec = id => { const p = antes[id], bz = barajaTn(id); return (p ? p.w + "-" + p.l + "-" + p.e + " · " + p.pts + " pts" : "") + (bz ? "</small><small>" + esc(bz) : ""); };
   if (!m.b && m.perd) return '<div class="mesa"><span class="n">—</span><span class="solo"><b>' + esc(nom(m.a)) + "</b> pierde la ronda sin rival</span></div>";
   if (!m.b) return '<div class="mesa"><span class="n">Bye</span><span class="solo"><b>' + esc(nom(m.a)) + "</b> gana la ronda sin jugar</span></div>";
   const clase = lado => m.r == null || m.r === EMPATE || m.r === DOBLE ? "" : m.r === lado ? " gana" : " pierde";
@@ -3081,7 +3194,7 @@ function mesaHtml(m, i, antes, editable, corte = false){
 }
 
 function enlazarTorneo(){
-  const b = $("tnCuerpo"), n = rondasDe(TN).length;
+  const b = $("panelP"), n = rondasDe(TN).length;
   const btn = (id, f) => { if ($(id)) $(id).onclick = f; };
   b.querySelectorAll("[data-insc]").forEach(x => x.onclick = () => inscritosAlTorneo(AGENDA.find(ev => ev.id === x.dataset.insc), x));
   /* El resultado de una mesa de la ronda actual. Tocar el mismo lo borra. */
@@ -3135,8 +3248,9 @@ function enlazarTorneo(){
     } catch(e){ tnFallo(e); }
   });
   btn("tnArchivar", archivarPagina);
-  btn("tnTablaImg", () => abrirTabla({ torneo: TN.nombre, fecha: TN.fecha, tienda: nombreDeLaTienda(),
-    filas: clasificacion(TN).map(p => ({ puesto: p.puesto, nombre: p.nombre, w: p.w, l: p.l, t: p.e, pts: p.pts, etapa: p.etapa })) }));
+  const tablaImg = () => abrirTabla({ torneo: TN.nombre, fecha: TN.fecha, tienda: nombreDeLaTienda(), barajas: !SIN_TIENDA,
+    filas: clasificacion(TN).map(p => ({ puesto: p.puesto, nombre: p.nombre, w: p.w, l: p.l, t: p.e, pts: p.pts, etapa: p.etapa, baraja: barajaTn(p.id) })) });
+  btn("tnTablaImg", tablaImg); btn("tnTablaImg2", tablaImg);
   btn("tnCerrar", () => {
     if (!confirm("¿Cerrar el torneo? Ya está archivado; los jugadores siguen viendo la última ronda hasta que empieces otro o borres los emparejamientos.")) return;
     escribirT({ [rutaT()]: null }, false).catch(tnFallo);
@@ -3153,7 +3267,9 @@ async function archivarPagina(){
   /* Cada fila con la cuenta de su jugador, si la base la tiene (se inscribió con su cuenta, o la tienda lo
      enlazó): su perfil la encuentra aunque el nombre esté escrito distinto. */
   const uids = [];
-  h.standings.forEach((fila, i) => { const u = (BASEJ[h.ids[i]] || {}).uid; if (u){ fila.uid = u; uids.push(u); } });
+  const bzA = bzTn();
+  h.standings.forEach((fila, i) => { const u = (BASEJ[h.ids[i]] || {}).uid; if (u){ fila.uid = u; uids.push(u); }
+    const b = bzA[claveBzJ(h.ids[i])]; if (b) fila.b = b; });   // la anotada; la de su lista la busca enviarPartidas
   const rutas = {
     [BASE_T + "/historial/" + clave]: { nombre: TN.nombre, fecha: f, mes: f.slice(0, 7), rondas: h.rondas,
       jugadores: h.standings.length, standings: h.standings, partidas: h.partidas, creado: ahora,
@@ -3162,14 +3278,14 @@ async function archivarPagina(){
   Object.keys(TN.jugadores || {}).forEach(id => { if (BASEJ[id]) rutas[rutaJ(id) + "/ultimo"] = ahora; });
   $("tnArchivar").disabled = true;
   try {
-    await escribirT(rutas, false); anotarJugo(uids);
+    await escribirT(rutas, false); anotarJugo(uids); posicionesAlCerrar();
     enviarPartidas(clave, rutas[BASE_T + "/historial/" + clave], {}).catch(e => console.warn("No se pudieron dejar las partidas para Mis partidas", e));
   }
   catch(e){ tnFallo(e); $("tnArchivar").disabled = false; }
 }
 
 function pintarNuevo(){
-  $("tnCuerpo").innerHTML = '<h2 class="h2p">Nuevo torneo</h2>' +
+  $("tnPrep").innerHTML = '<h2 class="h2p">Nuevo torneo</h2>' +
     '<div class="grid2"><label>Nombre del torneo<input id="tnNombre" maxlength="120" placeholder="Liga de los sábados"></label>' +
     '<label>Fecha<input type="date" id="tnFecha" value="' + hoyISO() + '"></label>' +
     '<label>Minutos por ronda<input type="number" id="tnMin" min="0" max="300" placeholder="50"></label>' +
@@ -4762,7 +4878,7 @@ async function fiAbrir(){
   const h = new Date(), a = mesVista ? mesVista.a : h.getFullYear(), m = mesVista ? mesVista.m : h.getMonth();
   if (!fiMes || fiMes.ym !== ymDe(a, m) && !fiMes.cambio){ const d = await imagenDelMes(a, m); fiMes = { ym: ymDe(a, m), a, m, datos: d ? { ...d } : null, cambio: false }; if (fiBorrador) fiControles(); }
   if (fiBorrador) { fiVista(); return; }   // ya cargado: solo refresca la vista (la agenda pudo cambiar)
-  FONDO_DEF = (await import("./fondoimg.js?v=5ce6db57d12f")).FONDO_DEF;
+  FONDO_DEF = (await import("./fondoimg.js?v=894de30a35fa")).FONDO_DEF;
   fiBorrador = { ...FONDO_DEF, ...(await estiloImagenes()) }; fiControles(); fiVista();
 }
 $("fiTipo").onchange = e => { fiBorrador.tipo = e.target.value; fiCambio(); };
@@ -4801,7 +4917,7 @@ $("fiCentrar").onclick = () => { const x = fiEncuadrable(); if (!x) return; Obje
   const prev = $("fiPrev");
   prev.addEventListener("pointerdown", async e => {
     const x = fiEncuadrable(), cv = prev.querySelector("canvas"); if (!x || !cv) return;
-    const { cargarImagen, encuadre } = await import("./fondoimg.js?v=5ce6db57d12f"), img = await cargarImagen(x.fondo); if (!img) return;
+    const { cargarImagen, encuadre } = await import("./fondoimg.js?v=894de30a35fa"), img = await cargarImagen(x.fondo); if (!img) return;
     const p = encuadre(cv.width, cv.height, img, x);
     ini = { x: e.clientX, y: e.clientY, fx: x.focoX || 0, fy: x.focoY || 0, k: cv.width / cv.getBoundingClientRect().width, sobraX: p.w - cv.width, sobraY: p.h - cv.height, obj: x };
     prev.setPointerCapture(e.pointerId); prev.classList.add("arrastrando");

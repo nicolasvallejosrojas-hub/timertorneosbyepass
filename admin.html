@@ -52,16 +52,16 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&family=Newsreader:opsz,wght@6..72,300&family=Barlow+Condensed:ital,wght@0,700;1,800&display=swap">
-<link rel="stylesheet" href="tokens.css?v=5ce6db57d12f">
-<link rel="stylesheet" href="estilo.css?v=5ce6db57d12f">
+<link rel="stylesheet" href="tokens.css?v=894de30a35fa">
+<link rel="stylesheet" href="estilo.css?v=894de30a35fa">
 <!-- ▌BLOQUE 1 · Estilos del panel — Acomodo propio del panel: lienzo del timer, rail de apariencia,
      emparejamientos (desde archivo y torneo de la página), ruleta, calendario y QR. Colores, tipografía y
      componentes comunes vienen de estilo.css. -->
 
-<link rel="stylesheet" href="/paginas/admin.css?v=5ce6db57d12f">
-<link rel="stylesheet" href="/sistema.css?v=5ce6db57d12f">
-<script src="/tema.js?v=5ce6db57d12f"></script>
-<script src="/sistema.js?v=5ce6db57d12f" defer></script>
+<link rel="stylesheet" href="/paginas/admin.css?v=894de30a35fa">
+<link rel="stylesheet" href="/sistema.css?v=894de30a35fa">
+<script src="/tema.js?v=894de30a35fa"></script>
+<script src="/sistema.js?v=894de30a35fa" defer></script>
 </head>
 <body data-pagina="admin">
 <header class="bp-app-header"><a class="bp-brand" href="index.html" aria-label="ByePass, inicio"><span class="bp-symbol" aria-hidden="true"><svg viewBox="-3.85 -0.01 41.15 41.15" aria-hidden="true"><g fill="var(--bp-logo-fondo,var(--pagina))" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="17" y="9" width="19" height="27" rx="3.6" transform="rotate(-42 18 38)"/><rect x="17" y="9" width="19" height="27" rx="3.6" transform="rotate(-28 18 38)"/><rect x="17" y="9" width="19" height="27" rx="3.6" transform="rotate(-14 18 38)"/><g><rect x="17" y="9" width="19" height="27" rx="3.6"/><path fill="none" stroke-width="1.9" stroke-linecap="round" d="M22.6 15.5v13h4.9a3.3 3.3 0 0 0 0-6.6h-4.9h4.2a3.2 3.2 0 0 0 0-6.4z"/></g></g></svg></span><span class="bp-word" aria-hidden="true">ye<span>Pass</span></span></a><p>Tu comunidad. Tu torneo.</p></header>
@@ -441,22 +441,29 @@
 </div>
 </div>
 
-<!-- ▌BLOQUE 5 · Pestaña Emparejamientos (marcado) — Dos modos: «Desde archivo» (vigilar la carpeta, arrastrar
-     o pegar el archivo, plantilla, vista previa, publicar, archivar, recuperar IDs) y «Torneo de la página»
-     (torneo suizo y base de jugadores). Abajo, reparto de premios, puntos por puesto e historial. -->
+<!-- ▌BLOQUE 5 · Pestaña Emparejamientos (marcado) — Dos modos («Desde archivo» y «Torneo de la página») repartidos en
+     tres etapas: Preparar (el archivo o los inscritos, con sus barajas), Jugar (la ronda y publicar) y Cerrar (archivar,
+     imagen final, premios). Abajo: opciones (qué ven los jugadores), torneos archivados y zona de peligro. -->
 <!-- ============================================================
      EMPAREJAMIENTOS
      ============================================================ -->
 <div class="panel hide" id="panelP">
+<!-- Tres etapas: Preparar, Jugar y Cerrar. La barra de arriba (#etapas) se marca sola según cómo va el torneo y abre la
+     etapa en curso (admin-panel.js, pintarEtapas). Cada modo pone lo suyo en cada etapa: data-solo="archivo" o "pagina". -->
 <div class="card">
   <div class="modos" role="tablist" aria-label="Cómo se corre el torneo">
     <button role="tab" data-modo="archivo" aria-selected="true">Desde archivo</button>
     <button role="tab" data-modo="pagina" aria-selected="false">Torneo de la página</button>
   </div>
   <div class="muted" id="modoTxt" style="margin-top:8px"></div>
+  <ol class="etapas" id="etapas" aria-label="Etapas del torneo"></ol>
+  <div id="parseMsg" class="muted" data-solo="archivo" style="margin-top:8px"></div>
+  <div class="row" data-solo="pagina" style="margin-top:8px"><span id="tnMsg" class="muted"></span><span id="tnPub" class="muted"></span></div>
 </div>
 
-<div id="modoArchivo">
+<details class="etapa" id="et1" data-e="1"><summary><span class="num">1</span><b>Preparar</b><span class="res" id="et1Res"></span></summary>
+<div class="etCuerpo">
+<div data-solo="archivo">
 <!-- Tarjeta propia, no anidada dentro de la de abajo: vigilar la carpeta y
      cargar un archivo a mano son dos caminos distintos para lo mismo, no uno
      dentro del otro. -->
@@ -473,7 +480,6 @@
     <div id="vigEstado" class="muted">Apagada. Por ahora hay que arrastrar el archivo a mano.</div>
     <label class="chk" style="margin-top:8px"><input type="checkbox" id="vigAuto" checked> Publicar apenas detecte un cambio</label>
 </div>
-
 <div class="card">
   <div style="margin-bottom:10px">Carga el archivo del torneo y se buscan ah&iacute; los jugadores, las mesas y los resultados.
     Sirve el que guarda tu programa de torneos, un <b>CSV</b> o <b>.txt</b> (en Excel, Guardar como &rsaquo; CSV) o las celdas pegadas abajo.
@@ -498,32 +504,7 @@
       style="width:100%;box-sizing:border-box;margin-top:8px;font-family:inherit"></textarea>
     <button class="small sec" id="pegadoBtn" type="button">Leer lo pegado</button>
   </details>
-  <label class="chk"><input type="checkbox" id="autoPub"> Publicar automáticamente al cargar el archivo</label>
-  <fieldset id="vistaBox" style="margin:10px 0 0;border:1px solid var(--divider);border-radius:var(--radio);padding:8px 12px 10px">
-    <legend style="font-weight:600;padding:0 6px">Qué ven los jugadores</legend>
-    <label class="chk"><input type="checkbox" id="vistaPos"> La pestaña «Posiciones» (la clasificación)</label>
-    <label class="chk"><input type="checkbox" id="vistaPts"> Los puntos de cada jugador (en las mesas y en las posiciones)</label>
-    <label class="chk"><input type="checkbox" id="vistaRec"> El récord (G-P-E) de cada jugador</label>
-    <label class="chk"><input type="checkbox" id="vistaPct"> El % de victorias junto al récord</label>
-    <div class="muted" style="margin-top:6px">Lo que apagues <b>no se publica</b>: tampoco se puede sacar de la consola del navegador. Con los puntos a la vista, los jugadores se ordenan entre ellos mesa a mesa: por eso vienen apagados.
-      Ojo: puntos y récord se calculan uno del otro (3 por victoria, 1 por empate), así que para que nadie pueda sacar los puntos apaga también el récord. El % se calcula del récord.
-      Apaga «Posiciones» hasta el final de la liga y vuelve a prenderla para mostrar la clasificación final.</div>
-    <div id="vistaMsg" class="muted" style="margin-top:4px"></div>
-  </fieldset>
-  <div id="parseMsg" class="muted" style="margin-top:8px"></div>
-  <div id="preview"></div>
-  <div class="row" style="margin-top:12px">
-    <button id="publishBtn" disabled>Publicar a los jugadores</button>
-    <span id="pubMsg" class="muted"></span>
-  </div>
-  <div class="row" style="margin-top:10px;align-items:center">
-    <button id="clearBtn" class="sec">Borrar emparejamientos</button>
-    <span id="clearMsg" class="muted"></span>
-  </div>
-  <div class="muted" style="margin-top:4px">Deja la pesta&ntilde;a de los jugadores en blanco y borra los nombres de Firebase.
-    &Uacute;salo al terminar un torneo o para limpiar una prueba. No afecta a los torneos ya archivados.</div>
 </div>
-
 <div class="card" id="bzCard" hidden>
   <div class="row" style="align-items:baseline"><div style="font-size:var(--t3);flex:1">Barajas de los jugadores</div><span class="muted" id="bzCuenta"></span></div>
   <div class="muted" style="margin:4px 0 8px">Anota con qué baraja juega cada uno, sobre todo quien no inscribió lista: se guarda con el torneo
@@ -532,11 +513,39 @@
   <ul class="bzLista" id="bzLista"></ul>
   <div id="bzMsg" class="muted" style="margin-top:6px"></div>
 </div>
-
+</div>
+<div data-solo="pagina">
+<div class="card" id="tnCard"><div id="tnPrep"><div class="muted">Cargando&hellip;</div></div></div>
+<div class="card" id="bjCard">
+  <div class="row"><h2 class="h2p" style="margin:0;flex:1" id="bjTit">Jugadores de la tienda</h2>
+    <span class="muted" id="bjCuenta"></span></div>
+  <div class="muted" style="margin-top:4px">Se inscriben por nombre. Búscalo y toca Inscribir; si no está, escríbelo y agrégalo.
+    Con Enter: inscribe al único que coincida, o agrega el nombre nuevo.</div>
+  <input type="search" id="bjBuscar" placeholder="Busca o escribe un nombre" aria-label="Buscar o agregar jugador" autocomplete="off">
+  <div id="bjLista" style="margin-top:6px"></div>
+  <div id="bjMsg" class="muted" style="margin-top:6px"></div>
+</div>
+</div>
+</div></details>
+<details class="etapa" id="et2" data-e="2"><summary><span class="num">2</span><b>Jugar</b><span class="res" id="et2Res"></span></summary>
+<div class="etCuerpo">
+<div data-solo="archivo"><div class="card">
+  <div id="preview"></div>
+  <div class="row" style="margin-top:12px">
+    <button id="publishBtn" disabled>Publicar a los jugadores</button>
+    <span id="pubMsg" class="muted"></span>
+  </div>
+</div></div>
+<div data-solo="pagina"><div class="card"><div id="tnJuego"></div></div></div>
+</div></details>
+<details class="etapa" id="et3" data-e="3"><summary><span class="num">3</span><b>Cerrar</b><span class="res" id="et3Res"></span></summary>
+<div class="etCuerpo">
+<div data-solo="archivo">
 <div class="card">
   <div style="font-size:var(--t3);margin-bottom:6px">Cierre del torneo</div>
   <div class="muted" style="margin-bottom:8px" id="archTxt">Cuando el torneo termin&oacute; de verdad, arch&iacute;valo aqu&iacute;.
-    Reci&eacute;n entonces suma a la clasificaci&oacute;n mensual. El archivo no dice cu&aacute;l es la &uacute;ltima ronda, as&iacute; que el bot&oacute;n es manual.</div>
+    Reci&eacute;n entonces suma a la clasificaci&oacute;n mensual. El archivo no dice cu&aacute;l es la &uacute;ltima ronda, as&iacute; que el bot&oacute;n es manual.
+    Al archivar, «Posiciones» se prende sola para que los jugadores vean la tabla final.</div>
   <div class="row" style="align-items:center">
     <label style="white-space:nowrap" id="archFechaLbl">Fecha del torneo <input type="date" id="archDate" style="width:auto"></label>
     <label style="white-space:nowrap" id="archJuegoLbl">Juego <input id="archJuego" list="archJuegos" maxlength="40" placeholder="Opcional" style="width:12em"></label>
@@ -555,27 +564,8 @@
   </details>
   <div id="archMsg" class="muted" style="margin-top:6px"></div>
 </div>
-</div><!-- /modoArchivo -->
-
-<!-- El torneo de la página: la base de jugadores de la tienda y el torneo de
-     este timer. Lo que ven los jugadores sale igual que desde un archivo. -->
-<div id="modoPagina" hidden>
-<div class="card" id="tnCard">
-  <div id="tnCuerpo"><div class="muted">Cargando&hellip;</div></div>
-  <div class="row" style="margin-top:8px"><span id="tnMsg" class="muted"></span><span id="tnPub" class="muted"></span></div>
 </div>
-
-<div class="card" id="bjCard">
-  <div class="row"><h2 class="h2p" style="margin:0;flex:1" id="bjTit">Jugadores de la tienda</h2>
-    <span class="muted" id="bjCuenta"></span></div>
-  <div class="muted" style="margin-top:4px">Se inscriben por nombre. Búscalo y toca Inscribir; si no está, escríbelo y agrégalo.
-    Con Enter: inscribe al único que coincida, o agrega el nombre nuevo.</div>
-  <input type="search" id="bjBuscar" placeholder="Busca o escribe un nombre" aria-label="Buscar o agregar jugador" autocomplete="off">
-  <div id="bjLista" style="margin-top:6px"></div>
-  <div id="bjMsg" class="muted" style="margin-top:6px"></div>
-</div>
-</div>
-
+<div data-solo="pagina"><div class="card"><div id="tnCierre"></div></div></div>
 <div class="card" id="premiosCard">
   <div style="font-size:var(--t3);margin-bottom:6px">Reparto de premios</div>
   <div class="muted" style="margin-bottom:10px">Cuántos sobres (o lo que repartas) le tocan a cada puesto, con la tabla publicada.</div>
@@ -587,15 +577,25 @@
   </div>
   <div id="prTabla" class="muted" style="margin-top:10px"></div>
 </div>
+</div></details>
 
-<div class="card" id="ptsCard">
-  <div style="font-size:var(--t3);margin-bottom:6px">Puntos por puesto</div>
-  <div class="muted">Desde diciembre de 2026 las tablas de todas las tiendas usan una sola escala: 1 punto por jugar m&aacute;s el puesto seg&uacute;n cu&aacute;ntos jugaron
-    (torneos de 4 o m&aacute;s). Es la misma para todos, as&iacute; que no se cambia aqu&iacute;. Los meses anteriores siguen con los puntos que ten&iacute;an.</div>
-</div>
+<details class="card plegable" id="opcCard"><summary>Opciones del torneo</summary>
+  <div data-solo="archivo" style="margin-top:8px"><label class="chk"><input type="checkbox" id="autoPub"> Publicar automáticamente al cargar el archivo</label></div>
+  <fieldset id="vistaBox" style="margin:10px 0 0;border:1px solid var(--divider);border-radius:var(--radio);padding:8px 12px 10px">
+    <legend style="font-weight:600;padding:0 6px">Qué ven los jugadores</legend>
+    <label class="chk"><input type="checkbox" id="vistaPos"> La pestaña «Posiciones» (la clasificación)</label>
+    <label class="chk"><input type="checkbox" id="vistaPts"> Los puntos de cada jugador (en las mesas y en las posiciones)</label>
+    <label class="chk"><input type="checkbox" id="vistaRec"> El récord (G-P-E) de cada jugador</label>
+    <label class="chk"><input type="checkbox" id="vistaPct"> El % de victorias junto al récord</label>
+    <div class="muted" style="margin-top:6px">Lo que apagues <b>no se publica</b>: tampoco se puede sacar de la consola del navegador. Con los puntos a la vista, los jugadores se ordenan entre ellos mesa a mesa: por eso vienen apagados.
+      Ojo: puntos y récord se calculan uno del otro (3 por victoria, 1 por empate), así que para que nadie pueda sacar los puntos apaga también el récord. El % se calcula del récord.
+      Puedes apagar «Posiciones» durante el torneo: al archivarlo se prende sola, para que vean la tabla final.</div>
+    <div id="vistaMsg" class="muted" style="margin-top:4px"></div>
+  </fieldset>
+</details>
 
-<div class="card" id="archCard">
-  <div style="font-size:var(--t3);margin-bottom:6px">Torneos archivados</div>
+<details class="card plegable" id="archCard">
+  <summary>Torneos archivados</summary>
   <div id="histList" class="muted">Cargando&hellip;</div>
   <div id="recBox">
   <div class="muted" style="margin-top:12px">¿Archivaste torneos antes del 29-09-2026? Sube sus archivos y el perfil de
@@ -622,6 +622,19 @@
     <span id="recClavesMsg" class="muted"></span>
   </div>
   </div><!-- /recBox -->
+</details>
+
+<div class="card peligro" id="peligroCard">
+  <div class="peligroTit">Zona de peligro</div>
+  <div data-solo="archivo">
+  <div class="row" style="align-items:center">
+    <button id="clearBtn" class="mal">Borrar emparejamientos</button>
+    <span id="clearMsg" class="muted"></span>
+  </div>
+  <div class="muted" style="margin-top:4px">Deja la pesta&ntilde;a de los jugadores en blanco y borra los nombres de Firebase.
+    &Uacute;salo al terminar un torneo o para limpiar una prueba. No afecta a los torneos ya archivados.</div>
+  </div>
+  <div data-solo="pagina" id="tnPeligro"></div>
 </div>
 </div>
 
@@ -1086,30 +1099,30 @@
   <div class="row" style="margin-top:12px;align-items:center"><button id="tfBajar" disabled>Descargar la imagen</button><span id="tfMsg" class="muted"></span></div>
 </dialog>
 
-<script src="config.js?v=5ce6db57d12f"></script>
+<script src="config.js?v=894de30a35fa"></script>
 <!-- Todo lo que el panel carga al arrancar se pide a la vez (si no, cada módulo descubre los suyos recién al llegar). Mismas direcciones y versiones que los import. -->
 <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js">
 <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js">
 <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js">
-<link rel="modulepreload" href="./agenda.js?v=5ce6db57d12f">
-<link rel="modulepreload" href="./push.js?v=5ce6db57d12f">
-<link rel="modulepreload" href="./qr.js?v=5ce6db57d12f">
-<link rel="modulepreload" href="./sala.js?v=5ce6db57d12f">
-<link rel="modulepreload" href="./mantenimiento.js?v=5ce6db57d12f">
-<link rel="modulepreload" href="./presencia.js?v=5ce6db57d12f">
-<link rel="modulepreload" href="./graficos.js?v=5ce6db57d12f">
-<link rel="modulepreload" href="./insignias.js?v=5ce6db57d12f">
-<link rel="modulepreload" href="./clasificacion.js?v=5ce6db57d12f">
-<link rel="modulepreload" href="./jugadores.js?v=5ce6db57d12f">
-<link rel="modulepreload" href="./importar.js?v=5ce6db57d12f">
-<link rel="modulepreload" href="./torneo.js?v=5ce6db57d12f">
-<link rel="modulepreload" href="./paleta.js?v=5ce6db57d12f">
-<link rel="modulepreload" href="./csv.js?v=5ce6db57d12f">
-<link rel="modulepreload" href="./vistapub.js?v=5ce6db57d12f">
-<link rel="modulepreload" href="./listamazo.js?v=5ce6db57d12f">
+<link rel="modulepreload" href="./agenda.js?v=894de30a35fa">
+<link rel="modulepreload" href="./push.js?v=894de30a35fa">
+<link rel="modulepreload" href="./qr.js?v=894de30a35fa">
+<link rel="modulepreload" href="./sala.js?v=894de30a35fa">
+<link rel="modulepreload" href="./mantenimiento.js?v=894de30a35fa">
+<link rel="modulepreload" href="./presencia.js?v=894de30a35fa">
+<link rel="modulepreload" href="./graficos.js?v=894de30a35fa">
+<link rel="modulepreload" href="./insignias.js?v=894de30a35fa">
+<link rel="modulepreload" href="./clasificacion.js?v=894de30a35fa">
+<link rel="modulepreload" href="./jugadores.js?v=894de30a35fa">
+<link rel="modulepreload" href="./importar.js?v=894de30a35fa">
+<link rel="modulepreload" href="./torneo.js?v=894de30a35fa">
+<link rel="modulepreload" href="./paleta.js?v=894de30a35fa">
+<link rel="modulepreload" href="./csv.js?v=894de30a35fa">
+<link rel="modulepreload" href="./vistapub.js?v=894de30a35fa">
+<link rel="modulepreload" href="./listamazo.js?v=894de30a35fa">
 <!-- ▌BLOQUE 10 · Módulos que usa el panel — Imports de Firebase y de los módulos compartidos (sala, agenda,
      insignias, torneo, paleta, listamazo, etc.). Cada uno lleva su ?v= para que el navegador no mezcle
      versiones. -->
-<script type="module" src="./admin-panel.js?v=5ce6db57d12f"></script>
+<script type="module" src="./admin-panel.js?v=894de30a35fa"></script>
 </body>
 </html>
