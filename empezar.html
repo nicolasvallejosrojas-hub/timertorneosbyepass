@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<!-- ▌ÍNDICE de empezar.html
+      1. Marcado: la partida en cinco minutos, tu primer mazo, el formato estándar, tu primer torneo y las palabras del juego
+      2. Script: la misma puerta que recursos.html (cerrada salvo para admins hasta abrir sistema/recursosAbierto)
+   Una guía de Recursos para quien recién llega. Lo que cambia con el tiempo (formato, divisiones) dice a qué fecha se revisó.
+-->
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#243B60">
+<script src="tema.js?v=65f94f548221"></script>
+<meta name="description" content="Para empezar a jugar Pokémon TCG en Chile: cómo se juega, tu primer mazo, el formato estándar y tu primer torneo.">
+<title>Para empezar — ByePass</title>
+<link rel="canonical" href="https://byepass.cl/empezar">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&family=Newsreader:ital,opsz,wght@0,6..72,200..300;1,6..72,200&display=swap">
+<link rel="stylesheet" href="tokens.css?v=65f94f548221">
+<link rel="stylesheet" href="estilo.css?v=65f94f548221">
+<link rel="stylesheet" href="/paginas/recursos.css?v=65f94f548221">
+<link rel="stylesheet" href="/sistema.css?v=65f94f548221">
+<script src="/sistema.js?v=65f94f548221" defer></script>
+</head>
+<body data-pagina="recursos">
+  <!-- ▌BLOQUE 1 · Marcado -->
+  <header class="sup"><a class="marca bp-brand" href="index.html" aria-label="ByePass, inicio"><span class="bp-symbol" aria-hidden="true"><svg viewBox="-3.85 -0.01 41.15 41.15" aria-hidden="true"><g fill="var(--bp-logo-fondo,var(--pagina))" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="17" y="9" width="19" height="27" rx="3.6" transform="rotate(-42 18 38)"/><rect x="17" y="9" width="19" height="27" rx="3.6" transform="rotate(-28 18 38)"/><rect x="17" y="9" width="19" height="27" rx="3.6" transform="rotate(-14 18 38)"/><g><rect x="17" y="9" width="19" height="27" rx="3.6"/><path fill="none" stroke-width="1.9" stroke-linecap="round" d="M22.6 15.5v13h4.9a3.3 3.3 0 0 0 0-6.6h-4.9h4.2a3.2 3.2 0 0 0 0-6.4z"/></g></g></svg></span><span class="bp-word" aria-hidden="true">ye<span>Pass</span></span></a><span><a href="recursos.html">Recursos</a><a id="aMuro" href="muro.html">Mi muro</a></span></header>
+  <section class="rc rc-obra oculto" id="enObra" aria-labelledby="tObra">
+    <h1 id="tObra">Recursos está en <i>construcción</i></h1>
+    <p>Muy pronto vas a encontrar aquí lo que sirve para jugar Pokémon TCG en Chile. Mientras tanto, pásate por el blog.</p>
+    <a class="btn primario" href="blog.html">Ir al blog</a>
+  </section>
+
+  <main id="principal" class="rc em oculto">
+    <p class="rc-aviso oculto" id="rcAviso">Cerrada: solo la ven los admins. Se abre desde Herramientas → Contenido.</p>
+    <section class="rc-cab">
+      <p class="em-volver"><a href="recursos.html">← Recursos</a></p>
+      <h1>Para <i>empezar</i></h1>
+      <p>Todo lo que necesitas para tu primera partida de Pokémon TCG y tu primer torneo en Chile. Se lee en diez minutos.</p>
+      <nav class="em-indice" aria-label="En esta guía">
+        <a href="#partida">1 · La partida</a><a href="#mazo">2 · Tu primer mazo</a><a href="#formato">3 · El formato</a><a href="#torneo">4 · Tu primer torneo</a><a href="#palabras">5 · Palabras del juego</a>
+      </nav>
+    </section>
+
+    <section class="em-sec" id="partida" aria-labelledby="t1">
+      <header><span class="em-n">1</span><h2 id="t1">La partida en cinco minutos</h2><img src="sprites/pikachu.png" alt=""></header>
+      <div class="em-cuerpo">
+        <h3>Cómo se gana</h3>
+        <ul class="em-tres">
+          <li><b>Tomas tus 6 cartas de Premio.</b> Cada vez que dejas fuera de combate a un Pokémon rival, tomas una (dos si es un Pokémon ex, tres si es un Mega Evolución ex).</li>
+          <li><b>Tu rival se queda sin Pokémon en juego.</b> Si dejas fuera de combate a su último Pokémon, ganas.</li>
+          <li><b>Tu rival no puede robar.</b> Si al empezar su turno su mazo está vacío, ganas.</li>
+        </ul>
+        <h3>Cómo se prepara</h3>
+        <ol class="em-pasos">
+          <li><em>1</em><div><b>Baraja y roba 7 cartas</b><span>Tu rival hace lo mismo. Una moneda decide quién empieza.</span></div></li>
+          <li><em>2</em><div><b>Pon un Pokémon Básico boca abajo como Activo</b><span>Y hasta 5 Básicos más en tu Banca. Si no tienes ningún Básico, muestras tu mano, barajas y robas 7 otra vez: es un mulligan, y tu rival puede robar una carta extra por cada uno.</span></div></li>
+          <li><em>3</em><div><b>Separa 6 cartas de arriba de tu mazo</b><span>Boca abajo: son tus Premios. Dan vuelta los Pokémon y empieza la partida.</span></div></li>
+        </ol>
+        <h3>Tu turno</h3>
+        <ol class="em-turno">
+          <li><em>1</em><b>Roba una carta</b><span>Siempre, al empezar tu turno.</span></li>
+          <li><em>2</em><b>Juega, en el orden que quieras</b><span>Pon Básicos en tu Banca · evoluciona · une <u>una</u> Energía · juega Objetos · <u>un</u> Partidario · <u>un</u> Estadio · retírate <u>una</u> vez · usa habilidades.</span></li>
+          <li><em>3</em><b>Ataca</b><span>Tu Pokémon Activo ataca y tu turno termina. Atacar es opcional.</span></li>
+        </ol>
+        <p class="em-nota"><b>El primer turno es distinto:</b> quien empieza no puede atacar ni jugar un Partidario. Y nadie puede evolucionar en su primer turno ni a un Pokémon que acaba de bajar.</p>
+      </div>
+    </section>
+
+    <section class="em-sec" id="mazo" aria-labelledby="t2">
+      <header><span class="em-n">2</span><h2 id="t2">Tu primer mazo</h2><img src="sprites/eevee.png" alt=""></header>
+      <div class="em-cuerpo">
+        <ul class="em-opciones">
+          <li><b>Para aprender con alguien</b><span>La caja <i>Academia de Combate</i> (Battle Academy) trae mazos listos y una guía paso a paso para dos jugadores.</span></li>
+          <li><b>Para ir a un torneo</b><span>Los <i>Mazos de Batalla de Liga</i> (League Battle Decks) vienen listos para jugar en el formato de los torneos.</span></li>
+          <li><b>Para practicar gratis</b><span>La app <i>Pokémon TCG Live</i> es gratuita, está en español y tiene los mismos formatos.</span></li>
+          <li><b>Pregunta en tu tienda</b><span>Muchas prestan mazos para tu primera liga. <a href="tienda.html">Busca la tuya</a>.</span></li>
+        </ul>
+        <h3>Las reglas de un mazo</h3>
+        <ul class="em-reglas">
+          <li><em>60</em><span>cartas exactas.</span></li>
+          <li><em>4</em><span>copias como máximo de una carta con el mismo nombre. La Energía básica no tiene límite.</span></li>
+          <li><em>1</em><span>Pokémon Básico como mínimo, y una sola carta AS TÁCTICO (ACE SPEC).</span></li>
+        </ul>
+        <p class="em-nota">¿Ya tienes una lista? Guárdala en <a href="mazos.html">Mis mazos</a> y mira con <a href="tutorial-probar.html">Probar mazo</a> si arranca bien.</p>
+      </div>
+    </section>
+
+    <section class="em-sec" id="formato" aria-labelledby="t3">
+      <header><span class="em-n">3</span><h2 id="t3">El formato estándar</h2><img src="sprites/sprigatito.png" alt=""></header>
+      <div class="em-cuerpo">
+        <p class="em-lead">Los torneos se juegan en formato <b>Estándar</b>: solo valen las cartas más nuevas. Para saber si una carta vale, mira la <b>letra</b> en su esquina inferior izquierda.</p>
+        <div class="em-letras" aria-label="Letras que valen hoy"><span>H</span><span>I</span><span>J</span></div>
+        <p>Hoy valen las cartas con <b>H, I y J</b>, y las letras nuevas que vayan saliendo. Una vez al año sale una letra del formato: es la <b>rotación</b>. Pokémon la anuncia meses antes, normalmente a comienzos de año.</p>
+        <p class="em-fecha">Revisado el 20 de diciembre de 2026. La fuente oficial es <a href="https://www.pokemon.com/es/play-pokemon" target="_blank" rel="noopener">Play! Pokémon</a>.</p>
+      </div>
+    </section>
+
+    <section class="em-sec" id="torneo" aria-labelledby="t4">
+      <header><span class="em-n">4</span><h2 id="t4">Tu primer torneo</h2><img src="sprites/fuecoco.png" alt=""></header>
+      <div class="em-cuerpo">
+        <ol class="em-pasos">
+          <li><em>1</em><div><b>Saca tu Play! Pokémon ID</b><span>Se crea gratis con una cuenta del Club de Entrenadores Pokémon, en pokemon.com. Si eres menor de edad, la crea tu mamá, papá o tutor.</span></div></li>
+          <li><em>2</em><div><b>Busca una tienda que juegue</b><span>En <a href="tienda.html">Tiendas</a> ves dónde se juega y sus próximas fechas. Empieza por una liga: es el torneo más relajado.</span></div></li>
+          <li><em>3</em><div><b>Lleva lo tuyo</b><span>Tu mazo con protectores (fundas), una moneda o un dado para lanzar, y contadores de daño. En torneos grandes te piden la lista de tu mazo por escrito.</span></div></li>
+          <li><em>4</em><div><b>Escanea el QR de tu mesa</b><span>Si la tienda usa ByePass, escaneas el QR, buscas tu nombre y ves tu mesa, tu rival y el reloj. Sin cuenta y sin descargar nada.</span></div></li>
+          <li><em>5</em><div><b>Si hay una duda, levanta la mano</b><span>Llama al juez u organizador. Para la próxima, en <a href="rulings.html">Rulings</a> están las dudas de reglas resueltas, en español.</span></div></li>
+        </ol>
+        <h3>Las divisiones por edad</h3>
+        <p>Juegas con gente de tu edad, según tu año de nacimiento. En la temporada 2027:</p>
+        <ul class="em-div">
+          <li><b>Junior</b><span>2015 o después</span></li>
+          <li><b>Senior</b><span>2011 a 2014</span></li>
+          <li><b>Máster</b><span>2010 o antes</span></li>
+        </ul>
+        <h3>Los torneos, de menos a más</h3>
+        <ul class="em-escala">
+          <li><b>Liga</b><span>Semanal, en tu tienda. Para jugar y aprender.</span></li>
+          <li><b>League Challenge</b><span>En tienda, da Championship Points: los puntos para clasificar al Mundial.</span></li>
+          <li><b>League Cup</b><span>Más grande, da más puntos.</span></li>
+          <li><b>Regional</b><span>Un fin de semana completo, con jugadores de todo el país y de afuera.</span></li>
+        </ul>
+        <p class="em-nota">Después de jugar, anota cómo te fue en <a href="partidas.html">Mis partidas</a> y mira qué se está jugando en el <a href="meta-chile.html">Meta de Chile</a>.</p>
+      </div>
+    </section>
+
+    <section class="em-sec" id="palabras" aria-labelledby="t5">
+      <header><span class="em-n">5</span><h2 id="t5">Palabras que vas a escuchar</h2><img src="sprites/quaxly.png" alt=""></header>
+      <dl class="em-glosario">
+        <div><dt>Activo</dt><dd>El Pokémon que pelea. Solo hay uno.</dd></div>
+        <div><dt>Banca</dt><dd>Hasta 5 Pokémon esperando su turno.</dd></div>
+        <div><dt>Premios <small>prizes</small></dt><dd>Las 6 cartas boca abajo. Tomas una por cada Pokémon que dejas fuera de combate.</dd></div>
+        <div><dt>Fuera de combate <small>KO</small></dt><dd>Cuando el daño iguala o pasa los PS del Pokémon.</dd></div>
+        <div><dt>Partidario <small>supporter</small></dt><dd>Carta de Entrenador fuerte: solo una por turno.</dd></div>
+        <div><dt>Objeto <small>item</small></dt><dd>Carta de Entrenador: juegas todos los que quieras.</dd></div>
+        <div><dt>Retirarse</dt><dd>Cambiar tu Activo por uno de la Banca, pagando su costo en Energía.</dd></div>
+        <div><dt>Mulligan</dt><dd>Volver a robar la mano inicial porque no tenía ningún Básico.</dd></div>
+        <div><dt>Pokémon ex</dt><dd>Más fuertes, pero dan 2 Premios al rival.</dd></div>
+        <div><dt>Lista <small>decklist</small></dt><dd>Las 60 cartas de tu mazo, escritas.</dd></div>
+      </dl>
+    </section>
+
+    <section class="em-fin">
+      <p>¿Te quedó alguna duda?</p>
+      <a class="em-sig" href="rulings.html">Busca en Rulings →</a>
+      <a class="em-sig" href="tienda.html">Encuentra tu tienda →</a>
+    </section>
+  </main>
+
+<script src="config.js?v=65f94f548221"></script>
+<!-- ▌BLOQUE 2 · Script: la misma puerta que recursos.html -->
+<script type="module">
+import { ref, get, onValue } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { db, auth, urlMuro } from "./sesion.js?v=65f94f548221";
+const $ = id => document.getElementById(id);
+if (/(^|\.)byepass\.cl$/.test(location.hostname) && location.pathname.endsWith("/empezar.html"))
+  history.replaceState(null, "", location.pathname.slice(0, -5) + location.search + location.hash);
+let ABIERTA = null, ADMIN = null;
+function puerta(){
+  if (ABIERTA === null || ADMIN === null) return;
+  $("principal").classList.toggle("oculto", !ABIERTA && !ADMIN);
+  $("enObra").classList.toggle("oculto", ABIERTA || ADMIN);
+  $("rcAviso").classList.toggle("oculto", ABIERTA || !ADMIN);
+}
+onValue(ref(db, "sistema/recursosAbierto"), s => { ABIERTA = s.val() === true; puerta(); }, () => { ABIERTA = false; puerta(); });
+onAuthStateChanged(auth, async u => {
+  $("aMuro").href = u && !u.isAnonymous ? urlMuro() : "cuenta.html";
+  ADMIN = false;
+  if (u && !u.isAnonymous) try { ADMIN = (await get(ref(db, "admins/" + u.uid))).val() === true; } catch(e){ /* no es admin */ }
+  puerta();
+});
+</script>
+</body>
+</html>

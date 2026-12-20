@@ -20,19 +20,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#243B60">
-<script src="tema.js?v=13d809ca2bb7"></script>
+<script src="tema.js?v=65f94f548221"></script>
 <meta name="robots" content="noindex">
 <title>Herramientas de administrador — ByePass</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&family=Newsreader:opsz,wght@6..72,300&display=swap">
-<link rel="stylesheet" href="tokens.css?v=13d809ca2bb7">
-<link rel="stylesheet" href="estilo.css?v=13d809ca2bb7">
+<link rel="stylesheet" href="tokens.css?v=65f94f548221">
+<link rel="stylesheet" href="estilo.css?v=65f94f548221">
 <!-- ▌BLOQUE 1 · Estilos — Mantenimiento, beta, tiendas, cifras, buzón, cuentas y borrar. -->
 
-<link rel="stylesheet" href="/paginas/herramientas.css?v=13d809ca2bb7">
-<link rel="stylesheet" href="/sistema.css?v=13d809ca2bb7">
-<script src="/sistema.js?v=13d809ca2bb7" defer></script>
+<link rel="stylesheet" href="/paginas/herramientas.css?v=65f94f548221">
+<link rel="stylesheet" href="/sistema.css?v=65f94f548221">
+<script src="/sistema.js?v=65f94f548221" defer></script>
 </head>
 <body data-pagina="herramientas">
   <header class="sup vidrio">
@@ -238,16 +238,16 @@
       <button class="btn" id="dbSi" disabled>Descargar respaldo y eliminar</button></div>
   </dialog>
 
-<script src="config.js?v=13d809ca2bb7"></script>
+<script src="config.js?v=65f94f548221"></script>
 <!-- ▌BLOQUE 3 · Módulos — Imports. -->
 <script type="module">
-import { avisarError } from "./errores.js?v=13d809ca2bb7";
+import { avisarError } from "./errores.js?v=65f94f548221";
 import { ref, onValue, get, set, update, remove, push, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import { db, auth, enEmulador, urlCuenta, urlMuro } from "./sesion.js?v=13d809ca2bb7";
-import { nombreTienda, iniciales, salaDeTimer, MAX_TIMERS } from "./sala.js?v=13d809ca2bb7";
-import { estoyEnLinea, contarEnLinea } from "./presencia.js?v=13d809ca2bb7";
-import { mensajeAceptada, asuntoAceptada, canalDe, mensajeRespuesta, asuntoRespuesta } from "./avisotienda.js?v=13d809ca2bb7";
+import { db, auth, enEmulador, urlCuenta, urlMuro } from "./sesion.js?v=65f94f548221";
+import { nombreTienda, iniciales, salaDeTimer, MAX_TIMERS } from "./sala.js?v=65f94f548221";
+import { estoyEnLinea, contarEnLinea } from "./presencia.js?v=65f94f548221";
+import { mensajeAceptada, asuntoAceptada, canalDe, mensajeRespuesta, asuntoRespuesta } from "./avisotienda.js?v=65f94f548221";
 estoyEnLinea(db, "herramientas");
 
 const $ = id => document.getElementById(id);
@@ -825,7 +825,7 @@ $("dcCierra").onclick = () => $("dlgCorreo").close();
 
 /* El post: la imagen se vuelve a dibujar con cada cambio (la última manda); el texto se rehace solo mientras no lo hayas editado a mano. */
 let POST_N = 0, POST_LOGO = null, POST_EDITADO = false, POST_MOD = null;
-const postMod = () => POST_MOD || (POST_MOD = import("./postnuevatienda.js?v=13d809ca2bb7"));
+const postMod = () => POST_MOD || (POST_MOD = import("./postnuevatienda.js?v=65f94f548221"));
 const datosPost = () => ({ nombre: $("dpNombre").value, comuna: $("dpComuna").value, instagram: $("dpIg").value, logo: POST_LOGO, tema: $("dpTema").value });
 async function pintarPost(){
   const n = ++POST_N, m = await postMod(), d = datosPost();
@@ -1153,15 +1153,14 @@ $("dbSi").onclick = async () => {
 };
 
 /* ▌BLOQUE 12 · ¿Qué está publicado? ═════════════════════════════════════════════
-   Compara el ?v= que piden las páginas de byepass.cl con la versión de cada archivo, y prueba si
-   las reglas nuevas ya están publicadas. */
+   Revisa que todo lo publicado en byepass.cl pida la misma versión (?v=, la que pone versionar.mjs en todo
+   el sitio) y que cada archivo pedido exista, y prueba si las reglas nuevas ya están publicadas. */
 const PAGS_SITIO = ["index.html", "cuenta.html", "muro.html", "tienda.html", "timer-view.html", "tele.html", "tv.html", "tutorial-probar.html", "admin.html", "inscripcion.html",
-                 "invitado.html", "estadisticas.html", "herramientas.html", "widget.html", "privacidad.html", "terminos.html", "rifa.html", "staff.html", "afiche.html", "mazos.html", "partidas.html", "meta-chile.html", "temporada.html", "organizadores.html", "rulings.html", "404.html"];
+                 "invitado.html", "estadisticas.html", "herramientas.html", "widget.html", "privacidad.html", "terminos.html", "rifa.html", "staff.html", "afiche.html", "mazos.html", "partidas.html", "meta-chile.html", "temporada.html", "organizadores.html", "rulings.html", "blog.html", "recursos.html", "empezar.html", "coleccion.html", "404.html"];
 /* El archivo tal como está publicado ahora (sin copias guardadas). */
 const bajar = archivo => fetch(archivo + (archivo.includes("?") ? "&" : "?") + "revisar=" + Date.now(), { cache: "no-store" }).then(r => r.ok ? r.text() : null).catch(() => null);
-/* Lo que pide un archivo: «./clasificacion.js?v=13d809ca2bb7», «estilo.css?v=13d809ca2bb7»… → [archivo, versión]. */
-const pide = txt => [...String(txt).matchAll(/["'(]\.?\/?([a-z0-9-]+\.(?:js|css))\?v=(\d+)/g)].map(m => [m[1], +m[2]]);
-const versionDe = txt => { const m = /Versión actual: v=(\d+)/.exec(txt || ""); return m ? +m[1] : null; };
+/* Lo que pide un archivo: «./clasificacion.js?v=65f94f548221», «estilo.css?v=65f94f548221»… → [archivo, versión]. */
+const pide = txt => [...String(txt).matchAll(/["'(]\.?\/?([a-z0-9-]+\.(?:js|css))\?v=([\w.-]+)/g)].map(m => [m[1], m[2]]);
 const lineaPub = (tipo, titulo, det) => '<div class="linea ' + tipo + '"><i>' + (tipo === "ok" ? "✓" : tipo === "mal" ? "✗" : "!") + "</i><b>" + esc(titulo) + "</b>" + (det ? "<small>" + esc(det) + "</small>" : "") + "</div>";
 
 /* Las reglas no se pueden leer desde la página: se prueban. Lo que se escribe se borra al tiro. */
@@ -1194,15 +1193,16 @@ $("pubRevisar").onclick = async () => {
   }
   const lineas = [];
   PAGS_SITIO.filter(p => textos[p] === null).forEach(p => lineas.push(lineaPub("mal", p + " no se pudo bajar", "¿Está subido?")));
+  /* la versión que pide casi todo es la publicada; quien pida otra es una copia vieja */
+  const veces = {}; Object.values(piden).flat().forEach(x => veces[x.v] = (veces[x.v] || 0) + 1);
+  const va = Object.keys(veces).sort((a, b) => veces[b] - veces[a])[0];
   Object.keys(piden).sort().forEach(f => {
-    const pub = textos[f] !== undefined ? versionDe(textos[f]) : null, lista = piden[f];
+    const lista = piden[f];
     if (textos[f] === null) return lineas.push(lineaPub("mal", f + " no está en el sitio", "Lo piden " + [...new Set(lista.map(x => x.quien))].join(", ") + ". Súbelo."));
-    const max = Math.max(...lista.map(x => x.v));
-    if (pub != null && pub < max) return lineas.push(lineaPub("mal", "Falta subir " + f, "Publicado: v=" + pub + ". " + lista.filter(x => x.v > pub).map(x => x.quien).join(", ") + " pide v=" + max + "."));
-    const viejos = lista.filter(x => x.v < (pub != null ? pub : max));
-    if (viejos.length) return lineas.push(lineaPub("aviso", "Páginas con " + f + " viejo", "Súbelas de nuevo: " + [...new Set(viejos.map(x => x.quien + " (pide v=" + x.v + ")"))].join(", ") + ". Va la v=" + (pub != null ? pub : max) + "."));
+    const viejos = lista.filter(x => x.v !== va);
+    if (viejos.length) lineas.push(lineaPub("aviso", "Piden " + f + " con otra versión", [...new Set(viejos.map(x => x.quien + " (v=" + x.v + ")"))].join(", ") + ". Va la v=" + va + ": corre node versionar.mjs y súbelas de nuevo."));
   });
-  if (!lineas.length) lineas.push(lineaPub("ok", "Archivos al día", "Cada página pide la misma versión que está publicada."));
+  if (!lineas.length) lineas.push(lineaPub("ok", "Archivos al día", "Todo pide la misma versión (v=" + va + ") y cada archivo está publicado."));
   try { lineas.push(...await probarReglas()); } catch(e){ lineas.push(lineaPub("aviso", "No se pudieron probar las reglas", "Revisa la conexión.")); }
   $("pubLista").innerHTML = lineas.join("");
   $("pubEstado").textContent = "Revisado a las " + new Date().toLocaleTimeString("es-CL", { hour: "2-digit", minute: "2-digit", hour12: false });
