@@ -18,13 +18,13 @@
 } catch(e){} })();
 </script>
 <style>html.saltando body{visibility:hidden}</style>
-<script src="tema.js?v=6cf9b9c11c3f"></script>
+<script src="tema.js?v=13d809ca2bb7"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&family=Newsreader:opsz,wght@6..72,300&display=swap">
-<link rel="stylesheet" href="tokens.css?v=6cf9b9c11c3f">
-<link rel="stylesheet" href="estilo.css?v=6cf9b9c11c3f">
-<link rel="stylesheet" href="portada.css?v=6cf9b9c11c3f">
+<link rel="stylesheet" href="tokens.css?v=13d809ca2bb7">
+<link rel="stylesheet" href="estilo.css?v=13d809ca2bb7">
+<link rel="stylesheet" href="portada.css?v=13d809ca2bb7">
 </head>
 <body data-pagina="index">
 <a class="skip" href="#contenido">Saltar al contenido</a>
@@ -46,82 +46,51 @@
 </header>
 <main id="contenido">
   <section class="hero wrap" aria-labelledby="heroTitle">
-    <div class="hero-copy reveal">
-      <p class="eyebrow">Tu comunidad. Tu tienda. Tu juego.</p>
-      <h1 id="heroTitle">Tu próxima partida <em>empieza aquí.</em></h1>
-      <p class="hero-description">La emoción está en la mesa. Encuentra tu tienda, sigue cada ronda y comparte tu camino con la gente que juega contigo.</p>
+    <div class="hero-copy">
+      <h1 id="heroTitle">Tu próxima partida, <em>en una carta.</em></h1>
+      <p class="hero-description">Escanea el QR de tu tienda y ve tu mesa, tu rival y el reloj. Sin cuenta y sin descargar nada.</p>
       <div class="hero-actions">
         <a class="btn primario" href="tienda.html" data-link="tiendas">Encuentra tu tienda <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-        <a class="btn secundario" href="#como-funciona">Conoce ByePass</a>
+        <button class="btn secundario" type="button" data-auth-open="registro" aria-haspopup="dialog" aria-controls="authDialog">Crear cuenta gratis</button>
       </div>
-      <p class="hero-note"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg> Gratis para jugadores. Sin descargar nada.</p>
+      <p class="leyenda"><span><i class="muestra a"></i>Carta clara: abierta para todos</span><span><i class="muestra c"></i>Carta oscura: con tu cuenta</span></p>
     </div>
-    <figure class="tournament-visual">
-      <span class="visual-star" aria-hidden="true">✳</span>
-      <div class="game-board" aria-hidden="true">
-        <div class="board-heading"><span class="board-brand">Liga de sábado</span><span class="sample-badge">VISTA DE EJEMPLO</span></div>
-        <p class="board-round">Ronda 3 de 5</p>
-        <div class="board-clock" id="demoClock">23:41</div>
-        <div class="board-progress"><span></span></div>
-        <div class="board-table">
-          <div class="board-table-top"><span>MESA 02</span><span>A jugar.</span></div>
-          <div class="players">
-            <div class="player"><span class="player-avatar">NV</span><div><div class="player-name">Nicolás V.</div><div class="player-record">2–0–0 · 6 PTS</div></div></div>
-            <span class="versus">VS</span>
-            <div class="player"><span class="player-avatar">IS</span><div><div class="player-name">Iván S.</div><div class="player-record">1–1–1 · 4 PTS</div></div></div>
-          </div>
-        </div>
-        <div class="board-footer"><span>Una comunidad, muchas partidas.</span><span>ByePass ↗</span></div>
-      </div>
-      <div class="table-notice" aria-hidden="true"><span class="notice-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg></span><div><b>Tu mesa está lista.</b><small>Menos buscar. Más jugar.</small></div></div>
-      <div class="game-sticker" aria-hidden="true">Nos vemos<br>en la mesa.</div>
-      <figcaption>Una muestra de tu próxima ronda.</figcaption>
+    <figure class="escena" aria-label="Ejemplo de lo que ves al escanear el QR de tu tienda">
+      <span class="detras" aria-hidden="true"></span>
+      <div class="grande"><div class="ventana">
+        <div class="nombre"><b>Tu mesa</b><span>ABIERTA</span></div>
+        <div class="ilus" aria-hidden="true"><small><span>LIGA DE SÁBADO</span><span>RONDA 3 DE 5</span></small><span class="reloj" id="demoClock">23:41</span><i></i></div>
+        <ol>
+          <li><em>1</em><b>Escanea el QR</b><span>El de la tienda, con la cámara.</span></li>
+          <li><em>2</em><b>Busca tu nombre</b><span>Ves tu mesa y tu rival.</span></li>
+          <li><em>3</em><b>Juega</b><span>El reloj de la ronda va contigo.</span></li>
+        </ol>
+        <figcaption class="pie">Vista de ejemplo · Sin cuenta · Sin descargas</figcaption>
+      </div></div>
     </figure>
   </section>
-  <div class="benefits wrap" aria-label="Lo que hace más fácil tu torneo">
-    <div class="benefit"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h6v6H3zM15 3h6v6h-6zM3 15h6v6H3zM15 15h3v3h3v3h-6zM21 12h-6v-3M12 3v9H3M12 15v6"/></svg><span><b>Escanea y juega.</b><br>Tu mesa, en tu celular.</span></div>
-    <div class="benefit"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="5" width="12" height="16" rx="2"/><path d="M4 17 2 5a2 2 0 0 1 1.7-2.3L14 1M11 10l2-2 2 2-2 2z"/></svg><span><b>Cada partida cuenta.</b><br>Tu historia, en un lugar.</span></div>
-    <div class="benefit"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 21v-3a6 6 0 0 1 12 0v3M17 5a3 3 0 0 1 0 6M18 15a5 5 0 0 1 3 5"/></svg><span><b>Mejor en comunidad.</b><br>Conecta con tu tienda.</span></div>
+  <div class="wrap" id="como-funciona">
+    <section class="fila" aria-labelledby="abiertasTitulo">
+      <div><h2 id="abiertasTitulo">Abiertas</h2><p>Úsalas ya, sin crear cuenta.</p></div>
+      <div class="cartas">
+        <a class="carta a oculto" href="rulings.html" id="pasoRulings" data-link="rulings"><span class="ventana"><span class="tipo">Reglas</span><h3>Rulings</h3><p>Dudas de reglas en español, con el original al lado.</p><span class="ataque">Buscar<span aria-hidden="true">→</span></span></span></a>
+        <a class="carta a" href="meta-chile.html"><span class="ventana"><span class="tipo">Meta</span><h3>Meta de Chile</h3><p>Lo que más se juega en Chile, mes a mes.</p><span class="ataque">Ver el meta<span aria-hidden="true">→</span></span></span></a>
+        <a class="carta a" href="blog.html" data-recursos><span class="ventana"><span class="tipo">Leer</span><h3 data-recursos-nombre>Blog</h3><p>Guías, análisis y novedades del TCG.</p><span class="ataque">Leer<span aria-hidden="true">→</span></span></span></a>
+        <a class="carta a" href="tienda.html" data-link="tiendas"><span class="ventana"><span class="tipo">Jugar</span><h3>Tiendas</h3><p>Dónde se juega y sus próximas fechas.</p><span class="ataque">Buscar la mía<span aria-hidden="true">→</span></span></span></a>
+        <a class="carta a" href="invitado.html"><span class="ventana"><span class="tipo">Reloj</span><h3>Timer</h3><p>Reloj de ronda con mesas y sorteo.</p><span class="ataque">Abrir timer<span aria-hidden="true">→</span></span></span></a>
+      </div>
+    </section>
+    <section class="fila" aria-labelledby="cuentaTitulo">
+      <div><h2 id="cuentaTitulo">Con tu cuenta</h2><p>Gratis. Lo tuyo queda guardado en tu muro.</p>
+        <button class="btn secundario" type="button" data-auth-open="registro" aria-haspopup="dialog" aria-controls="authDialog">Crear cuenta gratis <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+      <div class="cartas">
+        <a class="carta c" href="tutorial-probar.html"><span class="ventana"><span class="tipo">Mazos</span><h3>Mis mazos</h3><p>Guarda tus listas y prueba si arrancan bien.</p><span class="ataque">Armar<span aria-hidden="true">→</span></span></span></a>
+        <a class="carta c" href="partidas.html"><span class="ventana"><span class="tipo">Historial</span><h3>Mis partidas</h3><p>Con qué jugaste y contra qué.</p><span class="ataque">Anotar<span aria-hidden="true">→</span></span></span></a>
+        <a class="carta c" href="muro.html#coleccion"><span class="ventana"><span class="tipo">Cartas</span><h3>Mi colección</h3><p>Las cartas que tienes, ordenadas.</p><span class="ataque">Ver<span aria-hidden="true">→</span></span></span></a>
+        <a class="carta c" href="organizadores.html#pedir"><span class="ventana"><span class="tipo">Tienda</span><h3>Pide tu tienda</h3><p>¿Tu tienda no usa ByePass? Le avisamos.</p><span class="ataque">Pedir<span aria-hidden="true">→</span></span></span></a>
+      </div>
+    </section>
   </div>
-  <section class="wrap" id="como-funciona" aria-labelledby="featuresTitle">
-    <div class="section-head"><div><p class="eyebrow">Dentro y fuera de la mesa</p><h2 id="featuresTitle">Menos vueltas.<br>Más partidas.</h2></div><p>Desde encontrar a tu rival hasta recordar esa gran victoria. Todo lo que necesitas para disfrutar el torneo.</p></div>
-    <div class="feature-grid">
-      <article class="feature">
-        <div class="feature-scene" aria-hidden="true"><div class="mini-match"><div class="mini-search"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="m15 15 5 5"/></svg> Nicolás</div><div class="mini-meta"><span>MESA 02</span><span>RONDA 3</span></div><div class="mini-names"><span>Nicolás Vallejos</span><span>Iván Soto</span></div></div></div>
-        <div class="feature-body"><span class="feature-num">01 / LLEGA Y JUEGA</span><h3>Tu mesa, sin dar vueltas.</h3><p>Escanea el QR de tu tienda y encuentra tu mesa, tu rival y el reloj de la ronda. Sin cuenta ni descargas.</p></div>
-      </article>
-      <article class="feature">
-        <div class="feature-scene" aria-hidden="true"><div class="mini-profile"><span class="mini-avatar">N</span><div><b>Tu historia como jugador</b><p>12 torneos · 31 victorias · un gran camino</p></div></div></div>
-        <div class="feature-body"><span class="feature-num">02 / CONSTRUYE TU HISTORIA</span><h3>Las buenas partidas se recuerdan.</h3><p>Reúne tus torneos, resultados y mejores puestos en tu muro. Mira cómo vas creciendo, una fecha a la vez.</p></div>
-      </article>
-      <article class="feature">
-        <div class="feature-scene" aria-hidden="true"><div class="mini-live"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><div><b>23:41</b><p>Ronda 3 · Mesa 2 · Todo a mano.</p></div></div></div>
-        <div class="feature-body"><span class="feature-num">03 / NO TE PIERDAS NADA</span><h3>La ronda va contigo.</h3><p>Consulta el reloj y los emparejamientos desde tu celular. Sigue el torneo entre partidas o acompáñalo desde casa.</p></div>
-      </article>
-      <article class="feature">
-        <div class="feature-scene" aria-hidden="true"><div class="mini-ranking"><div class="ranking-row"><b>01</b><span>Camila Ríos</span><span>34 pts</span></div><div class="ranking-row"><b>02</b><span>Tú</span><span>30 pts</span></div><div class="ranking-row"><b>03</b><span>Iván Soto</span><span>27 pts</span></div></div></div>
-        <div class="feature-body"><span class="feature-num">04 / ENCUENTRA TU LUGAR</span><h3>Tu tienda. Tu gente.</h3><p>Sigue su clasificación y descubre la próxima fecha. Tú eliges qué compartir y cómo aparecer en las tablas públicas.</p></div>
-      </article>
-    </div>
-  </section>
-  <section class="wrap todo" id="todo" aria-labelledby="todoTitle">
-    <div class="section-head"><div><p class="eyebrow">Todo lo que hay en ByePass</p><h2 id="todoTitle">Entra y úsalo.<br>Sin cuenta, si quieres.</h2></div><p>Rulings, el meta de Chile y el blog están abiertos para todos. Con tu cuenta gratis guardas tus mazos, tus partidas y tu colección.</p></div>
-    <div class="todo-grid">
-      <div class="todo-grupo abierto"><h3>Sin cuenta</h3><ul>
-        <li class="oculto" id="pasoRulings"><a href="rulings.html" data-link="rulings"><span><b>Rulings</b><small>Dudas de reglas en español, con el original en inglés al lado.</small></span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
-        <li><a href="meta-chile.html"><span><b>Meta de Chile</b><small>Las barajas que más se juegan en el país, mes a mes y por región.</small></span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
-        <li><a href="blog.html" data-recursos><span><b data-recursos-nombre>Blog</b><small>Guías, análisis y novedades del TCG.</small></span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
-        <li><a href="tienda.html" data-link="tiendas"><span><b>Tiendas</b><small>Dónde se juega, sus próximas fechas y sus resultados.</small></span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
-        <li><a href="invitado.html"><span><b>Timer sin cuenta</b><small>Un reloj de ronda con mesas y sorteo, para jugar ya.</small></span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
-      </ul></div>
-      <div class="todo-grupo cuenta"><h3>Con tu cuenta gratis</h3><ul>
-        <li><a href="tutorial-probar.html"><span><b>Mis mazos y Probar mazo</b><small>Guarda tus listas y mira si tu mazo arranca bien.</small></span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
-        <li><a href="partidas.html"><span><b>Mis partidas</b><small>Anota con qué jugaste y contra qué: tu winrate y tus enfrentamientos.</small></span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
-        <li><a href="muro.html#coleccion"><span><b>Mi colección</b><small>Las cartas que tienes, ordenadas en un solo lugar.</small></span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
-        <li><a href="organizadores.html#pedir"><span><b>Pide tu tienda</b><small>¿Tu tienda no usa ByePass? Pídela y le avisamos.</small></span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
-      </ul><button class="btn primario" type="button" data-auth-open="registro" aria-haspopup="dialog" aria-controls="authDialog">Crear mi cuenta gratis <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
-    </div>
-  </section>
   <section class="wrap noticias oculto" id="noticias" aria-labelledby="noticiasTitulo">
     <div class="section-head"><div><p class="eyebrow">Pokémon TCG</p><h2 id="noticiasTitulo">Lo último del TCG.</h2></div>
       <div class="noticias-lengua seg" role="group" aria-label="Idioma de las noticias"><button type="button" data-lengua="es" aria-pressed="true">Español</button><button type="button" data-lengua="en" aria-pressed="false">English</button></div></div>
@@ -197,9 +166,9 @@
   </div>
 </dialog>
 <noscript><p class="wrap">Activa JavaScript para iniciar sesión y consultar los datos de tu tienda.</p></noscript>
-<script src="config.js?v=6cf9b9c11c3f"></script>
-<script src="portada.js?v=6cf9b9c11c3f"></script>
-<script src="noticias.js?v=6cf9b9c11c3f"></script>
-<script type="module" src="portada-auth.js?v=6cf9b9c11c3f"></script>
+<script src="config.js?v=13d809ca2bb7"></script>
+<script src="portada.js?v=13d809ca2bb7"></script>
+<script src="noticias.js?v=13d809ca2bb7"></script>
+<script type="module" src="portada-auth.js?v=13d809ca2bb7"></script>
 </body>
 </html>
