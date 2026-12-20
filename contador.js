@@ -7,8 +7,8 @@
    Outs (como en el póker): las cartas que te sirven ahora; se ve cuántas quedan y la probabilidad de robar una en 1, 2 o 3 robos.
    La partida en curso se recuerda por mazo en localStorage «probar-contador:<mazo>». esc() es la global de config.js.
    ============================================================ */
-import { algunaEntre } from "./probabilidad.js?v=f71c8e1e7e39";
-import { pct, leerLS, guardarLS, ayuda } from "./probar-ui.js?v=f71c8e1e7e39";
+import { algunaEntre } from "./probabilidad.js?v=b89cf7e21b2c";
+import { pct, leerLS, guardarLS, ayuda } from "./probar-ui.js?v=b89cf7e21b2c";
 
 const PREMIOS = 6;
 const MODOS = [["sale", "Salió", "Toca cada carta que ves: tu mano inicial, lo que robas y lo que buscas del mazo."],

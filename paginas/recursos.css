@@ -155,3 +155,12 @@ body .sup{display:flex;align-items:center;justify-content:space-between;gap:var(
 }
 .rc-empezar{display:inline-flex;flex-wrap:wrap;justify-content:center;gap:4px 8px;margin-top:24px;min-height:48px;align-items:center;padding:8px 20px;border-radius:999px;background:var(--rc-tinta);color:var(--rc-fondo);text-decoration:none;font-size:var(--t3)}
 .rc-empezar:hover span{transform:translateX(3px)}.rc-empezar span{display:inline-block;transition:transform .2s var(--ease-out)}
+/* edición en la página (solo admins): cada bloque con data-t se marca y se escribe encima */
+.em-editor{position:fixed;right:16px;bottom:16px;z-index:30;display:flex;align-items:center;gap:12px;max-width:calc(100% - 32px)}
+.em-editor span{background:var(--rc-tinta);color:var(--rc-fondo);font-size:var(--t2);padding:8px 12px;border-radius:10px;max-width:40ch}
+.em-editor span:empty{display:none}
+.em-editor button{min-height:48px;padding:0 20px;border-radius:999px;border:2px solid var(--rc-tinta);background:var(--rc-fondo);color:var(--rc-tinta);font:inherit;font-weight:700;cursor:pointer;box-shadow:0 10px 24px -12px var(--rc-sombra)}
+.em-editor button[aria-pressed="true"]{background:var(--rc-tinta);color:var(--rc-fondo)}
+.editando [data-t]{outline:1.5px dashed color-mix(in srgb,var(--rc-tinta) 45%,transparent);outline-offset:3px;border-radius:3px;cursor:text}
+.editando [data-t]:hover{outline-color:var(--rc-tinta)}
+.editando [data-t]:focus{outline:2px solid #C74432;background:color-mix(in srgb,var(--rc-fondo) 70%,#fff)}
