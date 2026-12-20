@@ -156,7 +156,7 @@ const CSS_AVISO = `
 export function enlacesRecursos(db){
   if (!document.querySelector("a[data-recursos]")) return;
   get(ref(db, "sistema/recursosAbierto")).then(s => {
-    if (s.val() === true) document.querySelectorAll("a[data-recursos]").forEach(a => { a.href = "recursos.html"; a.textContent = "Recursos"; });
+    if (s.val() === true) document.querySelectorAll("a[data-recursos]").forEach(a => { a.href = "recursos.html"; (a.querySelector("[data-recursos-nombre]") || a).textContent = "Recursos"; });
   }, () => {});
 }
 

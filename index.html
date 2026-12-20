@@ -18,13 +18,13 @@
 } catch(e){} })();
 </script>
 <style>html.saltando body{visibility:hidden}</style>
-<script src="tema.js?v=22d35516f204"></script>
+<script src="tema.js?v=6cf9b9c11c3f"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&family=Newsreader:opsz,wght@6..72,300&display=swap">
-<link rel="stylesheet" href="tokens.css?v=22d35516f204">
-<link rel="stylesheet" href="estilo.css?v=22d35516f204">
-<link rel="stylesheet" href="portada.css?v=22d35516f204">
+<link rel="stylesheet" href="tokens.css?v=6cf9b9c11c3f">
+<link rel="stylesheet" href="estilo.css?v=6cf9b9c11c3f">
+<link rel="stylesheet" href="portada.css?v=6cf9b9c11c3f">
 </head>
 <body data-pagina="index">
 <a class="skip" href="#contenido">Saltar al contenido</a>
@@ -34,6 +34,7 @@
     <nav class="header-nav" aria-label="Principal">
       <a href="#como-funciona">Cómo funciona</a>
       <a href="tienda.html" data-link="tiendas">Tiendas</a>
+      <a class="oculto" id="navRulings" href="rulings.html" data-link="rulings">Rulings</a>
       <a href="blog.html" data-recursos>Blog</a>
       <a href="organizadores.html">Para organizadores</a>
     </nav>
@@ -102,7 +103,24 @@
         <div class="feature-body"><span class="feature-num">04 / ENCUENTRA TU LUGAR</span><h3>Tu tienda. Tu gente.</h3><p>Sigue su clasificación y descubre la próxima fecha. Tú eliges qué compartir y cómo aparecer en las tablas públicas.</p></div>
       </article>
     </div>
-    <article class="rulings-feature oculto" id="pasoRulings"><div><h3>¿Una duda en plena partida?</h3><p>Consulta rulings de Pokémon TCG en español, con el original en inglés al lado.</p></div><a class="btn secundario" href="rulings.html" data-link="rulings">Buscar un ruling <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></article>
+  </section>
+  <section class="wrap todo" id="todo" aria-labelledby="todoTitle">
+    <div class="section-head"><div><p class="eyebrow">Todo lo que hay en ByePass</p><h2 id="todoTitle">Entra y úsalo.<br>Sin cuenta, si quieres.</h2></div><p>Rulings, el meta de Chile y el blog están abiertos para todos. Con tu cuenta gratis guardas tus mazos, tus partidas y tu colección.</p></div>
+    <div class="todo-grid">
+      <div class="todo-grupo abierto"><h3>Sin cuenta</h3><ul>
+        <li class="oculto" id="pasoRulings"><a href="rulings.html" data-link="rulings"><span><b>Rulings</b><small>Dudas de reglas en español, con el original en inglés al lado.</small></span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+        <li><a href="meta-chile.html"><span><b>Meta de Chile</b><small>Las barajas que más se juegan en el país, mes a mes y por región.</small></span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+        <li><a href="blog.html" data-recursos><span><b data-recursos-nombre>Blog</b><small>Guías, análisis y novedades del TCG.</small></span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+        <li><a href="tienda.html" data-link="tiendas"><span><b>Tiendas</b><small>Dónde se juega, sus próximas fechas y sus resultados.</small></span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+        <li><a href="invitado.html"><span><b>Timer sin cuenta</b><small>Un reloj de ronda con mesas y sorteo, para jugar ya.</small></span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+      </ul></div>
+      <div class="todo-grupo cuenta"><h3>Con tu cuenta gratis</h3><ul>
+        <li><a href="tutorial-probar.html"><span><b>Mis mazos y Probar mazo</b><small>Guarda tus listas y mira si tu mazo arranca bien.</small></span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+        <li><a href="partidas.html"><span><b>Mis partidas</b><small>Anota con qué jugaste y contra qué: tu winrate y tus enfrentamientos.</small></span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+        <li><a href="muro.html#coleccion"><span><b>Mi colección</b><small>Las cartas que tienes, ordenadas en un solo lugar.</small></span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+        <li><a href="organizadores.html#pedir"><span><b>Pide tu tienda</b><small>¿Tu tienda no usa ByePass? Pídela y le avisamos.</small></span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+      </ul><button class="btn primario" type="button" data-auth-open="registro" aria-haspopup="dialog" aria-controls="authDialog">Crear mi cuenta gratis <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+    </div>
   </section>
   <section class="wrap noticias oculto" id="noticias" aria-labelledby="noticiasTitulo">
     <div class="section-head"><div><p class="eyebrow">Pokémon TCG</p><h2 id="noticiasTitulo">Lo último del TCG.</h2></div>
@@ -179,9 +197,9 @@
   </div>
 </dialog>
 <noscript><p class="wrap">Activa JavaScript para iniciar sesión y consultar los datos de tu tienda.</p></noscript>
-<script src="config.js?v=22d35516f204"></script>
-<script src="portada.js?v=22d35516f204"></script>
-<script src="noticias.js?v=22d35516f204"></script>
-<script type="module" src="portada-auth.js?v=22d35516f204"></script>
+<script src="config.js?v=6cf9b9c11c3f"></script>
+<script src="portada.js?v=6cf9b9c11c3f"></script>
+<script src="noticias.js?v=6cf9b9c11c3f"></script>
+<script type="module" src="portada-auth.js?v=6cf9b9c11c3f"></script>
 </body>
 </html>

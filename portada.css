@@ -297,3 +297,23 @@ html {overflow-x:clip}
   .tournament-visual figcaption{padding-left:52%;line-height:1.4}
   .game-sticker{top:-60px}
 }
+/* Todo lo que hay: lo abierto sin cuenta y lo que pide cuenta, como dos listas de enlaces grandes */
+.todo-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.todo-grupo {border-radius:var(--radio);padding:26px 28px 28px;display:flex;flex-direction:column}
+.todo-grupo.abierto {background:var(--lila)}
+.todo-grupo.cuenta {background:var(--sup);border:1px solid var(--linea)}
+.todo-grupo h3 {font-size:var(--t1);font-weight:700;letter-spacing:1.4px;text-transform:uppercase;color:var(--rotulo);margin-bottom:8px}
+.todo-grupo ul {list-style:none;margin:0;padding:0;flex:1}
+.todo-grupo li+li a {border-top:1px solid var(--linea)}
+.todo-grupo a {display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 0;color:var(--texto);text-decoration:none;min-height:44px}
+.todo-grupo a b {display:block;font-size:17px;font-weight:650;letter-spacing:-.3px}
+.todo-grupo a small {display:block;font-size:13px;line-height:1.55;color:var(--apagado);margin-top:3px}
+.todo-grupo a .icon {flex:none;width:18px;height:18px;color:var(--accion-texto);transition:transform .2s var(--ease-out)}
+.todo-grupo a:hover b {color:var(--accion-texto)}
+.todo-grupo a:hover .icon {transform:translateX(4px)}
+.todo-grupo .btn {align-self:flex-start;margin-top:18px}
+@media (max-width:760px){
+  .todo-grid {grid-template-columns:1fr;gap:16px}
+  .todo-grupo {padding:20px 20px 22px}
+  .todo-grupo a b {font-size:16px}
+}
