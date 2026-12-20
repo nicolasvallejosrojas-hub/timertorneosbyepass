@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!-- ▌ÍNDICE de empezar.html
       1. Marcado: la partida en cinco minutos, tu primer mazo, el formato estándar, tu primer torneo y las palabras del juego
-      2. Script: la misma puerta que recursos.html (cerrada salvo para admins hasta abrir sistema/recursosAbierto) y los
+      2. Script: recursos-pagina.js — la puerta (cerrada salvo para admins hasta abrir sistema/recursosAbierto) y los
          textos editados por un admin en la página misma (recursos/textos/empezar/<clave>, la clave es el data-t del bloque)
    Una guía de Recursos para quien recién llega. Lo que cambia con el tiempo (formato, divisiones) dice a qué fecha se revisó.
 -->
@@ -10,18 +10,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#243B60">
-<script src="tema.js?v=b89cf7e21b2c"></script>
+<script src="tema.js?v=0b52afa61569"></script>
 <meta name="description" content="Para empezar a jugar Pokémon TCG en Chile: cómo se juega, tu primer mazo, el formato estándar y tu primer torneo.">
 <title>Para empezar — ByePass</title>
 <link rel="canonical" href="https://byepass.cl/empezar">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&family=Newsreader:ital,opsz,wght@0,6..72,200..300;1,6..72,200&display=swap">
-<link rel="stylesheet" href="tokens.css?v=b89cf7e21b2c">
-<link rel="stylesheet" href="estilo.css?v=b89cf7e21b2c">
-<link rel="stylesheet" href="/paginas/recursos.css?v=b89cf7e21b2c">
-<link rel="stylesheet" href="/sistema.css?v=b89cf7e21b2c">
-<script src="/sistema.js?v=b89cf7e21b2c" defer></script>
+<link rel="stylesheet" href="tokens.css?v=0b52afa61569">
+<link rel="stylesheet" href="estilo.css?v=0b52afa61569">
+<link rel="stylesheet" href="/paginas/recursos.css?v=0b52afa61569">
+<link rel="stylesheet" href="/sistema.css?v=0b52afa61569">
+<script src="/sistema.js?v=0b52afa61569" defer></script>
 </head>
 <body data-pagina="recursos">
   <!-- ▌BLOQUE 1 · Marcado -->
@@ -158,79 +158,11 @@
   </main>
   <div class="em-editor oculto" id="editar-caja"><span id="editarEstado" role="status"></span><button type="button" id="editar" aria-pressed="false">Editar textos</button></div>
 
-<script src="config.js?v=b89cf7e21b2c"></script>
-<!-- ▌BLOQUE 2 · Script: la misma puerta que recursos.html -->
+<script src="config.js?v=0b52afa61569"></script>
+<!-- ▌BLOQUE 2 · Script: la puerta y los textos editables (recursos-pagina.js) -->
 <script type="module">
-import { ref, get, set, remove, onValue } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
-import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import { db, auth, urlMuro } from "./sesion.js?v=b89cf7e21b2c";
-const $ = id => document.getElementById(id);
-if (/(^|\.)byepass\.cl$/.test(location.hostname) && location.pathname.endsWith("/empezar.html"))
-  history.replaceState(null, "", location.pathname.slice(0, -5) + location.search + location.hash);
-let ABIERTA = null, ADMIN = null, TEXTOS = null;
-function puerta(){
-  if (ABIERTA === null || ADMIN === null || TEXTOS === null) return;
-  $("editar-caja").classList.toggle("oculto", !ADMIN);
-  $("principal").classList.toggle("oculto", !ABIERTA && !ADMIN);
-  $("enObra").classList.toggle("oculto", ABIERTA || ADMIN);
-  $("rcAviso").classList.toggle("oculto", ABIERTA || !ADMIN);
-}
-onValue(ref(db, "sistema/recursosAbierto"), s => { ABIERTA = s.val() === true; puerta(); }, () => { ABIERTA = false; puerta(); });
-onAuthStateChanged(auth, async u => {
-  $("aMuro").href = u && !u.isAnonymous ? urlMuro() : "cuenta.html";
-  ADMIN = false;
-  if (u && !u.isAnonymous) try { ADMIN = (await get(ref(db, "admins/" + u.uid))).val() === true; } catch(e){ /* no es admin */ }
-  puerta();
-});
-
-/* ▌BLOQUE 3 · Textos editables. Cada bloque con data-t puede cambiarlo un admin acá mismo; lo guardado reemplaza al del
-   archivo. Solo quedan negrita, cursiva, subrayado, enlaces, span y saltos de línea, sin atributos (salvo el href de un
-   enlace del sitio o https): lo demás se va y queda su texto. */
-const RUTA = "recursos/textos/empezar/";
-const bloques = [...document.querySelectorAll("[data-t]")], ORIGINAL = new Map(bloques.map(b => [b, b.innerHTML]));
-const ETIQUETAS = new Set(["B", "STRONG", "I", "EM", "U", "A", "SMALL", "SPAN", "BR"]);
-function limpio(html){
-  const t = document.createElement("template"); t.innerHTML = html;
-  (function pasar(nodo){
-    for (const n of [...nodo.childNodes]){
-      if (n.nodeType === 3) continue;
-      if (n.nodeType !== 1 || /^(SCRIPT|STYLE|IFRAME|OBJECT|EMBED|SVG|MATH|TEMPLATE)$/.test(n.nodeName)){ n.remove(); continue; }
-      pasar(n);
-      if (!ETIQUETAS.has(n.nodeName)){ n.replaceWith(...n.childNodes, ...(/^(DIV|P)$/.test(n.nodeName) ? [document.createElement("br")] : [])); continue; }
-      const href = n.nodeName === "A" ? (n.getAttribute("href") || "").trim() : "";
-      for (const a of [...n.attributes]) n.removeAttribute(a.name);
-      if (/^(https?:\/\/|\/|#|[a-z0-9-]+\.html(?:[#?][\w=&-]*)?$)/i.test(href)) n.setAttribute("href", href);
-    }
-  })(t.content);
-  while (t.content.lastChild?.nodeName === "BR") t.content.lastChild.remove();
-  return t.innerHTML.trim();
-}
-get(ref(db, RUTA.slice(0, -1))).then(s => {
-  const v = s.val() || {};
-  bloques.forEach(b => { if (typeof v[b.dataset.t] === "string") b.innerHTML = limpio(v[b.dataset.t]); });
-}, () => {}).finally(() => { TEXTOS = true; puerta(); });
-
-let editando = false;
-$("editar").onclick = () => {
-  editando = !editando;
-  document.body.classList.toggle("editando", editando);
-  bloques.forEach(b => editando ? b.setAttribute("contenteditable", "true") : b.removeAttribute("contenteditable"));
-  $("editar").textContent = editando ? "Listo" : "Editar textos";
-  $("editar").setAttribute("aria-pressed", String(editando));
-  $("editarEstado").textContent = editando ? "Escribe sobre cualquier texto. Se guarda al salir de él; si lo dejas vacío, vuelve el original." : "";
-};
-/* mientras se edita, los enlaces no se abren */
-document.addEventListener("click", e => { if (editando && e.target.closest("[data-t] a")) e.preventDefault(); }, true);
-bloques.forEach(b => b.addEventListener("blur", async () => {
-  if (!editando) return;
-  const nuevo = limpio(b.innerHTML), vacio = !b.textContent.trim();
-  const original = ORIGINAL.get(b);
-  try {
-    if (vacio || nuevo === limpio(original)){ await remove(ref(db, RUTA + b.dataset.t)); if (vacio) b.innerHTML = original; }
-    else { await set(ref(db, RUTA + b.dataset.t), nuevo); b.innerHTML = nuevo; }
-    $("editarEstado").textContent = "Guardado a las " + new Date().toLocaleTimeString("es-CL", { hour: "2-digit", minute: "2-digit", hour12: false }) + ".";
-  } catch(e){ $("editarEstado").textContent = "No se pudo guardar: revisa la conexión o que las reglas estén publicadas."; }
-}));
+import { pagina } from "./recursos-pagina.js?v=0b52afa61569";
+pagina("empezar");
 </script>
 </body>
 </html>

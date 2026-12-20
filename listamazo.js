@@ -100,7 +100,7 @@ export function indexar(d){
     const t = es[s + " " + sinCeros(n)] || esN.get(nom);
     if (t) anotar(t, x);
   });
-  return { porCodigo, nombres, cartas: d.cartas, actualizado: d.actualizado, imagenes: d.imagenes || {}, es, esN };
+  return { porCodigo, nombres, cartas: d.cartas, actualizado: d.actualizado, marcas: d.marcas || [], imagenes: d.imagenes || {}, es, esN };
 }
 /* El nombre de una carta de la base en el idioma elegido ("es" o "en"); sin traducción, el de otra impresión de la
    misma carta y, si ninguna tiene, el de Limitless (inglés). */

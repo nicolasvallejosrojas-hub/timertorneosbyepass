@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<!-- ▌ÍNDICE de rotacion.html
+      1. Marcado: qué es la rotación (las letras), el revisor de mazo y qué pasa con las cartas que salen
+      2. Script: recursos-pagina.js (la puerta y los textos editables, recursos/textos/rotacion/<clave>) y el revisor
+   El revisor usa la base de Estándar (cartas-estandar.json) y el lector de listas de listamazo.js: marca las cartas H
+   (salen en la próxima rotación) y las que ya no valen. Una H con otra versión I o J del mismo nombre: un Entrenador
+   o una Energía siguen valiendo (reimpresión); un Pokémon puede ser otra carta, así que solo se avisa.
+-->
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#243B60">
+<script src="tema.js?v=0b52afa61569"></script>
+<meta name="description" content="La rotación de Pokémon TCG: qué es, qué cartas salen del formato Estándar y un revisor para ver qué pierde tu mazo.">
+<title>La rotación — ByePass</title>
+<link rel="canonical" href="https://byepass.cl/rotacion">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&family=Newsreader:ital,opsz,wght@0,6..72,200..300;1,6..72,200&display=swap">
+<link rel="stylesheet" href="tokens.css?v=0b52afa61569">
+<link rel="stylesheet" href="estilo.css?v=0b52afa61569">
+<link rel="stylesheet" href="/paginas/recursos.css?v=0b52afa61569">
+<link rel="stylesheet" href="/sistema.css?v=0b52afa61569">
+<script src="/sistema.js?v=0b52afa61569" defer></script>
+</head>
+<body data-pagina="recursos">
+  <!-- ▌BLOQUE 1 · Marcado -->
+  <header class="sup"><a class="marca bp-brand" href="index.html" aria-label="ByePass, inicio"><span class="bp-symbol" aria-hidden="true"><svg viewBox="-3.85 -0.01 41.15 41.15" aria-hidden="true"><g fill="var(--bp-logo-fondo,var(--pagina))" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="17" y="9" width="19" height="27" rx="3.6" transform="rotate(-42 18 38)"/><rect x="17" y="9" width="19" height="27" rx="3.6" transform="rotate(-28 18 38)"/><rect x="17" y="9" width="19" height="27" rx="3.6" transform="rotate(-14 18 38)"/><g><rect x="17" y="9" width="19" height="27" rx="3.6"/><path fill="none" stroke-width="1.9" stroke-linecap="round" d="M22.6 15.5v13h4.9a3.3 3.3 0 0 0 0-6.6h-4.9h4.2a3.2 3.2 0 0 0 0-6.4z"/></g></g></svg></span><span class="bp-word" aria-hidden="true">ye<span>Pass</span></span></a><span><a href="recursos.html">Recursos</a><a id="aMuro" href="muro.html">Mi muro</a></span></header>
+  <section class="rc rc-obra oculto" id="enObra" aria-labelledby="tObra">
+    <h1 id="tObra">Recursos está en <i>construcción</i></h1>
+    <p>Muy pronto vas a encontrar aquí lo que sirve para jugar Pokémon TCG en Chile. Mientras tanto, pásate por el blog.</p>
+    <a class="btn primario" href="blog.html">Ir al blog</a>
+  </section>
+
+  <main id="principal" class="rc em oculto">
+    <p class="rc-aviso oculto" id="rcAviso">Cerrada: solo la ven los admins. Se abre desde Herramientas → Contenido.</p>
+    <section class="rc-cab">
+      <p class="em-volver"><a href="recursos.html">← Recursos</a></p>
+      <h1 data-t="r1">La <i>rotación</i></h1>
+      <p data-t="r2">Una vez al año, las cartas más antiguas salen del formato Estándar. En la próxima sale el bloque <b>H</b>: revisa qué pierde tu mazo.</p>
+      <nav class="em-indice" aria-label="En esta guía">
+        <a href="#que-es">1 · Qué es</a><a href="#revisa">2 · Revisa tu mazo</a><a href="#despues">3 · Tus cartas que salen</a>
+      </nav>
+    </section>
+
+    <section class="em-sec" id="que-es" aria-labelledby="r-t1">
+      <header><span class="em-n">1</span><h2 id="r-t1" data-t="r3">Qué es la rotación</h2><img src="sprites/porygon.png" alt=""></header>
+      <div class="em-cuerpo">
+        <p class="em-lead" data-t="r4">Cada carta lleva una <b>letra</b> abajo a la izquierda. El formato Estándar acepta solo las letras más nuevas, y una vez al año la más antigua sale: eso es la rotación.</p>
+        <ol class="ro-linea" aria-label="Las letras y cuándo salen">
+          <li class="fuera"><b>F</b><span data-t="r5">Salió en 2025</span></li>
+          <li class="fuera"><b>G</b><span data-t="r6">Salió en abril de 2026</span></li>
+          <li class="sale"><b>H</b><span data-t="r7">Sale en la próxima rotación</span></li>
+          <li><b>I</b><span data-t="r8">Vale</span></li>
+          <li><b>J</b><span data-t="r9">Vale</span></li>
+        </ol>
+        <figure class="ro-ejemplo">
+          <img src="https://assets.tcgdex.net/es/sv/sv08/057/high.webp" alt="Pikachu ex de Chispas Fulgurantes, con la letra H" loading="lazy" width="600" height="825">
+          <figcaption data-t="r10"><b>Pikachu ex</b> de Chispas Fulgurantes lleva la <b>H</b>: hoy vale, y después de la rotación ya no se puede usar en torneos estándar.</figcaption>
+        </figure>
+        <p class="em-nota" data-t="r21"><b>Manda la letra, no el año.</b> Hay cartas nuevas que traen la H: varias de Ascended Heroes, que salió en 2026, también rotan. Por eso conviene revisar carta por carta.</p>
+        <p data-t="r11">La de 2026 llegó primero a Pokémon TCG Live (26 de marzo) y después a los torneos presenciales (10 de abril). La fecha de la próxima la confirma Pokémon.</p>
+      </div>
+    </section>
+
+    <section class="em-sec" id="revisa" aria-labelledby="r-t2">
+      <header><span class="em-n">2</span><h2 id="r-t2" data-t="r12">Revisa tu mazo</h2><img src="sprites/magnemite.png" alt=""></header>
+      <div class="em-cuerpo">
+        <p data-t="r13">Pega tu lista como la exporta Pokémon TCG Live, Limitless o <a href="mazos.html">Mis mazos</a>: una carta por línea, con su expansión y número, bajo los títulos Pokémon, Entrenador y Energía.</p>
+        <form class="ro-form" id="roForm">
+          <label for="roLista" class="sr">Tu lista</label>
+          <textarea id="roLista" rows="10" spellcheck="false" placeholder="Pokémon: 12&#10;4 Dreepy TWM 128&#10;…&#10;&#10;Entrenador: 36&#10;4 Ultra Ball SVI 196&#10;…&#10;&#10;Energía: 12&#10;…"></textarea>
+          <button type="submit" class="em-sig">Revisar</button>
+          <span class="ro-estado" id="roEstado" role="status"></span>
+        </form>
+        <div class="ro-resultado oculto" id="roResultado" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section class="em-sec" id="despues" aria-labelledby="r-t3">
+      <header><span class="em-n">3</span><h2 id="r-t3" data-t="r14">Tus cartas que salen</h2><img src="sprites/snorlax.png" alt=""></header>
+      <div class="em-cuerpo">
+        <ul class="em-opciones">
+          <li data-t="r15"><b>Siguen siendo tuyas</b><span>La rotación no las borra ni las cambia: solo dejan de valer en torneos del formato Estándar.</span></li>
+          <li data-t="r16"><b>Las reimpresiones salvan cartas</b><span>Si una carta sale de nuevo con una letra que vale y el mismo texto, tus copias viejas también valen.</span></li>
+          <li data-t="r17"><b>Formato Expandido</b><span>Acepta cartas mucho más antiguas. Ahí tus cartas H siguen sirviendo.</span></li>
+          <li data-t="r18"><b>Para jugar entre amigos</b><span>En una partida casual vale lo que acuerden los dos jugadores.</span></li>
+        </ul>
+        <p class="em-nota" data-t="r19">Antes de comprar una carta H para torneos, piensa que le queda poco en Estándar. Para ver qué se está jugando ahora, mira el <a href="meta-chile.html">Meta de Chile</a>.</p>
+      </div>
+    </section>
+
+    <section class="em-fin">
+      <p data-t="r20">¿Recién empiezas?</p>
+      <a class="em-sig" href="empezar.html">Para empezar →</a>
+      <a class="em-sig" href="mazos.html">Mis mazos →</a>
+    </section>
+  </main>
+  <div class="em-editor oculto" id="editar-caja"><span id="editarEstado" role="status"></span><button type="button" id="editar" aria-pressed="false">Editar textos</button></div>
+
+<script src="config.js?v=0b52afa61569"></script>
+<!-- ▌BLOQUE 2 · Script -->
+<script type="module">
+import { pagina } from "./recursos-pagina.js?v=0b52afa61569";
+import { cargarEstandar, leerLista, norm, imagenCarta, esEnergiaBasica } from "./listamazo.js?v=0b52afa61569";
+pagina("rotacion");
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+/* nombre (en inglés o castellano, normalizado) → letras en que existe */
+let LETRAS = null;
+const letrasDe = base => {
+  if (LETRAS) return LETRAS;
+  LETRAS = new Map();
+  const anotar = (nom, reg) => { if (!nom || !reg) return; const k = norm(nom); (LETRAS.get(k) || LETRAS.set(k, new Set()).get(k)).add(reg); };
+  base.cartas.forEach(([s, n, nom, , reg]) => { anotar(nom, reg); anotar(base.es[s + " " + String(n).replace(/^0+(?=\d)/, "")] || base.esN.get(nom), reg); });
+  return LETRAS;
+};
+
+$("roForm").onsubmit = async e => {
+  e.preventDefault();
+  const texto = $("roLista").value;
+  if (!texto.trim()){ $("roEstado").textContent = "Pega tu lista primero."; return; }
+  $("roEstado").textContent = "Revisando…";
+  const base = await cargarEstandar();
+  if (!base){ $("roEstado").textContent = "No se pudo cargar la lista de cartas. Revisa tu conexión e inténtalo de nuevo."; return; }
+  const r = leerLista(texto, base), letras = letrasDe(base);
+  const grupos = { sale: [], fuera: [], salva: [], ojo: [], queda: [] };
+  [...r.pokemon.map(c => [c, "P"]), ...r.entrenador.map(c => [c, "T"]), ...r.energia.map(c => [c, "E"])].forEach(([c, cat]) => {
+    if (cat === "E" && esEnergiaBasica(c.nombre)) return grupos.queda.push(c);
+    if (c.estado === "fuera") return grupos.fuera.push(c);
+    const todas = [...(letras.get(norm(c.nombre)) || [])], otras = todas.filter(x => x !== "H");
+    /* sin expansión o con una impresión que no está en la base: la letra sale del nombre (si solo existe en H, es H) */
+    const reg = c.reg !== undefined && c.estado === "ok" ? c.reg : todas.length && !otras.length ? "H" : "";
+    if (reg !== "H") return grupos.queda.push(c);
+    if (!otras.length) return grupos.sale.push(c);
+    (cat === "P" ? grupos.ojo : grupos.salva).push(c);
+  });
+  const n = xs => xs.reduce((s, c) => s + c.cant, 0);
+  const fila = c => {
+    const img = c.set ? imagenCarta(base, c.set, c.num) : "";
+    return '<li>' + (img ? '<img src="' + esc(img) + '" alt="" loading="lazy">' : '<span class="ro-sinfoto"></span>') +
+      '<b>' + c.cant + '</b><span>' + esc(c.nombre) + (c.set ? '<small>' + esc(c.set + " " + c.num) + '</small>' : "") + '</span></li>';
+  };
+  const bloque = (clase, titulo, nota, xs) => xs.length ? '<section class="ro-grupo ' + clase + '"><h3>' + titulo + ' <span>' + n(xs) + (n(xs) === 1 ? " carta" : " cartas") + '</span></h3>' +
+    (nota ? '<p>' + nota + '</p>' : "") + '<ul>' + xs.map(fila).join("") + '</ul></section>' : "";
+  const pierde = n(grupos.sale) + n(grupos.fuera);
+  $("roResultado").innerHTML =
+    '<p class="ro-resumen"><b>' + (pierde ? "Tu mazo pierde " + pierde + (pierde === 1 ? " carta" : " cartas") : "Tu mazo no pierde cartas") + '</b> de ' + r.total + ' en la rotación de la H.</p>' +
+    (r.errores.length ? '<p class="ro-aviso">' + r.errores.map(esc).join("<br>") + '</p>' : "") +
+    bloque("sale", "Salen en la rotación (H)", "", grupos.sale) +
+    bloque("fuera", "Ya no valen hoy", "No aparecen en Estándar: son de una letra que ya salió.", grupos.fuera) +
+    bloque("salva", "Son H, pero siguen valiendo", "Tienen una reimpresión con letra I o J: tus copias valen igual.", grupos.salva) +
+    bloque("ojo", "Son H: revisa la otra versión", "Hay un Pokémon con el mismo nombre en I o J, pero puede tener otros ataques. Si es otra carta, la tuya sale.", grupos.ojo) +
+    bloque("queda", "Siguen valiendo", "", grupos.queda);
+  $("roResultado").classList.remove("oculto");
+  $("roEstado").textContent = "";
+};
+</script>
+</body>
+</html>
