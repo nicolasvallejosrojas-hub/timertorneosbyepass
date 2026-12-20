@@ -9,18 +9,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#243B60">
-<script src="tema.js?v=65f94f548221"></script>
+<script src="tema.js?v=f71c8e1e7e39"></script>
 <meta name="description" content="Para empezar a jugar Pokémon TCG en Chile: cómo se juega, tu primer mazo, el formato estándar y tu primer torneo.">
 <title>Para empezar — ByePass</title>
 <link rel="canonical" href="https://byepass.cl/empezar">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&family=Newsreader:ital,opsz,wght@0,6..72,200..300;1,6..72,200&display=swap">
-<link rel="stylesheet" href="tokens.css?v=65f94f548221">
-<link rel="stylesheet" href="estilo.css?v=65f94f548221">
-<link rel="stylesheet" href="/paginas/recursos.css?v=65f94f548221">
-<link rel="stylesheet" href="/sistema.css?v=65f94f548221">
-<script src="/sistema.js?v=65f94f548221" defer></script>
+<link rel="stylesheet" href="tokens.css?v=f71c8e1e7e39">
+<link rel="stylesheet" href="estilo.css?v=f71c8e1e7e39">
+<link rel="stylesheet" href="/paginas/recursos.css?v=f71c8e1e7e39">
+<link rel="stylesheet" href="/sistema.css?v=f71c8e1e7e39">
+<script src="/sistema.js?v=f71c8e1e7e39" defer></script>
 </head>
 <body data-pagina="recursos">
   <!-- ▌BLOQUE 1 · Marcado -->
@@ -90,8 +90,17 @@
       <header><span class="em-n">3</span><h2 id="t3">El formato estándar</h2><img src="sprites/sprigatito.png" alt=""></header>
       <div class="em-cuerpo">
         <p class="em-lead">Los torneos se juegan en formato <b>Estándar</b>: solo valen las cartas más nuevas. Para saber si una carta vale, mira la <b>letra</b> en su esquina inferior izquierda.</p>
-        <div class="em-letras" aria-label="Letras que valen hoy"><span>H</span><span>I</span><span>J</span></div>
-        <p>Hoy valen las cartas con <b>H, I y J</b>, y las letras nuevas que vayan saliendo. Una vez al año sale una letra del formato: es la <b>rotación</b>. Pokémon la anuncia meses antes, normalmente a comienzos de año.</p>
+        <figure class="em-lupa">
+          <div class="em-lupa-img" role="img" aria-label="Esquina inferior izquierda de Pikachu ex: la letra H, al lado del código de la expansión"></div>
+          <figcaption><b>Aquí está la letra.</b> Abajo a la izquierda, al lado del código de la expansión. En este Pikachu ex es una <b>H</b>.</figcaption>
+        </figure>
+        <ul class="em-ejemplos" aria-label="Una carta de cada letra">
+          <li class="no"><img src="https://assets.tcgdex.net/es/sv/sv03/125/high.webp" alt="Charizard ex, de Llamas Obsidianas: lleva la letra G" loading="lazy" width="600" height="825"><b>G</b><span>Charizard ex<small>Llamas Obsidianas · 2023</small></span><em>Ya no vale</em></li>
+          <li><img src="https://assets.tcgdex.net/es/sv/sv08/057/high.webp" alt="Pikachu ex, de Chispas Fulgurantes: lleva la letra H" loading="lazy" width="600" height="825"><b>H</b><span>Pikachu ex<small>Chispas Fulgurantes · 2024</small></span><em>Vale</em></li>
+          <li><img src="https://assets.tcgdex.net/es/me/me01/077/high.webp" alt="Mega-Lucario ex, de Megaevolución: lleva la letra I" loading="lazy" width="600" height="825"><b>I</b><span>Mega-Lucario ex<small>Megaevolución · 2025</small></span><em>Vale</em></li>
+          <li><img src="https://assets.tcgdex.net/es/me/me03/062/high.webp" alt="Meowth ex, de Equilibrio Perfecto: lleva la letra J" loading="lazy" width="600" height="825"><b>J</b><span>Meowth ex<small>Equilibrio Perfecto · 2026</small></span><em>Vale</em></li>
+        </ul>
+        <p>Hoy valen las cartas con <b>H, I y J</b>, y las letras nuevas que vayan saliendo. Las <b>G</b> salieron del formato en abril de 2026: siguen siendo tuyas, pero ya no se pueden usar en torneos estándar. Una vez al año sale una letra: es la <b>rotación</b>. Pokémon la anuncia meses antes, normalmente a comienzos de año.</p>
         <p class="em-fecha">Revisado el 20 de diciembre de 2026. La fuente oficial es <a href="https://www.pokemon.com/es/play-pokemon" target="_blank" rel="noopener">Play! Pokémon</a>.</p>
       </div>
     </section>
@@ -147,12 +156,12 @@
     </section>
   </main>
 
-<script src="config.js?v=65f94f548221"></script>
+<script src="config.js?v=f71c8e1e7e39"></script>
 <!-- ▌BLOQUE 2 · Script: la misma puerta que recursos.html -->
 <script type="module">
 import { ref, get, onValue } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import { db, auth, urlMuro } from "./sesion.js?v=65f94f548221";
+import { db, auth, urlMuro } from "./sesion.js?v=f71c8e1e7e39";
 const $ = id => document.getElementById(id);
 if (/(^|\.)byepass\.cl$/.test(location.hostname) && location.pathname.endsWith("/empezar.html"))
   history.replaceState(null, "", location.pathname.slice(0, -5) + location.search + location.hash);
