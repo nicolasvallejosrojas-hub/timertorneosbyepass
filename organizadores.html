@@ -12,14 +12,14 @@
 <meta name="theme-color" content="#F8F7F2">
 <meta name="description" content="Organiza torneos de Pokémon TCG con ByePass: timer en la tele, emparejamientos en el celular, inscripciones y la tabla del mes. Postula por tu tienda o tu organización.">
 <title>Organiza torneos — ByePass</title>
-<script src="tema.js?v=13a7fe981037"></script>
+<script src="tema.js?v=684f5326793e"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&family=Newsreader:opsz,wght@6..72,300&display=swap">
-<link rel="stylesheet" href="tokens.css?v=13a7fe981037">
-<link rel="stylesheet" href="estilo.css?v=13a7fe981037">
-<link rel="stylesheet" href="portada.css?v=13a7fe981037">
-<link rel="stylesheet" href="/paginas/organizadores.css?v=13a7fe981037">
+<link rel="stylesheet" href="tokens.css?v=684f5326793e">
+<link rel="stylesheet" href="estilo.css?v=684f5326793e">
+<link rel="stylesheet" href="portada.css?v=684f5326793e">
+<link rel="stylesheet" href="/paginas/organizadores.css?v=684f5326793e">
 </head>
 <body data-pagina="organizadores">
 <a class="skip" href="#contenido">Saltar al contenido</a>
@@ -29,7 +29,7 @@
     <nav class="header-nav" aria-label="Principal">
       <a href="index.html#como-funciona">Cómo funciona</a>
       <a href="tienda.html" data-emu>Tiendas</a>
-      <a href="blog.html">Blog</a>
+      <a href="blog.html" data-recursos>Blog</a>
       <a href="organizadores.html" aria-current="page">Organizadores</a>
     </nav>
     <div class="header-actions"><a class="btn secundario" href="cuenta.html#tienda" data-emu>Ingresar</a></div>
@@ -162,9 +162,10 @@
 <footer class="site-footer wrap">
   <div class="footer-bottom"><span>© 2026 ByePass · Hecho para la comunidad de juegos.</span><div class="footer-legal"><a href="terminos.html">Términos</a><a href="privacidad.html">Privacidad</a></div></div>
 </footer>
-<script src="config.js?v=13a7fe981037"></script>
+<script src="config.js?v=684f5326793e"></script>
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { enlacesRecursos } from "./mantenimiento.js?v=684f5326793e";
 import { getDatabase, connectDatabaseEmulator, ref, get, set, query, orderByChild, equalTo, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 import { initializeAuth, indexedDBLocalPersistence, browserLocalPersistence, browserSessionPersistence, connectAuthEmulator, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
@@ -174,6 +175,7 @@ if (typeof EMULADOR !== "undefined" && EMULADOR){
   connectAuthEmulator(auth, "http://" + EMULADOR.host + ":" + EMULADOR.auth, { disableWarnings: true });
   connectDatabaseEmulator(db, EMULADOR.host, EMULADOR.db);
 }
+enlacesRecursos(db);   // el menú: «Blog» pasa a «Recursos» cuando se abra
 const $ = id => document.getElementById(id), P = new URLSearchParams(location.search), EMU = P.get("emu") ? "emu=1&" : "";
 const nombreDe = (p, id) => (p && p.nombre) || id;
 const norm = s => String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]/g, "");

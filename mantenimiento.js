@@ -64,6 +64,7 @@ const CSS = `
 
 export function vigilar(db, auth, { aviso: conAvisoGeneral = true } = {}){
   if (conAvisoGeneral) avisoGeneral(db);
+  enlacesRecursos(db);
   let activo = false, mensaje = "", admin = false, primera = true, authListo = false, seCerro = false;
   try { activo = localStorage.getItem(RECUERDO) === "1"; } catch(e){ console.warn("No se pudo completar una operación opcional", e); }
   const estilo = document.createElement("style");
@@ -150,6 +151,15 @@ const CSS_AVISO = `
 .avisoG button{position:absolute;top:50%;right:4px;transform:translateY(-50%);width:44px;height:44px;border:none;
   background:none;color:inherit;font-size:22px;line-height:1;cursor:pointer;}
 `;
+/* Recursos (recursos.html) se abre desde Herramientas (sistema/recursosAbierto). Mientras está cerrada,
+   los enlaces marcados con data-recursos siguen llevando al blog; abierta, llevan a Recursos. */
+export function enlacesRecursos(db){
+  if (!document.querySelector("a[data-recursos]")) return;
+  get(ref(db, "sistema/recursosAbierto")).then(s => {
+    if (s.val() === true) document.querySelectorAll("a[data-recursos]").forEach(a => { a.href = "recursos.html"; a.textContent = "Recursos"; });
+  }, () => {});
+}
+
 function avisoGeneral(db){
   const caja = document.createElement("div"), estilo = document.createElement("style");
   caja.className = "avisoG"; caja.setAttribute("role", "status");

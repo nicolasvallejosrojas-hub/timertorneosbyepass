@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<!-- ▌ÍNDICE de recursos.html
+      1. Marcado: el título, la mano de cartas (una por sección) y lo último del blog
+      2. Módulos
+      3. Lo que se llena con datos: eventos oficiales (eventos-pokemon.json), tiendas (tiendas-pokemon.json),
+         el blog (blog/lista) y Rulings si está abierta (sistema/rulingsAbierto)
+   La puerta a todo lo que sirve para jugar; el blog es una de sus secciones. Todo enlaza a páginas que existen.
+-->
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#243B60">
+<script src="tema.js?v=684f5326793e"></script>
+<meta name="description" content="Recursos de ByePass para jugar Pokémon TCG en Chile: el meta, los eventos que vienen, tus mazos, dónde jugar y el blog.">
+<title>Recursos — ByePass</title>
+<link rel="canonical" href="https://byepass.cl/recursos">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&family=Newsreader:ital,opsz,wght@0,6..72,200..300;1,6..72,200&display=swap">
+<link rel="stylesheet" href="tokens.css?v=684f5326793e">
+<link rel="stylesheet" href="estilo.css?v=684f5326793e">
+<link rel="stylesheet" href="/paginas/recursos.css?v=684f5326793e">
+<link rel="stylesheet" href="/sistema.css?v=684f5326793e">
+<script src="/sistema.js?v=684f5326793e" defer></script>
+</head>
+<body data-pagina="recursos">
+  <!-- ▌BLOQUE 1 · Marcado -->
+  <header class="sup"><a class="marca bp-brand" href="index.html" aria-label="ByePass, inicio"><span class="bp-symbol" aria-hidden="true"><svg viewBox="-3.85 -0.01 41.15 41.15" aria-hidden="true"><g fill="var(--bp-logo-fondo,var(--pagina))" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="17" y="9" width="19" height="27" rx="3.6" transform="rotate(-42 18 38)"/><rect x="17" y="9" width="19" height="27" rx="3.6" transform="rotate(-28 18 38)"/><rect x="17" y="9" width="19" height="27" rx="3.6" transform="rotate(-14 18 38)"/><g><rect x="17" y="9" width="19" height="27" rx="3.6"/><path fill="none" stroke-width="1.9" stroke-linecap="round" d="M22.6 15.5v13h4.9a3.3 3.3 0 0 0 0-6.6h-4.9h4.2a3.2 3.2 0 0 0 0-6.4z"/></g></g></svg></span><span class="bp-word" aria-hidden="true">ye<span>Pass</span></span></a><span><a href="blog.html">Blog</a><a id="aMuro" href="muro.html">Mi muro</a></span></header>
+  <!-- cerrada (sistema/recursosAbierto, el interruptor de Herramientas): los demás ven este aviso; los admins, la página -->
+  <section class="rc rc-obra oculto" id="enObra" aria-labelledby="tObra">
+    <h1 id="tObra">Recursos está en <i>construcción</i></h1>
+    <p>Muy pronto vas a encontrar aquí lo que sirve para jugar Pokémon TCG en Chile. Mientras tanto, pásate por el blog.</p>
+    <a class="btn primario" href="blog.html">Ir al blog</a>
+  </section>
+  <main id="principal" class="rc oculto">
+    <p class="rc-aviso oculto" id="rcAviso">Cerrada: solo la ven los admins. Se abre desde Herramientas → Contenido.</p>
+    <section class="rc-cab">
+      <h1>Tu <i>mano</i> de recursos</h1>
+      <p>Lo que sirve para jugar Pokémon TCG en Chile, en cinco cartas. Elige la que necesitas.</p>
+    </section>
+
+    <ul class="mano" aria-label="Secciones">
+      <li><article class="carta k-jugar"><div class="interior">
+        <header><h2><a href="meta-chile.html">Qué jugar</a></h2></header>
+        <div class="arte"><img src="sprites/dragapult.png" alt=""></div>
+        <ul class="ataques">
+          <li><a href="meta-chile.html">El meta de Chile<small>Lo más jugado, mes a mes</small></a></li>
+          <li><a href="temporada.html">Temporada 2027<small>La clasificación de Chile</small></a></li>
+          <li><a href="partidas.html">Mis partidas<small>Anota cómo te fue</small></a></li>
+        </ul>
+        <footer>Con lo que anotan los jugadores</footer></div></article></li>
+
+      <li><article class="carta k-viene"><div class="interior">
+        <header><h2><a id="vieneLink" href="https://championships.pokemon.com/es-la/" target="_blank" rel="noopener">Qué viene</a></h2><span class="cuenta oculto" id="vieneN"></span></header>
+        <div class="arte"><img src="sprites/terapagos.png" alt=""></div>
+        <ul class="ataques" id="vieneLista"></ul>
+        <footer>Eventos oficiales de Latinoamérica</footer></div></article></li>
+
+      <li><article class="carta k-armar"><div class="interior">
+        <header><h2><a href="mazos.html">Armar mazos</a></h2></header>
+        <div class="arte"><img src="sprites/gholdengo.png" alt=""></div>
+        <ul class="ataques">
+          <li><a href="mazos.html">Mis mazos<small>Guarda tus listas y pruébalas</small></a></li>
+          <li><a href="tutorial-probar.html">Cómo usar Probar mazo<small>¿Tu mazo arranca bien?</small></a></li>
+          <li class="oculto" id="rulingsItem"><a id="rulingsLink" href="rulings">Rulings<small>Dudas de reglas, en español</small></a></li>
+        </ul>
+        <footer>Tus listas, en tu cuenta</footer></div></article></li>
+
+      <li><article class="carta k-donde"><div class="interior">
+        <header><h2><a href="tienda.html">Dónde jugar</a></h2><span class="cuenta oculto" id="tiendasN"></span></header>
+        <div class="arte"><img src="sprites/pidgeot.png" alt=""></div>
+        <ul class="ataques">
+          <li><a href="tienda.html">Tiendas en ByePass<small>Sus torneos y resultados</small></a></li>
+          <li><a href="organizadores.html#pedir">Pide tu tienda<small>Si todavía no está</small></a></li>
+          <li><a href="organizadores.html">Para organizadores<small>Lleva tus torneos aquí</small></a></li>
+        </ul>
+        <footer>De Arica a Magallanes</footer></div></article></li>
+
+      <li><article class="carta k-blog"><div class="interior">
+        <header><h2><a href="blog.html">Blog</a></h2><span class="cuenta oculto" id="blogN"></span></header>
+        <div class="arte"><img src="sprites/lucario.png" alt=""></div>
+        <ul class="ataques" id="blogLista"><li><a href="blog.html">Guías y novedades<small>Del TCG, en español</small></a></li></ul>
+        <footer>Guías, análisis y novedades</footer></div></article></li>
+    </ul>
+
+    <section class="rc-bajo oculto" id="ultimos" aria-labelledby="tUlt">
+      <h2 id="tUlt">Lo último del blog <a href="blog.html">Ver todo el blog →</a></h2>
+      <ol id="ultLista"></ol>
+    </section>
+  </main>
+
+<script src="config.js?v=684f5326793e"></script>
+<!-- ▌BLOQUE 2 · Módulos -->
+<script type="module">
+import { ref, get, onValue, query, orderByChild, limitToLast } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { db, auth, urlMuro, enEmulador } from "./sesion.js?v=684f5326793e";
+import { contarVisita } from "./presencia.js?v=684f5326793e";
+
+/* ▌BLOQUE 3 · Lo que se llena con datos */
+const $ = id => document.getElementById(id);
+contarVisita(db, "blog");   // cuenta junto con el blog: esta página es su entrada (las reglas aceptan "blog")
+if (/(^|\.)byepass\.cl$/.test(location.hostname) && location.pathname.endsWith("/recursos.html"))
+  history.replaceState(null, "", location.pathname.slice(0, -5) + location.search + location.hash);
+let ABIERTA = null, ADMIN = null;
+function puerta(){
+  if (ABIERTA === null || ADMIN === null) return;
+  $("principal").classList.toggle("oculto", !ABIERTA && !ADMIN);
+  $("enObra").classList.toggle("oculto", ABIERTA || ADMIN);
+  $("rcAviso").classList.toggle("oculto", ABIERTA || !ADMIN);
+}
+onValue(ref(db, "sistema/recursosAbierto"), s => { ABIERTA = s.val() === true; puerta(); }, () => { ABIERTA = false; puerta(); });
+onAuthStateChanged(auth, async u => {
+  $("aMuro").href = u && !u.isAnonymous ? urlMuro() : "cuenta.html";
+  ADMIN = false;
+  if (u && !u.isAnonymous) try { ADMIN = (await get(ref(db, "admins/" + u.uid))).val() === true; } catch(e){ /* no es admin */ }
+  puerta();
+});
+const cuenta = (id, n, que) => { $(id).innerHTML = n + "<small>" + esc(que) + "</small>"; $(id).classList.remove("oculto"); };
+const PAISES = { Mexico: "México", Brazil: "Brasil", Peru: "Perú", Colombia: "Colombia", Argentina: "Argentina" };
+const pais = p => PAISES[p] || p;
+const fecha = (ms, o) => new Date(ms).toLocaleDateString("es-CL", o);
+
+/* Eventos oficiales de Latinoamérica que no han terminado; los de Chile primero si hay. */
+fetch("eventos-pokemon.json").then(r => r.json()).then(({ eventos }) => {
+  const hoy = new Date().toISOString().slice(0, 10);
+  const vienen = (eventos || []).filter(e => e.region === "latinamerica" && (e.fin || e.inicio) >= hoy).sort((a, b) => a.inicio < b.inicio ? -1 : 1);
+  const chile = vienen.filter(e => /Chile/.test(e.lugar || ""));
+  const tres = [...chile.slice(0, 1), ...vienen.filter(e => !chile.slice(0, 1).includes(e))].slice(0, 3)
+    .sort((a, b) => a.inicio < b.inicio ? -1 : 1);
+  if (!tres.length){ $("vieneLista").innerHTML = '<li><a href="https://championships.pokemon.com/es-la/" target="_blank" rel="noopener">Calendario oficial<small>Todavía no hay fechas nuevas</small></a></li>'; return; }
+  cuenta("vieneN", vienen.length, vienen.length === 1 ? "fecha" : "fechas");
+  $("vieneLista").innerHTML = tres.map(e => '<li><a href="' + esc(e.url) + '" target="_blank" rel="noopener">' +
+    esc(e.tipo + " de " + e.nombre.replace(/^Campeonato \S+ Pokémon de /, "").replace(/ \d{4}$/, "")) +
+    "<small>" + esc(fecha(e.inicio + "T12:00", { day: "numeric", month: "short" }) + " · " + pais((e.lugar || "").split(",").pop().trim())) + "</small></a></li>").join("");
+}).catch(() => { $("vieneLista").innerHTML = '<li><a href="https://championships.pokemon.com/es-la/" target="_blank" rel="noopener">Calendario oficial<small>En el sitio de Play! Pokémon</small></a></li>'; });
+
+fetch("tiendas-pokemon.json").then(r => r.json()).then(t => { if (Array.isArray(t) && t.length) cuenta("tiendasN", t.length, "tiendas"); }).catch(() => {});
+
+get(ref(db, "sistema/rulingsAbierto")).then(s => {
+  if (s.val() !== true) return;
+  $("rulingsLink").href = enEmulador() ? "rulings.html?emu=1" : "rulings";
+  $("rulingsItem").classList.remove("oculto");
+}, () => {});
+
+get(query(ref(db, "blog/lista"), orderByChild("publicado"), limitToLast(60))).then(s => {
+  const filas = []; s.forEach(c => { filas.unshift({ id: c.key, ...c.val() }); });
+  if (!filas.length) return;
+  cuenta("blogN", filas.length, filas.length === 1 ? "artículo" : "artículos");
+  const enlace = a => "blog.html?a=" + encodeURIComponent(a.id);
+  $("blogLista").innerHTML = filas.slice(0, 3).map(a => '<li><a href="' + enlace(a) + '">' + esc(a.titulo) +
+    "<small>" + esc(fecha(a.publicado, { day: "numeric", month: "short" })) + "</small></a></li>").join("");
+  $("ultLista").innerHTML = filas.slice(0, 5).map(a => '<li><a href="' + enlace(a) + '"><time datetime="' + new Date(a.publicado).toISOString() + '">' +
+    esc(fecha(a.publicado, { day: "numeric", month: "long" })) + "</time><div><b>" + esc(a.titulo) + "</b>" + (a.resumen ? "<br><span>" + esc(a.resumen) + "</span>" : "") + "</div></a></li>").join("");
+  $("ultimos").classList.remove("oculto");
+}, () => {});
+</script>
+</body>
+</html>
