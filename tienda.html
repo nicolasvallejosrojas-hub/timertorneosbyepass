@@ -19,18 +19,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#243B60">
-<script src="tema.js?v=dc0e0efa707d"></script>
+<script src="tema.js?v=13a7fe981037"></script>
 <title>Tiendas — ByePass</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&family=Newsreader:opsz,wght@6..72,300&display=swap">
-<link rel="stylesheet" href="tokens.css?v=dc0e0efa707d">
-<link rel="stylesheet" href="estilo.css?v=dc0e0efa707d">
+<link rel="stylesheet" href="tokens.css?v=13a7fe981037">
+<link rel="stylesheet" href="estilo.css?v=13a7fe981037">
 <!-- ▌BLOQUE 1 · Estilos — Perfil de la tienda, directorio y edición de fotos. -->
 
-<link rel="stylesheet" href="/paginas/tienda.css?v=dc0e0efa707d">
-<link rel="stylesheet" href="/sistema.css?v=dc0e0efa707d">
-<script src="/sistema.js?v=dc0e0efa707d" defer></script>
+<link rel="stylesheet" href="/paginas/tienda.css?v=13a7fe981037">
+<link rel="stylesheet" href="/sistema.css?v=13a7fe981037">
+<script src="/sistema.js?v=13a7fe981037" defer></script>
 </head>
 <body data-pagina="tienda">
   <header class="sup vidrio">
@@ -179,7 +179,7 @@
     <a href="terminos.html">Términos</a> ·
     <a href="privacidad.html">Privacidad</a> · ByePass © 2026</p></footer>
 
-<script src="config.js?v=dc0e0efa707d"></script>
+<script src="config.js?v=13a7fe981037"></script>
 <!-- ▌BLOQUE 3 · Módulos — Imports. -->
 <script>
 /* pestañas que no caben (celular): el borde derecho se desvanece mientras quede algo por deslizar */
@@ -188,17 +188,17 @@
   t.addEventListener("scroll", ver, { passive: true }); addEventListener("resize", ver); ver(); })();
 </script>
 <script type="module">
-import { aplicarMarca } from "./identidad.js?v=dc0e0efa707d";
+import { aplicarMarca } from "./identidad.js?v=13a7fe981037";
 import { ref, onValue, get, set, update, remove, query, orderByChild, equalTo, push, serverTimestamp }
   from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import { db, auth, enEmulador, urlCuenta, urlMuro, urlPanel } from "./sesion.js?v=dc0e0efa707d";
-import { slug, tiendaDe, salaDeTimer, MAX_TIMERS, nombreTienda, iniciales } from "./sala.js?v=dc0e0efa707d";
-import { ordenar, estaVigente, fechaLegible, cuantoFalta, urlGoogle, MES_LARGO } from "./agenda.js?v=dc0e0efa707d";
-import { nombreMes, mesDe, mesesDe, clasificarPorCategoria, rankingDelMes, VISTA_RANKING, PUNTOS_DEF, timerDe, deTimer, claveGlobal } from "./clasificacion.js?v=dc0e0efa707d";
-import { norm } from "./insignias.js?v=dc0e0efa707d";
-import { estoyEnLinea } from "./presencia.js?v=dc0e0efa707d";
-import { leerHistorial, historialUnaVez } from "./historial.js?v=dc0e0efa707d";
+import { db, auth, enEmulador, urlCuenta, urlMuro, urlPanel } from "./sesion.js?v=13a7fe981037";
+import { slug, tiendaDe, salaDeTimer, MAX_TIMERS, nombreTienda, iniciales } from "./sala.js?v=13a7fe981037";
+import { ordenar, estaVigente, fechaLegible, cuantoFalta, urlGoogle, MES_LARGO } from "./agenda.js?v=13a7fe981037";
+import { nombreMes, mesDe, mesesDe, clasificarPorCategoria, rankingDelMes, VISTA_RANKING, PUNTOS_DEF, timerDe, deTimer, claveGlobal } from "./clasificacion.js?v=13a7fe981037";
+import { norm } from "./insignias.js?v=13a7fe981037";
+import { estoyEnLinea } from "./presencia.js?v=13a7fe981037";
+import { leerHistorial, historialUnaVez } from "./historial.js?v=13a7fe981037";
 
 const $ = id => document.getElementById(id);
 /* ▌BLOQUE 4 · Arranque ══════════════════════════════════════════════════════════
@@ -787,12 +787,17 @@ function pintarInfo(){
       '<div class="txt"><b>@' + esc(p.instagram) + "</b><small>Instagram</small></div></a>" : "",
   ].join("");
   const orgs = Object.values(mm).sort((a, b) => (a.rol === "dueno" ? -1 : 0) - (b.rol === "dueno" ? -1 : 0));
-  const h = '<h2 class="gtit">Sobre la tienda</h2><div class="grupo">' +
-      (datos || '<div class="vacio" style="padding:var(--e4)">La tienda todavía no completa su información.</div>') + "</div>" +
-    (orgs.length ? '<h2 class="gtit">Organizadores</h2><div class="grupo">' + orgs.map(o =>
+  /* Tienda: la cuenta oficial (la administra la tienda) o la llevan organizadores a su nombre. Organización: una sola cuenta la representa. */
+  const org = p.tipo === "comunidad", oficial = TIENDA && TIENDA.oficial === true;
+  const quien = org ? "Organización: la representa quien aparece abajo."
+    : oficial ? "Cuenta oficial: la administra la tienda." : "La llevan organizadores a nombre de la tienda. Sus torneos y resultados cuentan para la tienda.";
+  const h = '<h2 class="gtit">' + (org ? "Sobre la organización" : "Sobre la tienda") + '</h2><div class="grupo">' +
+      (datos || '<div class="vacio" style="padding:var(--e4)">' + (org ? "La organización" : "La tienda") + " todavía no completa su información.</div>") +
+      '<div class="fila">' + ICO.check + '<div class="txt"><b>' + (org ? "Organización" : oficial ? "Cuenta oficial de la tienda" : "Organizada a nombre de la tienda") + "</b><small>" + esc(quien) + "</small></div></div></div>" +
+    (orgs.length ? '<h2 class="gtit">' + (org ? "Quien la representa" : "Organizadores") + '</h2><div class="grupo">' + orgs.map(o =>
       '<div class="fila"><span class="logoT org" aria-hidden="true">' + esc(iniciales(o.nombre)) + "</span>" +
-      '<div class="txt"><b>' + esc(o.nombre) + "</b><small>" + (o.rol === "dueno" ? "Dueño" : "Organizador") + "</small></div></div>").join("") + "</div>" : "") +
-    (p.tipo === "comunidad" ? "" : '<p class="reclamo">¿Eres el dueño de esta tienda? <button class="enlace" type="button" data-reclamar>Pide administrarla</button></p>');
+      '<div class="txt"><b>' + esc(o.nombre) + "</b><small>" + (o.rol === "dueno" ? (org ? "Representante" : oficial ? "Dueño" : "A cargo") : "Organizador") + "</small></div></div>").join("") + "</div>" : "") +
+    (org || oficial ? "" : '<p class="reclamo">¿Eres el dueño de esta tienda? <button class="enlace" type="button" data-reclamar>Pide administrarla</button></p>');
   $("infoLado").innerHTML = h;
   $("infoTab").innerHTML = h;
 }
