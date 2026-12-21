@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<!-- ▌ÍNDICE de ataque.html
+      1. Marcado: el paso a paso de un ataque (antes del daño, el daño, después del daño, fin del turno) y los rulings del Compendio
+      2. Script: recursos-pagina.js (puerta y textos editables)
+-->
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#243B60">
+<script src="tema.js?v=4646c2e56bb1"></script>
+<meta name="description" content="El paso a paso de un ataque en Pokémon TCG: en qué orden se calcula el daño, la Debilidad, la Resistencia, los Fuera de Combate y los Premios, con los rulings del Compendio.">
+<title>Paso a paso de un ataque — ByePass</title>
+<link rel="canonical" href="https://byepass.cl/ataque">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&family=Newsreader:ital,opsz,wght@0,6..72,200..300;1,6..72,200&display=swap">
+<link rel="stylesheet" href="tokens.css?v=4646c2e56bb1">
+<link rel="stylesheet" href="estilo.css?v=4646c2e56bb1">
+<link rel="stylesheet" href="/paginas/recursos.css?v=4646c2e56bb1">
+<link rel="stylesheet" href="/sistema.css?v=4646c2e56bb1">
+<script src="/sistema.js?v=4646c2e56bb1" defer></script>
+</head>
+<body data-pagina="recursos">
+  <!-- ▌BLOQUE 1 · Marcado -->
+  <header class="sup"><a class="marca bp-brand" href="index.html" aria-label="ByePass, inicio"><span class="bp-symbol" aria-hidden="true"><svg viewBox="-3.85 -0.01 41.15 41.15" aria-hidden="true"><g fill="var(--bp-logo-fondo,var(--pagina))" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="17" y="9" width="19" height="27" rx="3.6" transform="rotate(-42 18 38)"/><rect x="17" y="9" width="19" height="27" rx="3.6" transform="rotate(-28 18 38)"/><rect x="17" y="9" width="19" height="27" rx="3.6" transform="rotate(-14 18 38)"/><g><rect x="17" y="9" width="19" height="27" rx="3.6"/><path fill="none" stroke-width="1.9" stroke-linecap="round" d="M22.6 15.5v13h4.9a3.3 3.3 0 0 0 0-6.6h-4.9h4.2a3.2 3.2 0 0 0 0-6.4z"/></g></g></svg></span><span class="bp-word" aria-hidden="true">ye<span>Pass</span></span></a><span><a href="recursos.html">Recursos</a><a id="aMuro" href="muro.html">Mi muro</a></span></header>
+  <section class="rc rc-obra oculto" id="enObra" aria-labelledby="tObra">
+    <h1 id="tObra">Recursos está en <i>construcción</i></h1>
+    <p>Muy pronto vas a encontrar aquí lo que sirve para jugar Pokémon TCG en Chile. Mientras tanto, pásate por el blog.</p>
+    <a class="btn primario" href="blog.html">Ir al blog</a>
+  </section>
+
+  <main id="principal" class="rc em oculto">
+    <p class="rc-aviso oculto" id="rcAviso">Cerrada: solo la ven los admins. Se abre desde Herramientas → Contenido.</p>
+    <section class="rc-cab">
+      <p class="em-volver"><a href="recursos.html">← Recursos</a></p>
+      <h1 data-t="a1">Paso a paso de <i>un ataque</i></h1>
+      <p data-t="a2">Qué pasa, y en qué orden, desde que eliges un ataque hasta que termina tu turno. Sirve para resolver las dudas de mesa: cuándo se aplica la Debilidad, quién toma Premios primero o qué pasa si los dos ganan a la vez.</p>
+      <nav class="em-indice" aria-label="En esta guía">
+        <a href="#antes">1 · Antes del daño</a><a href="#dano">2 · El daño</a><a href="#despues">3 · Después del daño</a><a href="#fin">4 · Fin del turno</a><a href="#rulings">5 · Los rulings</a>
+      </nav>
+    </section>
+
+    <section class="em-sec" id="antes" aria-labelledby="antes-t">
+      <header><span class="em-n">1</span><h2 id="antes-t" data-t="a10">Antes del daño</h2><img src="sprites/hitmonlee.png" alt=""></header>
+      <div class="em-cuerpo">
+        <ol class="em-pasos at-pasos">
+          <li><em>0</em><div data-t="a3"><b>Elige un ataque y revisa que puedes usarlo</b><span>Tu Pokémon Activo tiene la Energía que pide y nada se lo impide: estar Dormido o Paralizado, un efecto del rival o ser el primer turno del jugador que empieza.</span></div></li>
+          <li><em>A</em><div data-t="a4"><b>Anuncia el ataque</b><span>Dile al rival qué ataque vas a usar.</span></div></li>
+          <li><em>B</em><div data-t="a5"><b>Revisa si algo lo cancela</b><span>Hay efectos que hacen que el ataque no ocurra. Si pasa, el ataque termina aquí.</span></div></li>
+          <li><em>C</em><div data-t="a6"><b>Revisa la Confusión</b><span>Si tu Pokémon está Confundido, lanza una moneda: si sale cruz, el ataque no ocurre y le pones 3 contadores de daño. Más en <a href="condiciones.html#cinco">Condiciones Especiales</a>.</span></div></li>
+          <li><em>D</em><div data-t="a7"><b>Toma las decisiones, pero aún no las hagas</b><span>Si el ataque te hace elegir algo (a qué Pokémon, qué cartas), lo eliges ahora. Lo que eligiste se hace después, en el paso H. (<a href="https://compendium.pokegym.net/ruling/521" target="_blank" rel="noopener">521</a>; <a href="https://compendium.pokegym.net/ruling/220" target="_blank" rel="noopener">220</a>)</span></div></li>
+          <li><em>E</em><div data-t="a8"><b>Cumple los requisitos del ataque</b><span>Lo que el ataque te pide hacer para poder usarlo.</span></div></li>
+          <li><em>F</em><div data-t="a9"><b>Aplica lo que ocurre antes del daño</b><span>Lo que el texto del ataque dice que pasa antes de hacer el daño.</span></div></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="em-sec" id="dano" aria-labelledby="dano-t">
+      <header><span class="em-n">2</span><h2 id="dano-t" data-t="a18">El daño</h2><img src="sprites/machamp.png" alt=""></header>
+      <div class="em-cuerpo">
+        <ol class="em-pasos at-pasos">
+          <li><em>1</em><div data-t="a11"><b>Calcula el daño base</b><span>El número del ataque, más lo que su texto diga para calcularlo (×, +, −) o dónde ponerlo: todo eso sigue siendo daño (<a href="https://compendium.pokegym.net/ruling/1767" target="_blank" rel="noopener">1767</a>). Si el ataque no hace daño o hace 0, salta al paso H (<a href="https://compendium.pokegym.net/ruling/894" target="_blank" rel="noopener">894</a>).</span></div></li>
+          <li><em>2</em><div data-t="a12"><b>Efectos de tu Pokémon</b><span>Lo que sube o baja el daño que hace tu Pokémon: Herramientas, habilidades o cartas que jugaste este turno.</span></div></li>
+          <li><em>3</em><div data-t="a13"><b>Suma la Debilidad</b><span>Si el Pokémon del rival es débil al tipo del tuyo. Casi siempre es ×2.</span></div></li>
+          <li><em>4</em><div data-t="a14"><b>Resta la Resistencia</b><span>Si el Pokémon del rival resiste al tipo del tuyo. Casi siempre es −30.</span></div></li>
+          <li><em>5</em><div data-t="a15"><b>Efectos del Pokémon del rival</b><span>Lo que reduce o evita el daño que recibe el Pokémon del rival.</span></div></li>
+          <li><em>6</em><div data-t="a16"><b>Pon el daño</b><span>Un contador de daño por cada 10 de daño.</span></div></li>
+        </ol>
+        <p class="em-nota" data-t="a17"><b>La Debilidad y la Resistencia solo cuentan para el Pokémon Activo.</b> El daño a la Banca no las aplica, salvo que la carta diga lo contrario.</p>
+      </div>
+    </section>
+
+    <section class="em-sec" id="despues" aria-labelledby="despues-t">
+      <header><span class="em-n">3</span><h2 id="despues-t" data-t="a26">Después del daño</h2><img src="sprites/gengar.png" alt=""></header>
+      <div class="em-cuerpo">
+        <ol class="em-pasos at-pasos">
+          <li><em>H</em><div data-t="a19"><b>Haz el resto del ataque</b><span>Los demás efectos del texto, también los que elegiste en el paso D. (<a href="https://compendium.pokegym.net/ruling/521" target="_blank" rel="noopener">521</a>; <a href="https://compendium.pokegym.net/ruling/220" target="_blank" rel="noopener">220</a>; <a href="https://compendium.pokegym.net/ruling/586" target="_blank" rel="noopener">586</a>)</span></div></li>
+          <li><em>I</em><div data-t="a20"><b>Efectos que se activan por atacar</b><span>Cartas que reaccionan cuando se ataca o se recibe daño, como las que devuelven daño al atacante. (<a href="https://compendium.pokegym.net/ruling/955" target="_blank" rel="noopener">955</a>; <a href="https://compendium.pokegym.net/ruling/588" target="_blank" rel="noopener">588</a>; <a href="https://compendium.pokegym.net/ruling/183" target="_blank" rel="noopener">183</a>)</span></div></li>
+          <li><em>J</em><div data-t="a21"><b>Revisa los Fuera de Combate</b><span>Todos los Pokémon en juego, de los dos jugadores, a la vez.</span></div></li>
+          <li><em>K</em><div data-t="a22"><b>Efectos que se activan por el Fuera de Combate</b><span>Cartas que hacen algo cuando ese Pokémon queda Fuera de Combate. (<a href="https://compendium.pokegym.net/ruling/808" target="_blank" rel="noopener">808</a>; <a href="https://compendium.pokegym.net/ruling/270" target="_blank" rel="noopener">270</a>)</span></div></li>
+          <li><em>L</em><div data-t="a23"><b>Resuelve los Fuera de Combate</b><span>En este orden (<a href="https://compendium.pokegym.net/ruling/815" target="_blank" rel="noopener">815</a>): <ol class="at-sub"><li>Descarta los Pokémon Fuera de Combate (<a href="https://compendium.pokegym.net/ruling/1771" target="_blank" rel="noopener">1771</a>).</li><li>El rival toma sus Premios primero.</li><li>Tú tomas tus Premios.</li><li>El rival reemplaza su Pokémon Activo.</li><li>Tú reemplazas el tuyo.</li></ol></span></div></li>
+          <li><em>M</em><div data-t="a24"><b>Efectos que se activan por esos Fuera de Combate</b><span>Si alguno deja otro Pokémon Fuera de Combate, vuelve al paso J. (<a href="https://compendium.pokegym.net/ruling/2036" target="_blank" rel="noopener">2036</a>)</span></div></li>
+          <li><em>N</em><div data-t="a25"><b>Revisa quién ganó</b><span>Tomar el último Premio o que el rival no tenga Pokémon para poner de Activo. Las condiciones de victoria de los dos jugadores se revisan a la vez (<a href="https://compendium.pokegym.net/ruling/882" target="_blank" rel="noopener">882</a>).</span></div></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="em-sec" id="fin" aria-labelledby="fin-t">
+      <header><span class="em-n">4</span><h2 id="fin-t" data-t="a30">Fin del turno</h2><img src="sprites/chansey.png" alt=""></header>
+      <div class="em-cuerpo">
+        <ol class="em-pasos at-pasos">
+          <li><em>∗</em><div data-t="a27"><b>Efectos de fin de turno</b><span>Lo que dice «al final de tu turno» se hace ahora, después del ataque. (<a href="https://compendium.pokegym.net/ruling/412" target="_blank" rel="noopener">412</a>; <a href="https://compendium.pokegym.net/ruling/1171" target="_blank" rel="noopener">1171</a>; <a href="https://compendium.pokegym.net/ruling/1010" target="_blank" rel="noopener">1010</a>)</span></div></li>
+          <li><em>∗</em><div data-t="a28"><b>Tu turno termina</b></div></li>
+          <li><em>∗</em><div data-t="a29"><b>Chequeo Pokémon</b><span>Veneno, Quemadura, Dormido y Paralizado, en el orden de <a href="condiciones.html#chequeo">Condiciones Especiales</a>. (<a href="https://compendium.pokegym.net/ruling/86" target="_blank" rel="noopener">86</a>)</span></div></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="em-sec" id="rulings" aria-labelledby="rulings-t">
+      <header><span class="em-n">5</span><h2 id="rulings-t" data-t="a33">Los rulings</h2><img src="sprites/alakazam.png" alt=""></header>
+      <div class="em-cuerpo">
+        <p class="em-lead" data-t="a31">Los números entre paréntesis son entradas del <b>Compendio de rulings</b> que explican cada paso. Están en inglés, con los nombres de las cartas tal como salen allí.</p>
+        <table class="at-rulings">
+          <tbody>
+            <tr><th>Efectos del ataque</th><td><a href="https://compendium.pokegym.net/ruling/521" target="_blank" rel="noopener">Mind Blown</a> · <a href="https://compendium.pokegym.net/ruling/220" target="_blank" rel="noopener">Red Armor</a> · <a href="https://compendium.pokegym.net/ruling/586" target="_blank" rel="noopener">Shatter</a></td></tr>
+            <tr><th>Texto del ataque</th><td><a href="https://compendium.pokegym.net/ruling/1767" target="_blank" rel="noopener">Shred vs. Big Parasol</a> · <a href="https://compendium.pokegym.net/ruling/894" target="_blank" rel="noopener">Meta-Ruling</a></td></tr>
+            <tr><th>Efectos por atacar</th><td><a href="https://compendium.pokegym.net/ruling/955" target="_blank" rel="noopener">Shadow Drain</a> · <a href="https://compendium.pokegym.net/ruling/588" target="_blank" rel="noopener">Shell Trap vs. Sky Return</a> · <a href="https://compendium.pokegym.net/ruling/183" target="_blank" rel="noopener">Mystic Heart</a></td></tr>
+            <tr><th>Resolver Fuera de Combate</th><td><a href="https://compendium.pokegym.net/ruling/808" target="_blank" rel="noopener">Black Market vs. Wishful Baton</a> · <a href="https://compendium.pokegym.net/ruling/270" target="_blank" rel="noopener">Swelling Spite</a></td></tr>
+            <tr><th>Fuera de Combate y Premios</th><td><a href="https://compendium.pokegym.net/ruling/815" target="_blank" rel="noopener">Knock Outs &amp; Prizes</a> · <a href="https://compendium.pokegym.net/ruling/1771" target="_blank" rel="noopener">Lost Block</a></td></tr>
+            <tr><th>Efectos por esos Fuera de Combate</th><td><a href="https://compendium.pokegym.net/ruling/2036" target="_blank" rel="noopener">Tachyon Bits</a></td></tr>
+            <tr><th>Fin de turno</th><td><a href="https://compendium.pokegym.net/ruling/412" target="_blank" rel="noopener">Doom Desire</a> · <a href="https://compendium.pokegym.net/ruling/1171" target="_blank" rel="noopener">Sitrus Berry</a> · <a href="https://compendium.pokegym.net/ruling/1010" target="_blank" rel="noopener">Floral Crown</a></td></tr>
+            <tr><th>Chequeo Pokémon</th><td><a href="https://compendium.pokegym.net/ruling/86" target="_blank" rel="noopener">Detention Gas</a></td></tr>
+            <tr><th>Ganar a la vez</th><td><a href="https://compendium.pokegym.net/ruling/882" target="_blank" rel="noopener">Win States</a></td></tr>
+          </tbody>
+        </table>
+        <p class="em-fecha" data-t="a32">Basado en el roadmap del ataque de Karin Siehs (revisado en noviembre de 2024), que sigue el Libro de reglas de Chispas Fulgurantes y el <a href="https://compendium.pokegym.net/" target="_blank" rel="noopener">Compendio de rulings</a>. Las explicaciones son nuestras. Ante una duda en un torneo, decide el juez.</p>
+      </div>
+    </section>
+
+    <section class="em-fin">
+      <p data-t="a34">¿Y ahora?</p>
+      <a class="em-sig" href="condiciones.html">Condiciones Especiales →</a>
+      <a class="em-sig" href="glosario.html">Glosario →</a>
+    </section>
+  </main>
+  <div class="em-editor oculto" id="editar-caja"><span id="editarEstado" role="status"></span><button type="button" id="editar" aria-pressed="false">Editar textos</button></div>
+
+<script src="config.js?v=4646c2e56bb1"></script>
+<!-- ▌BLOQUE 2 · Script -->
+<script type="module">
+import { pagina } from "./recursos-pagina.js?v=4646c2e56bb1";
+pagina("ataque");
+</script>
+</body>
+</html>
