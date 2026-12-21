@@ -11,18 +11,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#243B60">
-<script src="tema.js?v=69040e762de3"></script>
+<script src="tema.js?v=ceb0b4ac76c1"></script>
 <meta name="description" content="Recursos de ByePass para jugar Pokémon TCG en Chile: el meta, los eventos que vienen, tus mazos, dónde jugar y el blog.">
 <title>Recursos — ByePass</title>
 <link rel="canonical" href="https://byepass.cl/recursos">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&family=Newsreader:ital,opsz,wght@0,6..72,200..300;1,6..72,200&display=swap">
-<link rel="stylesheet" href="tokens.css?v=69040e762de3">
-<link rel="stylesheet" href="estilo.css?v=69040e762de3">
-<link rel="stylesheet" href="/paginas/recursos.css?v=69040e762de3">
-<link rel="stylesheet" href="/sistema.css?v=69040e762de3">
-<script src="/sistema.js?v=69040e762de3" defer></script>
+<link rel="stylesheet" href="tokens.css?v=ceb0b4ac76c1">
+<link rel="stylesheet" href="estilo.css?v=ceb0b4ac76c1">
+<link rel="stylesheet" href="/paginas/recursos.css?v=ceb0b4ac76c1">
+<link rel="stylesheet" href="/sistema.css?v=ceb0b4ac76c1">
+<script src="/sistema.js?v=ceb0b4ac76c1" defer></script>
 </head>
 <body data-pagina="recursos">
   <!-- ▌BLOQUE 1 · Marcado -->
@@ -93,7 +93,7 @@
         <div id="rotacion"><h3>Rotación</h3><ul><li><a href="rotacion.html"><b>La rotación</b><span>Qué sale y un revisor para tu mazo.</span></a></li><li><a href="rotacion-meta.html"><b>La rotación en el meta</b><span>Qué pierde cada mazo, lo que se va y las esenciales que se quedan.</span></a></li></ul></div>
         <div id="aprender"><h3>Para aprender</h3><ul><li><a href="empezar.html"><b>Para empezar</b><span>Las cartas, la partida y tu primer torneo.</span></a></li><li><a href="glosario.html"><b>Glosario</b><span>Las palabras del juego, en español e inglés.</span></a></li><li><a href="condiciones.html"><b>Condiciones Especiales</b><span>Dormido, Paralizado, Confundido, Envenenado y Quemado.</span></a></li><li><a href="probabilidades.html"><b>Probabilidades</b><span>Tu mano inicial, el mulligan y los Premios.</span></a></li></ul></div>
         <div id="armar"><h3>Armar mazos</h3><ul><li><a href="armar.html"><b>Cómo armar un mazo</b><span>Reglas, esqueleto y un revisor para tu lista.</span></a></li><li><a href="funciones.html"><b>Cartas por función</b><span>Los Entrenadores de Estándar según lo que hacen.</span></a></li><li><a href="habilidades.html"><b>Pokémon por habilidad</b><span>Los Pokémon que roban, buscan o aceleran.</span></a></li></ul></div>
-        <div id="otras"><h3>Otras</h3><ul><li><a href="expandido.html"><b>Expandido</b><span>El otro formato y sus cartas prohibidas.</span></a></li><li><a href="cartas-falsas.html"><b>Cartas falsas</b><span>Cómo reconocerlas antes de comprar.</span></a></li><li><a href="regalos.html"><b>Guía de regalos</b><span>Para quien empieza, compite o colecciona.</span></a></li><li><a href="enlaces.html"><b>Enlaces útiles</b><span>Reglas, eventos y bases de datos.</span></a></li></ul></div>
+        <div id="otras"><h3>Otras</h3><ul><li><a href="expandido.html"><b>Expandido</b><span>El otro formato y sus cartas prohibidas.</span></a></li><li><a href="cartas-falsas.html"><b>Cartas falsas</b><span>Cómo reconocerlas antes de comprar.</span></a></li><li><a href="regalos.html"><b>Guía de regalos</b><span>Para quien empieza, compite o colecciona.</span></a></li><li><a href="enlaces.html"><b>Enlaces útiles</b><span>Oficiales, JustInBasil, noticias, torneos y armadores.</span></a></li></ul></div>
       </div>
     </section>
 
@@ -103,13 +103,13 @@
     </section>
   </main>
 
-<script src="config.js?v=69040e762de3"></script>
+<script src="config.js?v=ceb0b4ac76c1"></script>
 <!-- ▌BLOQUE 2 · Módulos -->
 <script type="module">
 import { ref, get, onValue, query, orderByChild, limitToLast } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import { db, auth, urlMuro, enEmulador } from "./sesion.js?v=69040e762de3";
-import { contarVisita } from "./presencia.js?v=69040e762de3";
+import { db, auth, urlMuro, enEmulador } from "./sesion.js?v=ceb0b4ac76c1";
+import { contarVisita } from "./presencia.js?v=ceb0b4ac76c1";
 
 /* ▌BLOQUE 3 · Lo que se llena con datos */
 const $ = id => document.getElementById(id);
