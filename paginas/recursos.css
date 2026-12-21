@@ -384,3 +384,10 @@ body .sup{display:flex;align-items:center;justify-content:space-between;gap:var(
 .pp-enmeta{font-weight:650;color:var(--rc-tinta)!important}
 .pp-enmeta::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:currentColor;margin-right:5px;vertical-align:1px}
 @media (max-width:600px){.pp-cartas{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 8px}}
+.pp-tabla-caja{margin-top:24px;overflow-x:auto}
+.pp-tabla{width:100%;border-collapse:collapse;font-size:14px}
+.pp-tabla th,.pp-tabla td{text-align:left;padding:8px 12px 8px 0;border-top:1px solid var(--rc-raya);white-space:nowrap}
+.pp-tabla thead th{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--rc-tinta2);border-top:0}
+.pp-tabla tbody th{font-weight:600}
+.pp-tabla td:nth-child(3){font-family:var(--fuente-reloj);font-size:16px}
+.pp-tabla .pp-sep th{padding-top:20px;font-size:12px;text-transform:uppercase;letter-spacing:.08em;border-top:2px solid var(--rc-tinta)}

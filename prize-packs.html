@@ -8,18 +8,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#243B60">
-<script src="tema.js?v=c9aaa8f9e2df"></script>
+<script src="tema.js?v=16bf39158639"></script>
 <meta name="description" content="Las cartas de los Prize Packs de Pokémon TCG (Serie 9 y Serie 10), en lista visual, con cuáles son holo y cuáles se juegan en el meta.">
 <title>Prize Packs — ByePass</title>
 <link rel="canonical" href="https://byepass.cl/prize-packs">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&family=Newsreader:ital,opsz,wght@0,6..72,200..300;1,6..72,200&display=swap">
-<link rel="stylesheet" href="tokens.css?v=c9aaa8f9e2df">
-<link rel="stylesheet" href="estilo.css?v=c9aaa8f9e2df">
-<link rel="stylesheet" href="/paginas/recursos.css?v=c9aaa8f9e2df">
-<link rel="stylesheet" href="/sistema.css?v=c9aaa8f9e2df">
-<script src="/sistema.js?v=c9aaa8f9e2df" defer></script>
+<link rel="stylesheet" href="tokens.css?v=16bf39158639">
+<link rel="stylesheet" href="estilo.css?v=16bf39158639">
+<link rel="stylesheet" href="/paginas/recursos.css?v=16bf39158639">
+<link rel="stylesheet" href="/sistema.css?v=16bf39158639">
+<script src="/sistema.js?v=16bf39158639" defer></script>
 </head>
 <body data-pagina="recursos">
   <!-- ▌BLOQUE 1 · Marcado -->
@@ -47,11 +47,18 @@
           <button type="button" data-t="T" aria-pressed="false">Entrenador</button>
           <button type="button" data-t="E" aria-pressed="false">Energía</button>
         </div>
+        <div class="pp-serie" role="group" aria-label="Vista">
+          <button type="button" data-v="img" aria-pressed="true">Imágenes</button>
+          <button type="button" data-v="lista" aria-pressed="false">Listado</button>
+        </div>
         <label class="pp-meta"><input type="checkbox" id="ppMeta"> Solo las que se juegan en el meta</label>
       </div>
       <p id="ppEstado" class="fn-estado" role="status"></p>
     </section>
     <ul class="pp-cartas" id="ppCartas"></ul>
+    <div class="pp-tabla-caja oculto" id="ppTablaCaja"><table class="pp-tabla">
+      <thead><tr><th scope="col">Carta</th><th scope="col">Expansión</th><th scope="col">Número</th><th scope="col">Versión</th><th scope="col">En el meta</th></tr></thead>
+      <tbody id="ppTabla"></tbody></table></div>
     <p class="em-fecha" data-t="p3">Listas oficiales de Play! Pokémon (Serie 9 y Serie 10). Corregimos los números que la lista oficial trae cambiados: Crobat, Decidueye ex, Delphox, Dhelmise y un Deoxys en la Serie 10; Battle Cage y Dawn en la Serie 9. «En el meta»: aparece en las listas de <a href="mazos-meta.html">Mazos del meta</a> de esta semana.</p>
     <section class="em-fin">
       <p data-t="p4">¿Y ahora?</p>
@@ -61,12 +68,12 @@
   </main>
   <div class="em-editor oculto" id="editar-caja"><span id="editarEstado" role="status"></span><button type="button" id="editar" aria-pressed="false">Editar textos</button></div>
 
-<script src="config.js?v=c9aaa8f9e2df"></script>
+<script src="config.js?v=16bf39158639"></script>
 <!-- ▌BLOQUE 2 · Script -->
 <script type="module">
-import { pagina } from "./recursos-pagina.js?v=c9aaa8f9e2df";
+import { pagina } from "./recursos-pagina.js?v=16bf39158639";
 pagina("prize-packs");
-import { cargarEstandar, imagenCarta } from "./listamazo.js?v=c9aaa8f9e2df";
+import { cargarEstandar, imagenCarta } from "./listamazo.js?v=16bf39158639";
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 /* [nombre, set, número, P/T/E, n = normal · h = holo · a = las dos] */
@@ -75,16 +82,21 @@ const MARCA = { n: "", h: "Holo", a: "Normal y holo" };
 const [base, datos] = await Promise.all([cargarEstandar(), fetch("meta-mazos.json").then(r => r.json()).catch(() => null)]);
 const enMeta = new Map();
 datos?.mazos.forEach(m => m.uso.forEach(u => enMeta.set(u[0], (enMeta.get(u[0]) || 0) + 1)));
-const f = { s: "s10", t: "", meta: false };
+const f = { s: "s10", t: "", meta: false, v: "img" };
+const TIPO = { P: "Pokémon", T: "Entrenador", E: "Energía" };
 const pintar = () => {
   const xs = PP[f.s].filter(c => (!f.t || c[3] === f.t) && (!f.meta || enMeta.has(c[0])));
   $("ppCartas").innerHTML = xs.map(c => { const i = imagenCarta(base, c[1], c[2]), e = /^(\w+) Energy$/.exec(c[0]), m = enMeta.get(c[0]);
     return `<li>${i ? `<img src="${esc(i)}" alt="" loading="lazy" width="63" height="88">` : e ? `<span class="mm-ene" data-e="${e[1]}"></span>` : `<span class="fn-sinfoto"></span>`}
       <b>${esc(c[0])}</b><small>${esc(c[1])} ${esc(c[2])}${MARCA[c[4]] ? ` · <span class="pp-holo">${MARCA[c[4]]}</span>` : ""}</small>${m ? `<small class="pp-enmeta">En ${m} ${m === 1 ? "mazo" : "mazos"} del meta</small>` : ""}</li>`; }).join("");
+  let antes = "";
+  $("ppTabla").innerHTML = xs.map(c => { const m = enMeta.get(c[0]), sep = c[3] !== antes ? `<tr class="pp-sep"><th colspan="5" scope="rowgroup">${TIPO[antes = c[3]]}</th></tr>` : "";
+    return sep + `<tr><th scope="row">${esc(c[0])}</th><td>${esc(c[1])}</td><td>${esc(c[2].padStart(3, "0"))}</td><td>${{ n: "Normal", h: "Holo", a: "Normal y holo" }[c[4]]}</td><td>${m ? m + (m === 1 ? " mazo" : " mazos") : ""}</td></tr>`; }).join("");
+  $("ppCartas").classList.toggle("oculto", f.v !== "img"); $("ppTablaCaja").classList.toggle("oculto", f.v === "img");
   $("ppEstado").textContent = xs.length + (xs.length === 1 ? " carta" : " cartas");
 };
 document.querySelectorAll(".pp-serie button").forEach(b => b.onclick = () => {
-  const k = "s" in b.dataset ? "s" : "t";
+  const k = ["s", "t", "v"].find(x => x in b.dataset);
   b.parentNode.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b));
   f[k] = b.dataset[k]; pintar();
 });
