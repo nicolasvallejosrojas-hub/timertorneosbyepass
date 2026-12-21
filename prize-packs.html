@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<!-- ▌ÍNDICE de prize-packs.html
+      1. Marcado: filtros (serie, tipo, en el meta) y la lista visual de cartas
+      2. Script: recursos-pagina.js; las listas oficiales van aquí mismo (PP), las fotos de cartas-estandar.json y «en el meta» de meta-mazos.json
+-->
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#243B60">
+<script src="tema.js?v=c9aaa8f9e2df"></script>
+<meta name="description" content="Las cartas de los Prize Packs de Pokémon TCG (Serie 9 y Serie 10), en lista visual, con cuáles son holo y cuáles se juegan en el meta.">
+<title>Prize Packs — ByePass</title>
+<link rel="canonical" href="https://byepass.cl/prize-packs">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&family=Newsreader:ital,opsz,wght@0,6..72,200..300;1,6..72,200&display=swap">
+<link rel="stylesheet" href="tokens.css?v=c9aaa8f9e2df">
+<link rel="stylesheet" href="estilo.css?v=c9aaa8f9e2df">
+<link rel="stylesheet" href="/paginas/recursos.css?v=c9aaa8f9e2df">
+<link rel="stylesheet" href="/sistema.css?v=c9aaa8f9e2df">
+<script src="/sistema.js?v=c9aaa8f9e2df" defer></script>
+</head>
+<body data-pagina="recursos">
+  <!-- ▌BLOQUE 1 · Marcado -->
+  <header class="sup"><a class="marca bp-brand" href="index.html" aria-label="ByePass, inicio"><span class="bp-symbol" aria-hidden="true"><svg viewBox="-3.85 -0.01 41.15 41.15" aria-hidden="true"><g fill="var(--bp-logo-fondo,var(--pagina))" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="17" y="9" width="19" height="27" rx="3.6" transform="rotate(-42 18 38)"/><rect x="17" y="9" width="19" height="27" rx="3.6" transform="rotate(-28 18 38)"/><rect x="17" y="9" width="19" height="27" rx="3.6" transform="rotate(-14 18 38)"/><g><rect x="17" y="9" width="19" height="27" rx="3.6"/><path fill="none" stroke-width="1.9" stroke-linecap="round" d="M22.6 15.5v13h4.9a3.3 3.3 0 0 0 0-6.6h-4.9h4.2a3.2 3.2 0 0 0 0-6.4z"/></g></g></svg></span><span class="bp-word" aria-hidden="true">ye<span>Pass</span></span></a><span><a href="recursos.html">Recursos</a><a id="aMuro" href="muro.html">Mi muro</a></span></header>
+  <section class="rc rc-obra oculto" id="enObra" aria-labelledby="tObra">
+    <h1 id="tObra">Recursos está en <i>construcción</i></h1>
+    <p>Muy pronto vas a encontrar aquí lo que sirve para jugar Pokémon TCG en Chile. Mientras tanto, pásate por el blog.</p>
+    <a class="btn primario" href="blog.html">Ir al blog</a>
+  </section>
+
+  <main id="principal" class="rc em oculto">
+    <p class="rc-aviso oculto" id="rcAviso">Cerrada: solo la ven los admins. Se abre desde Herramientas → Contenido.</p>
+    <section class="rc-cab">
+      <p class="em-volver"><a href="recursos.html#que-viene">← Qué viene</a></p>
+      <h1 data-t="p1">Prize <i>Packs</i></h1>
+      <p data-t="p2">Los sobres de premio que reparten los torneos oficiales: seis cartas de una lista fija, con un sello especial. Estas son todas las cartas de cada serie.</p>
+      <div class="pp-filtros">
+        <div class="pp-serie" role="group" aria-label="Serie">
+          <button type="button" data-s="s10" aria-pressed="true">Serie 10 <small>la nueva</small></button>
+          <button type="button" data-s="s9" aria-pressed="false">Serie 9</button>
+        </div>
+        <div class="pp-serie" role="group" aria-label="Tipo de carta">
+          <button type="button" data-t="" aria-pressed="true">Todas</button>
+          <button type="button" data-t="P" aria-pressed="false">Pokémon</button>
+          <button type="button" data-t="T" aria-pressed="false">Entrenador</button>
+          <button type="button" data-t="E" aria-pressed="false">Energía</button>
+        </div>
+        <label class="pp-meta"><input type="checkbox" id="ppMeta"> Solo las que se juegan en el meta</label>
+      </div>
+      <p id="ppEstado" class="fn-estado" role="status"></p>
+    </section>
+    <ul class="pp-cartas" id="ppCartas"></ul>
+    <p class="em-fecha" data-t="p3">Listas oficiales de Play! Pokémon (Serie 9 y Serie 10). Corregimos los números que la lista oficial trae cambiados: Crobat, Decidueye ex, Delphox, Dhelmise y un Deoxys en la Serie 10; Battle Cage y Dawn en la Serie 9. «En el meta»: aparece en las listas de <a href="mazos-meta.html">Mazos del meta</a> de esta semana.</p>
+    <section class="em-fin">
+      <p data-t="p4">¿Y ahora?</p>
+      <a class="em-sig" href="que-viene.html">La próxima expansión →</a>
+      <a class="em-sig" href="jugar.html">Dónde jugar →</a>
+    </section>
+  </main>
+  <div class="em-editor oculto" id="editar-caja"><span id="editarEstado" role="status"></span><button type="button" id="editar" aria-pressed="false">Editar textos</button></div>
+
+<script src="config.js?v=c9aaa8f9e2df"></script>
+<!-- ▌BLOQUE 2 · Script -->
+<script type="module">
+import { pagina } from "./recursos-pagina.js?v=c9aaa8f9e2df";
+pagina("prize-packs");
+import { cargarEstandar, imagenCarta } from "./listamazo.js?v=c9aaa8f9e2df";
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+/* [nombre, set, número, P/T/E, n = normal · h = holo · a = las dos] */
+const PP = {"s10":[["Abra","MEG","54","P","n"],["Alakazam","MEG","56","P","h"],["Banette","PBL","34","P","n"],["Bayleef","MEG","9","P","n"],["Beedrill ex","CRI","3","P","h"],["Buneary","PFL","83","P","n"],["Chikorita","MEG","8","P","n"],["Chi-Yu","PBL","59","P","h"],["Cobalion ex","CRI","64","P","h"],["Crobat","CRI","51","P","n"],["Decidueye ex","POR","12","P","h"],["Delphox","CRI","13","P","n"],["Deoxys","CRI","32","P","h"],["Deoxys","CRI","33","P","h"],["Deoxys","CRI","34","P","h"],["Deoxys","CRI","31","P","h"],["Dhelmise","PBL","39","P","n"],["Froakie","CRI","20","P","a"],["Frogadier","CRI","21","P","a"],["Goodra","CRI","68","P","n"],["Gourgeist ex","CRI","41","P","h"],["Kadabra","MEG","55","P","n"],["Kingambit","ASC","148","P","n"],["Lampent","PBL","37","P","h"],["Litwick","PBL","36","P","h"],["Mega Chandelure ex","PBL","38","P","h"],["Mega Charizard X ex","PFL","13","P","h"],["Mega Darkrai ex","PBL","48","P","h"],["Mega Diancie ex","PFL","41","P","h"],["Mega Feraligatr ex","ASC","43","P","h"],["Mega Floette ex","CRI","35","P","h"],["Mega Froslass ex","ASC","47","P","h"],["Mega Greninja ex","CRI","22","P","h"],["Mega Lopunny ex","PFL","84","P","h"],["Mega Meganium ex","ASC","10","P","h"],["Mega Starmie ex","POR","21","P","h"],["Mega Zeraora ex","PBL","27","P","h"],["Meganium","MEG","10","P","n"],["Meowth ex","POR","62","P","h"],["Miraidon","PBL","28","P","n"],["Morpeko ex","PBL","55","P","h"],["Oricorio ex","PFL","18","P","h"],["Poltchageist","PBL","5","P","n"],["Seviper","PFL","62","P","n"],["Shuppet","PBL","33","P","n"],["Sinistcha","PBL","6","P","n"],["Spiritomb","PBL","35","P","n"],["Toxel","PFL","67","P","n"],["Toxtricity","PFL","68","P","a"],["Trevenant","CRI","39","P","n"],["Xerneas","CRI","42","P","n"],["Yveltal","MEG","88","P","h"],["Yveltal ex","POR","53","P","h"],["Air Balloon","ASC","181","T","n"],["Ange Floette","CRI","75","T","h"],["Boss's Orders","ASC","183","T","a"],["Dark Bell","PBL","75","T","h"],["Dawn","PFL","87","T","a"],["Great Haul Net","CRI","78","T","a"],["Grimsley's Move","PFL","90","T","h"],["Gwynn","PBL","78","T","n"],["Judge","POR","76","T","n"],["Jumbo Ice Cream","PFL","91","T","n"],["Lillie's Determination","MEG","119","T","a"],["Misty's Vitality","PBL","80","T","a"],["Philippe","CRI","79","T","h"],["Poké Pad","POR","81","T","a"],["Premium Power Pro","MEG","124","T","h"],["Prism Tower","CRI","80","T","h"],["Special Red Card","CRI","82","T","a"],["Surfing Beach","MEG","129","T","h"],["Ultra Ball","MEG","131","T","h"],["Bubbly Water Energy","CRI","84","E","a"],["Magnetic Metal Energy","CRI","85","E","a"],["Nitro Fire Energy","CRI","86","E","a"],["Shadowy Darkness Energy","PBL","83","E","a"],["Voltaic Lightning Energy","PBL","84","E","a"],["Grass Energy","MEE","1","E","a"],["Fire Energy","MEE","2","E","a"],["Water Energy","MEE","3","E","a"],["Lightning Energy","MEE","4","E","a"],["Psychic Energy","MEE","5","E","a"],["Fighting Energy","MEE","6","E","a"],["Darkness Energy","MEE","7","E","a"],["Metal Energy","MEE","8","E","a"]],"s9":[["Charmander","PFL","11","P","a"],["Charmeleon","PFL","12","P","a"],["Crustle","DRI","12","P","n"],["Decidueye ex","POR","12","P","h"],["Dewgong","POR","19","P","n"],["Dragonair","ASC","151","P","n"],["Dratini","ASC","150","P","n"],["Ethan's Quilava","DRI","33","P","n"],["Ethan's Typhlosion","DRI","34","P","a"],["Gastly","POR","48","P","n"],["Gengar","POR","50","P","n"],["Haunter","POR","49","P","n"],["Iono's Kilowattrel","JTG","55","P","n"],["Jellicent ex","WHT","45","P","h"],["Kirlia","MEG","59","P","n"],["Marnie's Grimmsnarl ex","DRI","136","P","h"],["Mega Charizard X ex","PFL","13","P","h"],["Mega Charizard Y ex","ASC","22","P","h"],["Mega Dragonite ex","ASC","152","P","h"],["Mega Eelektross ex","ASC","61","P","h"],["Mega Gengar ex","PFL","56","P","h"],["Mega Lucario ex","MEG","77","P","h"],["Mega Sharpedo ex","PFL","61","P","h"],["Mega Skarmory ex","POR","55","P","h"],["Mega Starmie ex","POR","21","P","h"],["Mega Zygarde ex","POR","47","P","h"],["Meganium","MEG","10","P","a"],["Meowth ex","POR","62","P","h"],["Mismagius","ASC","86","P","n"],["Mismagius ex","PFL","36","P","h"],["Moltres","PFL","14","P","a"],["N's Zekrom","ASC","155","P","a"],["N's Zoroark ex","JTG","98","P","h"],["N's Zorua","JTG","97","P","h"],["Oricorio ex","PFL","18","P","h"],["Psyduck","ASC","39","P","a"],["Ralts","MEG","58","P","n"],["Reshiram","PFL","17","P","h"],["Reshiram ex","WHT","20","P","h"],["Riolu","MEG","76","P","h"],["Toxtricity","PFL","68","P","a"],["Tynamo","BLK","30","P","h"],["Yveltal ex","POR","53","P","h"],["Zekrom ex","BLK","34","P","h"],["Zeraora","DRI","78","P","a"],["Acerola's Mischief","MEG","113","T","n"],["Battle Cage","PFL","85","T","n"],["Blowtorch","PFL","86","T","n"],["Boss's Orders","ASC","183","T","a"],["Brave Bangle","WHT","80","T","h"],["Brock's Scouting","JTG","146","T","n"],["Canari","ASC","185","T","h"],["Core Memory","POR","70","T","h"],["Dawn","PFL","87","T","a"],["Ethan's Adventure","DRI","165","T","n"],["Firebreather","PFL","89","T","a"],["Grimsley's Move","PFL","90","T","a"],["Hilda","WHT","84","T","a"],["Lillie's Determination","MEG","119","T","a"],["Levincia","JTG","150","T","h"],["Mystery Garden","MEG","122","T","h"],["Poké Pad","POR","81","T","h"],["Premium Power Pro","MEG","124","T","h"],["Punk Helmet","PFL","92","T","n"],["Rosa's Encouragement","POR","84","T","h"],["Tool Scrapper","WHT","85","T","h"],["Ultra Ball","MEG","131","T","a"],["Wondrous Patch","PFL","94","T","a"],["Growing Grass Energy","POR","86","E","a"],["Ignition Energy","WHT","86","E","n"],["Rocky Fighting Energy","POR","87","E","a"],["Telepathic Psychic Energy","POR","88","E","a"],["Grass Energy","MEE","1","E","a"],["Fire Energy","MEE","2","E","a"],["Water Energy","MEE","3","E","a"],["Lightning Energy","MEE","4","E","a"],["Psychic Energy","MEE","5","E","a"],["Fighting Energy","MEE","6","E","a"],["Darkness Energy","MEE","7","E","a"],["Metal Energy","MEE","8","E","a"]]};
+const MARCA = { n: "", h: "Holo", a: "Normal y holo" };
+const [base, datos] = await Promise.all([cargarEstandar(), fetch("meta-mazos.json").then(r => r.json()).catch(() => null)]);
+const enMeta = new Map();
+datos?.mazos.forEach(m => m.uso.forEach(u => enMeta.set(u[0], (enMeta.get(u[0]) || 0) + 1)));
+const f = { s: "s10", t: "", meta: false };
+const pintar = () => {
+  const xs = PP[f.s].filter(c => (!f.t || c[3] === f.t) && (!f.meta || enMeta.has(c[0])));
+  $("ppCartas").innerHTML = xs.map(c => { const i = imagenCarta(base, c[1], c[2]), e = /^(\w+) Energy$/.exec(c[0]), m = enMeta.get(c[0]);
+    return `<li>${i ? `<img src="${esc(i)}" alt="" loading="lazy" width="63" height="88">` : e ? `<span class="mm-ene" data-e="${e[1]}"></span>` : `<span class="fn-sinfoto"></span>`}
+      <b>${esc(c[0])}</b><small>${esc(c[1])} ${esc(c[2])}${MARCA[c[4]] ? ` · <span class="pp-holo">${MARCA[c[4]]}</span>` : ""}</small>${m ? `<small class="pp-enmeta">En ${m} ${m === 1 ? "mazo" : "mazos"} del meta</small>` : ""}</li>`; }).join("");
+  $("ppEstado").textContent = xs.length + (xs.length === 1 ? " carta" : " cartas");
+};
+document.querySelectorAll(".pp-serie button").forEach(b => b.onclick = () => {
+  const k = "s" in b.dataset ? "s" : "t";
+  b.parentNode.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b));
+  f[k] = b.dataset[k]; pintar();
+});
+$("ppMeta").onchange = e => { f.meta = e.target.checked; pintar(); };
+pintar();
+</script>
+</body>
+</html>

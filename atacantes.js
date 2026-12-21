@@ -10,10 +10,10 @@
    fija un orden, ese orden manda. Se recuerda por mazo en localStorage «probar-atacantes:<mazo>».
    esc() es la global de config.js.
    ============================================================ */
-import { traePokemon, proveeEnergia, costoDe, danoDe } from "./efectos.js?v=b2b6474f8ff2";
-import { alMenosUna, simular } from "./probabilidad.js?v=b2b6474f8ff2";
-import { perfilDe } from "./motores.js?v=b2b6474f8ff2";
-import { pct, num, leerLS, guardarLS, ayuda } from "./probar-ui.js?v=b2b6474f8ff2";
+import { traePokemon, proveeEnergia, costoDe, danoDe } from "./efectos.js?v=c9aaa8f9e2df";
+import { alMenosUna, simular } from "./probabilidad.js?v=c9aaa8f9e2df";
+import { perfilDe } from "./motores.js?v=c9aaa8f9e2df";
+import { pct, num, leerLS, guardarLS, ayuda } from "./probar-ui.js?v=c9aaa8f9e2df";
 
 const TIPO_ES = { Fire: "Fuego", Psychic: "Psíquica", Water: "Agua", Grass: "Planta", Lightning: "Rayo", Fighting: "Lucha", Darkness: "Oscura", Metal: "Metálica", Fairy: "Hada", Dragon: "Dragón", Colorless: "Incolora" };
 const textoCosto = c => Object.entries(c.porTipo).map(([t, n]) => (n > 1 ? n + " " : "") + (TIPO_ES[t] || t)).join(" + ") || "gratis";
