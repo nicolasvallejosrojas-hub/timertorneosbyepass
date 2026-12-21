@@ -255,3 +255,4 @@ body .sup{display:flex;align-items:center;justify-content:space-between;gap:var(
 @media (max-width:600px){.ar-tabla li{grid-template-columns:1fr auto}.ar-tabla span{grid-column:1/-1}.ar-cuenta li{grid-template-columns:110px minmax(0,1fr) 32px}}
 .fn-e{font-size:.85em;font-weight:650;padding:0 5px;border-radius:4px;background:var(--rc-raya);white-space:nowrap}
 .fn-trad{display:block;margin-top:4px;font-size:11px;font-style:italic;color:var(--rc-tinta2)}
+.fn-hab{font-weight:700}

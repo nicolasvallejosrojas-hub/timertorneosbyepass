@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<!-- ▌ÍNDICE de habilidades.html
+      1. Marcado: grupos por lo que hace la habilidad (robar, buscar, Energía, cambiar, mover al rival, curar, daño, proteger, molestar, recuperar, otras)
+      2. Script: recursos-pagina.js (puerta y textos editables) y la lista: pokemon-funcion.json (habilidades y grupos, se arma con
+         files/entrenadores/pokemon-textos.mjs y pokemon-ordenar.py) + cartas-estandar.json (imágenes).
+-->
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#243B60">
+<script src="tema.js?v=3a0e1ca78df8"></script>
+<meta name="description" content="Los Pokémon de Estándar con habilidad, ordenados por lo que hace: robar, buscar, acelerar Energía, cambiar, proteger y más.">
+<title>Pokémon por habilidad — ByePass</title>
+<link rel="canonical" href="https://byepass.cl/habilidades">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&family=Newsreader:ital,opsz,wght@0,6..72,200..300;1,6..72,200&display=swap">
+<link rel="stylesheet" href="tokens.css?v=3a0e1ca78df8">
+<link rel="stylesheet" href="estilo.css?v=3a0e1ca78df8">
+<link rel="stylesheet" href="/paginas/recursos.css?v=3a0e1ca78df8">
+<link rel="stylesheet" href="/sistema.css?v=3a0e1ca78df8">
+<script src="/sistema.js?v=3a0e1ca78df8" defer></script>
+</head>
+<body data-pagina="recursos">
+  <!-- ▌BLOQUE 1 · Marcado -->
+  <header class="sup"><a class="marca bp-brand" href="index.html" aria-label="ByePass, inicio"><span class="bp-symbol" aria-hidden="true"><svg viewBox="-3.85 -0.01 41.15 41.15" aria-hidden="true"><g fill="var(--bp-logo-fondo,var(--pagina))" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="17" y="9" width="19" height="27" rx="3.6" transform="rotate(-42 18 38)"/><rect x="17" y="9" width="19" height="27" rx="3.6" transform="rotate(-28 18 38)"/><rect x="17" y="9" width="19" height="27" rx="3.6" transform="rotate(-14 18 38)"/><g><rect x="17" y="9" width="19" height="27" rx="3.6"/><path fill="none" stroke-width="1.9" stroke-linecap="round" d="M22.6 15.5v13h4.9a3.3 3.3 0 0 0 0-6.6h-4.9h4.2a3.2 3.2 0 0 0 0-6.4z"/></g></g></svg></span><span class="bp-word" aria-hidden="true">ye<span>Pass</span></span></a><span><a href="recursos.html">Recursos</a><a id="aMuro" href="muro.html">Mi muro</a></span></header>
+  <section class="rc rc-obra oculto" id="enObra" aria-labelledby="tObra">
+    <h1 id="tObra">Recursos está en <i>construcción</i></h1>
+    <p>Muy pronto vas a encontrar aquí lo que sirve para jugar Pokémon TCG en Chile. Mientras tanto, pásate por el blog.</p>
+    <a class="btn primario" href="blog.html">Ir al blog</a>
+  </section>
+
+  <main id="principal" class="rc em oculto">
+    <p class="rc-aviso oculto" id="rcAviso">Cerrada: solo la ven los admins. Se abre desde Herramientas → Contenido.</p>
+    <section class="rc-cab">
+      <p class="em-volver"><a href="recursos.html">← Recursos</a></p>
+      <h1 data-t="h23">Pokémon por <i>habilidad</i></h1>
+      <p data-t="h24">Los Pokémon de Estándar que tienen una habilidad, ordenados por lo que hace. Es la otra mitad de <a href="funciones.html">Cartas por función</a>: muchos mazos roban o buscan con sus Pokémon en vez de con Entrenadores.</p>
+      <nav class="fn-chips" aria-label="Grupos"><a href="#robar">Roban cartas</a><a href="#buscar">Buscan cartas</a><a href="#energia">Unen o mueven Energía</a><a href="#cambiar">Cambian o retiran gratis</a><a href="#atraer">Mueven al Pokémon del rival</a><a href="#curar">Curan</a><a href="#dano">Más daño o contadores</a><a href="#proteger">Protegen</a><a href="#molestar">Molestan al rival</a><a href="#recuperar">Recuperan del descarte</a><a href="#otras">Otras</a></nav>
+      <form class="fn-filtros" onsubmit="return false">
+        <label class="sr" for="fnBuscar">Buscar un Pokémon</label><input id="fnBuscar" type="search" placeholder="Busca por nombre o por lo que hace" autocomplete="off">
+        <label class="fn-check"><input type="checkbox" id="fnSinH"> <span data-t="h25">Ocultar los que salen en la rotación</span></label>
+      </form>
+      <p id="fnEstado" class="fn-estado" role="status">Cargando los Pokémon…</p>
+    </section>
+    <section class="fn-grupo" id="robar" aria-labelledby="hh-robar">
+      <h2 id="hh-robar" data-t="h1">Roban cartas</h2><p data-t="h2">El motor de muchos mazos: robar sin gastar tu Partidario del turno.</p>
+      <ul class="fn-cartas" data-grupo="robar"></ul>
+    </section>
+    <section class="fn-grupo" id="buscar" aria-labelledby="hh-buscar">
+      <h2 id="hh-buscar" data-t="h3">Buscan cartas</h2><p data-t="h4">Sacan Pokémon, Entrenadores o Energía de tu mazo.</p>
+      <ul class="fn-cartas" data-grupo="buscar"></ul>
+    </section>
+    <section class="fn-grupo" id="energia" aria-labelledby="hh-energia">
+      <h2 id="hh-energia" data-t="h5">Unen o mueven Energía</h2><p data-t="h6">Aceleran a tus atacantes: más Energía en la mesa en menos turnos.</p>
+      <ul class="fn-cartas" data-grupo="energia"></ul>
+    </section>
+    <section class="fn-grupo" id="cambiar" aria-labelledby="hh-cambiar">
+      <h2 id="hh-cambiar" data-t="h7">Cambian o retiran gratis</h2><p data-t="h8">Para mover a tus Pokémon entre el Puesto Activo y la Banca sin pagar la retirada.</p>
+      <ul class="fn-cartas" data-grupo="cambiar"></ul>
+    </section>
+    <section class="fn-grupo" id="atraer" aria-labelledby="hh-atraer">
+      <h2 id="hh-atraer" data-t="h9">Mueven al Pokémon del rival</h2><p data-t="h10">Cambian el Pokémon Activo de tu rival.</p>
+      <ul class="fn-cartas" data-grupo="atraer"></ul>
+    </section>
+    <section class="fn-grupo" id="curar" aria-labelledby="hh-curar">
+      <h2 id="hh-curar" data-t="h11">Curan</h2><p data-t="h12">Quitan daño de tus Pokémon.</p>
+      <ul class="fn-cartas" data-grupo="curar"></ul>
+    </section>
+    <section class="fn-grupo" id="dano" aria-labelledby="hh-dano">
+      <h2 id="hh-dano" data-t="h13">Más daño o contadores</h2><p data-t="h14">Suben el daño de los ataques o ponen contadores de daño fuera del ataque.</p>
+      <ul class="fn-cartas" data-grupo="dano"></ul>
+    </section>
+    <section class="fn-grupo" id="proteger" aria-labelledby="hh-proteger">
+      <h2 id="hh-proteger" data-t="h15">Protegen</h2><p data-t="h16">Reducen el daño, bloquean efectos o dan menos cartas de Premio.</p>
+      <ul class="fn-cartas" data-grupo="proteger"></ul>
+    </section>
+    <section class="fn-grupo" id="molestar" aria-labelledby="hh-molestar">
+      <h2 id="hh-molestar" data-t="h17">Molestan al rival</h2><p data-t="h18">Bloquean habilidades, Objetos o Energías, o le encarecen los ataques.</p>
+      <ul class="fn-cartas" data-grupo="molestar"></ul>
+    </section>
+    <section class="fn-grupo" id="recuperar" aria-labelledby="hh-recuperar">
+      <h2 id="hh-recuperar" data-t="h19">Recuperan del descarte</h2><p data-t="h20">Devuelven cartas de tu pila de descartes.</p>
+      <ul class="fn-cartas" data-grupo="recuperar"></ul>
+    </section>
+    <section class="fn-grupo" id="otras" aria-labelledby="hh-otras">
+      <h2 id="hh-otras" data-t="h21">Otras</h2><p data-t="h22">Habilidades con un efecto propio, muchas para un mazo en particular.</p>
+      <ul class="fn-cartas" data-grupo="otras"></ul>
+    </section>
+    <p class="em-fecha" data-t="h26">Un Pokémon puede aparecer en más de un grupo. Los que llevan <b>H</b> salen en la próxima rotación, salvo que tengan una reimpresión con I o J. Habilidades: TCGdex.</p>
+    <section class="em-fin">
+      <p data-t="h27">¿Y ahora?</p>
+      <a class="em-sig" href="armar.html">Arma tu mazo →</a>
+      <a class="em-sig" href="funciones.html">Cartas por función →</a>
+    </section>
+  </main>
+  <div class="em-editor oculto" id="editar-caja"><span id="editarEstado" role="status"></span><button type="button" id="editar" aria-pressed="false">Editar textos</button></div>
+
+<script src="config.js?v=3a0e1ca78df8"></script>
+<!-- ▌BLOQUE 2 · Script -->
+<script type="module">
+import { pagina } from "./recursos-pagina.js?v=3a0e1ca78df8";
+pagina("habilidades");
+import { cargarEstandar, imagenCarta, norm } from "./listamazo.js?v=3a0e1ca78df8";
+const $ = id => document.getElementById(id), sin = s => norm(s || "");
+const TIPOS = { G: "Planta", R: "Fuego", W: "Agua", L: "Rayo", P: "Psíquico", F: "Lucha", D: "Oscuridad", M: "Metal", C: "Incoloro", N: "Dragón" };
+const tipos = s => s.replace(/\{([GRWLPFDMCN])\}/g, (m, t) => `<span class="fn-e">${TIPOS[t]}</span>`);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+const [base, datos] = await Promise.all([cargarEstandar(), fetch("pokemon-funcion.json?v=586cd10dff0e").then(r => r.json())]);
+const filas = [];
+for (const [clave, [es, set, num, grupos, habs, letras]] of Object.entries(datos.cartas)) {
+  const en = clave.split("|")[0], img = imagenCarta(base, set, num), H = letras === "H";
+  const li = `<li${H ? " data-h" : ""}>` +
+    (img ? `<a href="${esc(imagenCarta(base, set, num, "high"))}" target="_blank" rel="noopener"><img src="${esc(img)}" alt="" loading="lazy" width="80" height="112"></a>` : `<span class="fn-sinfoto"></span>`) +
+    `<div><b>${esc(es)}</b>${es !== en ? ` <small lang="en">${esc(en)}</small>` : ""}<span class="fn-meta">${esc(set)} ${esc(num)} · ${[...letras].join(", ")}${H ? ' · <em class="fn-h">sale en la rotación</em>' : ""}</span>` +
+    habs.map(([h, t]) => `<p><b class="fn-hab">${esc(h)}</b> ${tipos(esc(t)).replace(/\n+/g, "<br>")}</p>`).join("") + "</div></li>";
+  grupos.forEach(g => document.querySelector(`[data-grupo="${g}"]`)?.insertAdjacentHTML("beforeend", li));
+}
+document.querySelectorAll(".fn-cartas li").forEach(li => filas.push([li, sin(li.textContent)]));
+const filtrar = () => {
+  const ps = sin($("fnBuscar").value.trim()).split(/\s+/).filter(Boolean), sinH = $("fnSinH").checked; let n = 0;
+  filas.forEach(([li, txt]) => { const si = ps.every(p => txt.includes(p)) && !(sinH && li.hasAttribute("data-h")); li.classList.toggle("oculto", !si); n += si; });
+  document.querySelectorAll(".fn-grupo").forEach(g => g.classList.toggle("oculto", !g.querySelector("li:not(.oculto)")));
+  $("fnEstado").textContent = ps.length || sinH ? (n ? n + " resultados" : "Ningún Pokémon calza con eso.") : Object.keys(datos.cartas).length + " Pokémon · actualizado el " + datos.actualizado.split("-").reverse().join("-");
+};
+["fnBuscar", "fnSinH"].forEach(id => $(id).addEventListener("input", filtrar));
+filtrar();
+</script>
+</body>
+</html>
