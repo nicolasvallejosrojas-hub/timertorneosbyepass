@@ -11,18 +11,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#243B60">
-<script src="tema.js?v=11b65c1d95f4"></script>
+<script src="tema.js?v=4646c2e56bb1"></script>
 <meta name="description" content="Recursos de ByePass para jugar Pokémon TCG en Chile: el meta, los eventos que vienen, tus mazos, dónde jugar y el blog.">
 <title>Recursos — ByePass</title>
 <link rel="canonical" href="https://byepass.cl/recursos">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&family=Newsreader:ital,opsz,wght@0,6..72,200..300;1,6..72,200&display=swap">
-<link rel="stylesheet" href="tokens.css?v=11b65c1d95f4">
-<link rel="stylesheet" href="estilo.css?v=11b65c1d95f4">
-<link rel="stylesheet" href="/paginas/recursos.css?v=11b65c1d95f4">
-<link rel="stylesheet" href="/sistema.css?v=11b65c1d95f4">
-<script src="/sistema.js?v=11b65c1d95f4" defer></script>
+<link rel="stylesheet" href="tokens.css?v=4646c2e56bb1">
+<link rel="stylesheet" href="estilo.css?v=4646c2e56bb1">
+<link rel="stylesheet" href="/paginas/recursos.css?v=4646c2e56bb1">
+<link rel="stylesheet" href="/sistema.css?v=4646c2e56bb1">
+<script src="/sistema.js?v=4646c2e56bb1" defer></script>
 </head>
 <body data-pagina="recursos">
   <!-- ▌BLOQUE 1 · Marcado -->
@@ -104,9 +104,9 @@
           <ul><li><a href="rotacion.html"><b>La rotación</b><span>Qué sale y un revisor para tu mazo.</span></a></li><li><a href="rotacion-meta.html"><b>La rotación en el meta</b><span>Qué pierde cada mazo, lo que se va y las esenciales que se quedan.</span></a></li></ul>
         </div></section>
         <section class="rc-cat k-blog" id="aprender" aria-labelledby="aprender-t"><div class="interior">
-          <header><h3 id="aprender-t">Para aprender</h3><span class="cuenta">4<small>guías</small></span></header>
+          <header><h3 id="aprender-t">Para aprender</h3><span class="cuenta">5<small>guías</small></span></header>
           <div class="arte"><img src="sprites/alakazam.png" alt=""></div>
-          <ul><li><a href="empezar.html"><b>Para empezar</b><span>Las cartas, la partida y tu primer torneo.</span></a></li><li><a href="glosario.html"><b>Glosario</b><span>Las palabras del juego, en español e inglés.</span></a></li><li><a href="condiciones.html"><b>Condiciones Especiales</b><span>Dormido, Paralizado, Confundido, Envenenado y Quemado.</span></a></li><li><a href="probabilidades.html"><b>Probabilidades</b><span>Tu mano inicial, el mulligan y los Premios.</span></a></li></ul>
+          <ul><li><a href="empezar.html"><b>Para empezar</b><span>Las cartas, la partida y tu primer torneo.</span></a></li><li><a href="glosario.html"><b>Glosario</b><span>Las palabras del juego, en español e inglés.</span></a></li><li><a href="condiciones.html"><b>Condiciones Especiales</b><span>Dormido, Paralizado, Confundido, Envenenado y Quemado.</span></a></li><li><a href="ataque.html"><b>Paso a paso de un ataque</b><span>El orden del daño, los Fuera de Combate y los Premios.</span></a></li><li><a href="probabilidades.html"><b>Probabilidades</b><span>Tu mano inicial, el mulligan y los Premios.</span></a></li></ul>
         </div></section>
         <section class="rc-cat k-armar" id="armar" aria-labelledby="armar-t"><div class="interior">
           <header><h3 id="armar-t">Armar mazos</h3><span class="cuenta">3<small>guías</small></span></header>
@@ -127,13 +127,13 @@
     </section>
   </main>
 
-<script src="config.js?v=11b65c1d95f4"></script>
+<script src="config.js?v=4646c2e56bb1"></script>
 <!-- ▌BLOQUE 2 · Módulos -->
 <script type="module">
 import { ref, get, onValue, query, orderByChild, limitToLast } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import { db, auth, urlMuro, enEmulador } from "./sesion.js?v=11b65c1d95f4";
-import { contarVisita } from "./presencia.js?v=11b65c1d95f4";
+import { db, auth, urlMuro, enEmulador } from "./sesion.js?v=4646c2e56bb1";
+import { contarVisita } from "./presencia.js?v=4646c2e56bb1";
 
 /* ▌BLOQUE 3 · Lo que se llena con datos */
 const $ = id => document.getElementById(id);

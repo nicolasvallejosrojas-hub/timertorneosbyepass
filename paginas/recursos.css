@@ -432,3 +432,12 @@ a:not([href*="assets.tcgdex.net"]) img[src*="assets.tcgdex.net"]{cursor:pointer}
 .vista-carta button{position:absolute;top:-14px;right:-14px;width:36px;height:36px;border-radius:50%;border:0;background:#F5F3EB;color:#192B49;font-size:22px;line-height:1;cursor:pointer;box-shadow:0 4px 12px #00000059}
 @media (prefers-reduced-motion:no-preference){.vista-carta[open]{animation:vista-entra .18s var(--ease-out)}}
 @keyframes vista-entra{from{opacity:0;transform:scale(.96)}}
+
+/* ataque.html: paso a paso de un ataque */
+.at-pasos{gap:14px}.at-pasos em{color:var(--rc-tinta)}
+.at-sub{margin:8px 0 0;padding-left:20px;color:var(--rc-tinta2)}.at-sub li{display:list-item;padding:1px 0}
+.at-rulings{width:100%;border-collapse:collapse;margin-top:16px;font-size:var(--t2)}
+.at-rulings th{text-align:left;font-weight:600;padding:9px 16px 9px 0;vertical-align:top;width:34%}
+.at-rulings td{padding:9px 0;color:var(--rc-tinta2)}
+.at-rulings tr+tr th,.at-rulings tr+tr td{border-top:1px solid var(--rc-raya)}
+@media (max-width:600px){.at-rulings th,.at-rulings td{display:block;width:auto;padding:2px 0}.at-rulings tr{display:block;padding:8px 0;border-top:1px solid var(--rc-raya)}.at-rulings tr+tr th,.at-rulings tr+tr td{border:0}}

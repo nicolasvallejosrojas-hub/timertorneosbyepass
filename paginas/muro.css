@@ -104,6 +104,13 @@
   .noticias-pie p{margin:0;}
   .noticias-pie a{color:inherit;}
   .noticia .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;}
+  /* --- paso a paso de un ataque (resumen de ataque.html) --- */
+  .bloque > h2 a{text-transform:none;letter-spacing:0;font-weight:500;color:var(--accion-texto);}
+  .ataque-ruta{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px;font-size:13px;}
+  .ataque-ruta li{display:flex;align-items:center;gap:7px;padding:5px 10px 5px 5px;border:1px solid var(--divider);border-radius:999px;}
+  .ataque-ruta li.largo{border-radius:10px;}
+  .ataque-ruta em{flex:none;font-style:normal;font-weight:700;font-size:11px;width:20px;height:20px;border-radius:50%;
+    display:grid;place-items:center;background:var(--texto);color:var(--sup);}
   /* --- mis tiendas, en el orden que eligió el jugador --- */
   .bloque > h2.conBoton{display:flex;justify-content:space-between;align-items:center;gap:var(--e2);}
   .bloque > h2 button{background:none;border:none;font:inherit;text-transform:none;letter-spacing:0;
