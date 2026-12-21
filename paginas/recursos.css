@@ -304,17 +304,30 @@ body .sup{display:flex;align-items:center;justify-content:space-between;gap:var(
 .qv-linea code{grid-area:c;font-family:var(--fuente-reloj);font-size:22px;font-weight:300;align-self:center}
 @media (max-width:600px){.qv-linea li{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"f c" "n c" "e c"}.qv-proxima time b{font-size:64px}}
 .xp-lista dd{font-size:12px!important;color:var(--rc-tinta2)}
-/* recursos.html: índice de guías */
-.rc-indice{padding-bottom:40px}
-.rc-cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 28px}
-@media (max-width:900px){.rc-cols{grid-template-columns:1fr}}
-.rc-cols h3{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--rc-tinta2);margin:0 0 8px}
-.rc-cols ul{list-style:none;padding:0;margin:0}
-.rc-cols li a{display:block;padding:10px 0;border-top:1px solid var(--rc-raya);color:var(--rc-tinta);text-decoration:none}
-.rc-cols li a b{display:block;font-weight:650}
-.rc-cols li a span{display:block;font-size:13px;color:var(--rc-tinta2);margin-top:2px}
-.rc-cols li a:hover b{text-decoration:underline}
-@media (max-width:760px){.rc-bajo.rc-indice{grid-template-columns:1fr}}
+/* recursos.html: índice de guías — cada categoría es una carta como las de la mano, con su color */
+.rc-indice{padding-bottom:40px;grid-template-columns:1fr;gap:18px}
+.k-rota{--c:#2C6E8F;--suave:#E2EEF4}.k-otras{--c:#5B616B;--suave:#ECEDEF}
+[data-tema="noche"] .k-rota{--c:#5AA3C8;--suave:#22354A}[data-tema="noche"] .k-otras{--c:#9AA3AE;--suave:#2E333B}
+.rc-cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.rc-cat{background:var(--c);border-radius:13px;padding:8px;color:var(--rc-carta);box-shadow:0 10px 24px -14px var(--rc-sombra);scroll-margin-top:90px}
+.rc-cat .interior{height:100%;box-sizing:border-box;background:var(--suave);border-radius:7px;padding:12px 14px 6px;display:flex;flex-direction:column}
+.rc-cat header{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.rc-cat h3{font-size:17px;letter-spacing:-.01em;margin:0}
+.rc-cat .cuenta{font-family:var(--fuente-reloj);font-size:24px;line-height:1;white-space:nowrap}
+.rc-cat .cuenta small{font-family:var(--fuente);font-size:9px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;margin-left:3px}
+.rc-cat .arte{height:58px;margin:10px 0 4px}.rc-cat .arte img{height:50px}
+.rc-cat ul{list-style:none;padding:0;margin:0}
+.rc-cat li a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 10px;padding:10px 2px;border-top:1px solid var(--rc-raya);color:var(--rc-carta);text-decoration:none}
+.rc-cat li:first-child a{border-top:0}
+.rc-cat li a b{font-weight:650;font-size:15px}
+.rc-cat li a span{grid-column:1;font-size:12.5px;color:var(--rc-carta2);line-height:1.35}
+.rc-cat li a::after{content:"→";grid-column:2;grid-row:1 / span 2;align-self:center;color:var(--c);font-weight:700;transition:transform .2s var(--ease-out)}
+.rc-cat li a:hover b{text-decoration:underline;text-decoration-color:var(--c);text-underline-offset:3px}
+.rc-cat li a:hover::after{transform:translateX(3px)}
+.rc-cat li a:focus-visible{outline:2px solid var(--c);outline-offset:2px;border-radius:4px}
+@media (max-width:1000px){.rc-cols{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){.rc-cols{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.rc-cat li a::after{transition:none}}
 /* mazos-meta.html y mazos-economicos.html */
 .fn-chips a small{color:var(--rc-tinta2);font-size:11px}
 .mm-cab{display:grid;grid-template-columns:120px minmax(0,1fr);gap:24px;align-items:center}
