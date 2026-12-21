@@ -18,8 +18,8 @@
 
 /* ▌BLOQUE 1 · Tabla como imagen ═════════════════════════════════════════════════
    Dibuja la tabla en un canvas, sobre el fondo elegido (fondoimg.js), y la comparte o descarga. */
-import { paletaDe, pintarFondo, cargarImagen } from "./fondoimg.js?v=3a0e1ca78df8";
-import { dibujarSprites, cabecera, pie, fuentes, C as PLAY } from "./metaimg.js?v=3a0e1ca78df8";
+import { paletaDe, pintarFondo, cargarImagen } from "./fondoimg.js?v=a983528174df";
+import { dibujarSprites, cabecera, pie, fuentes, C as PLAY } from "./metaimg.js?v=a983528174df";
 const W = 1080, PAD = 72, FILA = 66, CAB = 330, PIE = 170;
 
 /* Corta con «…» lo que no cabe en el ancho dado. */

@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<!-- ▌ÍNDICE de probabilidades.html
+      1. Marcado: tabla de mano inicial (1 a 4 copias, 7/8/9 cartas), calculadora, mulligan y Premios
+      2. Script: recursos-pagina.js (puerta y textos editables) y las cuentas (hipergeométrica; prueba: pruebas/probar-probabilidades.mjs)
+-->
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#243B60">
+<script src="tema.js?v=a983528174df"></script>
+<meta name="description" content="Probabilidades de Pokémon TCG: cuántas veces tienes una carta en la mano inicial, el mulligan y las cartas de Premio, con calculadora.">
+<title>Las probabilidades de tu mazo — ByePass</title>
+<link rel="canonical" href="https://byepass.cl/probabilidades">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&family=Newsreader:ital,opsz,wght@0,6..72,200..300;1,6..72,200&display=swap">
+<link rel="stylesheet" href="tokens.css?v=a983528174df">
+<link rel="stylesheet" href="estilo.css?v=a983528174df">
+<link rel="stylesheet" href="/paginas/recursos.css?v=a983528174df">
+<link rel="stylesheet" href="/sistema.css?v=a983528174df">
+<script src="/sistema.js?v=a983528174df" defer></script>
+</head>
+<body data-pagina="recursos">
+  <!-- ▌BLOQUE 1 · Marcado -->
+  <header class="sup"><a class="marca bp-brand" href="index.html" aria-label="ByePass, inicio"><span class="bp-symbol" aria-hidden="true"><svg viewBox="-3.85 -0.01 41.15 41.15" aria-hidden="true"><g fill="var(--bp-logo-fondo,var(--pagina))" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="17" y="9" width="19" height="27" rx="3.6" transform="rotate(-42 18 38)"/><rect x="17" y="9" width="19" height="27" rx="3.6" transform="rotate(-28 18 38)"/><rect x="17" y="9" width="19" height="27" rx="3.6" transform="rotate(-14 18 38)"/><g><rect x="17" y="9" width="19" height="27" rx="3.6"/><path fill="none" stroke-width="1.9" stroke-linecap="round" d="M22.6 15.5v13h4.9a3.3 3.3 0 0 0 0-6.6h-4.9h4.2a3.2 3.2 0 0 0 0-6.4z"/></g></g></svg></span><span class="bp-word" aria-hidden="true">ye<span>Pass</span></span></a><span><a href="recursos.html">Recursos</a><a id="aMuro" href="muro.html">Mi muro</a></span></header>
+  <section class="rc rc-obra oculto" id="enObra" aria-labelledby="tObra">
+    <h1 id="tObra">Recursos está en <i>construcción</i></h1>
+    <p>Muy pronto vas a encontrar aquí lo que sirve para jugar Pokémon TCG en Chile. Mientras tanto, pásate por el blog.</p>
+    <a class="btn primario" href="blog.html">Ir al blog</a>
+  </section>
+
+  <main id="principal" class="rc em oculto">
+    <p class="rc-aviso oculto" id="rcAviso">Cerrada: solo la ven los admins. Se abre desde Herramientas → Contenido.</p>
+    <section class="rc-cab">
+      <p class="em-volver"><a href="recursos.html">← Recursos</a></p>
+      <h1 data-t="p1">Las <i>probabilidades</i> de tu mazo</h1>
+      <p data-t="p2">¿Cuántas veces vas a tener esa carta al empezar? ¿Cuántas veces te toca mulligan? Los números detrás de llevar 4 copias, y una calculadora para tu mazo.</p>
+      <nav class="em-indice" aria-label="En esta guía">
+        <a href="#mano">1 · Tu mano inicial</a><a href="#calcula">2 · Calcula</a><a href="#mulligan">3 · Mulligan</a><a href="#premios">4 · Premios</a>
+      </nav>
+    </section>
+
+    <section class="em-sec" id="mano" aria-labelledby="p-t1">
+      <header><span class="em-n">1</span><h2 id="p-t1" data-t="p3">Tu mano inicial</h2><img src="sprites/unown.png" alt=""></header>
+      <div class="em-cuerpo">
+        <p class="em-lead" data-t="p4">Empiezas con 7 cartas de 60. Esta es la probabilidad de tener <b>al menos una copia</b> de una carta, según cuántas lleves y cuántas cartas hayas visto.</p>
+        <table class="pr-tabla">
+          <thead><tr><th></th><th data-t="p5">Mano inicial (7)</th><th data-t="p6">+ primer robo (8)</th><th data-t="p7">Segundo turno (9)</th></tr></thead>
+          <tbody>
+            <tr><th>1 copia</th><td>12 %</td><td>13 %</td><td>15 %</td></tr>
+            <tr><th>2 copias</th><td>22 %</td><td>25 %</td><td>28 %</td></tr>
+            <tr><th>3 copias</th><td>32 %</td><td>35 %</td><td>39 %</td></tr>
+            <tr><th>4 copias</th><td>40 %</td><td>44 %</td><td>49 %</td></tr>
+          </tbody>
+        </table>
+        <p class="em-nota" data-t="p8"><b>Con 4 copias, la tienes al empezar apenas 4 de cada 10 veces.</b> Por eso los mazos llevan cartas que buscan otras: si cuentas también las que te la traen, las «formas de llegar» suben mucho.</p>
+      </div>
+    </section>
+
+    <section class="em-sec" id="calcula" aria-labelledby="p-t2">
+      <header><span class="em-n">2</span><h2 id="p-t2" data-t="p9">Calcula la tuya</h2><img src="sprites/porygon2.png" alt=""></header>
+      <div class="em-cuerpo">
+        <p data-t="p10">Suma todas las formas de llegar: si quieres tu Partidario y llevas 4 copias más 2 cartas que lo buscan, pon 6.</p>
+        <form class="pr-calc" onsubmit="return false">
+          <label><span data-t="p11">Formas de llegar</span><input id="prCopias" type="number" min="1" max="60" value="4" inputmode="numeric"></label>
+          <label><span data-t="p12">Cartas vistas</span><input id="prVistas" type="number" min="1" max="60" value="7" inputmode="numeric"></label>
+        </form>
+        <p class="pr-res" id="prRes" role="status"></p>
+        <p class="em-fecha" data-t="p13">Cartas vistas: 7 es tu mano inicial, 8 si robas en tu primer turno, y suma 1 por cada turno o carta que robes. Supone un mazo de 60 bien barajado.</p>
+      </div>
+    </section>
+
+    <section class="em-sec" id="mulligan" aria-labelledby="p-t3">
+      <header><span class="em-n">3</span><h2 id="p-t3" data-t="p14">¿Cuántas veces te toca mulligan?</h2><img src="sprites/magikarp.png" alt=""></header>
+      <div class="em-cuerpo">
+        <p class="em-lead" data-t="p15">Si tu mano inicial no tiene ningún Pokémon Básico, la muestras, barajas y robas otra. Y tu rival puede robar una carta extra cada vez.</p>
+        <table class="pr-tabla pr-chica">
+          <thead><tr><th data-t="p16">Básicos en el mazo</th><th data-t="p17">Mulligan</th></tr></thead>
+          <tbody>
+            <tr><th>6 Básicos</th><td>46 %</td></tr>
+            <tr><th>8 Básicos</th><td>35 %</td></tr>
+            <tr><th>10 Básicos</th><td>26 %</td></tr>
+            <tr><th>12 Básicos</th><td>19 %</td></tr>
+            <tr><th>14 Básicos</th><td>14 %</td></tr>
+            <tr><th>16 Básicos</th><td>10 %</td></tr>
+          </tbody>
+        </table>
+        <form class="pr-calc" onsubmit="return false">
+          <label><span data-t="p18">Tus Pokémon Básicos</span><input id="prBasicos" type="number" min="1" max="60" value="10" inputmode="numeric"></label>
+        </form>
+        <p class="pr-res" id="prMull" role="status"></p>
+      </div>
+    </section>
+
+    <section class="em-sec" id="premios" aria-labelledby="p-t4">
+      <header><span class="em-n">4</span><h2 id="p-t4" data-t="p19">Cartas en Premios</h2><img src="sprites/chansey.png" alt=""></header>
+      <div class="em-cuerpo">
+        <p class="em-lead" data-t="p20">Tus 6 cartas de Premio salen al azar de tu mazo, así que una carta importante puede quedar ahí hasta que tomes ese Premio.</p>
+        <form class="pr-calc" onsubmit="return false">
+          <label><span data-t="p21">Copias en el mazo</span><input id="prPremio" type="number" min="1" max="6" value="1" inputmode="numeric"></label>
+        </form>
+        <p class="pr-res" id="prPrem" role="status"></p>
+        <p class="em-nota" data-t="p22"><b>Por eso casi nadie juega una sola copia</b> de su atacante principal o de su Partidario clave: con 1 copia, 1 de cada 10 partidas queda en Premios.</p>
+      </div>
+    </section>
+
+    <section class="em-fin">
+      <p data-t="p23">¿Y ahora?</p>
+      <a class="em-sig" href="armar.html">Arma tu mazo →</a>
+      <a class="em-sig" href="tutorial-probar.html">Prueba manos →</a>
+    </section>
+  </main>
+  <div class="em-editor oculto" id="editar-caja"><span id="editarEstado" role="status"></span><button type="button" id="editar" aria-pressed="false">Editar textos</button></div>
+
+<script src="config.js?v=a983528174df"></script>
+<!-- ▌BLOQUE 2 · Script -->
+<script type="module">
+import { pagina } from "./recursos-pagina.js?v=a983528174df";
+pagina("probabilidades");
+/* Hipergeométrica sobre 60 cartas; la misma cuenta que pruebas/probar-probabilidades.mjs. */
+const $ = id => document.getElementById(id);
+const C = (n, k) => { if (k < 0 || k > n) return 0; let r = 1; for (let i = 1; i <= k; i++) r = r * (n - k + i) / i; return r; };
+const ninguna = (c, v) => C(60 - c, v) / C(60, v);
+const pct = x => (x * 100).toLocaleString("es-CL", { maximumFractionDigits: x < 0.1 ? 1 : 0 }) + " %";
+const num = (id, max) => Math.min(max, Math.max(1, Math.round(+$(id).value || 1)));
+const cada = x => x >= 0.995 ? "casi siempre" : x < 0.005 ? "casi nunca" : "unas " + Math.max(1, Math.round(x * 10)) + " de cada 10 veces";
+const calcular = () => {
+  const c = num("prCopias", 60), v = num("prVistas", 60), si = 1 - ninguna(c, v);
+  $("prRes").innerHTML = `<b>${pct(si)}</b> de tener al menos una: ${cada(si)}.`;
+  const b = num("prBasicos", 60), m = ninguna(b, 7);
+  $("prMull").innerHTML = `<b>${pct(m)}</b> de mulligan: ${cada(m)}.`;
+  const p = num("prPremio", 6), alguna = 1 - ninguna(p, 6), todas = C(60 - p, 6 - p) / C(60, 6);
+  $("prPrem").innerHTML = `<b>${pct(alguna)}</b> de que al menos una quede en Premios` + (p > 1 ? `, y <b>${pct(todas)}</b> de que queden todas.` : ".");
+};
+["prCopias", "prVistas", "prBasicos", "prPremio"].forEach(id => $(id).addEventListener("input", calcular));
+calcular();
+</script>
+</body>
+</html>
