@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<!-- ▌ÍNDICE de rotacion-meta.html
+      1. Marcado: qué pierde cada mazo del meta en la rotación de la H, las cartas que se van y las esenciales que se quedan
+      2. Script: recursos-pagina.js, meta-mazos.json (cada lunes) y cartas-estandar.json (letras), con la misma regla que rotacion.html
+-->
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#243B60">
+<script src="tema.js?v=7d68bea8d5ff"></script>
+<meta name="description" content="La rotación de la H en el meta de Pokémon TCG: qué pierde cada mazo, qué cartas importantes se van y cuáles se quedan.">
+<title>La rotación en el meta — ByePass</title>
+<link rel="canonical" href="https://byepass.cl/rotacion-meta">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&family=Newsreader:ital,opsz,wght@0,6..72,200..300;1,6..72,200&display=swap">
+<link rel="stylesheet" href="tokens.css?v=7d68bea8d5ff">
+<link rel="stylesheet" href="estilo.css?v=7d68bea8d5ff">
+<link rel="stylesheet" href="/paginas/recursos.css?v=7d68bea8d5ff">
+<link rel="stylesheet" href="/sistema.css?v=7d68bea8d5ff">
+<script src="/sistema.js?v=7d68bea8d5ff" defer></script>
+</head>
+<body data-pagina="recursos">
+  <!-- ▌BLOQUE 1 · Marcado -->
+  <header class="sup"><a class="marca bp-brand" href="index.html" aria-label="ByePass, inicio"><span class="bp-symbol" aria-hidden="true"><svg viewBox="-3.85 -0.01 41.15 41.15" aria-hidden="true"><g fill="var(--bp-logo-fondo,var(--pagina))" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="17" y="9" width="19" height="27" rx="3.6" transform="rotate(-42 18 38)"/><rect x="17" y="9" width="19" height="27" rx="3.6" transform="rotate(-28 18 38)"/><rect x="17" y="9" width="19" height="27" rx="3.6" transform="rotate(-14 18 38)"/><g><rect x="17" y="9" width="19" height="27" rx="3.6"/><path fill="none" stroke-width="1.9" stroke-linecap="round" d="M22.6 15.5v13h4.9a3.3 3.3 0 0 0 0-6.6h-4.9h4.2a3.2 3.2 0 0 0 0-6.4z"/></g></g></svg></span><span class="bp-word" aria-hidden="true">ye<span>Pass</span></span></a><span><a href="recursos.html">Recursos</a><a id="aMuro" href="muro.html">Mi muro</a></span></header>
+  <section class="rc rc-obra oculto" id="enObra" aria-labelledby="tObra">
+    <h1 id="tObra">Recursos está en <i>construcción</i></h1>
+    <p>Muy pronto vas a encontrar aquí lo que sirve para jugar Pokémon TCG en Chile. Mientras tanto, pásate por el blog.</p>
+    <a class="btn primario" href="blog.html">Ir al blog</a>
+  </section>
+
+  <main id="principal" class="rc em oculto">
+    <p class="rc-aviso oculto" id="rcAviso">Cerrada: solo la ven los admins. Se abre desde Herramientas → Contenido.</p>
+    <section class="rc-cab">
+      <p class="em-volver"><a href="recursos.html#rotacion">← Rotación</a></p>
+      <h1 data-t="r1">La rotación <i>en el meta</i></h1>
+      <p data-t="r2">Qué pierde cada mazo del meta cuando salgan las cartas H, qué cartas importantes se van y cuáles van a ser las esenciales después. Sale de las listas de los <a href="mazos-meta.html">Mazos del meta</a>, así que cambia cada semana.</p>
+      <nav class="em-indice" aria-label="En esta guía">
+        <a href="#rm-mazos">1 · Cada mazo</a><a href="#rm-salen">2 · Lo que se va</a><a href="#rm-quedan">3 · Las esenciales</a>
+      </nav>
+      <p id="rmEstado" class="fn-estado" role="status">Cargando…</p>
+    </section>
+
+    <section class="em-sec" id="rm-mazos" aria-labelledby="r-t1">
+      <header><span class="em-n">1</span><h2 id="r-t1" data-t="r3">Cada mazo</h2><img src="sprites/unown.png" alt=""></header>
+      <div class="em-cuerpo">
+        <p data-t="r4">Del que menos pierde al que más. El porcentaje cuenta las copias de las cartas que usa el mazo y que solo existen en H.</p>
+        <ol class="rm-mazos" id="rmMazos"></ol>
+      </div>
+    </section>
+
+    <section class="em-sec" id="rm-salen" aria-labelledby="r-t2">
+      <header><span class="em-n">2</span><h2 id="r-t2" data-t="r5">Lo que se va</h2><img src="sprites/hypno.png" alt=""></header>
+      <div class="em-cuerpo">
+        <p data-t="r6">Las cartas H más jugadas en el meta que no tienen reimpresión en I o J. Arriba, las que más mazos usan.</p>
+        <ul class="rm-cartas" id="rmSalen"></ul>
+      </div>
+    </section>
+
+    <section class="em-sec" id="rm-quedan" aria-labelledby="r-t3">
+      <header><span class="em-n">3</span><h2 id="r-t3" data-t="r7">Las esenciales que se quedan</h2><img src="sprites/porygon.png" alt=""></header>
+      <div class="em-cuerpo">
+        <p data-t="r8">Las cartas más jugadas en el meta que siguen valiendo después de la rotación: buena compra si estás armando tu colección.</p>
+        <ul class="rm-cartas" id="rmQuedan"></ul>
+        <p class="em-nota" data-t="r9"><b>Ojo con los Pokémon:</b> si una carta H tiene otra versión I o J con el mismo nombre, aquí cuenta como que se queda, pero puede tener otros ataques. Revísalo con el revisor de <a href="rotacion.html">La rotación</a>.</p>
+      </div>
+    </section>
+
+    <p class="em-fecha" data-t="r10">Listas de torneos presenciales del último mes, vía <a href="https://limitlesstcg.com/decks?time=1months&amp;format=standard" target="_blank" rel="noopener">Limitless</a>. Letras de regulación: base de cartas de ByePass. Se actualiza cada lunes.</p>
+    <section class="em-fin">
+      <p data-t="r11">¿Y ahora?</p>
+      <a class="em-sig" href="rotacion.html">Revisa tu mazo →</a>
+      <a class="em-sig" href="mazos-meta.html">Mazos del meta →</a>
+    </section>
+  </main>
+  <div class="em-editor oculto" id="editar-caja"><span id="editarEstado" role="status"></span><button type="button" id="editar" aria-pressed="false">Editar textos</button></div>
+
+<script src="config.js?v=7d68bea8d5ff"></script>
+<!-- ▌BLOQUE 2 · Script -->
+<script type="module">
+import { pagina } from "./recursos-pagina.js?v=7d68bea8d5ff";
+pagina("rotacion-meta");
+import { cargarEstandar, imagenCarta, norm, esEnergiaBasica } from "./listamazo.js?v=7d68bea8d5ff";
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+const sin0 = n => String(n).replace(/^0+(?=\d)/, "");
+const [base, datos] = await Promise.all([cargarEstandar(), fetch("meta-mazos.json").then(r => r.json())]);
+/* letra de cada impresión y letras en que existe cada nombre (la misma regla que el revisor de rotacion.html) */
+const regDe = new Map(base.cartas.map(([s, n, , , reg]) => [s + " " + sin0(n), reg])), letras = new Map();
+base.cartas.forEach(([, , nom, , reg]) => { if (reg) (letras.get(norm(nom)) || letras.set(norm(nom), new Set()).get(norm(nom))).add(reg); });
+/* «sale»: solo existe en H; «queda»: lo demás (incluye H con reimpresión o con otro Pokémon del mismo nombre en I/J) */
+const estado = (nom, set, num) => {
+  if (esEnergiaBasica(nom)) return "queda";
+  const todas = [...(letras.get(norm(nom)) || [])], otras = todas.filter(x => x !== "H");
+  const reg = regDe.get(set + " " + sin0(num)) ?? (todas.length && !otras.length ? "H" : "");
+  return reg === "H" && !otras.length ? "sale" : "queda";
+};
+const img = (set, num) => imagenCarta(base, set, num);
+const pct = x => Math.round(x * 100) + " %";
+/* por mazo: uso = [nombre, set, num, tipo, presencia, copias] */
+const mazos = datos.mazos.map(m => {
+  const peso = u => u[4] * u[5], tot = m.uso.reduce((s, u) => s + peso(u), 0);
+  const salen = m.uso.filter(u => estado(u[0], u[1], u[2]) === "sale");
+  const cara = m.uso.find(u => u[3] === "P" && m.nombre.includes(u[0])) || m.uso.find(u => u[3] === "P");
+  return { ...m, pierde: salen.reduce((s, u) => s + peso(u), 0) / tot, salen, cara, sinCara: cara && salen.includes(cara) };
+}).sort((a, b) => a.pierde - b.pierde);
+const veredicto = m => m.sinCara ? ["grave", "Pierde su carta principal"] : m.pierde > .1 ? ["medio", "Pierde piezas importantes"] : m.pierde > 0 ? ["leve", "Cambia poco"] : ["nada", "No pierde nada"];
+$("rmMazos").innerHTML = mazos.map(m => { const [c, t] = veredicto(m), i = m.cara && img(m.cara[1], m.cara[2]);
+  return `<li class="rm-${c}">${i ? `<img src="${esc(i)}" alt="" loading="lazy" width="63" height="88">` : `<span class="fn-sinfoto"></span>`}
+    <div><a href="mazos-meta.html#m${m.id}"><b>${esc(m.nombre)}</b></a> <small>${m.share.toLocaleString("es-CL")} % del meta</small>
+    <p><span class="rm-tag">${t}</span>${m.salen.length ? " Se va: " + m.salen.slice(0, 6).map(u => esc(u[0])).join(", ") + (m.salen.length > 6 ? "…" : "") : ""}</p></div>
+    <span class="rm-pct" aria-label="Pierde el ${pct(m.pierde)}"><i style="width:${Math.max(2, m.pierde * 100)}%"></i><em>${pct(m.pierde)}</em></span></li>`; }).join("");
+/* cartas en todo el meta: peso = Σ share del mazo × presencia; dice en cuántos mazos aparece */
+const junta = cual => { const t = new Map();
+  datos.mazos.forEach(m => m.uso.forEach(u => { if (u[3] === "E" && esEnergiaBasica(u[0])) return; if (estado(u[0], u[1], u[2]) !== cual) return;
+    const x = t.get(u[0]) || t.set(u[0], { u, peso: 0, mazos: 0 }).get(u[0]); x.peso += m.share * u[4]; x.mazos++; }));
+  return [...t.values()].sort((a, b) => b.peso - a.peso).slice(0, 24); };
+const ficha = x => { const i = img(x.u[1], x.u[2]);
+  return `<li>${i ? `<img src="${esc(i)}" alt="" loading="lazy" width="63" height="88">` : `<span class="fn-sinfoto"></span>`}<b>${esc(x.u[0])}</b><small>en ${x.mazos} ${x.mazos === 1 ? "mazo" : "mazos"}</small></li>`; };
+$("rmSalen").innerHTML = junta("sale").map(ficha).join("");
+$("rmQuedan").innerHTML = junta("queda").map(ficha).join("");
+$("rmEstado").textContent = mazos.length + " mazos · actualizado el " + datos.actualizado.split("-").reverse().join("-");
+</script>
+</body>
+</html>
