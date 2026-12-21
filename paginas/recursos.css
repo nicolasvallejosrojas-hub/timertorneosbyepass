@@ -408,3 +408,4 @@ body .sup{display:flex;align-items:center;justify-content:space-between;gap:var(
 .fo-resultado ul{margin:8px 0 0;padding-left:20px;font-size:14px}
 .fo-mal b{color:#b3361f}.fo-bien b{color:#2f7f5a}
 .fo-eras td:nth-child(3){font-family:inherit;font-size:13px}
+[data-tema="noche"] .fo-mal b{color:#FF9A85}[data-tema="noche"] .fo-bien b{color:#7FDDB0}

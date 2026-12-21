@@ -1,25 +1,25 @@
 <!DOCTYPE html>
 <!-- ▌ÍNDICE de formatos.html
       1. Marcado: formatos con cartas de Estándar (sin ex, uno de cada, era Megaevolución, sorteo, espejo), revisor, formatos con cartas antiguas (GLC, por era, solo comunes) y los oficiales
-      2. Script: recursos-pagina.js; sorteador de expansiones (queda en #sorteo=…) y revisor con leerLista de listamazo.js
+      2. Script: recursos-pagina.js; sorteador de expansiones (queda en ?sorteo=…) y revisor con leerLista de listamazo.js
 -->
 <html lang="es">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#243B60">
-<script src="tema.js?v=261f59662f65"></script>
+<script src="tema.js?v=287757d919f6"></script>
 <meta name="description" content="Formatos alternativos de Pokémon TCG: sin ex, uno de cada, era Megaevolución, sorteo de expansiones, espejo, GLC y por era, con un revisor de listas.">
 <title>Formatos alternativos — ByePass</title>
 <link rel="canonical" href="https://byepass.cl/formatos">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&family=Newsreader:ital,opsz,wght@0,6..72,200..300;1,6..72,200&display=swap">
-<link rel="stylesheet" href="tokens.css?v=261f59662f65">
-<link rel="stylesheet" href="estilo.css?v=261f59662f65">
-<link rel="stylesheet" href="/paginas/recursos.css?v=261f59662f65">
-<link rel="stylesheet" href="/sistema.css?v=261f59662f65">
-<script src="/sistema.js?v=261f59662f65" defer></script>
+<link rel="stylesheet" href="tokens.css?v=287757d919f6">
+<link rel="stylesheet" href="estilo.css?v=287757d919f6">
+<link rel="stylesheet" href="/paginas/recursos.css?v=287757d919f6">
+<link rel="stylesheet" href="/sistema.css?v=287757d919f6">
+<script src="/sistema.js?v=287757d919f6" defer></script>
 </head>
 <body data-pagina="recursos">
   <!-- ▌BLOQUE 1 · Marcado -->
@@ -138,12 +138,12 @@
   </main>
   <div class="em-editor oculto" id="editar-caja"><span id="editarEstado" role="status"></span><button type="button" id="editar" aria-pressed="false">Editar textos</button></div>
 
-<script src="config.js?v=261f59662f65"></script>
+<script src="config.js?v=287757d919f6"></script>
 <!-- ▌BLOQUE 2 · Script -->
 <script type="module">
-import { pagina } from "./recursos-pagina.js?v=261f59662f65";
+import { pagina } from "./recursos-pagina.js?v=287757d919f6";
 pagina("formatos");
-import { cargarEstandar, leerLista, norm, esEnergiaBasica } from "./listamazo.js?v=261f59662f65";
+import { cargarEstandar, leerLista, norm, esEnergiaBasica } from "./listamazo.js?v=287757d919f6";
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 const sin0 = n => String(n).replace(/^0+(?=\d)/, "");
@@ -152,6 +152,7 @@ const NOMBRES = { TWM: "Mascarada Crepuscular", TEF: "Fuerzas Temporales", SFA: 
   POR: "Equilibrio Perfecto", CRI: "Caos Creciente", PBL: "Oscuridad Absoluta", "30C": "Celebración 30.º Aniversario", DLR: "Dominio Delta" };
 const ERA_MEGA = ["MEG", "PFL", "ASC", "POR", "CRI", "PBL", "30C", "DLR", "MEP"];
 const base = await cargarEstandar();
+if (!base){ $("foEstado").textContent = "No se pudieron cargar la lista de cartas. Revisa tu conexión y recarga la página. Sin ella no funcionan el sorteo ni el revisor."; $("foSortear").disabled = true; throw new Error("cartas-estandar.json: no cargó"); }
 /* expansiones para sortear: las de Estándar con más de 80 cartas (sin promos ni Energías) */
 const cuantas = {}; base.cartas.forEach(c => cuantas[c[0]] = (cuantas[c[0]] || 0) + 1);
 const SORTEABLES = Object.keys(cuantas).filter(s => cuantas[s] > 80 && !/P$/.test(s));
@@ -159,8 +160,8 @@ const SORTEABLES = Object.keys(cuantas).filter(s => cuantas[s] > 80 && !/P$/.tes
 const nombresEn = sets => { const s = new Set(sets), out = new Set();
   base.cartas.forEach(([set, num, nom]) => { if (!s.has(set)) return; out.add(norm(nom)); const es = base.es[set + " " + sin0(num)]; if (es) out.add(norm(es)); });
   return out; };
-/* sorteo: queda en la dirección (#sorteo=MEG,PFL,…) para compartirlo */
-let sorteo = (/sorteo=([\w,]+)/.exec(location.hash)?.[1] || "").split(",").filter(s => SORTEABLES.includes(s));
+/* sorteo: queda en la dirección (?sorteo=MEG,PFL,…) para compartirlo; no en el #, que lo borra el índice de la página */
+let sorteo = (new URLSearchParams(location.search).get("sorteo") || "").split(",").filter(s => SORTEABLES.includes(s));
 const mostrar = () => {
   $("foSorteadas").innerHTML = sorteo.map(s => `<li><b>${esc(NOMBRES[s] || s)}</b> <code>${esc(s)}</code></li>`).join("");
   $("foLink").textContent = sorteo.length ? "Para compartir el sorteo, copia la dirección de esta página." : "";
@@ -168,7 +169,7 @@ const mostrar = () => {
 $("foSortear").onclick = () => {
   const xs = [...SORTEABLES]; for (let i = xs.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [xs[i], xs[j]] = [xs[j], xs[i]]; }
   sorteo = xs.slice(0, 4).sort((a, b) => SORTEABLES.indexOf(a) - SORTEABLES.indexOf(b));
-  history.replaceState(null, "", "#sorteo=" + sorteo.join(",")); mostrar();
+  const u = new URL(location.href); u.searchParams.set("sorteo", sorteo.join(",")); history.replaceState(null, "", u); mostrar();
 };
 mostrar();
 /* revisor: problemas propios del formato, además de las reglas de Estándar */

@@ -9,18 +9,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#243B60">
-<script src="tema.js?v=261f59662f65"></script>
+<script src="tema.js?v=287757d919f6"></script>
 <meta name="description" content="Los Entrenadores y Energías especiales de Estándar ordenados por función: robar, buscar, cambiar, traer al rival, Energía, curar y más.">
 <title>Cartas por función — ByePass</title>
 <link rel="canonical" href="https://byepass.cl/funciones">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&family=Newsreader:ital,opsz,wght@0,6..72,200..300;1,6..72,200&display=swap">
-<link rel="stylesheet" href="tokens.css?v=261f59662f65">
-<link rel="stylesheet" href="estilo.css?v=261f59662f65">
-<link rel="stylesheet" href="/paginas/recursos.css?v=261f59662f65">
-<link rel="stylesheet" href="/sistema.css?v=261f59662f65">
-<script src="/sistema.js?v=261f59662f65" defer></script>
+<link rel="stylesheet" href="tokens.css?v=287757d919f6">
+<link rel="stylesheet" href="estilo.css?v=287757d919f6">
+<link rel="stylesheet" href="/paginas/recursos.css?v=287757d919f6">
+<link rel="stylesheet" href="/sistema.css?v=287757d919f6">
+<script src="/sistema.js?v=287757d919f6" defer></script>
 </head>
 <body data-pagina="recursos">
   <!-- ▌BLOQUE 1 · Marcado -->
@@ -105,7 +105,7 @@
       <h2 id="fh-nuevas" data-t="f32">Nuevas, todavía sin ordenar</h2><p data-t="f33">Cartas recién llegadas a Estándar. Las sumamos a su grupo apenas esté su texto.</p>
       <ul class="fn-cartas fn-nombres" id="fnNuevas"></ul>
     </section>
-    <p class="em-fecha" data-t="f34">Una carta puede aparecer en más de un grupo. Las que llevan <b>H</b> salen en la próxima rotación, salvo que tengan una reimpresión con I o J. Textos: TCGdex; los de cartas muy nuevas, de Limitless./p>
+    <p class="em-fecha" data-t="f34">Una carta puede aparecer en más de un grupo. Las que llevan <b>H</b> salen en la próxima rotación, salvo que tengan una reimpresión con I o J. Textos: TCGdex; los de cartas muy nuevas, de Limitless.</p>
     <section class="em-fin">
       <p data-t="f35">¿Y ahora?</p>
       <a class="em-sig" href="mazos.html">Arma tu mazo →</a>
@@ -114,18 +114,19 @@
   </main>
   <div class="em-editor oculto" id="editar-caja"><span id="editarEstado" role="status"></span><button type="button" id="editar" aria-pressed="false">Editar textos</button></div>
 
-<script src="config.js?v=261f59662f65"></script>
+<script src="config.js?v=287757d919f6"></script>
 <!-- ▌BLOQUE 2 · Script -->
 <script type="module">
-import { pagina } from "./recursos-pagina.js?v=261f59662f65";
+import { pagina } from "./recursos-pagina.js?v=287757d919f6";
 pagina("funciones");
-import { cargarEstandar, imagenCarta, norm } from "./listamazo.js?v=261f59662f65";
+import { cargarEstandar, imagenCarta, norm } from "./listamazo.js?v=287757d919f6";
 const $ = id => document.getElementById(id), sin = s => norm(s || "");
 /* {F} y compañía, como en el texto oficial: el nombre del tipo. */
 const TIPOS = { G: "Planta", R: "Fuego", W: "Agua", L: "Rayo", P: "Psíquico", F: "Lucha", D: "Oscuridad", M: "Metal", C: "Incoloro", N: "Dragón" };
 const tipos = s => s.replace(/\{([GRWLPFDMCN])\}/g, (m, t) => `<span class="fn-e">${TIPOS[t]}</span>`);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
-const [base, datos] = await Promise.all([cargarEstandar(), fetch("cartas-funcion.json?v=9778d7055adf").then(r => r.json())]);
+const [base, datos] = await Promise.all([cargarEstandar(), fetch("cartas-funcion.json").then(r => r.json())]).catch(() => []);
+if (!datos){ $("fnEstado").textContent = "No se pudieron cargar las cartas. Revisa tu conexión y recarga la página."; throw new Error("las cartas: no cargó"); }
 /* Sale en la rotación si todas sus impresiones en Estándar son H (una reimpresión I o J la salva). */
 const letras = new Map();
 base.cartas.forEach(([, , nom, cat, reg]) => { if (cat !== "P" && reg) (letras.get(nom) || letras.set(nom, new Set()).get(nom)).add(reg); });

@@ -5,7 +5,7 @@
    La página trae #principal, #enObra, #rcAviso, #aMuro y la caja #editar-caja con #editar y #editarEstado. */
 import { ref, get, set, remove, onValue } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import { db, auth, urlMuro } from "./sesion.js?v=261f59662f65";
+import { db, auth, urlMuro } from "./sesion.js?v=287757d919f6";
 const $ = id => document.getElementById(id);
 export function pagina(nombre){
   if (/(^|\.)byepass\.cl$/.test(location.hostname) && location.pathname.endsWith("/" + nombre + ".html"))
@@ -17,6 +17,19 @@ export function pagina(nombre){
     $("principal").classList.toggle("oculto", !ABIERTA && !ADMIN);
     $("enObra").classList.toggle("oculto", ABIERTA || ADMIN);
     $("rcAviso").classList.toggle("oculto", ABIERTA || !ADMIN);
+    alAncla();
+  }
+  /* Un enlace con #sección no alcanza a bajar: #principal se muestra recién acá, y en algunas páginas la sección la arma
+     el script después. Se baja cuando aparece (una vez, y se deja de mirar a los 8 s). */
+  let bajado = false;
+  function alAncla(){
+    let id = ""; try { id = decodeURIComponent(location.hash.slice(1)); } catch(e){}
+    if (bajado || !id || $("principal").classList.contains("oculto")) return;
+    const ir = () => { const e = document.getElementById(id); if (e){ bajado = true; e.scrollIntoView(); } return !!e; };
+    if (ir()) return;
+    const o = new MutationObserver(() => ir() && o.disconnect());
+    o.observe($("principal"), { childList: true, subtree: true });
+    setTimeout(() => o.disconnect(), 8000);
   }
   onValue(ref(db, "sistema/recursosAbierto"), s => { ABIERTA = s.val() === true; puerta(); }, () => { ABIERTA = false; puerta(); });
   onAuthStateChanged(auth, async u => {

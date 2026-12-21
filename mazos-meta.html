@@ -8,18 +8,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#243B60">
-<script src="tema.js?v=261f59662f65"></script>
+<script src="tema.js?v=287757d919f6"></script>
 <meta name="description" content="Los mazos del meta de Pokémon TCG Estándar: cuánto se juegan, sus cartas clave y una lista de ejemplo de torneos recientes.">
 <title>Mazos del meta — ByePass</title>
 <link rel="canonical" href="https://byepass.cl/mazos-meta">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&family=Newsreader:ital,opsz,wght@0,6..72,200..300;1,6..72,200&display=swap">
-<link rel="stylesheet" href="tokens.css?v=261f59662f65">
-<link rel="stylesheet" href="estilo.css?v=261f59662f65">
-<link rel="stylesheet" href="/paginas/recursos.css?v=261f59662f65">
-<link rel="stylesheet" href="/sistema.css?v=261f59662f65">
-<script src="/sistema.js?v=261f59662f65" defer></script>
+<link rel="stylesheet" href="tokens.css?v=287757d919f6">
+<link rel="stylesheet" href="estilo.css?v=287757d919f6">
+<link rel="stylesheet" href="/paginas/recursos.css?v=287757d919f6">
+<link rel="stylesheet" href="/sistema.css?v=287757d919f6">
+<script src="/sistema.js?v=287757d919f6" defer></script>
 </head>
 <body data-pagina="recursos">
   <!-- ▌BLOQUE 1 · Marcado -->
@@ -49,12 +49,12 @@
   </main>
   <div class="em-editor oculto" id="editar-caja"><span id="editarEstado" role="status"></span><button type="button" id="editar" aria-pressed="false">Editar textos</button></div>
 
-<script src="config.js?v=261f59662f65"></script>
+<script src="config.js?v=287757d919f6"></script>
 <!-- ▌BLOQUE 2 · Script -->
 <script type="module">
-import { pagina } from "./recursos-pagina.js?v=261f59662f65";
+import { pagina } from "./recursos-pagina.js?v=287757d919f6";
 pagina("mazos-meta");
-import { cargarEstandar, imagenCarta } from "./listamazo.js?v=261f59662f65";
+import { cargarEstandar, imagenCarta } from "./listamazo.js?v=287757d919f6";
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 const MESES = { January: "enero", February: "febrero", March: "marzo", April: "abril", May: "mayo", June: "junio", July: "julio", August: "agosto", September: "septiembre", October: "octubre", November: "noviembre", December: "diciembre" };
@@ -63,7 +63,8 @@ const lugar = l => (l || "").replace(/(\d+)(st|nd|rd|th)/, "$1.º");
 const usd = p => p ? "US$" + Math.round(p) : "—";
 /* La carta que da la cara al mazo: la que se llama como el arquetipo, o el Pokémon con más copias. */
 const cara = m => { const ps = m.ejemplo.cartas.filter(c => c[4] === "P"); return ps.find(c => m.nombre.includes(c[1])) || ps.find(c => / ex$/.test(c[1])) || ps.sort((a, b) => b[0] - a[0])[0]; };
-const [base, datos] = await Promise.all([cargarEstandar(), fetch("meta-mazos.json").then(r => r.json())]);
+const [base, datos] = await Promise.all([cargarEstandar(), fetch("meta-mazos.json").then(r => r.json())]).catch(() => []);
+if (!datos){ $("mmEstado").textContent = "No se pudieron cargar los mazos. Revisa tu conexión y recarga la página."; throw new Error("los mazos: no cargó"); }
 const img = (c, t = "low") => c ? imagenCarta(base, c[2], c[3], t) : "";
 const tot = datos.mazos.reduce((s, m) => s + m.share, 0);
 $("mmChips").innerHTML = datos.mazos.map(m => `<a href="#m${m.id}">${esc(m.nombre)} <small>${m.share.toLocaleString("es-CL")} %</small></a>`).join("");
