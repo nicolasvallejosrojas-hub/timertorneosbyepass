@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<!-- ▌ÍNDICE de funciones.html
+      1. Marcado: grupos por función (robar, buscar, cambiar, traer al rival, Energía, recuperar, curar, daño, protección, molestar, evolucionar, Energías especiales, otras)
+      2. Script: recursos-pagina.js (puerta y textos editables) y la lista: cartas-funcion.json (textos y grupos, se arma con files/entrenadores/ordenar.py)
+         + cartas-estandar.json (imágenes y si sale en la rotación). Lo que está en la base y no en el JSON aparece en «Nuevas».
+-->
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#243B60">
+<script src="tema.js?v=a717aaacddf6"></script>
+<meta name="description" content="Los Entrenadores y Energías especiales de Estándar ordenados por función: robar, buscar, cambiar, traer al rival, Energía, curar y más.">
+<title>Cartas por función — ByePass</title>
+<link rel="canonical" href="https://byepass.cl/funciones">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&family=Newsreader:ital,opsz,wght@0,6..72,200..300;1,6..72,200&display=swap">
+<link rel="stylesheet" href="tokens.css?v=a717aaacddf6">
+<link rel="stylesheet" href="estilo.css?v=a717aaacddf6">
+<link rel="stylesheet" href="/paginas/recursos.css?v=a717aaacddf6">
+<link rel="stylesheet" href="/sistema.css?v=a717aaacddf6">
+<script src="/sistema.js?v=a717aaacddf6" defer></script>
+</head>
+<body data-pagina="recursos">
+  <!-- ▌BLOQUE 1 · Marcado -->
+  <header class="sup"><a class="marca bp-brand" href="index.html" aria-label="ByePass, inicio"><span class="bp-symbol" aria-hidden="true"><svg viewBox="-3.85 -0.01 41.15 41.15" aria-hidden="true"><g fill="var(--bp-logo-fondo,var(--pagina))" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="17" y="9" width="19" height="27" rx="3.6" transform="rotate(-42 18 38)"/><rect x="17" y="9" width="19" height="27" rx="3.6" transform="rotate(-28 18 38)"/><rect x="17" y="9" width="19" height="27" rx="3.6" transform="rotate(-14 18 38)"/><g><rect x="17" y="9" width="19" height="27" rx="3.6"/><path fill="none" stroke-width="1.9" stroke-linecap="round" d="M22.6 15.5v13h4.9a3.3 3.3 0 0 0 0-6.6h-4.9h4.2a3.2 3.2 0 0 0 0-6.4z"/></g></g></svg></span><span class="bp-word" aria-hidden="true">ye<span>Pass</span></span></a><span><a href="recursos.html">Recursos</a><a id="aMuro" href="muro.html">Mi muro</a></span></header>
+  <section class="rc rc-obra oculto" id="enObra" aria-labelledby="tObra">
+    <h1 id="tObra">Recursos está en <i>construcción</i></h1>
+    <p>Muy pronto vas a encontrar aquí lo que sirve para jugar Pokémon TCG en Chile. Mientras tanto, pásate por el blog.</p>
+    <a class="btn primario" href="blog.html">Ir al blog</a>
+  </section>
+
+  <main id="principal" class="rc em oculto">
+    <p class="rc-aviso oculto" id="rcAviso">Cerrada: solo la ven los admins. Se abre desde Herramientas → Contenido.</p>
+    <section class="rc-cab">
+      <p class="em-volver"><a href="recursos.html">← Recursos</a></p>
+      <h1 data-t="f29">Cartas por <i>función</i></h1>
+      <p data-t="f30">Todos los Entrenadores y Energías especiales que valen hoy en Estándar, ordenados por lo que hacen. Para armar un mazo o encontrar un reemplazo.</p>
+      <nav class="fn-chips" aria-label="Grupos"><a href="#robar">Robar cartas</a><a href="#buscar-pokemon">Buscar Pokémon</a><a href="#buscar-otras">Buscar otras cartas</a><a href="#cambiar">Cambiar tu Pokémon Activo</a><a href="#atraer">Traer al Pokémon del rival</a><a href="#energia">Unir, mover y ahorrar Energía</a><a href="#recuperar">Recuperar del descarte</a><a href="#curar">Curar</a><a href="#dano">Más daño y más Premios</a><a href="#proteger">Más PS y protección</a><a href="#molestar">Molestar al rival</a><a href="#evolucionar">Evolucionar más rápido</a><a href="#especial">Energías especiales</a><a href="#otras">Otras</a></nav>
+      <form class="fn-filtros" onsubmit="return false">
+        <label class="sr" for="fnBuscar">Buscar una carta</label><input id="fnBuscar" type="search" placeholder="Busca por nombre o por lo que hace" autocomplete="off">
+        <label class="sr" for="fnTipo">Tipo de carta</label><select id="fnTipo"><option value="">Todos los tipos</option><option>Objeto</option><option>Partidario</option><option>Estadio</option><option>Herramienta</option><option>Energía especial</option></select>
+        <label class="fn-check"><input type="checkbox" id="fnSinH"> <span data-t="f31">Ocultar las que salen en la rotación</span></label>
+      </form>
+      <p id="fnEstado" class="fn-estado" role="status">Cargando las cartas…</p>
+    </section>
+    <section class="fn-grupo" id="robar" aria-labelledby="fh-robar">
+      <h2 id="fh-robar" data-t="f1">Robar cartas</h2><p data-t="f2">Llenan tu mano. Casi todos los mazos llevan varios Partidarios de este grupo.</p>
+      <ul class="fn-cartas" data-grupo="robar"></ul>
+    </section>
+    <section class="fn-grupo" id="buscar-pokemon" aria-labelledby="fh-buscar-pokemon">
+      <h2 id="fh-buscar-pokemon" data-t="f3">Buscar Pokémon</h2><p data-t="f4">Sacan de tu mazo el Pokémon que necesitas, a la mano o directo a la Banca.</p>
+      <ul class="fn-cartas" data-grupo="buscar-pokemon"></ul>
+    </section>
+    <section class="fn-grupo" id="buscar-otras" aria-labelledby="fh-buscar-otras">
+      <h2 id="fh-buscar-otras" data-t="f5">Buscar otras cartas</h2><p data-t="f6">Para encontrar el Entrenador o la Energía que te falta.</p>
+      <ul class="fn-cartas" data-grupo="buscar-otras"></ul>
+    </section>
+    <section class="fn-grupo" id="cambiar" aria-labelledby="fh-cambiar">
+      <h2 id="fh-cambiar" data-t="f7">Cambiar tu Pokémon Activo</h2><p data-t="f8">Sacan a tu Pokémon del Puesto Activo sin pagar la retirada, o la abaratan.</p>
+      <ul class="fn-cartas" data-grupo="cambiar"></ul>
+    </section>
+    <section class="fn-grupo" id="atraer" aria-labelledby="fh-atraer">
+      <h2 id="fh-atraer" data-t="f9">Traer al Pokémon del rival</h2><p data-t="f10">Eliges a cuál de sus Pokémon atacas. Muchas partidas se cierran con una de estas.</p>
+      <ul class="fn-cartas" data-grupo="atraer"></ul>
+    </section>
+    <section class="fn-grupo" id="energia" aria-labelledby="fh-energia">
+      <h2 id="fh-energia" data-t="f11">Unir, mover y ahorrar Energía</h2><p data-t="f12">Más Energía en menos turnos, o ataques que cuestan menos.</p>
+      <ul class="fn-cartas" data-grupo="energia"></ul>
+    </section>
+    <section class="fn-grupo" id="recuperar" aria-labelledby="fh-recuperar">
+      <h2 id="fh-recuperar" data-t="f13">Recuperar del descarte</h2><p data-t="f14">Devuelven Pokémon, Energías u otras cartas de tu pila de descartes.</p>
+      <ul class="fn-cartas" data-grupo="recuperar"></ul>
+    </section>
+    <section class="fn-grupo" id="curar" aria-labelledby="fh-curar">
+      <h2 id="fh-curar" data-t="f15">Curar</h2><p data-t="f16">Quitan daño o Condiciones Especiales.</p>
+      <ul class="fn-cartas" data-grupo="curar"></ul>
+    </section>
+    <section class="fn-grupo" id="dano" aria-labelledby="fh-dano">
+      <h2 id="fh-dano" data-t="f17">Más daño y más Premios</h2><p data-t="f18">Suben el daño de tus ataques o te dejan tomar más cartas de Premio.</p>
+      <ul class="fn-cartas" data-grupo="dano"></ul>
+    </section>
+    <section class="fn-grupo" id="proteger" aria-labelledby="fh-proteger">
+      <h2 id="fh-proteger" data-t="f19">Más PS y protección</h2><p data-t="f20">Hacen que tus Pokémon aguanten más.</p>
+      <ul class="fn-cartas" data-grupo="proteger"></ul>
+    </section>
+    <section class="fn-grupo" id="molestar" aria-labelledby="fh-molestar">
+      <h2 id="fh-molestar" data-t="f21">Molestar al rival</h2><p data-t="f22">Le cambian la mano, le quitan Energía o Herramientas, o lo dejan con alguna Condición Especial.</p>
+      <ul class="fn-cartas" data-grupo="molestar"></ul>
+    </section>
+    <section class="fn-grupo" id="evolucionar" aria-labelledby="fh-evolucionar">
+      <h2 id="fh-evolucionar" data-t="f23">Evolucionar más rápido</h2><p data-t="f24">Para llegar antes a tus Pokémon de Fase 2.</p>
+      <ul class="fn-cartas" data-grupo="evolucionar"></ul>
+    </section>
+    <section class="fn-grupo" id="especial" aria-labelledby="fh-especial">
+      <h2 id="fh-especial" data-t="f25">Energías especiales</h2><p data-t="f26">Energías con un efecto propio. Puedes llevar hasta 4 copias de cada una.</p>
+      <ul class="fn-cartas" data-grupo="especial"></ul>
+    </section>
+    <section class="fn-grupo" id="otras" aria-labelledby="fh-otras">
+      <h2 id="fh-otras" data-t="f27">Otras</h2><p data-t="f28">Las que hacen algo tan propio que no caben en otro grupo.</p>
+      <ul class="fn-cartas" data-grupo="otras"></ul>
+    </section>
+    <section class="fn-grupo oculto" id="nuevas" aria-labelledby="fh-nuevas">
+      <h2 id="fh-nuevas" data-t="f32">Nuevas, todavía sin ordenar</h2><p data-t="f33">Cartas recién llegadas a Estándar. Las sumamos a su grupo apenas esté su texto.</p>
+      <ul class="fn-cartas fn-nombres" id="fnNuevas"></ul>
+    </section>
+    <p class="em-fecha" data-t="f34">Una carta puede aparecer en más de un grupo. Las que llevan <b>H</b> salen en la próxima rotación, salvo que tengan una reimpresión con I o J. Textos: TCGdex.</p>
+    <section class="em-fin">
+      <p data-t="f35">¿Y ahora?</p>
+      <a class="em-sig" href="mazos.html">Arma tu mazo →</a>
+      <a class="em-sig" href="rotacion.html">Revisa la rotación →</a>
+    </section>
+  </main>
+  <div class="em-editor oculto" id="editar-caja"><span id="editarEstado" role="status"></span><button type="button" id="editar" aria-pressed="false">Editar textos</button></div>
+
+<script src="config.js?v=a717aaacddf6"></script>
+<!-- ▌BLOQUE 2 · Script -->
+<script type="module">
+import { pagina } from "./recursos-pagina.js?v=a717aaacddf6";
+pagina("funciones");
+import { cargarEstandar, imagenCarta, norm } from "./listamazo.js?v=a717aaacddf6";
+const $ = id => document.getElementById(id), sin = s => norm(s || "");
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+const [base, datos] = await Promise.all([cargarEstandar(), fetch("cartas-funcion.json?v=9778d7055adf").then(r => r.json())]);
+/* Sale en la rotación si todas sus impresiones en Estándar son H (una reimpresión I o J la salva). */
+const letras = new Map();
+base.cartas.forEach(([, , nom, cat, reg]) => { if (cat !== "P" && reg) (letras.get(nom) || letras.set(nom, new Set()).get(nom)).add(reg); });
+const sale = nom => { const l = letras.get(nom); return !!l && [...l].every(x => x === "H"); };
+const filas = [];
+for (const [en, [es, tipo, set, num, grupos, texto]] of Object.entries(datos.cartas)) {
+  const img = imagenCarta(base, set, num), H = sale(en);
+  const li = n => `<li data-tipo="${esc(tipo)}"${H ? " data-h" : ""}>` +
+    (img ? `<a href="${esc(imagenCarta(base, set, num, "high"))}" target="_blank" rel="noopener"><img src="${esc(img)}" alt="" loading="lazy" width="80" height="112"></a>` : `<span class="fn-sinfoto"></span>`) +
+    `<div><b>${esc(es)}</b>${es !== en ? ` <small lang="en">${esc(en)}</small>` : ""}<span class="fn-meta">${esc(tipo)}${H ? ' · <em class="fn-h">H · sale en la rotación</em>' : ""}</span><p>${esc(texto).replace(/\n+/g, "<br>")}</p></div></li>`;
+  grupos.forEach(g => { const ul = document.querySelector(`[data-grupo="${g}"]`); if (ul) ul.insertAdjacentHTML("beforeend", li()); });
+}
+document.querySelectorAll(".fn-cartas li").forEach(li => filas.push([li, sin(li.textContent)]));
+/* Entrenadores y Energías especiales de la base que todavía no tienen grupo. */
+const conGrupo = new Set(Object.keys(datos.cartas)), nuevas = [...new Set(base.cartas.filter(c => (c[3] === "T" || (c[3] === "E" && !/^(Basic )?(Grass|Fire|Water|Lightning|Psychic|Fighting|Darkness|Metal) Energy$/.test(c[2]))) && c[4] && !conGrupo.has(c[2])).map(c => c[2]))].sort();
+if (nuevas.length) { $("fnNuevas").innerHTML = nuevas.map(n => `<li>${esc(n)}</li>`).join(""); $("nuevas").classList.remove("oculto"); }
+const filtrar = () => {
+  const q = sin($("fnBuscar").value.trim()), ps = q.split(/\s+/).filter(Boolean), t = $("fnTipo").value, sinH = $("fnSinH").checked; let n = 0;
+  filas.forEach(([li, txt]) => { const si = ps.every(p => txt.includes(p)) && (!t || li.dataset.tipo === t) && !(sinH && li.hasAttribute("data-h")); li.classList.toggle("oculto", !si); n += si; });
+  document.querySelectorAll(".fn-grupo:not(#nuevas)").forEach(g => g.classList.toggle("oculto", !g.querySelector("li:not(.oculto)")));
+  $("fnEstado").textContent = q || t || sinH ? (n ? n + " resultados" : "Ninguna carta calza con eso.") : Object.keys(datos.cartas).length + " cartas · actualizado el " + datos.actualizado.split("-").reverse().join("-");
+};
+["fnBuscar", "fnTipo", "fnSinH"].forEach(id => $(id).addEventListener("input", filtrar));
+filtrar();
+</script>
+</body>
+</html>
