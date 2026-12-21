@@ -16,9 +16,9 @@
    mesImg (opcional): la imagen propia de ese mes (salas/<tienda>/imagenesMes/<AAAA-MM>), que manda sobre el fondo de la tienda.
    Se entrega como PNG: en el celular abre el menú de compartir; en el computador se descarga. No sube nada.
    ============================================================ */
-import { cabe, entregarImagen } from "./tablafinal.js?v=4206d62244f1";
-import { paletaDe, pintarFondo, cargarImagen } from "./fondoimg.js?v=4206d62244f1";
-import { celdasDelMes, porFecha, ordenar, DOWS, MES_LARGO } from "./agenda.js?v=4206d62244f1";
+import { cabe, entregarImagen } from "./tablafinal.js?v=b48d698ff522";
+import { paletaDe, pintarFondo, cargarImagen } from "./fondoimg.js?v=b48d698ff522";
+import { celdasDelMes, porFecha, ordenar, DOWS, MES_LARGO } from "./agenda.js?v=b48d698ff522";
 
 /* ▌BLOQUE 1 · Calendario del mes como imagen ════════════════════════════════════
    El tema (colores, letras, cabecera y pie de cada plantilla) y la rejilla del mes. */
