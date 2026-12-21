@@ -5,7 +5,7 @@
    La página trae #principal, #enObra, #rcAviso, #aMuro y la caja #editar-caja con #editar y #editarEstado. */
 import { ref, get, set, remove, onValue } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import { db, auth, urlMuro } from "./sesion.js?v=aeeed32208b2";
+import { db, auth, urlMuro } from "./sesion.js?v=1890ab97ef89";
 const $ = id => document.getElementById(id);
 export function pagina(nombre){
   if (/(^|\.)byepass\.cl$/.test(location.hostname) && location.pathname.endsWith("/" + nombre + ".html"))
@@ -88,3 +88,26 @@ export function pagina(nombre){
     } catch(e){ $("editarEstado").textContent = "No se pudo guardar: revisa la conexión o que las reglas estén publicadas."; }
   }));
 }
+
+/* Vista grande de una carta: un clic en cualquier imagen de TCGdex la abre en grande en la misma página
+   (Esc, clic o × para cerrar). No se mete con las imágenes que son enlace a otra cosa. */
+let vista;
+document.addEventListener("click", e => {
+  if (e.button || e.ctrlKey || e.metaKey || e.shiftKey) return;
+  const a = e.target.closest("a");
+  const el = a ? (a.href.includes("assets.tcgdex.net") ? a : null) : e.target.closest('img[src*="assets.tcgdex.net"]');
+  if (!el) return;
+  const img = el.tagName === "IMG" ? el : el.querySelector("img");
+  e.preventDefault();
+  if (!vista){
+    vista = document.createElement("dialog"); vista.className = "vista-carta";
+    vista.innerHTML = '<img alt=""><button type="button" aria-label="Cerrar">×</button>';
+    vista.addEventListener("click", () => vista.close());
+    document.body.append(vista);
+  }
+  const g = vista.querySelector("img");
+  g.removeAttribute("src");
+  g.alt = img?.alt || "Carta en grande";
+  g.src = (el.href || el.src).replace(/\/low\.webp$/, "/high.webp");
+  vista.showModal();
+});

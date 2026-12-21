@@ -422,3 +422,13 @@ body .sup{display:flex;align-items:center;justify-content:space-between;gap:var(
 .fo-mal b{color:#b3361f}.fo-bien b{color:#2f7f5a}
 .fo-eras td:nth-child(3){font-family:inherit;font-size:13px}
 [data-tema="noche"] .fo-mal b{color:#FF9A85}[data-tema="noche"] .fo-bien b{color:#7FDDB0}
+
+/* vista grande de una carta (recursos-pagina.js) */
+img[src*="assets.tcgdex.net"]{cursor:zoom-in}
+a:not([href*="assets.tcgdex.net"]) img[src*="assets.tcgdex.net"]{cursor:pointer}
+.vista-carta{border:0;padding:0;background:none;max-width:none;max-height:none;overflow:visible;cursor:zoom-out}
+.vista-carta::backdrop{background:#0B1220D9}
+.vista-carta img{display:block;width:min(92vw,calc(88vh * 63 / 88),520px);aspect-ratio:63/88;height:auto;border-radius:4.5%/3.2%;background:#FFFFFF1A;box-shadow:0 24px 60px -20px #000}
+.vista-carta button{position:absolute;top:-14px;right:-14px;width:36px;height:36px;border-radius:50%;border:0;background:#F5F3EB;color:#192B49;font-size:22px;line-height:1;cursor:pointer;box-shadow:0 4px 12px #00000059}
+@media (prefers-reduced-motion:no-preference){.vista-carta[open]{animation:vista-entra .18s var(--ease-out)}}
+@keyframes vista-entra{from{opacity:0;transform:scale(.96)}}
