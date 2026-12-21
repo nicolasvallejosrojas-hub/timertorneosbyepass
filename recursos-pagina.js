@@ -5,7 +5,7 @@
    La página trae #principal, #enObra, #rcAviso, #aMuro y la caja #editar-caja con #editar y #editarEstado. */
 import { ref, get, set, remove, onValue } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import { db, auth, urlMuro } from "./sesion.js?v=ceb0b4ac76c1";
+import { db, auth, urlMuro } from "./sesion.js?v=f9f67302b812";
 const $ = id => document.getElementById(id);
 export function pagina(nombre){
   if (/(^|\.)byepass\.cl$/.test(location.hostname) && location.pathname.endsWith("/" + nombre + ".html"))
