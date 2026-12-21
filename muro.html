@@ -23,19 +23,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script src="tema.js?v=10c6df054bef"></script>
+<script src="tema.js?v=525d887f5f78"></script>
 <title>ByePass — Inicio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&family=Newsreader:opsz,wght@6..72,300&display=swap">
-<link rel="stylesheet" href="tokens.css?v=10c6df054bef">
-<link rel="stylesheet" href="estilo.css?v=10c6df054bef">
+<link rel="stylesheet" href="tokens.css?v=525d887f5f78">
+<link rel="stylesheet" href="estilo.css?v=525d887f5f78">
 <!-- ▌BLOQUE 1 · Estilos del muro — Rejilla de tres columnas, perfil, publicaciones, en vivo e insignias. -->
 
-<link rel="stylesheet" href="/paginas/muro.css?v=10c6df054bef">
-<link rel="stylesheet" href="/paginas/coleccion.css?v=10c6df054bef">
-<link rel="stylesheet" href="/sistema.css?v=10c6df054bef">
-<script src="/sistema.js?v=10c6df054bef" defer></script>
+<link rel="stylesheet" href="/paginas/muro.css?v=525d887f5f78">
+<link rel="stylesheet" href="/paginas/coleccion.css?v=525d887f5f78">
+<link rel="stylesheet" href="/sistema.css?v=525d887f5f78">
+<script src="/sistema.js?v=525d887f5f78" defer></script>
 </head>
 <body data-pagina="muro">
 
@@ -245,25 +245,25 @@
 </dialog>
 <dialog class="celebra" id="dlgNueva" aria-labelledby="celTitulo"><div class="rayos"></div><div id="celCuerpo"></div></dialog>
 
-<script src="config.js?v=10c6df054bef"></script>
-<script src="noticias.js?v=10c6df054bef"></script>
+<script src="config.js?v=525d887f5f78"></script>
+<script src="noticias.js?v=525d887f5f78"></script>
 <!-- ▌BLOQUE 3 · Módulos que usa el muro — Imports de Firebase y módulos compartidos. -->
 <script type="module">
-import { avisarError } from "./errores.js?v=10c6df054bef";
+import { avisarError } from "./errores.js?v=525d887f5f78";
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { getDatabase, connectDatabaseEmulator, ref, onValue, get, set, update, serverTimestamp, query, limitToLast }
   from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 import { initializeAuth, indexedDBLocalPersistence, browserLocalPersistence, browserSessionPersistence, connectAuthEmulator, signOut, onAuthStateChanged, sendEmailVerification }
   from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import { estaVigente, urlGoogle, fechaLegible, cuantoFalta, ordenar } from "./agenda.js?v=10c6df054bef";
-import { TIENDA, nombreTienda, iniciales, COLOR_TIENDA } from "./sala.js?v=10c6df054bef";
-import { nombreMes, claveJugador, porCategoria, CATEGORIAS } from "./clasificacion.js?v=10c6df054bef";
-import { estoyEnLinea } from "./presencia.js?v=10c6df054bef";
-import { perfilCompleto } from "./registro.js?v=10c6df054bef";
-import { parecido } from "./jugadores.js?v=10c6df054bef";
-import { leerHistorial } from "./historial.js?v=10c6df054bef";
-import { vigilar } from "./mantenimiento.js?v=10c6df054bef";
-import { permanentes, deTienda, medalla, parche, colorTienda, fechaLarga, norm } from "./insignias.js?v=10c6df054bef";
+import { estaVigente, urlGoogle, fechaLegible, cuantoFalta, ordenar } from "./agenda.js?v=525d887f5f78";
+import { TIENDA, nombreTienda, iniciales, COLOR_TIENDA } from "./sala.js?v=525d887f5f78";
+import { nombreMes, claveJugador, porCategoria, CATEGORIAS } from "./clasificacion.js?v=525d887f5f78";
+import { estoyEnLinea } from "./presencia.js?v=525d887f5f78";
+import { perfilCompleto } from "./registro.js?v=525d887f5f78";
+import { parecido } from "./jugadores.js?v=525d887f5f78";
+import { leerHistorial } from "./historial.js?v=525d887f5f78";
+import { vigilar } from "./mantenimiento.js?v=525d887f5f78";
+import { permanentes, deTienda, medalla, parche, colorTienda, fechaLarga, norm } from "./insignias.js?v=525d887f5f78";
 
 const $ = id => document.getElementById(id);
 /* El muro es el inicio de cada persona y no depende de una tienda. El ?sala= solo cuenta con #jugador=
@@ -346,7 +346,7 @@ const TABS = { inicio:"tabInicio", perfil:"tabPerfil", coleccion:"tabColeccion",
 /* Mi colección se carga solo si se abre (coleccion.js), y necesita la sesión: si la pestaña se pide antes, espera a onAuthStateChanged. */
 let COLECCION = false;
 const abrirColeccion = () => { if (COLECCION || !usuario || $("tabColeccion").classList.contains("oculto")) return; COLECCION = true;
-  import("./coleccion.js?v=10c6df054bef").then(m => m.montar(db, usuario.uid, $("tabColeccion"))).catch(e => { COLECCION = false; avisarError(e); }); };
+  import("./coleccion.js?v=525d887f5f78").then(m => m.montar(db, usuario.uid, $("tabColeccion"))).catch(e => { COLECCION = false; avisarError(e); }); };
 let JUGADOR = null;   // el nombre (normalizado) del jugador cuyo perfil se mira
 function verTab(t){
   if (!TABS[t] || (t === "jugador" && !JUGADOR)) t = "inicio";
