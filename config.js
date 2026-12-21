@@ -99,7 +99,7 @@ if (!EMULADOR){
     "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
     "font-src 'self' https://fonts.gstatic.com",
     "media-src 'self' data: blob:",
-    "frame-src https://timer-y-qrs-pokemon.firebaseapp.com",
+    "frame-src https://timer-y-qrs-pokemon.firebaseapp.com https://*.firebaseio.com",   // + la conexión de respaldo de la base (long polling: usa un marco) cuando la red bloquea los WebSocket
     "object-src 'none'", "base-uri 'self'", "form-action 'self'"
   ].join("; ");
   document.head.appendChild(csp);
