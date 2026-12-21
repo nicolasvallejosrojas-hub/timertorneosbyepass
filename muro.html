@@ -23,19 +23,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script src="tema.js?v=1890ab97ef89"></script>
+<script src="tema.js?v=11b65c1d95f4"></script>
 <title>ByePass — Inicio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&family=Newsreader:opsz,wght@6..72,300&display=swap">
-<link rel="stylesheet" href="tokens.css?v=1890ab97ef89">
-<link rel="stylesheet" href="estilo.css?v=1890ab97ef89">
+<link rel="stylesheet" href="tokens.css?v=11b65c1d95f4">
+<link rel="stylesheet" href="estilo.css?v=11b65c1d95f4">
 <!-- ▌BLOQUE 1 · Estilos del muro — Rejilla de tres columnas, perfil, publicaciones, en vivo e insignias. -->
 
-<link rel="stylesheet" href="/paginas/muro.css?v=1890ab97ef89">
-<link rel="stylesheet" href="/paginas/coleccion.css?v=1890ab97ef89">
-<link rel="stylesheet" href="/sistema.css?v=1890ab97ef89">
-<script src="/sistema.js?v=1890ab97ef89" defer></script>
+<link rel="stylesheet" href="/paginas/muro.css?v=11b65c1d95f4">
+<link rel="stylesheet" href="/paginas/coleccion.css?v=11b65c1d95f4">
+<link rel="stylesheet" href="/sistema.css?v=11b65c1d95f4">
+<script src="/sistema.js?v=11b65c1d95f4" defer></script>
 </head>
 <body data-pagina="muro">
 
@@ -56,8 +56,10 @@
   <div class="dentro">
     <button data-tab="inicio" class="on">Inicio</button>
     <button data-tab="perfil">Mi perfil</button>
-    <button data-tab="coleccion">Mi colección</button>
     <button data-tab="vivo">En vivo</button>
+    <a href="blog.html">Blog</a>
+    <a href="recursos.html" class="oculto" id="tabRecursos">Recursos</a>
+    <a href="rulings.html" class="oculto" id="tabRulings">Rulings</a>
   </div>
 </nav>
 
@@ -245,25 +247,25 @@
 </dialog>
 <dialog class="celebra" id="dlgNueva" aria-labelledby="celTitulo"><div class="rayos"></div><div id="celCuerpo"></div></dialog>
 
-<script src="config.js?v=1890ab97ef89"></script>
-<script src="noticias.js?v=1890ab97ef89"></script>
+<script src="config.js?v=11b65c1d95f4"></script>
+<script src="noticias.js?v=11b65c1d95f4"></script>
 <!-- ▌BLOQUE 3 · Módulos que usa el muro — Imports de Firebase y módulos compartidos. -->
 <script type="module">
-import { avisarError } from "./errores.js?v=1890ab97ef89";
+import { avisarError } from "./errores.js?v=11b65c1d95f4";
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { getDatabase, connectDatabaseEmulator, ref, onValue, get, set, update, serverTimestamp, query, limitToLast }
   from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 import { initializeAuth, indexedDBLocalPersistence, browserLocalPersistence, browserSessionPersistence, connectAuthEmulator, signOut, onAuthStateChanged, sendEmailVerification }
   from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import { estaVigente, urlGoogle, fechaLegible, cuantoFalta, ordenar } from "./agenda.js?v=1890ab97ef89";
-import { TIENDA, nombreTienda, iniciales, COLOR_TIENDA } from "./sala.js?v=1890ab97ef89";
-import { nombreMes, claveJugador, porCategoria, CATEGORIAS } from "./clasificacion.js?v=1890ab97ef89";
-import { estoyEnLinea } from "./presencia.js?v=1890ab97ef89";
-import { perfilCompleto } from "./registro.js?v=1890ab97ef89";
-import { parecido } from "./jugadores.js?v=1890ab97ef89";
-import { leerHistorial } from "./historial.js?v=1890ab97ef89";
-import { vigilar } from "./mantenimiento.js?v=1890ab97ef89";
-import { permanentes, deTienda, medalla, parche, colorTienda, fechaLarga, norm } from "./insignias.js?v=1890ab97ef89";
+import { estaVigente, urlGoogle, fechaLegible, cuantoFalta, ordenar } from "./agenda.js?v=11b65c1d95f4";
+import { TIENDA, nombreTienda, iniciales, COLOR_TIENDA } from "./sala.js?v=11b65c1d95f4";
+import { nombreMes, claveJugador, porCategoria, CATEGORIAS } from "./clasificacion.js?v=11b65c1d95f4";
+import { estoyEnLinea } from "./presencia.js?v=11b65c1d95f4";
+import { perfilCompleto } from "./registro.js?v=11b65c1d95f4";
+import { parecido } from "./jugadores.js?v=11b65c1d95f4";
+import { leerHistorial } from "./historial.js?v=11b65c1d95f4";
+import { vigilar } from "./mantenimiento.js?v=11b65c1d95f4";
+import { permanentes, deTienda, medalla, parche, colorTienda, fechaLarga, norm } from "./insignias.js?v=11b65c1d95f4";
 
 const $ = id => document.getElementById(id);
 /* El muro es el inicio de cada persona y no depende de una tienda. El ?sala= solo cuenta con #jugador=
@@ -346,7 +348,7 @@ const TABS = { inicio:"tabInicio", perfil:"tabPerfil", coleccion:"tabColeccion",
 /* Mi colección se carga solo si se abre (coleccion.js), y necesita la sesión: si la pestaña se pide antes, espera a onAuthStateChanged. */
 let COLECCION = false;
 const abrirColeccion = () => { if (COLECCION || !usuario || $("tabColeccion").classList.contains("oculto")) return; COLECCION = true;
-  import("./coleccion.js?v=1890ab97ef89").then(m => m.montar(db, usuario.uid, $("tabColeccion"))).catch(e => { COLECCION = false; avisarError(e); }); };
+  import("./coleccion.js?v=11b65c1d95f4").then(m => m.montar(db, usuario.uid, $("tabColeccion"))).catch(e => { COLECCION = false; avisarError(e); }); };
 let JUGADOR = null;   // el nombre (normalizado) del jugador cuyo perfil se mira
 function verTab(t){
   if (!TABS[t] || (t === "jugador" && !JUGADOR)) t = "inicio";
@@ -1434,8 +1436,14 @@ onAuthStateChanged(auth, async u => {
     $("liPedir").classList.toggle("oculto", s.exists());
     repintarInsignias();
   }, () => {});
-  Promise.all([get(ref(db, "admins/" + u.uid)).then(s => s.val() === true, () => false), get(ref(db, "sistema/rulingsAbierto")).then(s => s.val() === true, () => false)])
-    .then(([admin, rulings]) => { $("liHerr").classList.toggle("oculto", !admin); $("liRulings").classList.toggle("oculto", !admin && !rulings); });
+  Promise.all([get(ref(db, "admins/" + u.uid)).then(s => s.val() === true, () => false), get(ref(db, "sistema/rulingsAbierto")).then(s => s.val() === true, () => false),
+               get(ref(db, "sistema/recursosAbierto")).then(s => s.val() === true, () => false)])
+    .then(([admin, rulings, recursos]) => {
+      $("liHerr").classList.toggle("oculto", !admin);
+      $("liRulings").classList.toggle("oculto", !admin && !rulings); $("tabRulings").classList.toggle("oculto", !admin && !rulings);
+      /* Recursos sigue cerrado: la pestaña la ven los admins hasta que se abra. */
+      $("tabRecursos").classList.toggle("oculto", !admin && !recursos);
+    });
   /* El orden de registro. Quien no tiene alta la pide acá, con la hora del
      servidor: las cuentas nuevas al llegar desde el registro, y las de antes
      del 26-09 la primera vez que abren el muro. */
