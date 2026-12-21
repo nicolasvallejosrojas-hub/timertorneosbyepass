@@ -1,25 +1,25 @@
 <!DOCTYPE html>
 <!-- ▌ÍNDICE de formatos.html
-      1. Marcado: formatos oficiales y de la comunidad además de Estándar
-      2. Script: recursos-pagina.js
+      1. Marcado: formatos con cartas de Estándar (sin ex, uno de cada, era Megaevolución, sorteo, espejo), revisor, formatos con cartas antiguas (GLC, por era, solo comunes) y los oficiales
+      2. Script: recursos-pagina.js; sorteador de expansiones (queda en #sorteo=…) y revisor con leerLista de listamazo.js
 -->
 <html lang="es">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#243B60">
-<script src="tema.js?v=16bf39158639"></script>
-<meta name="description" content="Los formatos de Pokémon TCG además de Estándar: Expandido, Ilimitado, Limitado y GLC.">
-<title>Otros formatos — ByePass</title>
+<script src="tema.js?v=261f59662f65"></script>
+<meta name="description" content="Formatos alternativos de Pokémon TCG: sin ex, uno de cada, era Megaevolución, sorteo de expansiones, espejo, GLC y por era, con un revisor de listas.">
+<title>Formatos alternativos — ByePass</title>
 <link rel="canonical" href="https://byepass.cl/formatos">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&family=Newsreader:ital,opsz,wght@0,6..72,200..300;1,6..72,200&display=swap">
-<link rel="stylesheet" href="tokens.css?v=16bf39158639">
-<link rel="stylesheet" href="estilo.css?v=16bf39158639">
-<link rel="stylesheet" href="/paginas/recursos.css?v=16bf39158639">
-<link rel="stylesheet" href="/sistema.css?v=16bf39158639">
-<script src="/sistema.js?v=16bf39158639" defer></script>
+<link rel="stylesheet" href="tokens.css?v=261f59662f65">
+<link rel="stylesheet" href="estilo.css?v=261f59662f65">
+<link rel="stylesheet" href="/paginas/recursos.css?v=261f59662f65">
+<link rel="stylesheet" href="/sistema.css?v=261f59662f65">
+<script src="/sistema.js?v=261f59662f65" defer></script>
 </head>
 <body data-pagina="recursos">
   <!-- ▌BLOQUE 1 · Marcado -->
@@ -34,45 +34,174 @@
     <p class="rc-aviso oculto" id="rcAviso">Cerrada: solo la ven los admins. Se abre desde Herramientas → Contenido.</p>
     <section class="rc-cab">
       <p class="em-volver"><a href="recursos.html#que-jugar">← Qué jugar</a></p>
-      <h1 data-t="o1">Otros <i>formatos</i></h1>
-      <p data-t="o2">Estándar es el formato de casi todos los torneos, pero no el único. Estos son los otros que te puedes encontrar.</p>
+      <h1 data-t="o1">Formatos <i>alternativos</i></h1>
+      <p data-t="o2">Para cuando quieres variar: un torneo distinto al mes en tu tienda, o una tarde con amigos. Los que usan cartas de Estándar se pueden revisar aquí mismo.</p>
+      <nav class="em-indice" aria-label="En esta guía">
+        <a href="#fo-estandar">1 · Con cartas de Estándar</a><a href="#fo-revisor">2 · Revisa tu lista</a><a href="#fo-antiguas">3 · Con cartas antiguas</a><a href="#fo-oficiales">4 · Los oficiales</a>
+      </nav>
     </section>
 
-    <section class="em-sec" id="oficiales-f" aria-labelledby="oficiales-f-t">
-      <header><span class="em-n">1</span><h2 id="oficiales-f-t" data-t="o6">Oficiales</h2><img src="sprites/mew.png" alt=""></header>
-      <div class="em-cuerpo">
-        <ul class="em-opciones">
-          <li data-t="o3"><b>Expandido</b><span>Todas las cartas desde Negro y Blanco, con su propia lista de prohibidas. Lo explicamos en <a href="expandido.html">Expandido</a>.</span></li>
-          <li data-t="o4"><b>Ilimitado</b><span>Todas las cartas de la historia.. Casi no se juega en torneos.</span></li>
-          <li data-t="o5"><b>Limitado o sellado</b><span>Armas un mazo de 40 cartas con lo que sale de los sobres que abres ahí mismo. Es el formato de las presentaciones.</span></li>
-        </ul>
+    <section class="em-sec" id="fo-estandar" aria-labelledby="o-t1">
+      <header><span class="em-n">1</span><h2 id="o-t1" data-t="o3">Con cartas de Estándar</h2><img src="sprites/mew.png" alt=""></header>
+      <div class="em-cuerpo fo-lista">
+        <article class="fo-fmt" id="sin-ex">
+          <h3 data-t="o4">Sin ex</h3>
+          <p class="fo-idea" data-t="o5">Todos los Pokémon dan un solo Premio: las partidas son más largas y los mazos, más baratos.</p>
+          <ul class="fo-reglas" data-t="o6"><li>Cartas de Estándar.</li><li>Sin Pokémon ex (tampoco Mega ex).</li><li>Sin cartas AS TÁCTICO.</li></ul>
+        </article>
+
+        <article class="fo-fmt" id="uno">
+          <h3 data-t="o7">Uno de cada</h3>
+          <p class="fo-idea" data-t="o8">Una copia de cada carta: ningún mazo sale igual y cada partida es distinta.</p>
+          <ul class="fo-reglas" data-t="o9"><li>Cartas de Estándar.</li><li>Una sola copia por nombre, salvo la Energía básica.</li><li>Lo demás, como en Estándar.</li></ul>
+        </article>
+
+        <article class="fo-fmt" id="era-mega">
+          <h3 data-t="o10">Era Megaevolución</h3>
+          <p class="fo-idea" data-t="o11">Solo las expansiones de la era actual: como jugar Estándar cuando recién empezó.</p>
+          <ul class="fo-reglas" data-t="o12"><li>Cartas con alguna impresión en Megaevolución, Fuegos Fantasmales, Héroes Ascendentes, Equilibrio Perfecto, Caos Creciente, Oscuridad Absoluta, Celebración 30.º Aniversario, Dominio Delta o las promos de la era.</li><li>Las reimpresiones valen: si la carta salió en una de esas expansiones, cualquier versión sirve.</li><li>Energía básica, siempre.</li></ul>
+        </article>
+
+        <article class="fo-fmt" id="sorteo">
+          <h3 data-t="o13">Sorteo</h3>
+          <p class="fo-idea" data-t="o14">Nadie sabe qué va a valer hasta el día del torneo: gana quien mejor arma con lo que toca.</p>
+          <ul class="fo-reglas" data-t="o15"><li>El organizador sortea cuatro expansiones de Estándar, unos días antes.</li><li>Valen las cartas con alguna impresión en esas expansiones, y la Energía básica.</li><li>Lo demás, como en Estándar.</li></ul>
+          <div class="fo-sorteo"><button type="button" class="em-sig" id="foSortear">Sortear cuatro expansiones</button><ul id="foSorteadas" aria-live="polite"></ul>
+          <p class="fo-nota" id="foLink"></p></div>
+        </article>
+
+        <article class="fo-fmt" id="espejo">
+          <h3 data-t="o16">Espejo</h3>
+          <p class="fo-idea" data-t="o17">Todos juegan exactamente la misma lista: no gana el mazo, gana quien juega mejor.</p>
+          <ul class="fo-reglas" data-t="o18"><li>El organizador elige una lista y la avisa antes.</li><li>Cada jugador lleva esa lista, carta por carta.</li><li>Una buena opción: una lista de ejemplo de los <a href='mazos-meta.html'>Mazos del meta</a>, que se copia con un botón.</li></ul>
+        </article>
+
       </div>
     </section>
 
-    <section class="em-sec" id="comunidad" aria-labelledby="comunidad-t">
-      <header><span class="em-n">2</span><h2 id="comunidad-t" data-t="o9">De la comunidad</h2><img src="sprites/unown.png" alt=""></header>
+    <section class="em-sec" id="fo-revisor" aria-labelledby="o-t2">
+      <header><span class="em-n">2</span><h2 id="o-t2" data-t="o19">Revisa tu lista</h2><img src="sprites/porygon.png" alt=""></header>
       <div class="em-cuerpo">
-        <ul class="em-opciones">
-          <li data-t="o7"><b>Gym Leader Challenge (GLC)</b><span>Mazos de un solo tipo, con una copia de cada carta y sin Pokémon con regla (ex, V…). Barato y muy variado: lo explicamos en el <a href="blog.html">Blog</a>.</span></li>
-          <li data-t="o8"><b>Reglas de la casa</b><span>Algunas tiendas arman torneos con reglas propias: solo mazos preconstruidos, sin ex, cartas de una sola expansión… Pregunta en la tuya.</span></li>
-        </ul>
+        <form id="foForm" class="ro-form">
+          <label for="foFormato">Formato</label>
+          <select id="foFormato"><option value="sin-ex">Sin ex</option><option value="uno">Uno de cada</option><option value="era-mega">Era Megaevolución</option><option value="sorteo">Sorteo (las expansiones sorteadas arriba)</option></select>
+          <label for="foLista">Tu lista</label>
+          <textarea id="foLista" rows="10" placeholder="Pega tu lista como la exporta Pokémon TCG Live o el armador de ByePass"></textarea>
+          <button type="submit" class="em-sig">Revisar</button>
+        </form>
+        <p id="foEstado" class="fn-estado" role="status"></p>
+        <div id="foResultado" class="fo-resultado oculto"></div>
       </div>
     </section>
 
+    <section class="em-sec" id="fo-antiguas" aria-labelledby="o-t3">
+      <header><span class="em-n">3</span><h2 id="o-t3" data-t="o20">Con cartas antiguas</h2><img src="sprites/unown.png" alt=""></header>
+      <div class="em-cuerpo fo-lista">
+        <article class="fo-fmt" id="glc">
+          <h3 data-t="o21">Gym Leader Challenge (GLC)</h3>
+          <p class="fo-idea" data-t="o22">Como un líder de gimnasio: todo el mazo de un solo tipo. Barato y muy variado; tiene su propia comunidad.</p>
+          <ul class="fo-reglas" data-t="o23"><li>Cartas desde Negro y Blanco.</li><li>Todos los Pokémon del mismo tipo.</li><li>Una copia de cada carta, salvo la Energía básica.</li><li>Sin Pokémon con regla (ex, V, GX…), sin AS TÁCTICO y sin Prisma Estrella.</li><li>Reglas completas y lista de prohibidas en <a href='https://gymleaderchallenge.com' target='_blank' rel='noopener'>gymleaderchallenge.com</a>; lo explicamos en el <a href='blog.html'>Blog</a>.</li></ul>
+        </article>
+
+        <article class="fo-fmt" id="eras">
+          <h3 data-t="o24">Por era</h3>
+          <p class="fo-idea" data-t="o25">Una sola generación del juego, con sus mazos clásicos. Proponemos como prohibidas las cartas de la <a href="expandido.html">lista oficial de Expandido</a> que son de esa era.</p>
+          <div class="pp-tabla-caja"><table class="pp-tabla fo-eras"><thead><tr><th scope="col">Era</th><th scope="col">Expansiones</th><th scope="col">Prohibidas</th></tr></thead><tbody><tr><th scope="row">Unova</th><td>Negro y Blanco → Tesoros Legendarios</td><td>Archeops, Ghetsis, Sableye</td></tr><tr><th scope="row">Kalos</th><td>XY → Evoluciones</td><td>Delinquent, Forest of Giant Plants, Hex Maniac, Lysandre's Trump Card, Maxie's Hidden Ball Trick, Milotic, Puzzle of Time, Red Card, Shaymin-EX</td></tr><tr><th scope="row">Alola</th><td>Sol y Luna → Eclipse Cósmico</td><td>Chip-Chip Ice Axe, Duskull, Flabébé, Island Challenge Amulet, Jessie &amp; James, Lt. Surge's Strategy, Marshadow, Mismagius, Oranguru, Reset Stamp, Unown (las dos)</td></tr><tr><th scope="row">Galar</th><td>Espada y Escudo → Cenit Real</td><td>Flapple, Medicham V, Scoop Up Net</td></tr><tr><th scope="row">Paldea</th><td>Escarlata y Púrpura → Fulgor Negro y Llama Blanca</td><td>ninguna</td></tr></tbody></table></div>
+          <p class="fo-nota" data-t="o26">Valen las promos de cada era y las reimpresiones de esas cartas en otras expansiones.</p>
+        </article>
+        <article class="fo-fmt" id="comunes">
+          <h3 data-t="o27">Solo comunes</h3>
+          <p class="fo-idea" data-t="o28">Sin cartas raras: lo que se juega es lo que cualquiera tiene en su caja.</p>
+          <ul class="fo-reglas" data-t="o29"><li>Cartas desde Negro y Blanco.</li><li>Solo cartas que tengan alguna impresión común o poco común.</li><li>Antes de jugar, acuerden qué hacer con las cartas que rompen el formato.</li></ul>
+        </article>
+
+      </div>
+    </section>
+
+    <section class="em-sec" id="fo-oficiales" aria-labelledby="o-t4">
+      <header><span class="em-n">4</span><h2 id="o-t4" data-t="o30">Los oficiales</h2><img src="sprites/gengar.png" alt=""></header>
+      <div class="em-cuerpo">
+        <ul class="em-opciones">
+          <li data-t="o31"><b>Expandido</b><span>Todas las cartas desde Negro y Blanco, con su propia lista de prohibidas: <a href="expandido.html">Expandido</a>.</span></li>
+          <li data-t="o32"><b>Ilimitado</b><span>Todas las cartas de la historia. Casi no se juega en torneos.</span></li>
+          <li data-t="o33"><b>Limitado o sellado</b><span>Un mazo de 40 cartas con lo que sale de los sobres que abres ahí mismo. Es el formato de las presentaciones.</span></li>
+        </ul>
+        <p class="em-nota" data-t="o34"><b>Si organizas uno:</b> avisa el formato y sus reglas con una semana de anticipación, pide las listas antes del torneo y revísalas con el revisor de arriba.</p>
+      </div>
+    </section>
 
     <section class="em-fin">
-      <p data-t="o11">¿Y ahora?</p>
-      <a class="em-sig" href="expandido.html">Expandido →</a>
+      <p data-t="o35">¿Y ahora?</p>
+      <a class="em-sig" href="mazos-meta.html">Mazos del meta →</a>
       <a class="em-sig" href="jugar.html">Dónde jugar →</a>
     </section>
   </main>
   <div class="em-editor oculto" id="editar-caja"><span id="editarEstado" role="status"></span><button type="button" id="editar" aria-pressed="false">Editar textos</button></div>
 
-<script src="config.js?v=16bf39158639"></script>
+<script src="config.js?v=261f59662f65"></script>
 <!-- ▌BLOQUE 2 · Script -->
 <script type="module">
-import { pagina } from "./recursos-pagina.js?v=16bf39158639";
+import { pagina } from "./recursos-pagina.js?v=261f59662f65";
 pagina("formatos");
+import { cargarEstandar, leerLista, norm, esEnergiaBasica } from "./listamazo.js?v=261f59662f65";
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+const sin0 = n => String(n).replace(/^0+(?=\d)/, "");
+const NOMBRES = { TWM: "Mascarada Crepuscular", TEF: "Fuerzas Temporales", SFA: "Fábula Sombría", SCR: "Corona Astral", SSP: "Chispas Fulgurantes", PRE: "Evoluciones Prismáticas",
+  JTG: "Juntos de Aventuras", DRI: "Rivales Predestinados", BLK: "Fulgor Negro", WHT: "Llama Blanca", MEG: "Megaevolución", PFL: "Fuegos Fantasmales", ASC: "Héroes Ascendentes",
+  POR: "Equilibrio Perfecto", CRI: "Caos Creciente", PBL: "Oscuridad Absoluta", "30C": "Celebración 30.º Aniversario", DLR: "Dominio Delta" };
+const ERA_MEGA = ["MEG", "PFL", "ASC", "POR", "CRI", "PBL", "30C", "DLR", "MEP"];
+const base = await cargarEstandar();
+/* expansiones para sortear: las de Estándar con más de 80 cartas (sin promos ni Energías) */
+const cuantas = {}; base.cartas.forEach(c => cuantas[c[0]] = (cuantas[c[0]] || 0) + 1);
+const SORTEABLES = Object.keys(cuantas).filter(s => cuantas[s] > 80 && !/P$/.test(s));
+/* nombres (inglés y castellano, normalizados) con alguna impresión en esas expansiones */
+const nombresEn = sets => { const s = new Set(sets), out = new Set();
+  base.cartas.forEach(([set, num, nom]) => { if (!s.has(set)) return; out.add(norm(nom)); const es = base.es[set + " " + sin0(num)]; if (es) out.add(norm(es)); });
+  return out; };
+/* sorteo: queda en la dirección (#sorteo=MEG,PFL,…) para compartirlo */
+let sorteo = (/sorteo=([\w,]+)/.exec(location.hash)?.[1] || "").split(",").filter(s => SORTEABLES.includes(s));
+const mostrar = () => {
+  $("foSorteadas").innerHTML = sorteo.map(s => `<li><b>${esc(NOMBRES[s] || s)}</b> <code>${esc(s)}</code></li>`).join("");
+  $("foLink").textContent = sorteo.length ? "Para compartir el sorteo, copia la dirección de esta página." : "";
+};
+$("foSortear").onclick = () => {
+  const xs = [...SORTEABLES]; for (let i = xs.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [xs[i], xs[j]] = [xs[j], xs[i]]; }
+  sorteo = xs.slice(0, 4).sort((a, b) => SORTEABLES.indexOf(a) - SORTEABLES.indexOf(b));
+  history.replaceState(null, "", "#sorteo=" + sorteo.join(",")); mostrar();
+};
+mostrar();
+/* revisor: problemas propios del formato, además de las reglas de Estándar */
+$("foForm").onsubmit = e => {
+  e.preventDefault();
+  const texto = $("foLista").value, f = $("foFormato").value;
+  if (!texto.trim()){ $("foEstado").textContent = "Pega tu lista primero."; return; }
+  if (f === "sorteo" && !sorteo.length){ $("foEstado").textContent = "Primero sortea las expansiones (o abre el enlace del sorteo)."; return; }
+  const r = leerLista(texto, base), todas = [...r.pokemon, ...r.entrenador, ...r.energia], mal = [];
+  const fuera = todas.filter(c => c.estado === "fuera").map(c => c.nombre);
+  if (fuera.length) mal.push("No son de Estándar: " + fuera.join(", ") + ".");
+  if (f === "sin-ex"){
+    const ex = r.pokemon.filter(c => /\bex$/i.test(c.nombre.trim())).map(c => c.nombre);
+    const ace = todas.filter(c => c.x === "A").map(c => c.nombre);
+    if (ex.length) mal.push("Pokémon ex: " + ex.join(", ") + ".");
+    if (ace.length) mal.push("AS TÁCTICO: " + ace.join(", ") + ".");
+  }
+  if (f === "uno"){
+    const n = {}; todas.filter(c => !esEnergiaBasica(c.nombre)).forEach(c => n[norm(c.nombre)] = [(n[norm(c.nombre)]?.[0] || 0) + c.cant, c.nombre]);
+    const dobles = Object.values(n).filter(([k]) => k > 1).map(([k, nom]) => k + " " + nom);
+    if (dobles.length) mal.push("Más de una copia: " + dobles.join(", ") + ".");
+  }
+  if (f === "era-mega" || f === "sorteo"){
+    /* ponytail: por nombre; un Pokémon con el mismo nombre en otra expansión pasa aunque sea otra carta */
+    const ok = nombresEn(f === "sorteo" ? sorteo : ERA_MEGA);
+    const no = todas.filter(c => !esEnergiaBasica(c.nombre) && !ok.has(norm(c.nombre))).map(c => c.nombre);
+    if (no.length) mal.push("No salieron en " + (f === "sorteo" ? "las expansiones sorteadas" : "la era Megaevolución") + ": " + no.join(", ") + ".");
+  }
+  const otros = [...r.errores, ...r.avisos.filter(a => !/^No aparecen en la lista de Estándar/.test(a))];
+  $("foResultado").innerHTML = (mal.length ? `<p class="fo-mal"><b>No vale para este formato.</b></p><ul>${mal.map(m => `<li>${esc(m)}</li>`).join("")}</ul>`
+    : `<p class="fo-bien"><b>Vale para este formato.</b></p>`) + (otros.length ? `<p class="fo-nota">Además: ${otros.map(esc).join(" ")}</p>` : "");
+  $("foResultado").classList.remove("oculto"); $("foEstado").textContent = "";
+};
 </script>
 </body>
 </html>

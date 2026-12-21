@@ -391,3 +391,20 @@ body .sup{display:flex;align-items:center;justify-content:space-between;gap:var(
 .pp-tabla tbody th{font-weight:600}
 .pp-tabla td:nth-child(3){font-family:var(--fuente-reloj);font-size:16px}
 .pp-tabla .pp-sep th{padding-top:20px;font-size:12px;text-transform:uppercase;letter-spacing:.08em;border-top:2px solid var(--rc-tinta)}
+/* formatos.html */
+.fo-lista{display:grid;gap:16px}
+.fo-fmt{border:1.5px solid var(--rc-tinta);border-radius:14px;padding:20px 22px}
+.fo-fmt h3{margin:0;font-size:22px;text-transform:none;letter-spacing:-.01em}
+.fo-idea{font-size:var(--t2);color:var(--rc-tinta2);margin-top:6px!important}
+.fo-reglas{margin:12px 0 0;padding-left:20px;font-size:14px;display:grid;gap:4px}
+.fo-nota{font-size:13px;color:var(--rc-tinta2);margin-top:10px!important}
+.fo-sorteo{margin-top:16px;display:grid;gap:10px;justify-items:start}
+.fo-sorteo ul{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:8px}
+.fo-sorteo li{padding:6px 12px;border-radius:999px;background:var(--rc-tinta);color:var(--rc-fondo);font-size:13px}
+.fo-sorteo code{opacity:.7;font-size:11px}
+.fo-eras td,.fo-eras th{white-space:normal;vertical-align:top}
+.fo-eras td:nth-child(3){font-size:13px}
+.fo-resultado{margin-top:16px;padding:16px 18px;border-radius:12px;border:1.5px solid var(--rc-tinta)}
+.fo-resultado ul{margin:8px 0 0;padding-left:20px;font-size:14px}
+.fo-mal b{color:#b3361f}.fo-bien b{color:#2f7f5a}
+.fo-eras td:nth-child(3){font-family:inherit;font-size:13px}

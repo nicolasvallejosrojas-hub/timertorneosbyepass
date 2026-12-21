@@ -9,18 +9,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#243B60">
-<script src="tema.js?v=16bf39158639"></script>
+<script src="tema.js?v=261f59662f65"></script>
 <meta name="description" content="Los Pokémon de Estándar con habilidad, ordenados por lo que hace: robar, buscar, acelerar Energía, cambiar, proteger y más.">
 <title>Pokémon por habilidad — ByePass</title>
 <link rel="canonical" href="https://byepass.cl/habilidades">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&family=Newsreader:ital,opsz,wght@0,6..72,200..300;1,6..72,200&display=swap">
-<link rel="stylesheet" href="tokens.css?v=16bf39158639">
-<link rel="stylesheet" href="estilo.css?v=16bf39158639">
-<link rel="stylesheet" href="/paginas/recursos.css?v=16bf39158639">
-<link rel="stylesheet" href="/sistema.css?v=16bf39158639">
-<script src="/sistema.js?v=16bf39158639" defer></script>
+<link rel="stylesheet" href="tokens.css?v=261f59662f65">
+<link rel="stylesheet" href="estilo.css?v=261f59662f65">
+<link rel="stylesheet" href="/paginas/recursos.css?v=261f59662f65">
+<link rel="stylesheet" href="/sistema.css?v=261f59662f65">
+<script src="/sistema.js?v=261f59662f65" defer></script>
 </head>
 <body data-pagina="recursos">
   <!-- ▌BLOQUE 1 · Marcado -->
@@ -97,12 +97,12 @@
   </main>
   <div class="em-editor oculto" id="editar-caja"><span id="editarEstado" role="status"></span><button type="button" id="editar" aria-pressed="false">Editar textos</button></div>
 
-<script src="config.js?v=16bf39158639"></script>
+<script src="config.js?v=261f59662f65"></script>
 <!-- ▌BLOQUE 2 · Script -->
 <script type="module">
-import { pagina } from "./recursos-pagina.js?v=16bf39158639";
+import { pagina } from "./recursos-pagina.js?v=261f59662f65";
 pagina("habilidades");
-import { cargarEstandar, imagenCarta, norm } from "./listamazo.js?v=16bf39158639";
+import { cargarEstandar, imagenCarta, norm } from "./listamazo.js?v=261f59662f65";
 const $ = id => document.getElementById(id), sin = s => norm(s || "");
 const TIPOS = { G: "Planta", R: "Fuego", W: "Agua", L: "Rayo", P: "Psíquico", F: "Lucha", D: "Oscuridad", M: "Metal", C: "Incoloro", N: "Dragón" };
 const tipos = s => s.replace(/\{([GRWLPFDMCN])\}/g, (m, t) => `<span class="fn-e">${TIPOS[t]}</span>`);
