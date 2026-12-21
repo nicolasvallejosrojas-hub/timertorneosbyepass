@@ -270,3 +270,22 @@ body .sup{display:flex;align-items:center;justify-content:space-between;gap:var(
 .pr-res{font-size:18px;margin-top:16px!important}
 .pr-res b{font-family:var(--fuente-reloj);font-weight:300;font-size:36px;letter-spacing:-.02em}
 @media (max-width:600px){.pr-tabla td{font-size:18px}.pr-tabla th,.pr-tabla td{padding:8px 4px}}
+/* condiciones.html: una carta dibujada por condición */
+.cd-lista{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:0}
+.cd-lista > li{display:grid;grid-template-columns:96px minmax(0,1fr);gap:20px;padding:20px 0;border-top:1px solid var(--rc-raya)}
+.cd-lista h3{margin:0;font-size:20px}
+.cd-lista small{font-weight:400;font-size:12px;color:var(--rc-tinta2)}
+.cd-lista p{font-size:var(--t2);margin-top:4px!important}
+.cd-carta{width:96px;height:96px;display:grid;place-items:center}
+.cd-carta i{display:block;width:46px;height:64px;border-radius:5px;border:2px solid var(--rc-tinta);background:color-mix(in srgb,var(--rc-fondo) 70%,#fff);position:relative}
+[data-tema="noche"] .cd-carta i{background:#22304A}
+.cd-carta i::before{content:"";position:absolute;left:6px;right:6px;top:6px;height:22px;border-radius:2px;background:var(--rc-raya)}
+.cd-dormido .cd-carta i{transform:rotate(-90deg)}
+.cd-paralizado .cd-carta i{transform:rotate(90deg)}
+.cd-confundido .cd-carta i{transform:rotate(180deg)}
+.cd-envenenado .cd-carta i::after,.cd-quemado .cd-carta i::after{content:"";position:absolute;right:-10px;bottom:-8px;width:22px;height:22px;border-radius:50%;border:2px solid var(--rc-tinta)}
+.cd-envenenado .cd-carta i::after{background:#8E5BB5}
+.cd-quemado .cd-carta i::after{background:#D9542F}
+@media (prefers-reduced-motion:no-preference){.cd-carta i{transition:transform .4s}}
+@media (max-width:600px){.cd-lista > li{grid-template-columns:64px minmax(0,1fr);gap:12px}.cd-carta{width:64px;height:72px}.cd-carta i{width:34px;height:48px}}
+.cd-lista h3{text-transform:none;letter-spacing:0;font-size:20px}

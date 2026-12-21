@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<!-- ▌ÍNDICE de condiciones.html
+      1. Marcado: las cinco Condiciones Especiales (cómo se marcan, qué hacen, cuándo se pasan), cuáles se juntan, el chequeo y cómo se quitan
+      2. Script: recursos-pagina.js (puerta y textos editables)
+-->
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#243B60">
+<script src="tema.js?v=ce0f0acb87c2"></script>
+<meta name="description" content="Las Condiciones Especiales de Pokémon TCG: Dormido, Paralizado, Confundido, Envenenado y Quemado, el chequeo entre turnos y cómo se quitan.">
+<title>Condiciones Especiales — ByePass</title>
+<link rel="canonical" href="https://byepass.cl/condiciones">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&family=Newsreader:ital,opsz,wght@0,6..72,200..300;1,6..72,200&display=swap">
+<link rel="stylesheet" href="tokens.css?v=ce0f0acb87c2">
+<link rel="stylesheet" href="estilo.css?v=ce0f0acb87c2">
+<link rel="stylesheet" href="/paginas/recursos.css?v=ce0f0acb87c2">
+<link rel="stylesheet" href="/sistema.css?v=ce0f0acb87c2">
+<script src="/sistema.js?v=ce0f0acb87c2" defer></script>
+</head>
+<body data-pagina="recursos">
+  <!-- ▌BLOQUE 1 · Marcado -->
+  <header class="sup"><a class="marca bp-brand" href="index.html" aria-label="ByePass, inicio"><span class="bp-symbol" aria-hidden="true"><svg viewBox="-3.85 -0.01 41.15 41.15" aria-hidden="true"><g fill="var(--bp-logo-fondo,var(--pagina))" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="17" y="9" width="19" height="27" rx="3.6" transform="rotate(-42 18 38)"/><rect x="17" y="9" width="19" height="27" rx="3.6" transform="rotate(-28 18 38)"/><rect x="17" y="9" width="19" height="27" rx="3.6" transform="rotate(-14 18 38)"/><g><rect x="17" y="9" width="19" height="27" rx="3.6"/><path fill="none" stroke-width="1.9" stroke-linecap="round" d="M22.6 15.5v13h4.9a3.3 3.3 0 0 0 0-6.6h-4.9h4.2a3.2 3.2 0 0 0 0-6.4z"/></g></g></svg></span><span class="bp-word" aria-hidden="true">ye<span>Pass</span></span></a><span><a href="recursos.html">Recursos</a><a id="aMuro" href="muro.html">Mi muro</a></span></header>
+  <section class="rc rc-obra oculto" id="enObra" aria-labelledby="tObra">
+    <h1 id="tObra">Recursos está en <i>construcción</i></h1>
+    <p>Muy pronto vas a encontrar aquí lo que sirve para jugar Pokémon TCG en Chile. Mientras tanto, pásate por el blog.</p>
+    <a class="btn primario" href="blog.html">Ir al blog</a>
+  </section>
+
+  <main id="principal" class="rc em oculto">
+    <p class="rc-aviso oculto" id="rcAviso">Cerrada: solo la ven los admins. Se abre desde Herramientas → Contenido.</p>
+    <section class="rc-cab">
+      <p class="em-volver"><a href="recursos.html">← Recursos</a></p>
+      <h1 data-t="c21">Condiciones <i>Especiales</i></h1>
+      <p data-t="c22">Dormido, Paralizado, Confundido, Envenenado y Quemado: qué hace cada una, cómo se marca en la mesa y cuándo se pasa.</p>
+      <nav class="em-indice" aria-label="En esta guía">
+        <a href="#cinco">1 · Las cinco</a><a href="#juntas">2 · Cuáles se juntan</a><a href="#chequeo">3 · El chequeo</a><a href="#quitar">4 · Cómo se quitan</a>
+      </nav>
+    </section>
+
+    <section class="em-sec" id="cinco" aria-labelledby="c-t1">
+      <header><span class="em-n">1</span><h2 id="c-t1" data-t="c23">Las cinco</h2><img src="sprites/snorlax.png" alt=""></header>
+      <div class="em-cuerpo">
+        <p class="em-lead" data-t="c24">Solo afectan al <b>Pokémon Activo</b>. Tres se marcan girando la carta y dos con un marcador encima.</p>
+        <ul class="cd-lista">
+          <li class="cd-dormido">
+            <div class="cd-carta" aria-hidden="true"><i></i></div>
+            <div><h3 data-t="c1">Dormido <small lang="en">Asleep</small></h3>
+              <p data-t="c2"><b>Gira la carta hacia la izquierda.</b></p>
+              <p data-t="c3">No puede atacar ni retirarse.</p>
+              <p data-t="c4">En cada chequeo lanzas una moneda: si sale cara, se despierta.</p></div>
+          </li>
+          <li class="cd-paralizado">
+            <div class="cd-carta" aria-hidden="true"><i></i></div>
+            <div><h3 data-t="c5">Paralizado <small lang="en">Paralyzed</small></h3>
+              <p data-t="c6"><b>Gira la carta hacia la derecha.</b></p>
+              <p data-t="c7">No puede atacar ni retirarse.</p>
+              <p data-t="c8">Se le pasa en el chequeo que viene después del siguiente turno de su dueño.</p></div>
+          </li>
+          <li class="cd-confundido">
+            <div class="cd-carta" aria-hidden="true"><i></i></div>
+            <div><h3 data-t="c9">Confundido <small lang="en">Confused</small></h3>
+              <p data-t="c10"><b>Pon la carta al revés.</b></p>
+              <p data-t="c11">Antes de atacar lanzas una moneda: si sale cruz, el ataque no ocurre y le pones 3 contadores de daño. Sí puede retirarse.</p>
+              <p data-t="c12">No se pasa solo: hay que sacarlo del Puesto Activo o curarlo.</p></div>
+          </li>
+          <li class="cd-envenenado">
+            <div class="cd-carta" aria-hidden="true"><i></i></div>
+            <div><h3 data-t="c13">Envenenado <small lang="en">Poisoned</small></h3>
+              <p data-t="c14"><b>Ponle un marcador de Veneno.</b></p>
+              <p data-t="c15">Puede atacar y retirarse.</p>
+              <p data-t="c16">En cada chequeo recibe 1 contador de daño (algunas cartas ponen más).</p></div>
+          </li>
+          <li class="cd-quemado">
+            <div class="cd-carta" aria-hidden="true"><i></i></div>
+            <div><h3 data-t="c17">Quemado <small lang="en">Burned</small></h3>
+              <p data-t="c18"><b>Ponle un marcador de Quemadura.</b></p>
+              <p data-t="c19">Puede atacar y retirarse.</p>
+              <p data-t="c20">En cada chequeo recibe 2 contadores de daño y después lanzas una moneda: si sale cara, se le pasa.</p></div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="em-sec" id="juntas" aria-labelledby="c-t2">
+      <header><span class="em-n">2</span><h2 id="c-t2" data-t="c25">Cuáles se juntan</h2><img src="sprites/jigglypuff.png" alt=""></header>
+      <div class="em-cuerpo">
+        <ul class="em-escala">
+          <li><b data-t="c26">Las que giran la carta</b><span data-t="c27">Dormido, Paralizado y Confundido se reemplazan entre sí: una carta solo puede estar girada de una forma. La nueva borra a la anterior.</span></li>
+          <li><b data-t="c28">Las de marcador</b><span data-t="c29">Envenenado y Quemado se suman a cualquier otra. Un Pokémon puede estar Envenenado, Quemado y Dormido a la vez.</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="em-sec" id="chequeo" aria-labelledby="c-t3">
+      <header><span class="em-n">3</span><h2 id="c-t3" data-t="c30">El chequeo entre turnos</h2><img src="sprites/chansey.png" alt=""></header>
+      <div class="em-cuerpo">
+        <p class="em-lead" data-t="c31">Al terminar cada turno, el de cualquiera de los dos, se revisan las condiciones de ambos Pokémon Activos, siempre en este orden:</p>
+        <ol class="em-pasos">
+          <li><em>1</em><div data-t="c32"><b>Envenenado</b><span>1 contador de daño.</span></div></li>
+          <li><em>2</em><div data-t="c33"><b>Quemado</b><span>2 contadores de daño y una moneda: cara, se le pasa.</span></div></li>
+          <li><em>3</em><div data-t="c34"><b>Dormido</b><span>Una moneda: cara, se despierta.</span></div></li>
+          <li><em>4</em><div data-t="c35"><b>Paralizado</b><span>Si ya pasó el turno de su dueño desde que lo paralizaron, se le pasa.</span></div></li>
+        </ol>
+        <p class="em-nota" data-t="c36"><b>Si un Pokémon queda Fuera de Combate en el chequeo,</b> el rival toma sus cartas de Premio igual que si lo hubiera dejado Fuera de Combate con un ataque.</p>
+      </div>
+    </section>
+
+    <section class="em-sec" id="quitar" aria-labelledby="c-t4">
+      <header><span class="em-n">4</span><h2 id="c-t4" data-t="c37">Cómo se quitan</h2><img src="sprites/psyduck.png" alt=""></header>
+      <div class="em-cuerpo">
+        <ul class="em-opciones">
+          <li data-t="c38"><b>Moverlo a la Banca</b><span>Al retirarlo o cambiarlo con otra carta, se le pasan todas. Dormido y Paralizado no pueden retirarse, así que necesitas una carta que lo cambie.</span></li>
+          <li data-t="c39"><b>Evolucionarlo</b><span>Al evolucionar, el Pokémon se recupera de todas sus Condiciones Especiales.</span></li>
+          <li data-t="c40"><b>Curarlo</b><span>Algunas cartas quitan Condiciones Especiales: búscalas en <a href="funciones.html#curar">Cartas por función</a>.</span></li>
+        </ul>
+        <p class="em-fecha" data-t="c41">Resumen de las reglas del juego. Ante una duda en un torneo, decide el juez; el detalle está en el reglamento oficial de Pokémon TCG.</p>
+      </div>
+    </section>
+
+    <section class="em-fin">
+      <p data-t="c42">¿Y ahora?</p>
+      <a class="em-sig" href="glosario.html">Glosario →</a>
+      <a class="em-sig" href="torneos.html">Tu día de torneo →</a>
+    </section>
+  </main>
+  <div class="em-editor oculto" id="editar-caja"><span id="editarEstado" role="status"></span><button type="button" id="editar" aria-pressed="false">Editar textos</button></div>
+
+<script src="config.js?v=ce0f0acb87c2"></script>
+<!-- ▌BLOQUE 2 · Script -->
+<script type="module">
+import { pagina } from "./recursos-pagina.js?v=ce0f0acb87c2";
+pagina("condiciones");
+</script>
+</body>
+</html>
