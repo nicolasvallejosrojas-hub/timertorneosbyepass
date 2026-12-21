@@ -315,3 +315,37 @@ body .sup{display:flex;align-items:center;justify-content:space-between;gap:var(
 .rc-cols li a span{display:block;font-size:13px;color:var(--rc-tinta2);margin-top:2px}
 .rc-cols li a:hover b{text-decoration:underline}
 @media (max-width:760px){.rc-bajo.rc-indice{grid-template-columns:1fr}}
+/* mazos-meta.html y mazos-economicos.html */
+.fn-chips a small{color:var(--rc-tinta2);font-size:11px}
+.mm-cab{display:grid;grid-template-columns:120px minmax(0,1fr);gap:24px;align-items:center}
+.mm-cara{width:120px;height:auto;border-radius:6px;box-shadow:0 6px 18px rgb(0 0 0/.18)}
+.mm-barra{height:10px;border-radius:5px;background:var(--rc-raya);margin-top:12px;max-width:420px}
+.mm-barra i{display:block;height:100%;border-radius:5px;background:var(--rc-tinta)}
+.mm-datos{font-size:var(--t2);color:var(--rc-tinta2);margin-top:8px!important}
+.mm-datos b{color:var(--rc-tinta)}
+.mm-mazo h3{margin:28px 0 8px;font-size:12px;text-transform:uppercase;letter-spacing:.08em}
+.mm-mazo h3 small{text-transform:none;letter-spacing:0;font-weight:400;color:var(--rc-tinta2);margin-left:6px}
+.mm-clave{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:6px}
+.mm-clave li{font-size:13px;padding:4px 10px;border-radius:999px;border:1px solid var(--rc-raya)}
+.mm-clave b{font-family:var(--fuente-reloj);font-weight:400}
+.mm-clave small{color:var(--rc-tinta2);font-size:11px}
+.mm-lista h4{font-size:var(--t2);margin:16px 0 8px}
+.mm-lista h4 small{color:var(--rc-tinta2);font-weight:400}
+.mm-cartas{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:10px}
+.mm-cartas li{position:relative;font-size:11px;line-height:1.2}
+.mm-cartas img,.mm-cartas .fn-sinfoto{display:block;width:100%;height:auto;aspect-ratio:63/88;border-radius:4px;background:var(--rc-raya)}
+.mm-cartas b{position:absolute;top:4px;left:4px;min-width:22px;height:22px;display:grid;place-items:center;border-radius:50%;background:var(--rc-tinta);color:var(--rc-fondo);font-size:12px}
+.mm-cartas span{display:block;margin-top:4px;color:var(--rc-tinta2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mm-acciones{margin-top:16px!important;display:flex;gap:16px;align-items:center;flex-wrap:wrap;font-size:var(--t2)}
+.me-lista{list-style:none;padding:0;margin:32px 0 0}
+.me-lista a{display:grid;grid-template-columns:48px minmax(0,1fr) minmax(80px,200px) 70px;gap:16px;align-items:center;padding:12px 0;border-top:1px solid var(--rc-raya);color:var(--rc-tinta);text-decoration:none}
+.me-lista img,.me-lista .fn-sinfoto{width:48px;height:auto;aspect-ratio:63/88;border-radius:4px;display:block}
+.me-nom b{display:block}.me-nom small{font-size:12px;color:var(--rc-tinta2)}
+.me-barra{height:8px;border-radius:4px;background:var(--rc-raya)}.me-barra i{display:block;height:100%;border-radius:4px;background:var(--rc-tinta)}
+.me-lista em{font-style:normal;font-family:var(--fuente-reloj);font-size:24px;text-align:right}
+.me-lista a:hover b{text-decoration:underline}
+@media (max-width:600px){.mm-cab{grid-template-columns:72px minmax(0,1fr);gap:14px}.mm-cara{width:72px}.me-lista a{grid-template-columns:40px minmax(0,1fr) 60px}.me-barra{display:none}}
+/* Energía básica (TCGdex no tiene su foto): ficha con el color del tipo */
+.mm-cartas .mm-ene{display:block;width:100%;aspect-ratio:63/88;margin:0;border-radius:4px;background:radial-gradient(circle at 50% 42%,rgb(255 255 255/.35) 0 22%,transparent 23%),var(--ene,#888)}
+.mm-ene[data-e=Grass]{--ene:#3f8f3a}.mm-ene[data-e=Fire]{--ene:#d4512a}.mm-ene[data-e=Water]{--ene:#2f7fc4}.mm-ene[data-e=Lightning]{--ene:#c9a313}
+.mm-ene[data-e=Psychic]{--ene:#8b4fa8}.mm-ene[data-e=Fighting]{--ene:#a3612f}.mm-ene[data-e=Darkness]{--ene:#2e3a40}.mm-ene[data-e=Metal]{--ene:#7c8790}

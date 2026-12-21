@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<!-- ▌ÍNDICE de mazos-meta.html
+      1. Marcado: los mazos del meta (chips, una sección por mazo con cartas clave y lista de ejemplo visual)
+      2. Script: recursos-pagina.js y meta-mazos.json (lo arma .github/meta-mazos.py cada lunes desde Limitless) + cartas-estandar.json (imágenes)
+-->
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#243B60">
+<script src="tema.js?v=e32d86553fd4"></script>
+<meta name="description" content="Los mazos del meta de Pokémon TCG Estándar: cuánto se juegan, sus cartas clave y una lista de ejemplo de torneos recientes.">
+<title>Mazos del meta — ByePass</title>
+<link rel="canonical" href="https://byepass.cl/mazos-meta">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&family=Newsreader:ital,opsz,wght@0,6..72,200..300;1,6..72,200&display=swap">
+<link rel="stylesheet" href="tokens.css?v=e32d86553fd4">
+<link rel="stylesheet" href="estilo.css?v=e32d86553fd4">
+<link rel="stylesheet" href="/paginas/recursos.css?v=e32d86553fd4">
+<link rel="stylesheet" href="/sistema.css?v=e32d86553fd4">
+<script src="/sistema.js?v=e32d86553fd4" defer></script>
+</head>
+<body data-pagina="recursos">
+  <!-- ▌BLOQUE 1 · Marcado -->
+  <header class="sup"><a class="marca bp-brand" href="index.html" aria-label="ByePass, inicio"><span class="bp-symbol" aria-hidden="true"><svg viewBox="-3.85 -0.01 41.15 41.15" aria-hidden="true"><g fill="var(--bp-logo-fondo,var(--pagina))" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="17" y="9" width="19" height="27" rx="3.6" transform="rotate(-42 18 38)"/><rect x="17" y="9" width="19" height="27" rx="3.6" transform="rotate(-28 18 38)"/><rect x="17" y="9" width="19" height="27" rx="3.6" transform="rotate(-14 18 38)"/><g><rect x="17" y="9" width="19" height="27" rx="3.6"/><path fill="none" stroke-width="1.9" stroke-linecap="round" d="M22.6 15.5v13h4.9a3.3 3.3 0 0 0 0-6.6h-4.9h4.2a3.2 3.2 0 0 0 0-6.4z"/></g></g></svg></span><span class="bp-word" aria-hidden="true">ye<span>Pass</span></span></a><span><a href="recursos.html">Recursos</a><a id="aMuro" href="muro.html">Mi muro</a></span></header>
+  <section class="rc rc-obra oculto" id="enObra" aria-labelledby="tObra">
+    <h1 id="tObra">Recursos está en <i>construcción</i></h1>
+    <p>Muy pronto vas a encontrar aquí lo que sirve para jugar Pokémon TCG en Chile. Mientras tanto, pásate por el blog.</p>
+    <a class="btn primario" href="blog.html">Ir al blog</a>
+  </section>
+
+  <main id="principal" class="rc em oculto">
+    <p class="rc-aviso oculto" id="rcAviso">Cerrada: solo la ven los admins. Se abre desde Herramientas → Contenido.</p>
+    <section class="rc-cab">
+      <p class="em-volver"><a href="recursos.html#que-jugar">← Qué jugar</a></p>
+      <h1 data-t="m1">Mazos del <i>meta</i></h1>
+      <p data-t="m2">Los mazos que más puntos sacaron en los torneos presenciales del último mes en el mundo, con una lista de ejemplo y las cartas que casi todos llevan. Para ver qué se juega en Chile, mira el <a href="meta-chile.html">Meta de Chile</a>.</p>
+      <nav class="fn-chips" id="mmChips" aria-label="Mazos"></nav>
+      <p id="mmEstado" class="fn-estado" role="status">Cargando los mazos…</p>
+    </section>
+    <div id="mmMazos"></div>
+    <p class="em-fecha" data-t="m3">Datos de <a href="https://limitlesstcg.com/decks?time=1months&amp;format=standard" target="_blank" rel="noopener">Limitless</a>: puntos por lugar en torneos presenciales del último mes. El precio es el de la lista en Estados Unidos (TCGplayer), la mediana de las listas revisadas: sirve para comparar, en Chile varía. Se actualiza cada lunes.</p>
+    <section class="em-fin">
+      <p data-t="m4">¿Y ahora?</p>
+      <a class="em-sig" href="mazos-economicos.html">Mazos económicos →</a>
+      <a class="em-sig" href="armar.html">Revisa tu lista →</a>
+    </section>
+  </main>
+  <div class="em-editor oculto" id="editar-caja"><span id="editarEstado" role="status"></span><button type="button" id="editar" aria-pressed="false">Editar textos</button></div>
+
+<script src="config.js?v=e32d86553fd4"></script>
+<!-- ▌BLOQUE 2 · Script -->
+<script type="module">
+import { pagina } from "./recursos-pagina.js?v=e32d86553fd4";
+pagina("mazos-meta");
+import { cargarEstandar, imagenCarta } from "./listamazo.js?v=e32d86553fd4";
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+const MESES = { January: "enero", February: "febrero", March: "marzo", April: "abril", May: "mayo", June: "junio", July: "julio", August: "agosto", September: "septiembre", October: "octubre", November: "noviembre", December: "diciembre" };
+const fecha = f => { const m = /^(\d+)\w*\s+(\w+)\s+(\d{4})$/.exec(f || ""); return m ? `${m[1]} de ${MESES[m[2]] || m[2]} de ${m[3]}` : f; };
+const lugar = l => (l || "").replace(/(\d+)(st|nd|rd|th)/, "$1.º");
+const usd = p => p ? "US$" + Math.round(p) : "—";
+/* La carta que da la cara al mazo: la que se llama como el arquetipo, o el Pokémon con más copias. */
+const cara = m => { const ps = m.ejemplo.cartas.filter(c => c[4] === "P"); return ps.find(c => m.nombre.includes(c[1])) || ps.find(c => / ex$/.test(c[1])) || ps.sort((a, b) => b[0] - a[0])[0]; };
+const [base, datos] = await Promise.all([cargarEstandar(), fetch("meta-mazos.json").then(r => r.json())]);
+const img = (c, t = "low") => c ? imagenCarta(base, c[2], c[3], t) : "";
+const tot = datos.mazos.reduce((s, m) => s + m.share, 0);
+$("mmChips").innerHTML = datos.mazos.map(m => `<a href="#m${m.id}">${esc(m.nombre)} <small>${m.share.toLocaleString("es-CL")} %</small></a>`).join("");
+const lista = m => {
+  const g = { P: ["Pokémon", []], T: ["Entrenador", []], E: ["Energía", []] };
+  m.ejemplo.cartas.forEach(c => g[c[4]]?.[1].push(c));
+  return Object.values(g).filter(([, cs]) => cs.length).map(([t, cs]) => `<h4>${t} <small>${cs.reduce((s, c) => s + c[0], 0)}</small></h4><ul class="mm-cartas">` +
+    cs.map(c => { const i = img(c), e = /^(?:Basic )?(\w+) Energy$/.exec(c[1]);
+      return `<li title="${esc(c[1])} ${esc(c[2])} ${esc(c[3])}">${i ? `<img src="${esc(i)}" alt="" loading="lazy" width="63" height="88">` : e ? `<span class="mm-ene" data-e="${e[1]}"></span>` : `<span class="fn-sinfoto"></span>`}<b>${c[0]}</b><span>${esc(c[1])}</span></li>`; }).join("") + "</ul>").join("");
+};
+const texto = m => { const g = { P: "Pokémon", T: "Entrenador", E: "Energía" };
+  return Object.entries(g).map(([k, t]) => { const cs = m.ejemplo.cartas.filter(c => c[4] === k); return cs.length ? `${t}: ${cs.reduce((s, c) => s + c[0], 0)}\n` + cs.map(c => `${c[0]} ${c[1]} ${c[2]} ${c[3]}`).join("\n") : ""; }).filter(Boolean).join("\n\n"); };
+$("mmMazos").innerHTML = datos.mazos.map(m => { const c = cara(m), i = img(c, "high");
+  const clave = m.uso.filter(u => u[4] >= 0.75 && u[3] !== "E");
+  return `<section class="fn-grupo mm-mazo" id="m${m.id}" aria-labelledby="mt${m.id}">
+    <div class="mm-cab">${i ? `<img class="mm-cara" src="${esc(i)}" alt="" loading="lazy" width="120" height="168">` : ""}
+      <div><h2 id="mt${m.id}">${esc(m.nombre)}</h2>
+        <div class="mm-barra" aria-hidden="true"><i style="width:${Math.min(100, m.share / datos.mazos[0].share * 100)}%"></i></div>
+        <p class="mm-datos"><b>${m.share.toLocaleString("es-CL")} %</b> de los puntos · <b>${usd(m.precio)}</b> la lista · ${m.nListas} listas revisadas</p></div></div>
+    <h3>Cartas clave <small>las llevan 3 de cada 4 listas o más</small></h3>
+    <ul class="mm-clave">${clave.map(u => `<li><b>${u[5].toLocaleString("es-CL")}</b> ${esc(u[0])} <small>${Math.round(u[4] * 100)} %</small></li>`).join("")}</ul>
+    <h3>Lista de ejemplo <small>${lugar(m.ejemplo.lugar)} lugar · ${esc(m.ejemplo.torneo)} · ${fecha(m.ejemplo.fecha)}</small></h3>
+    <div class="mm-lista">${lista(m)}</div>
+    <p class="mm-acciones"><button type="button" class="em-sig" data-copiar="${m.id}">Copiar lista</button> <a href="https://limitlesstcg.com/decks/list/${m.ejemplo.lista}" target="_blank" rel="noopener">Ver en Limitless</a></p>
+  </section>`; }).join("");
+document.querySelectorAll("[data-copiar]").forEach(b => b.onclick = async () => {
+  const m = datos.mazos.find(x => x.id == b.dataset.copiar);
+  try { await navigator.clipboard.writeText(texto(m)); b.textContent = "Lista copiada"; } catch { b.textContent = "No se pudo copiar"; }
+  setTimeout(() => b.textContent = "Copiar lista", 2500);
+});
+$("mmEstado").textContent = datos.mazos.length + " mazos · actualizado el " + datos.actualizado.split("-").reverse().join("-");
+</script>
+</body>
+</html>

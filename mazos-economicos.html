@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<!-- ▌ÍNDICE de mazos-economicos.html
+      1. Marcado: los mazos del meta ordenados por precio y consejos para gastar menos
+      2. Script: recursos-pagina.js y meta-mazos.json (el mismo de mazos-meta.html)
+-->
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#243B60">
+<script src="tema.js?v=e32d86553fd4"></script>
+<meta name="description" content="Mazos económicos de Pokémon TCG Estándar: los mazos del meta ordenados por precio, con consejos para gastar menos.">
+<title>Mazos económicos — ByePass</title>
+<link rel="canonical" href="https://byepass.cl/mazos-economicos">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&family=Newsreader:ital,opsz,wght@0,6..72,200..300;1,6..72,200&display=swap">
+<link rel="stylesheet" href="tokens.css?v=e32d86553fd4">
+<link rel="stylesheet" href="estilo.css?v=e32d86553fd4">
+<link rel="stylesheet" href="/paginas/recursos.css?v=e32d86553fd4">
+<link rel="stylesheet" href="/sistema.css?v=e32d86553fd4">
+<script src="/sistema.js?v=e32d86553fd4" defer></script>
+</head>
+<body data-pagina="recursos">
+  <!-- ▌BLOQUE 1 · Marcado -->
+  <header class="sup"><a class="marca bp-brand" href="index.html" aria-label="ByePass, inicio"><span class="bp-symbol" aria-hidden="true"><svg viewBox="-3.85 -0.01 41.15 41.15" aria-hidden="true"><g fill="var(--bp-logo-fondo,var(--pagina))" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="17" y="9" width="19" height="27" rx="3.6" transform="rotate(-42 18 38)"/><rect x="17" y="9" width="19" height="27" rx="3.6" transform="rotate(-28 18 38)"/><rect x="17" y="9" width="19" height="27" rx="3.6" transform="rotate(-14 18 38)"/><g><rect x="17" y="9" width="19" height="27" rx="3.6"/><path fill="none" stroke-width="1.9" stroke-linecap="round" d="M22.6 15.5v13h4.9a3.3 3.3 0 0 0 0-6.6h-4.9h4.2a3.2 3.2 0 0 0 0-6.4z"/></g></g></svg></span><span class="bp-word" aria-hidden="true">ye<span>Pass</span></span></a><span><a href="recursos.html">Recursos</a><a id="aMuro" href="muro.html">Mi muro</a></span></header>
+  <section class="rc rc-obra oculto" id="enObra" aria-labelledby="tObra">
+    <h1 id="tObra">Recursos está en <i>construcción</i></h1>
+    <p>Muy pronto vas a encontrar aquí lo que sirve para jugar Pokémon TCG en Chile. Mientras tanto, pásate por el blog.</p>
+    <a class="btn primario" href="blog.html">Ir al blog</a>
+  </section>
+
+  <main id="principal" class="rc em oculto">
+    <p class="rc-aviso oculto" id="rcAviso">Cerrada: solo la ven los admins. Se abre desde Herramientas → Contenido.</p>
+    <section class="rc-cab">
+      <p class="em-volver"><a href="recursos.html#que-jugar">← Qué jugar</a></p>
+      <h1 data-t="e1">Mazos <i>económicos</i></h1>
+      <p data-t="e2">Los mazos del meta ordenados de más barato a más caro. Todos sacaron puntos en torneos del último mes: barato no quiere decir de relleno.</p>
+      <p id="meEstado" class="fn-estado" role="status">Cargando…</p>
+    </section>
+    <ol class="me-lista" id="meLista"></ol>
+    <section class="em-sec" aria-labelledby="e-t1">
+      <header><span class="em-n">+</span><h2 id="e-t1" data-t="e3">Para gastar menos</h2><img src="sprites/meowth.png" alt=""></header>
+      <div class="em-cuerpo">
+        <ul class="em-opciones">
+          <li data-t="e4"><b>Juega la versión normal</b><span>Las versiones de arte especial de una carta valen igual en el juego y cuestan varias veces más.</span></li>
+          <li data-t="e5"><b>Compra sueltas</b><span>Para un mazo puntual sale más barato comprar las cartas que necesitas que abrir sobres.</span></li>
+          <li data-t="e6"><b>Prueba antes de comprar</b><span>Arma la lista en Pokémon TCG Live y juega unas partidas antes de gastar.</span></li>
+          <li data-t="e7"><b>Mira la rotación</b><span>Antes de comprar una carta H, revisa <a href="rotacion.html">La rotación</a>: sale en la próxima.</span></li>
+        </ul>
+      </div>
+    </section>
+    <p class="em-fecha" data-t="e8">Precio de la lista en Estados Unidos (TCGplayer, vía <a href="https://limitlesstcg.com" target="_blank" rel="noopener">Limitless</a>), mediana de las listas revisadas: sirve para comparar, en Chile varía. Se actualiza cada lunes.</p>
+  </main>
+  <div class="em-editor oculto" id="editar-caja"><span id="editarEstado" role="status"></span><button type="button" id="editar" aria-pressed="false">Editar textos</button></div>
+
+<script src="config.js?v=e32d86553fd4"></script>
+<!-- ▌BLOQUE 2 · Script -->
+<script type="module">
+import { pagina } from "./recursos-pagina.js?v=e32d86553fd4";
+pagina("mazos-economicos");
+import { cargarEstandar, imagenCarta } from "./listamazo.js?v=e32d86553fd4";
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+const MESES = { January: "enero", February: "febrero", March: "marzo", April: "abril", May: "mayo", June: "junio", July: "julio", August: "agosto", September: "septiembre", October: "octubre", November: "noviembre", December: "diciembre" };
+const fecha = f => { const m = /^(\d+)\w*\s+(\w+)\s+(\d{4})$/.exec(f || ""); return m ? `${m[1]} de ${MESES[m[2]] || m[2]} de ${m[3]}` : f; };
+const lugar = l => (l || "").replace(/(\d+)(st|nd|rd|th)/, "$1.º");
+const usd = p => p ? "US$" + Math.round(p) : "—";
+/* La carta que da la cara al mazo: la que se llama como el arquetipo, o el Pokémon con más copias. */
+const cara = m => { const ps = m.ejemplo.cartas.filter(c => c[4] === "P"); return ps.find(c => m.nombre.includes(c[1])) || ps.find(c => / ex$/.test(c[1])) || ps.sort((a, b) => b[0] - a[0])[0]; };
+const [base, datos] = await Promise.all([cargarEstandar(), fetch("meta-mazos.json").then(r => r.json())]);
+const img = (c, t = "low") => c ? imagenCarta(base, c[2], c[3], t) : "";
+const ms = datos.mazos.filter(m => m.precio).sort((a, b) => a.precio - b.precio), max = ms.at(-1).precio;
+$("meLista").innerHTML = ms.map(m => { const i = img(cara(m));
+  return `<li><a href="mazos-meta.html#m${m.id}">${i ? `<img src="${esc(i)}" alt="" loading="lazy" width="63" height="88">` : `<span class="fn-sinfoto"></span>`}
+    <span class="me-nom"><b>${esc(m.nombre)}</b><small>${m.share.toLocaleString("es-CL")} % de los puntos del último mes</small></span>
+    <span class="me-barra" aria-hidden="true"><i style="width:${m.precio / max * 100}%"></i></span><em>${usd(m.precio)}</em></a></li>`; }).join("");
+$("meEstado").textContent = ms.length + " mazos · actualizado el " + datos.actualizado.split("-").reverse().join("-");
+</script>
+</body>
+</html>

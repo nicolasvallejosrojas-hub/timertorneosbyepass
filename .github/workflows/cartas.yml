@@ -1,7 +1,7 @@
 # Base de cartas (cartas-estandar.json): se rehace sola cada lunes y se publica si cambió (expansión nueva, rotación,
 # fotos que TCGdex subió después). A mano: pestaña Actions → «Base de cartas» → Run workflow.
 # Si la base nueva sale incompleta (Limitless o TCGdex caídos), no se publica y la corrida queda en rojo (GitHub avisa por correo).
-name: Base de cartas
+name: Base de cartas y mazos del meta
 on:
   schedule:
     - cron: "0 8 * * 1"     # lunes 08:00 UTC = 05:00 en Chile
@@ -40,4 +40,17 @@ jobs:
           git commit -q -F /tmp/mensaje.txt
           git push
           # lo que sube este token no siempre dispara la publicación de Pages: se pide a mano
+          gh api -X POST "repos/${{ github.repository }}/pages/builds" > /dev/null || echo "Pages se publica solo"
+      # Mazos del meta (meta-mazos.json, guías «Mazos del meta» y «Mazos económicos» de Recursos): cada lunes, con fecha nueva.
+      - name: Mazos del meta (Limitless, ~3 min)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python .github/meta-mazos.py
+          git add meta-mazos.json
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -q -m "Mazos del meta: semana del $(date +%d-%m-%Y)"
+          git pull -q --rebase && git push
           gh api -X POST "repos/${{ github.repository }}/pages/builds" > /dev/null || echo "Pages se publica solo"

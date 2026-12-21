@@ -8,8 +8,8 @@
        usar lo escrito tal cual (cartas que no están en la base de Estándar). Flechas, Enter y Esc.
      · comunes(barajas): lo más jugado en Chile (el meta del último mes), en una cuadrícula arriba del buscador al abrir el primer
        Pokémon sin escribir nada: un toque elige la baraja entera. */
-import { norm } from "./listamazo.js?v=b48d698ff522";
-import { spr } from "./metaimg.js?v=b48d698ff522";
+import { norm } from "./listamazo.js?v=e32d86553fd4";
+import { spr } from "./metaimg.js?v=e32d86553fd4";
 
 const MAX = 80;
 let OPC = [], RECIENTES = [], COMUNES = [], POP = null;
