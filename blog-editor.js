@@ -9,9 +9,9 @@
    a los pocos segundos; un artículo publicado se cambia con «Guardar cambios» (así no se publica algo a medio escribir). */
 import { ref, get, update } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 import { getStorage, connectStorageEmulator, ref as sref, uploadBytes, getDownloadURL, listAll, deleteObject } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-storage.js";
-import { app, db, auth } from "./sesion.js?v=a717aaacddf6";
-import { limpiarHtml } from "./blog-html.js?v=a717aaacddf6";
-import { norm } from "./listamazo.js?v=a717aaacddf6";
+import { app, db, auth } from "./sesion.js?v=10c6df054bef";
+import { limpiarHtml } from "./blog-html.js?v=10c6df054bef";
+import { norm } from "./listamazo.js?v=10c6df054bef";
 
 const st = getStorage(app);
 if (typeof EMULADOR !== "undefined" && EMULADOR) connectStorageEmulator(st, EMULADOR.host, EMULADOR.storage);

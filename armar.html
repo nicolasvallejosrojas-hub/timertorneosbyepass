@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<!-- ▌ÍNDICE de armar.html
+      1. Marcado: las reglas del mazo, la idea, el esqueleto (rangos usuales), el revisor y cómo probar y ajustar
+      2. Script: recursos-pagina.js (puerta y textos editables) y el revisor: leerLista (reglas: 60, 4 copias, AS TÁCTICO,
+         Básicos, Estándar) + cartas-funcion.json (cuenta los Entrenadores por grupo) frente a RANGOS.
+-->
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#243B60">
+<script src="tema.js?v=10c6df054bef"></script>
+<meta name="description" content="Cómo armar un mazo de Pokémon TCG: las reglas, la idea, el esqueleto de 60 cartas y un revisor para tu lista.">
+<title>Cómo armar un mazo — ByePass</title>
+<link rel="canonical" href="https://byepass.cl/armar">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&family=Newsreader:ital,opsz,wght@0,6..72,200..300;1,6..72,200&display=swap">
+<link rel="stylesheet" href="tokens.css?v=10c6df054bef">
+<link rel="stylesheet" href="estilo.css?v=10c6df054bef">
+<link rel="stylesheet" href="/paginas/recursos.css?v=10c6df054bef">
+<link rel="stylesheet" href="/sistema.css?v=10c6df054bef">
+<script src="/sistema.js?v=10c6df054bef" defer></script>
+</head>
+<body data-pagina="recursos">
+  <!-- ▌BLOQUE 1 · Marcado -->
+  <header class="sup"><a class="marca bp-brand" href="index.html" aria-label="ByePass, inicio"><span class="bp-symbol" aria-hidden="true"><svg viewBox="-3.85 -0.01 41.15 41.15" aria-hidden="true"><g fill="var(--bp-logo-fondo,var(--pagina))" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="17" y="9" width="19" height="27" rx="3.6" transform="rotate(-42 18 38)"/><rect x="17" y="9" width="19" height="27" rx="3.6" transform="rotate(-28 18 38)"/><rect x="17" y="9" width="19" height="27" rx="3.6" transform="rotate(-14 18 38)"/><g><rect x="17" y="9" width="19" height="27" rx="3.6"/><path fill="none" stroke-width="1.9" stroke-linecap="round" d="M22.6 15.5v13h4.9a3.3 3.3 0 0 0 0-6.6h-4.9h4.2a3.2 3.2 0 0 0 0-6.4z"/></g></g></svg></span><span class="bp-word" aria-hidden="true">ye<span>Pass</span></span></a><span><a href="recursos.html">Recursos</a><a id="aMuro" href="muro.html">Mi muro</a></span></header>
+  <section class="rc rc-obra oculto" id="enObra" aria-labelledby="tObra">
+    <h1 id="tObra">Recursos está en <i>construcción</i></h1>
+    <p>Muy pronto vas a encontrar aquí lo que sirve para jugar Pokémon TCG en Chile. Mientras tanto, pásate por el blog.</p>
+    <a class="btn primario" href="blog.html">Ir al blog</a>
+  </section>
+
+  <main id="principal" class="rc em oculto">
+    <p class="rc-aviso oculto" id="rcAviso">Cerrada: solo la ven los admins. Se abre desde Herramientas → Contenido.</p>
+    <section class="rc-cab">
+      <p class="em-volver"><a href="recursos.html">← Recursos</a></p>
+      <h1 data-t="a15">Cómo armar un <i>mazo</i></h1>
+      <p data-t="a16">De la idea a las 60 cartas: las reglas, un esqueleto para partir y un revisor que te dice cómo va tu lista.</p>
+      <nav class="em-indice" aria-label="En esta guía">
+        <a href="#reglas">1 · Las reglas</a><a href="#idea">2 · La idea</a><a href="#esqueleto">3 · El esqueleto</a><a href="#revisa">4 · Revisa tu lista</a><a href="#prueba">5 · Pruébalo</a>
+      </nav>
+    </section>
+
+    <section class="em-sec" id="reglas" aria-labelledby="a-t1">
+      <header><span class="em-n">1</span><h2 id="a-t1" data-t="a17">Las reglas del mazo</h2><img src="sprites/ditto.png" alt=""></header>
+      <div class="em-cuerpo">
+        <ul class="em-reglas">
+          <li><em>60</em><span data-t="a18">cartas exactas, ni una más ni una menos.</span></li>
+          <li><em>4</em><span data-t="a19">copias como máximo de cada carta con el mismo nombre. La Energía básica no tiene límite.</span></li>
+          <li><em>1</em><span data-t="a20">carta AS TÁCTICO en todo el mazo, como máximo.</span></li>
+          <li><em>1</em><span data-t="a21">Pokémon Básico como mínimo, para poder empezar.</span></li>
+        </ul>
+        <p class="em-nota" data-t="a22"><b>Y todas tienen que valer en Estándar:</b> mira la letra de cada carta en <a href="empezar.html#formato">Para empezar</a>, y qué sale en <a href="rotacion.html">La rotación</a>.</p>
+      </div>
+    </section>
+
+    <section class="em-sec" id="idea" aria-labelledby="a-t2">
+      <header><span class="em-n">2</span><h2 id="a-t2" data-t="a23">Parte de una idea</h2><img src="sprites/mew.png" alt=""></header>
+      <div class="em-cuerpo">
+        <p class="em-lead" data-t="a24">Todo mazo gira alrededor de <b>uno o dos Pokémon que atacan</b>. El resto de las cartas existe para que lleguen a la mesa listos y a tiempo.</p>
+        <ol class="em-pasos">
+          <li><em>1</em><div data-t="a25"><b>Elige a tu atacante</b><span>Puede ser uno que te guste o uno de los que ganan en el <a href='meta-chile.html'>Meta de Chile</a>. Copiar un mazo que funciona es la mejor forma de aprender por qué funciona.</span></div></li>
+          <li><em>2</em><div data-t="a26"><b>Arma su línea de evolución</b><span>Si evoluciona, lleva más Básicos que evoluciones: si te quitan un Básico, la línea se corta. Una Fase 2 suele ir con 3 o 4 Básicos y Caramelo Raro para saltarse la Fase 1.</span></div></li>
+          <li><em>3</em><div data-t="a27"><b>Suma apoyo</b><span>Un segundo atacante para cuando el primero no sirva, y Pokémon con habilidades que roben o busquen cartas.</span></div></li>
+          <li><em>4</em><div data-t="a28"><b>Completa con Entrenadores y Energía</b><span>Con el esqueleto de abajo como guía. Busca cada pieza en <a href='funciones.html'>Cartas por función</a>.</span></div></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="em-sec" id="esqueleto" aria-labelledby="a-t3">
+      <header><span class="em-n">3</span><h2 id="a-t3" data-t="a29">El esqueleto</h2><img src="sprites/porygon2.png" alt=""></header>
+      <div class="em-cuerpo">
+        <p class="em-lead" data-t="a30">Así se reparten las 60 cartas en la mayoría de los mazos que ganan torneos. Es un punto de partida, no una regla: cada mazo se aparta de esto donde le conviene.</p>
+        <ul class="ar-tabla">
+          <li><b data-t="a1">Pokémon</b><em>12 a 20</em><span data-t="a2">Menos si tu atacante es un Básico; más si juegas evoluciones de Fase 2.</span></li>
+          <li><b data-t="a3"><a href="funciones.html#robar">Robar cartas</a></b><em>6 a 10</em><span data-t="a4">Sobre todo Partidarios. Son los que te mantienen con opciones cada turno.</span></li>
+          <li><b data-t="a5"><a href="funciones.html#buscar-pokemon">Buscar Pokémon</a></b><em>5 a 10</em><span data-t="a6">Para bajar tu Banca rápido en los primeros turnos.</span></li>
+          <li><b data-t="a7"><a href="funciones.html#cambiar">Cambiar tu Activo</a></b><em>2 a 4</em><span data-t="a8">Para no quedar atrapado con un Pokémon que no puede atacar.</span></li>
+          <li><b data-t="a9"><a href="funciones.html#atraer">Traer al rival</a></b><em>2 a 4</em><span data-t="a10">Para elegir a quién atacas y cerrar la partida.</span></li>
+          <li><b data-t="a11"><a href="funciones.html#recuperar">Recuperar</a></b><em>1 a 3</em><span data-t="a12">Para que la partida larga no te deje sin Pokémon ni Energía.</span></li>
+          <li><b data-t="a13">Energías</b><em>6 a 14</em><span data-t="a14">Depende de cuánto piden tus ataques y de si tienes cómo acelerar Energía.</span></li>
+        </ul>
+        <p class="em-nota" data-t="a31"><b>Un Pokémon con una buena habilidad de robo</b> puede reemplazar a varios Partidarios. Por eso los números cambian tanto de un mazo a otro.</p>
+      </div>
+    </section>
+
+    <section class="em-sec" id="revisa" aria-labelledby="a-t4">
+      <header><span class="em-n">4</span><h2 id="a-t4" data-t="a32">Revisa tu lista</h2><img src="sprites/metagross.png" alt=""></header>
+      <div class="em-cuerpo">
+        <p data-t="a33">Pega tu lista como la exporta Pokémon TCG Live, Limitless o <a href="mazos.html">Mis mazos</a>. Te dice si cumple las reglas y cómo se compara con el esqueleto.</p>
+        <form id="arForm" class="ro-form">
+          <label for="arLista">Tu lista</label>
+          <textarea id="arLista" rows="10" spellcheck="false" placeholder="Pokémon: 14&#10;4 Dreepy TWM 128&#10;...&#10;&#10;Entrenador: 38&#10;4 Ultra Ball SVI 196&#10;...&#10;&#10;Energía: 8&#10;..."></textarea>
+          <button type="submit" class="em-sig">Revisar</button>
+        </form>
+        <p id="arEstado" class="ro-estado" role="status"></p>
+        <div id="arResultado"></div>
+      </div>
+    </section>
+
+    <section class="em-sec" id="prueba" aria-labelledby="a-t5">
+      <header><span class="em-n">5</span><h2 id="a-t5" data-t="a34">Pruébalo y ajústalo</h2><img src="sprites/kangaskhan.png" alt=""></header>
+      <div class="em-cuerpo">
+        <ol class="em-pasos">
+          <li><em>1</em><div data-t="a35"><b>Roba manos de prueba</b><span>Con <a href='tutorial-probar.html'>Probar mazo</a> ves cuántas veces arrancas bien antes de jugar una partida.</span></div></li>
+          <li><em>2</em><div data-t="a36"><b>Juega varias partidas</b><span>Contra amigos, en TCG Live o en la liga de tu tienda. Una sola partida dice poco.</span></div></li>
+          <li><em>3</em><div data-t="a37"><b>Anota qué pasó</b><span>En <a href='partidas.html'>Mis partidas</a>: contra qué jugaste, si ganaste y qué carta te faltó o te sobró.</span></div></li>
+          <li><em>4</em><div data-t="a38"><b>Cambia de a poco</b><span>Una o dos cartas por vez. Si cambias diez juntas, no sabes cuál hizo la diferencia.</span></div></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="em-fin">
+      <p data-t="a39">¿Listo para la mesa?</p>
+      <a class="em-sig" href="mazos.html">Guarda tu mazo →</a>
+      <a class="em-sig" href="torneos.html">Tu día de torneo →</a>
+    </section>
+  </main>
+  <div class="em-editor oculto" id="editar-caja"><span id="editarEstado" role="status"></span><button type="button" id="editar" aria-pressed="false">Editar textos</button></div>
+
+<script src="config.js?v=10c6df054bef"></script>
+<!-- ▌BLOQUE 2 · Script -->
+<script type="module">
+import { pagina } from "./recursos-pagina.js?v=10c6df054bef";
+pagina("armar");
+import { cargarEstandar, leerLista, norm, cuenta } from "./listamazo.js?v=10c6df054bef";
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+/* Rangos del esqueleto (los mismos de la sección 3). ponytail: solo cuenta Entrenadores por su grupo en
+   cartas-funcion.json; las habilidades de los Pokémon que roban o buscan no entran. */
+const RANGOS = [["pokemon", "Pokémon", 12, 20], ["robar", "Robar cartas", 6, 10], ["buscar-pokemon", "Buscar Pokémon", 5, 10],
+  ["cambiar", "Cambiar tu Activo", 2, 4], ["atraer", "Traer al rival", 2, 4], ["recuperar", "Recuperar", 1, 3], ["energia", "Energías", 6, 14]];
+let DATOS = null;
+$("arForm").onsubmit = async e => {
+  e.preventDefault();
+  const texto = $("arLista").value.trim();
+  if (!texto) { $("arEstado").textContent = "Pega tu lista primero."; return; }
+  $("arEstado").textContent = "Revisando…";
+  let base;
+  try { [base, DATOS] = await Promise.all([cargarEstandar(), DATOS || fetch("cartas-funcion.json?v=a717aaacddf6").then(r => r.json())]); }
+  catch { $("arEstado").textContent = "No se pudo cargar la base de cartas. Revisa tu conexión y vuelve a intentar."; return; }
+  const r = leerLista(texto, base), grupos = new Map();
+  for (const [en, c] of Object.entries(DATOS.cartas)) { grupos.set(norm(en), c[4]); grupos.set(norm(c[0]), c[4]); }
+  const n = { pokemon: cuenta(r, "pokemon"), energia: cuenta(r, "energia") };
+  r.entrenador.forEach(c => (grupos.get(norm(c.nombre)) || []).forEach(g => n[g] = (n[g] || 0) + c.cant));
+  const reglas = [...r.errores, ...r.avisos];
+  const filas = RANGOS.map(([k, t, a, b]) => { const v = n[k] || 0, s = v < a ? "bajo" : v > b ? "alto" : "usual";
+    return `<li class="${s}"><span>${t}</span><div class="ar-barra" aria-hidden="true"><i style="left:${a / 24 * 100}%;width:${(b - a) / 24 * 100}%"></i><b style="left:${Math.min(v, 24) / 24 * 100}%"></b></div>` +
+      `<em>${v}</em><small>${s === "usual" ? "Dentro de lo usual" : s === "bajo" ? "Menos de lo usual" : "Más de lo usual"} (${a} a ${b})</small></li>`; }).join("");
+  $("arResultado").innerHTML =
+    `<div class="ar-reglas ${reglas.length ? "mal" : "bien"}"><h3>${reglas.length ? "Revisa esto" : "Cumple las reglas"}</h3>` +
+    (reglas.length ? "<ul>" + reglas.map(x => "<li>" + esc(x) + "</li>").join("") + "</ul>" : `<p>${r.total} cartas, todas de Estándar.</p>`) + "</div>" +
+    `<h3 class="ar-sub">Comparado con el esqueleto</h3><ul class="ar-cuenta">${filas}</ul>` +
+    `<p class="ar-pie">Una carta puede contar en más de un grupo. No cuenta las habilidades de tus Pokémon que roban o buscan cartas.</p>`;
+  $("arEstado").textContent = "";
+};
+</script>
+</body>
+</html>

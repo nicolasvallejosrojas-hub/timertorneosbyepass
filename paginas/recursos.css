@@ -231,3 +231,25 @@ body .sup{display:flex;align-items:center;justify-content:space-between;gap:var(
 .fn-nombres{grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:4px 24px}
 .fn-nombres li{display:block;padding-top:6px}
 @media (max-width:600px){.fn-cartas{grid-template-columns:1fr}.fn-cartas li{grid-template-columns:64px minmax(0,1fr)}.fn-cartas img,.fn-sinfoto{width:64px}}
+/* armar.html: el esqueleto y el revisor */
+.ar-tabla{list-style:none;padding:0;margin:20px 0 0}
+.ar-tabla li{display:grid;grid-template-columns:minmax(0,180px) 90px minmax(0,1fr);gap:4px 20px;padding:12px 0;border-top:1px solid var(--rc-raya);align-items:baseline}
+.ar-tabla em{font-style:normal;font-family:var(--fuente-reloj);font-weight:300;font-size:24px;white-space:nowrap}
+.ar-tabla span{font-size:var(--t2);color:var(--rc-tinta2)}
+.ar-reglas{border-left:4px solid #2F8F5B;padding:4px 0 4px 16px;margin-top:16px}
+.ar-reglas.mal{border-color:#C74432}
+.ar-reglas h3,.ar-sub{margin:0 0 6px}
+.ar-reglas ul{margin:0;padding-left:18px;font-size:var(--t2)}
+.ar-sub{margin-top:28px;border-bottom:2px solid var(--rc-tinta);padding-bottom:6px}
+.ar-cuenta{list-style:none;padding:0;margin:8px 0 0}
+.ar-cuenta li{display:grid;grid-template-columns:150px minmax(0,1fr) 40px;grid-template-areas:"t b n" "t s s";gap:2px 16px;align-items:center;padding:10px 0;border-bottom:1px solid var(--rc-raya)}
+.ar-cuenta li > span{grid-area:t;font-weight:600;font-size:var(--t2)}
+.ar-cuenta em{grid-area:n;font-style:normal;font-family:var(--fuente-reloj);font-size:24px;text-align:right}
+.ar-cuenta small{grid-area:s;font-size:12px;color:var(--rc-tinta2)}
+.ar-cuenta li.bajo small,.ar-cuenta li.alto small{color:#C74432;font-weight:600}
+[data-tema="noche"] .ar-cuenta li.bajo small,[data-tema="noche"] .ar-cuenta li.alto small{color:#F08A78}
+.ar-barra{grid-area:b;position:relative;height:10px;border-radius:5px;background:var(--rc-raya)}
+.ar-barra i{position:absolute;top:0;bottom:0;border-radius:5px;background:color-mix(in srgb,#2F8F5B 45%,transparent)}
+.ar-barra b{position:absolute;top:-4px;width:4px;height:18px;margin-left:-2px;border-radius:2px;background:var(--rc-tinta)}
+.ar-pie{font-size:12px;color:var(--rc-tinta2);margin-top:10px!important}
+@media (max-width:600px){.ar-tabla li{grid-template-columns:1fr auto}.ar-tabla span{grid-column:1/-1}.ar-cuenta li{grid-template-columns:110px minmax(0,1fr) 32px}}
