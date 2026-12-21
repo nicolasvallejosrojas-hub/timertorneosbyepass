@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<!-- ▌ÍNDICE de jugar.html
+      1. Marcado: tu tienda, los tipos de torneo (de la liga al Mundial), cómo encontrarlos y el juego en línea
+      2. Script: recursos-pagina.js (puerta y textos editables). Sin cifras de Championship Points: cambian por temporada.
+-->
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#243B60">
+<script src="tema.js?v=fe6cab25ccb4"></script>
+<meta name="description" content="Dónde jugar Pokémon TCG en Chile: tiendas, liga, presentaciones, League Challenge, League Cup, regionales y el Mundial.">
+<title>Dónde jugar en Chile — ByePass</title>
+<link rel="canonical" href="https://byepass.cl/jugar">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&family=Newsreader:ital,opsz,wght@0,6..72,200..300;1,6..72,200&display=swap">
+<link rel="stylesheet" href="tokens.css?v=fe6cab25ccb4">
+<link rel="stylesheet" href="estilo.css?v=fe6cab25ccb4">
+<link rel="stylesheet" href="/paginas/recursos.css?v=fe6cab25ccb4">
+<link rel="stylesheet" href="/sistema.css?v=fe6cab25ccb4">
+<script src="/sistema.js?v=fe6cab25ccb4" defer></script>
+</head>
+<body data-pagina="recursos">
+  <!-- ▌BLOQUE 1 · Marcado -->
+  <header class="sup"><a class="marca bp-brand" href="index.html" aria-label="ByePass, inicio"><span class="bp-symbol" aria-hidden="true"><svg viewBox="-3.85 -0.01 41.15 41.15" aria-hidden="true"><g fill="var(--bp-logo-fondo,var(--pagina))" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="17" y="9" width="19" height="27" rx="3.6" transform="rotate(-42 18 38)"/><rect x="17" y="9" width="19" height="27" rx="3.6" transform="rotate(-28 18 38)"/><rect x="17" y="9" width="19" height="27" rx="3.6" transform="rotate(-14 18 38)"/><g><rect x="17" y="9" width="19" height="27" rx="3.6"/><path fill="none" stroke-width="1.9" stroke-linecap="round" d="M22.6 15.5v13h4.9a3.3 3.3 0 0 0 0-6.6h-4.9h4.2a3.2 3.2 0 0 0 0-6.4z"/></g></g></svg></span><span class="bp-word" aria-hidden="true">ye<span>Pass</span></span></a><span><a href="recursos.html">Recursos</a><a id="aMuro" href="muro.html">Mi muro</a></span></header>
+  <section class="rc rc-obra oculto" id="enObra" aria-labelledby="tObra">
+    <h1 id="tObra">Recursos está en <i>construcción</i></h1>
+    <p>Muy pronto vas a encontrar aquí lo que sirve para jugar Pokémon TCG en Chile. Mientras tanto, pásate por el blog.</p>
+    <a class="btn primario" href="blog.html">Ir al blog</a>
+  </section>
+
+  <main id="principal" class="rc em oculto">
+    <p class="rc-aviso oculto" id="rcAviso">Cerrada: solo la ven los admins. Se abre desde Herramientas → Contenido.</p>
+    <section class="rc-cab">
+      <p class="em-volver"><a href="recursos.html">← Recursos</a></p>
+      <h1 data-t="j13">Dónde jugar en <i>Chile</i></h1>
+      <p data-t="j14">De la partida del sábado en tu tienda al Mundial: qué tipos de torneo hay, cómo encontrarlos y qué llevar.</p>
+      <nav class="em-indice" aria-label="En esta guía">
+        <a href="#tienda">1 · Tu tienda</a><a href="#niveles">2 · Los torneos</a><a href="#buscar-ev">3 · Cómo encontrarlos</a><a href="#linea">4 · En línea</a>
+      </nav>
+    </section>
+
+    <section class="em-sec" id="tienda" aria-labelledby="j-t1">
+      <header><span class="em-n">1</span><h2 id="j-t1" data-t="j15">Empieza en tu tienda</h2><img src="sprites/meowth.png" alt=""></header>
+      <div class="em-cuerpo">
+        <p class="em-lead" data-t="j16">Casi todo pasa en las tiendas: ahí están la liga de cada semana, las presentaciones y los torneos oficiales. Y la gente que te va a enseñar.</p>
+        <ol class="em-pasos">
+          <li><em>1</em><div data-t="j17"><b>Busca una cerca</b><span>En <a href='tienda.html'>Tiendas</a> están las que usan ByePass, con su comuna, su agenda y sus próximos torneos.</span></div></li>
+          <li><em>2</em><div data-t="j18"><b>Síguela</b><span>Desde su página te enteras de las fechas y, cuando abren inscripciones, te inscribes ahí mismo.</span></div></li>
+          <li><em>3</em><div data-t="j19"><b>Pregunta por la liga</b><span>Si recién empiezas, dilo: casi siempre hay alguien dispuesto a prestarte un mazo y explicarte.</span></div></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="em-sec" id="niveles" aria-labelledby="j-t2">
+      <header><span class="em-n">2</span><h2 id="j-t2" data-t="j20">Los tipos de torneo</h2><img src="sprites/machamp.png" alt=""></header>
+      <div class="em-cuerpo">
+        <p class="em-lead" data-t="j21">De menos a más exigente. Los oficiales dan <b>Championship Points</b>, que se suman en tu Play! Pokémon ID durante la temporada.</p>
+        <ul class="em-escala">
+          <li><b data-t="j1">Liga de la tienda</b><span data-t="j2"><small lang="en">League</small> La partida de cada semana en tu tienda. Para jugar, aprender y conocer gente. Algunas dan premios de participación.</span></li>
+          <li><b data-t="j3">Presentación</b><span data-t="j4"><small lang="en">Prerelease</small> Cuando sale una expansión, juegas con un mazo armado en el momento con sobres de esa expansión. Ideal para empezar: no necesitas traer mazo.</span></li>
+          <li><b data-t="j5">League Challenge</b><span data-t="j6"><small lang="en">League Challenge</small> Torneo chico en una tienda. Es el primer escalón que da Championship Points.</span></li>
+          <li><b data-t="j7">League Cup</b><span data-t="j8"><small lang="en">League Cup</small> Torneo más grande, normalmente con más rondas y top cut. Da más Championship Points.</span></li>
+          <li><b data-t="j9">Regionales y eventos especiales</b><span data-t="j10"><small lang="en">Regional / Special Event</small> Torneos grandes de un fin de semana, con jugadores de todo el país o de la región.</span></li>
+          <li><b data-t="j11">Internacionales y Mundial</b><span data-t="j12"><small lang="en">International / World Championships</small> Lo más alto. Al Mundial se llega por invitación, sumando Championship Points en la temporada.</span></li>
+        </ul>
+        <p class="em-fecha" data-t="j22">Cuántos puntos da cada torneo y cuántos se necesitan para el Mundial cambia cada temporada: revísalo en <a href="https://www.pokemon.com/es/play-pokemon" target="_blank" rel="noopener">Play! Pokémon</a>.</p>
+      </div>
+    </section>
+
+    <section class="em-sec" id="buscar-ev" aria-labelledby="j-t3">
+      <header><span class="em-n">3</span><h2 id="j-t3" data-t="j23">Cómo encontrarlos</h2><img src="sprites/noctowl.png" alt=""></header>
+      <div class="em-cuerpo">
+        <ul class="em-opciones">
+          <li data-t="j24"><b>En ByePass</b><span>La agenda de cada tienda está en su página de <a href="tienda.html">Tiendas</a>.</span></li>
+          <li data-t="j25"><b>En el buscador oficial</b><span>El <a href="https://events.pokemon.com/EventLocator/" target="_blank" rel="noopener">Event Locator de Pokémon</a> muestra los torneos oficiales cerca de ti (en inglés).</span></li>
+          <li data-t="j26"><b>En las redes de tu tienda</b><span>Muchas anuncian ahí los cambios de último minuto.</span></li>
+        </ul>
+        <p class="em-nota" data-t="j27"><b>Antes de un torneo oficial,</b> lee <a href="torneos.html">Tu día de torneo</a>: lista, Play! Pokémon ID y qué pasa en la mesa.</p>
+      </div>
+    </section>
+
+    <section class="em-sec" id="linea" aria-labelledby="j-t4">
+      <header><span class="em-n">4</span><h2 id="j-t4" data-t="j28">Y en línea</h2><img src="sprites/porygon.png" alt=""></header>
+      <div class="em-cuerpo">
+        <p data-t="j29"><a href="https://tcg.pokemon.com/es-es/tcgl/" target="_blank" rel="noopener">Pokémon TCG Live</a> es el juego oficial, gratis, en computador y celular. Sirve para probar mazos antes de comprar las cartas y para practicar entre torneos.</p>
+      </div>
+    </section>
+
+    <section class="em-fin">
+      <p data-t="j30">¿Listo?</p>
+      <a class="em-sig" href="tienda.html">Encuentra tu tienda →</a>
+      <a class="em-sig" href="empezar.html">Para empezar →</a>
+    </section>
+  </main>
+  <div class="em-editor oculto" id="editar-caja"><span id="editarEstado" role="status"></span><button type="button" id="editar" aria-pressed="false">Editar textos</button></div>
+
+<script src="config.js?v=fe6cab25ccb4"></script>
+<!-- ▌BLOQUE 2 · Script -->
+<script type="module">
+import { pagina } from "./recursos-pagina.js?v=fe6cab25ccb4";
+pagina("jugar");
+</script>
+</body>
+</html>

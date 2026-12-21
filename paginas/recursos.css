@@ -289,3 +289,4 @@ body .sup{display:flex;align-items:center;justify-content:space-between;gap:var(
 @media (prefers-reduced-motion:no-preference){.cd-carta i{transition:transform .4s}}
 @media (max-width:600px){.cd-lista > li{grid-template-columns:64px minmax(0,1fr);gap:12px}.cd-carta{width:64px;height:72px}.cd-carta i{width:34px;height:48px}}
 .cd-lista h3{text-transform:none;letter-spacing:0;font-size:20px}
+.em-escala small[lang="en"]{display:block;color:var(--rc-tinta2);font-size:11px;letter-spacing:.02em}
