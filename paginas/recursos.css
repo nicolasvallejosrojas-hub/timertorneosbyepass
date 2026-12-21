@@ -196,3 +196,12 @@ body .sup{display:flex;align-items:center;justify-content:space-between;gap:var(
 .ro-grupo.queda li{opacity:.75}
 @media (max-width:860px){.ro-linea{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}.ro-linea b{width:36px;height:36px;font-size:17px}.ro-ejemplo{grid-template-columns:110px minmax(0,1fr);gap:16px}}
 .rc-guias{display:flex;flex-wrap:wrap;justify-content:center;gap:0 12px}
+/* glosario.html: el buscador y los grupos */
+.gl-buscar{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px 12px;margin-top:24px!important}
+.gl-buscar input{width:min(460px,100%);min-height:48px;box-sizing:border-box;padding:0 18px;border-radius:999px;border:2px solid var(--rc-tinta);background:color-mix(in srgb,var(--rc-fondo) 60%,#fff);color:var(--rc-tinta);font:inherit;font-size:16px}
+[data-tema="noche"] .gl-buscar input{background:#0C1626}
+.gl-buscar span{font-size:var(--t2);color:var(--rc-tinta2)}
+.gl-grupo{border-top:2px solid var(--rc-tinta);margin-top:48px;padding-top:16px}
+.gl-grupo h2{font-family:var(--fuente-reloj);font-weight:200;font-size:44px;letter-spacing:-.03em;line-height:1;margin-bottom:8px}
+.gl-nada{text-align:center;margin-top:48px!important;color:var(--rc-tinta2)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<!-- ▌ÍNDICE de torneos.html
+      1. Marcado: antes del torneo, cómo se arma (suizo, puntos, bye, top cut), en la mesa y al terminar
+      2. Script: recursos-pagina.js (la puerta y los textos editables, recursos/textos/torneos/<clave>)
+   Sin cifras que cambian por temporada (minutos de ronda, Championship Points): para eso enlaza el reglamento oficial.
+-->
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#243B60">
+<script src="tema.js?v=9778d7055adf"></script>
+<meta name="description" content="Cómo funciona un torneo de Pokémon TCG: inscripción, lista, rondas suizas, bye, top cut y qué hacer en la mesa.">
+<title>Tu día de torneo — ByePass</title>
+<link rel="canonical" href="https://byepass.cl/torneos">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&family=Newsreader:ital,opsz,wght@0,6..72,200..300;1,6..72,200&display=swap">
+<link rel="stylesheet" href="tokens.css?v=9778d7055adf">
+<link rel="stylesheet" href="estilo.css?v=9778d7055adf">
+<link rel="stylesheet" href="/paginas/recursos.css?v=9778d7055adf">
+<link rel="stylesheet" href="/sistema.css?v=9778d7055adf">
+<script src="/sistema.js?v=9778d7055adf" defer></script>
+</head>
+<body data-pagina="recursos">
+  <!-- ▌BLOQUE 1 · Marcado -->
+  <header class="sup"><a class="marca bp-brand" href="index.html" aria-label="ByePass, inicio"><span class="bp-symbol" aria-hidden="true"><svg viewBox="-3.85 -0.01 41.15 41.15" aria-hidden="true"><g fill="var(--bp-logo-fondo,var(--pagina))" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="17" y="9" width="19" height="27" rx="3.6" transform="rotate(-42 18 38)"/><rect x="17" y="9" width="19" height="27" rx="3.6" transform="rotate(-28 18 38)"/><rect x="17" y="9" width="19" height="27" rx="3.6" transform="rotate(-14 18 38)"/><g><rect x="17" y="9" width="19" height="27" rx="3.6"/><path fill="none" stroke-width="1.9" stroke-linecap="round" d="M22.6 15.5v13h4.9a3.3 3.3 0 0 0 0-6.6h-4.9h4.2a3.2 3.2 0 0 0 0-6.4z"/></g></g></svg></span><span class="bp-word" aria-hidden="true">ye<span>Pass</span></span></a><span><a href="recursos.html">Recursos</a><a id="aMuro" href="muro.html">Mi muro</a></span></header>
+  <section class="rc rc-obra oculto" id="enObra" aria-labelledby="tObra">
+    <h1 id="tObra">Recursos está en <i>construcción</i></h1>
+    <p>Muy pronto vas a encontrar aquí lo que sirve para jugar Pokémon TCG en Chile. Mientras tanto, pásate por el blog.</p>
+    <a class="btn primario" href="blog.html">Ir al blog</a>
+  </section>
+
+  <main id="principal" class="rc em oculto">
+    <p class="rc-aviso oculto" id="rcAviso">Cerrada: solo la ven los admins. Se abre desde Herramientas → Contenido.</p>
+    <section class="rc-cab">
+      <p class="em-volver"><a href="recursos.html">← Recursos</a></p>
+      <h1 data-t="d1">Tu día de <i>torneo</i></h1>
+      <p data-t="d2">Cómo funciona un torneo de Pokémon TCG, de la inscripción a las posiciones finales. Para que llegues tranquilo a tu primera liga o a tu próxima Cup.</p>
+      <nav class="em-indice" aria-label="En esta guía">
+        <a href="#antes">1 · Antes</a><a href="#suizo">2 · Cómo se arma</a><a href="#mesa">3 · En la mesa</a><a href="#despues-t">4 · Al terminar</a>
+      </nav>
+    </section>
+
+    <section class="em-sec" id="antes" aria-labelledby="d-t1">
+      <header><span class="em-n">1</span><h2 id="d-t1" data-t="d3">Antes del torneo</h2><img src="sprites/smeargle.png" alt=""></header>
+      <div class="em-cuerpo">
+        <ol class="em-pasos">
+          <li><em>1</em><div data-t="d4"><b>Inscríbete</b><span>Pregunta en tu tienda o búscala en <a href='tienda.html'>Tiendas</a>. Si usa ByePass, en su página ves las próximas fechas y, cuando hay inscripción abierta, te inscribes ahí mismo.</span></div></li>
+          <li><em>2</em><div data-t="d5"><b>Ten tu Play! Pokémon ID a mano</b><span>Con él quedan registrados tus resultados oficiales. Si todavía no lo tienes, mira <a href='empezar.html#torneo'>Para empezar</a>.</span></div></li>
+          <li><em>3</em><div data-t="d6"><b>Escribe tu lista</b><span>Las 60 cartas, con su expansión y número. En torneos con premios te la piden antes de empezar. Guárdala en <a href='mazos.html'>Mis mazos</a> y revisa que tu mazo coincida carta por carta con ella.</span></div></li>
+          <li><em>4</em><div data-t="d7"><b>Prepara tu mazo</b><span>Con fundas iguales y en buen estado, que no se distinga ninguna carta. Lleva moneda o dado, contadores de daño y marcadores para las Condiciones Especiales.</span></div></li>
+        </ol>
+        <p class="em-nota" data-t="d8"><b>Llega con tiempo.</b> Si la ronda empieza y no estás, puedes perderla. Y si tu tienda usa ByePass, escanea el QR al llegar: ahí ves tu mesa apenas salen los emparejamientos.</p>
+      </div>
+    </section>
+
+    <section class="em-sec" id="suizo" aria-labelledby="d-t2">
+      <header><span class="em-n">2</span><h2 id="d-t2" data-t="d9">Cómo se arma el torneo</h2><img src="sprites/unown.png" alt=""></header>
+      <div class="em-cuerpo">
+        <p class="em-lead" data-t="d10">Casi todos los torneos se juegan en <b>rondas suizas</b>: nadie queda eliminado al perder. Juegas todas las rondas, y en cada una te toca alguien con un resultado parecido al tuyo.</p>
+        <ul class="em-reglas">
+          <li><em>3</em><span data-t="d11">puntos por partida ganada.</span></li>
+          <li><em>1</em><span data-t="d12">punto por empate.</span></li>
+          <li><em>0</em><span data-t="d13">por derrota. Ninguna derrota te saca del torneo.</span></li>
+        </ul>
+        <h3 data-t="d14">Lo que vas a escuchar</h3>
+        <ul class="em-escala">
+          <li><b data-t="d15">Bye</b><span data-t="d16">Si los jugadores son impares, a uno le toca ronda libre y la gana sin jugar. Sí: de ahí viene el nombre de ByePass.</span></li>
+          <li><b data-t="d17">Mejor de uno o de tres</b><span data-t="d18">Algunos torneos juegan una partida por ronda y otros, la mejor de tres. La tienda lo avisa antes.</span></li>
+          <li><b data-t="d19">Tiempo de ronda</b><span data-t="d20">Cada ronda tiene un tiempo límite. Si se acaba antes de que alguien gane, hay unos turnos extra para cerrar la partida.</span></li>
+          <li><b data-t="d21">Top cut</b><span data-t="d22">En torneos grandes, después de las rondas suizas los mejores pasan a eliminación directa hasta la final.</span></li>
+          <li><b data-t="d23">Desempate</b><span data-t="d24">Si dos jugadores terminan con los mismos puntos, se ordenan según lo difícil que fueron sus rivales.</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="em-sec" id="mesa" aria-labelledby="d-t3">
+      <header><span class="em-n">3</span><h2 id="d-t3" data-t="d25">En la mesa</h2><img src="sprites/hitmonchan.png" alt=""></header>
+      <div class="em-cuerpo">
+        <ol class="em-pasos">
+          <li><em>1</em><div data-t="d26"><b>Busca tu mesa</b><span>En la pantalla, en la hoja impresa o en el QR de ByePass. Siéntate en el lado que te toca.</span></div></li>
+          <li><em>2</em><div data-t="d27"><b>Saluda y baraja</b><span>Cada uno baraja su mazo y se lo pasa al rival para que lo corte o lo baraje. Después se decide quién empieza.</span></div></li>
+          <li><em>3</em><div data-t="d28"><b>Juega claro</b><span>Di en voz alta lo que haces: «uno esta Energía», «ataco con…». Si los dos entienden lo mismo, no hay discusiones.</span></div></li>
+          <li><em>4</em><div data-t="d29"><b>Si hay una duda, llama al juez</b><span>Levanta la mano y espera. No se arregla entre los jugadores: el juez decide, y así nadie sale perjudicado.</span></div></li>
+          <li><em>5</em><div data-t="d30"><b>Anota el resultado</b><span>Al terminar, los dos confirman quién ganó como lo pida el organizador. Revisa que quede bien antes de pararte.</span></div></li>
+        </ol>
+        <p class="em-nota" data-t="d31"><b>Si te tienes que ir</b> antes del final, avísale al organizador antes de que empiece la siguiente ronda. Se llama <i>drop</i>: así no te emparejan con nadie y tu rival no pierde el tiempo esperándote.</p>
+      </div>
+    </section>
+
+    <section class="em-sec" id="despues-t" aria-labelledby="d-t4">
+      <header><span class="em-n">4</span><h2 id="d-t4" data-t="d32">Al terminar</h2><img src="sprites/chansey.png" alt=""></header>
+      <div class="em-cuerpo">
+        <ul class="em-opciones">
+          <li data-t="d33"><b>Mira las posiciones</b><span>Si la tienda usa ByePass, la tabla final aparece en su página cuando cierra el torneo.</span></li>
+          <li data-t="d34"><b>Anota cómo te fue</b><span>En <a href="partidas.html">Mis partidas</a> guardas contra qué jugaste y qué resultado tuviste, ronda por ronda.</span></li>
+          <li data-t="d35"><b>Aprende del meta</b><span>Con lo que anotan los jugadores se arma el <a href="meta-chile.html">Meta de Chile</a>: qué se juega y qué gana.</span></li>
+          <li data-t="d36"><b>Agradece</b><span>Al organizador, al juez y a tus rivales. La comunidad la hacen los que vuelven.</span></li>
+        </ul>
+        <p class="em-fecha" data-t="d37">Los tiempos de ronda, los puntos de campeonato y los premios cambian por temporada y por tipo de torneo. La fuente oficial es el <a href="https://www.pokemon.com/us/play-pokemon/about/tournaments-rules-and-resources" target="_blank" rel="noopener">reglamento y documentos de torneos de Play! Pokémon</a> (en inglés).</p>
+      </div>
+    </section>
+
+    <section class="em-fin">
+      <p data-t="d38">¿Lista tu lista?</p>
+      <a class="em-sig" href="rotacion.html#revisa">Revisa tu mazo →</a>
+      <a class="em-sig" href="tienda.html">Encuentra tu tienda →</a>
+    </section>
+  </main>
+  <div class="em-editor oculto" id="editar-caja"><span id="editarEstado" role="status"></span><button type="button" id="editar" aria-pressed="false">Editar textos</button></div>
+
+<script src="config.js?v=9778d7055adf"></script>
+<!-- ▌BLOQUE 2 · Script -->
+<script type="module">
+import { pagina } from "./recursos-pagina.js?v=9778d7055adf";
+pagina("torneos");
+</script>
+</body>
+</html>
