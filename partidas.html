@@ -9,18 +9,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#243B60">
-<script src="tema.js?v=1fdb1512b917"></script>
+<script src="tema.js?v=570b773e69cd"></script>
 <meta name="description" content="Anota con qué baraja jugaste cada torneo, contra qué barajas y cómo te fue.">
 <title>Mis partidas — ByePass</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..800&family=Barlow+Condensed:ital,wght@0,700;0,800;1,700;1,800&family=Newsreader:opsz,wght@6..72,300&display=swap">
-<link rel="stylesheet" href="tokens.css?v=1fdb1512b917">
-<link rel="stylesheet" href="estilo.css?v=1fdb1512b917">
-<link rel="stylesheet" href="/paginas/mazos.css?v=1fdb1512b917">
-<link rel="stylesheet" href="/paginas/partidas.css?v=1fdb1512b917">
-<link rel="stylesheet" href="/sistema.css?v=1fdb1512b917">
-<script src="/sistema.js?v=1fdb1512b917" defer></script>
+<link rel="stylesheet" href="tokens.css?v=570b773e69cd">
+<link rel="stylesheet" href="estilo.css?v=570b773e69cd">
+<link rel="stylesheet" href="/paginas/mazos.css?v=570b773e69cd">
+<link rel="stylesheet" href="/paginas/partidas.css?v=570b773e69cd">
+<link rel="stylesheet" href="/sistema.css?v=570b773e69cd">
+<script src="/sistema.js?v=570b773e69cd" defer></script>
 </head>
 <body data-pagina="mazos">
   <!-- ▌BLOQUE 1 · Marcado -->
@@ -125,20 +125,20 @@
     <datalist id="barajas"></datalist>
   </main>
 
-<script src="config.js?v=1fdb1512b917"></script>
+<script src="config.js?v=570b773e69cd"></script>
 <!-- ▌BLOQUE 2 · Módulos -->
 <script type="module">
 import { ref, get, set, remove, push, query, orderByChild, orderByKey, limitToLast, equalTo } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import { app, db, auth, params, urlCuenta, urlMuro, enEmulador } from "./sesion.js?v=1fdb1512b917";
-import { activarPush, renovarPush, desactivarPush, pushActivo } from "./push.js?v=1fdb1512b917";
-import { cargarEstandar } from "./listamazo.js?v=1fdb1512b917";
-import { pokemonDe, clasificar, REGIONES } from "./arquetipos.js?v=1fdb1512b917";
-import { armarCartas } from "./analisis.js?v=1fdb1512b917";
-import { spr, respaldoSprites, texto, dibujarSprites, fuentes, COND } from "./metaimg.js?v=1fdb1512b917";
-import { opciones, comunes, montar, refrescar, enfocar } from "./selpoke.js?v=1fdb1512b917";
-import { celdaCsv } from "./csv.js?v=1fdb1512b917";
-import { TIPOS, RES, FORMATOS, fmTxt, MAX_RONDAS, vocabulario, pokemonTodos, canonica, record, wr, resumen, pctTxt, recTxt, rangoTxt, unir } from "./partidas.js?v=1fdb1512b917";
+import { app, db, auth, params, urlCuenta, urlMuro, enEmulador } from "./sesion.js?v=570b773e69cd";
+import { activarPush, renovarPush, desactivarPush, pushActivo } from "./push.js?v=570b773e69cd";
+import { cargarEstandar } from "./listamazo.js?v=570b773e69cd";
+import { pokemonDe, clasificar, REGIONES } from "./arquetipos.js?v=570b773e69cd";
+import { armarCartas } from "./analisis.js?v=570b773e69cd";
+import { spr, respaldoSprites, texto, dibujarSprites, fuentes, COND } from "./metaimg.js?v=570b773e69cd";
+import { opciones, comunes, montar, refrescar, enfocar } from "./selpoke.js?v=570b773e69cd";
+import { celdaCsv } from "./csv.js?v=570b773e69cd";
+import { TIPOS, RES, FORMATOS, fmTxt, MAX_RONDAS, vocabulario, pokemonTodos, canonica, record, wr, resumen, pctTxt, recTxt, rangoTxt, unir } from "./partidas.js?v=570b773e69cd";
 
 const $ = id => document.getElementById(id);
 /* ▌BLOQUE 3 · Mis partidas ══════════════════════════════════════════════════════ */

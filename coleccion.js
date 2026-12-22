@@ -742,7 +742,7 @@ export async function montar(db, uid, raiz){
   const SET_NOMBRE = () => $("coXSet")?.selectedOptions[0]?.textContent;
 
   /* ═══ Proxies e imagen del busco ═══ */
-  const proxies = (cartas, titulo) => import("./proxies.js?v=1fdb1512b917").then(m => m.abrirProxies(cartas, titulo)).catch(() => avisar("No se pudo abrir la impresión", "Revisa la conexión."));
+  const proxies = (cartas, titulo) => import("./proxies.js?v=570b773e69cd").then(m => m.abrirProxies(cartas, titulo)).catch(() => avisar("No se pudo abrir la impresión", "Revisa la conexión."));
   const aProxy = c => ({ foto: c.img ? foto(c.img, "high") : "", nombre: c.n, cant: 1 });
   $("coBPx").onclick = () => proxies(Object.values(D.busco || {}).map(aProxy), "Mi busco");
   $("coPx").onclick = () => proxies(deCarpeta(sel).filter(([, c]) => c.m).map(([, c]) => aProxy(c)), `Lo que falta en «${(carpeta(sel) || SIN).n}»`);
@@ -752,7 +752,7 @@ export async function montar(db, uid, raiz){
   const NOTA_Q = { acabado: "Cualquier acabado", impresion: "Cualquier impresión" };
   const img_ = { p: (() => { try { return localStorage.getItem("coleccion.plantilla"); } catch(e){ return null; } })() || "byepass", fmt: "post", modo: "busco", fondo: null, libre: false, mov: {}, esc: {}, tam: 1, toca: null, cajas: [], lienzo: null, arr: null, espera: 0,
     qr: (() => { try { return localStorage.getItem("coleccion.qrImg") !== "0"; } catch(e){ return true; } })(), qrm: null };
-  const BI = () => import("./buscoimg.js?v=1fdb1512b917");
+  const BI = () => import("./buscoimg.js?v=570b773e69cd");
   async function verImagen(){
     const m = await BI().catch(() => null);
     if (!m){ $("coImgV").innerHTML = '<p class="nota">No se pudo cargar. Revisa la conexión.</p>'; return; }
@@ -765,7 +765,7 @@ export async function montar(db, uid, raiz){
     const busco = Object.entries(D.busco || {}).sort(([, a], [, b]) => (b.u ? 1 : 0) - (a.u ? 1 : 0) || (a.t || 0) - (b.t || 0))
       .map(([k, b]) => ({ k: "b:" + k, n: b.n, s: b.s || setDe(b.id), num: b.id.slice(b.id.lastIndexOf("-") + 1), img: b.img, nota: conIdioma(b.q === "exacta" ? b.a || "Esta versión" : NOTA_Q[b.q] || "", b.l) }));
     const cambio = Object.entries(D.cartas || {}).filter(([, c]) => c.x > 0).map(([k, c]) => ({ k: "c:" + k, n: c.n, img: c.img, x: c.x, nota: c.l ? SIGLA[c.l] : "" }));
-    const lista = venta ? await listaVenta() : busco, def = m.PLANTILLAS[img_.p].def(lista.length, img_.modo);
+    const lista = venta ? listaVenta() : busco, def = m.PLANTILLAS[img_.p].def(lista.length, img_.modo);
     $("coImgTit").placeholder = def.titulo; $("coImgBaj").placeholder = def.bajada || "(sin bajada)"; $("coImgPie").placeholder = def.pie || "(sin pie)";
     $("coImgRecL").hidden = !("recibes" in def) || cambio.length > 0; $("coImgRec").placeholder = def.recibes || "";
     if (!img_.lienzo) $("coImgV").innerHTML = '<p class="nota">Armando la imagen…</p>';
@@ -775,7 +775,7 @@ export async function montar(db, uid, raiz){
     img_.op = { m, max, lista, cambio: venta ? [] : cambio };
     const conQR = !!(img_.qr && D.qr && CR);   // el QR (permanente) a la colección, si la persona lo comparte
     $("coImgQR").checked = conQR; $("coImgQR").disabled = !D.qr || !CR; $("coImgQRN").hidden = !!D.qr;
-    img_.qrm = conQR ? await import("./qr.js?v=1fdb1512b917").then(q => q.qrMatriz(CR.url(D.qr))).catch(() => null) : null;
+    img_.qrm = conQR ? await import("./qr.js?v=570b773e69cd").then(q => q.qrMatriz(CR.url(D.qr))).catch(() => null) : null;
     bajado = null;   // cambió algo: «Compartir» manda la imagen nueva
     const r = await m.dibujar(opImagen(lista)).catch(() => null);
     $("coImgV").classList.remove("cargando");
@@ -791,21 +791,9 @@ export async function montar(db, uid, raiz){
     textos: { titulo: $("coImgTit").value, bajada: $("coImgBaj").value, pie: $("coImgPie").value, recibes: $("coImgRec").value } });
   /* venta: las cartas para cambio con cantidad y precio (el valor que les puso la persona) */
   /* desde una carpeta (img_.carp): todas las cartas que tienes en ella, con su cantidad; si no, las marcadas para cambio */
-  /* La rareza de cada carta (va en la imagen de venta): TCGdex la da solo carta por carta; se guarda en el teléfono, no cambia. */
-  const RAREZA = { "common": "Común", "uncommon": "Poco común", "rare": "Rara", "rare holo": "Rara holo", "holo rare": "Rara holo", "double rare": "Doble rara", "ultra rare": "Ultra rara",
-    "illustration rare": "IR", "special illustration rare": "SIR", "hyper rare": "Hiper rara", "shiny rare": "Shiny", "shiny ultra rare": "Shiny ultra",
-    "ace spec rare": "ACE SPEC", "radiant rare": "Radiante", "amazing rare": "Asombrosa", "rare secret": "Secreta", "rare rainbow": "Arcoíris", "none": "" };
-  async function rarezas(ids){
-    let g = {}; try { g = JSON.parse(localStorage.getItem("tcgdexRareza1") || "{}"); } catch(e){ /* sin almacenamiento: se piden igual */ }
-    const faltan = [...new Set(ids)].filter(id => !(id in g));
-    await Promise.all(faltan.map(id => cartaTcg(id).then(j => { if (j) g[id] = j.rarity || ""; })));
-    if (faltan.length) try { localStorage.setItem("tcgdexRareza1", JSON.stringify(g)); } catch(e){ /* sin espacio */ }
-    return id => { const r = g[id] || ""; return RAREZA[r.toLowerCase()] ?? r; };
-  }
-  const listaVenta = async () => { const L = Object.entries(D.cartas || {}).filter(([, c]) => img_.carp == null ? c.x > 0 : (c.f || "") === img_.carp && !c.m).sort(([, a], [, b]) => a.n.localeCompare(b.n, "es"));
-    const rz = await rarezas(L.map(([, c]) => c.id));
-    return L.map(([k, c]) => { const n = img_.carp == null ? c.x : c.c; return { k: "c:" + k, n: c.n, s: c.s || setDe(c.id), num: c.id.slice(c.id.lastIndexOf("-") + 1), img: c.img, l: c.l,
-      nota: [n > 1 && "×" + n, c.v ? pesos(c.v) : rz(c.id), c.l && SIGLA[c.l]].filter(Boolean).join(" · ") }; }); };
+  const listaVenta = () => Object.entries(D.cartas || {}).filter(([, c]) => img_.carp == null ? c.x > 0 : (c.f || "") === img_.carp && !c.m).sort(([, a], [, b]) => a.n.localeCompare(b.n, "es"))
+    .map(([k, c]) => { const n = img_.carp == null ? c.x : c.c; return { k: "c:" + k, n: c.n, s: c.s || setDe(c.id), num: c.id.slice(c.id.lastIndexOf("-") + 1), img: c.img, l: c.l,
+      nota: [n > 1 && "×" + n, c.a, c.v && pesos(c.v), c.l && SIGLA[c.l]].filter(Boolean).join(" · ") }; });
   /* un dibujo a la vez: si llega otro cambio mientras dibuja, se dibuja una vez más al terminar */
   let enCurso = false, otra = false;
   async function armarImagen(){ if (enCurso){ otra = true; return; } enCurso = true; try { do { otra = false; await verImagen(); } while (otra); } finally { enCurso = false; } }
@@ -884,7 +872,7 @@ export async function montar(db, uid, raiz){
     const o = img_.op; if (!o || !img_.lienzo) return;
     $("coImgPdf").disabled = true;
     try {
-      const { armarPdf } = await import("./ventapdf.js?v=1fdb1512b917");
+      const { armarPdf } = await import("./ventapdf.js?v=570b773e69cd");
       const grupos = o.max && o.lista.length > o.max ? Array.from({ length: Math.ceil(o.lista.length / o.max) }, (_, i) => o.lista.slice(i * o.max, (i + 1) * o.max)) : [null];
       const hojas = [];
       for (const [i, g] of grupos.entries()){
@@ -1037,7 +1025,7 @@ export async function montar(db, uid, raiz){
   /* Mi QR y el cruce (cruce.js). Si se llegó escaneando un QR (?cruce=), se abre una vez y se saca de la dirección. */
   let CR = null;
   const PEDIDO = new URLSearchParams(location.search).get("cruce");
-  const cruce = import("./cruce.js?v=1fdb1512b917").then(m => CR = m.montarCruce({ db, uid, F, datos: () => D, guardar, nuevaClave, avisar, img, e, pesos, ICO, mismaFila, setDe }))
+  const cruce = import("./cruce.js?v=570b773e69cd").then(m => CR = m.montarCruce({ db, uid, F, datos: () => D, guardar, nuevaClave, avisar, img, e, pesos, ICO, mismaFila, setDe }))
     .catch(err => console.warn("Mi colección: no se pudo cargar el QR de cambio", err));
   onValue(base, s => { const v = s.val() || {}; D = { cartas: v.cartas || {}, carpetas: v.carpetas || {}, busco: v.busco || {}, qr: v.qr || null }; pintar(); traerFaltas();
     if (PEDIDO && /^[A-Za-z0-9_-]{20}$/.test(PEDIDO) && !cruce.hecho){ cruce.hecho = true; ir("cambio");
