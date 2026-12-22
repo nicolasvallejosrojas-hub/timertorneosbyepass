@@ -1,5 +1,5 @@
 /* ============================================================
-   buscoimg.js — la imagen del busco para compartir en los grupos (Mi colección → Busco y cambio)
+   buscoimg.js — la imagen del busco para compartir en los grupos (Mi colección → Busco)
    ------------------------------------------------------------
    Se dibuja en el teléfono (canvas): las fotos de TCGdex mandan Access-Control-Allow-Origin, así que el lienzo se puede
    exportar. Tres plantillas; título, bajada y pie los cambia la persona (vacío = el de la plantilla). El fondo propio se
@@ -14,6 +14,8 @@
      busco: [{ k, n, s, num, img, l?, nota }]   cambio: [{ k, n, img, x, nota }]   img = ruta TCGdex o ""   foto(ruta, "low"|"high") → url
    ============================================================ */
 const W = 1080, ALTO = { post: 1350, historia: 1920 };
+/* la firma al pie: en las de venta invita a armar la propia */
+const firma = modo => modo === "venta" ? "Crea tu carpeta de ventas en byepass.cl" : "byepass.cl";
 const MEM = new Map();
 const traer = u => MEM.get(u) ?? (MEM.set(u, new Promise(ok => { const i = new Image(); i.crossOrigin = "anonymous"; i.onload = () => ok(i); i.onerror = () => { MEM.delete(u); ok(null); }; i.src = u; })), MEM.get(u));
 
@@ -103,8 +105,9 @@ export const PLANTILLAS = {
       if (t.bajada){ x.fillStyle = "#C9D1DF"; ajustado(x, t.bajada, 60, top - 30, ancho, k => `500 ${k}px Inter`, 34, 20, "left"); }
       if (B) sello(x, d.qr, W - 60 - B, top - 24 - B - 34, 150);
       await poner(x, ls, grilla(ls.length, 60, top, W - 120, bottom - top, 18, 40, d.tam), d, { etiqueta: b => b.nota, color: "#E7EBF2", lab: 29 });
-      x.font = "500 28px Inter"; x.fillStyle = "#C9D1DF"; x.textAlign = "left"; if (t.pie) x.fillText(corto(x, t.pie, 600), 60, H - 44);
-      x.fillStyle = "#6F7C93"; x.textAlign = "right"; x.fillText("byepass.cl", W - 60, H - 44);
+      x.font = "500 28px Inter"; const f = firma(d.modo), fw = x.measureText(f).width;
+      x.fillStyle = "#C9D1DF"; x.textAlign = "left"; if (t.pie) x.fillText(corto(x, t.pie, Math.min(600, W - 160 - fw)), 60, H - 44);
+      x.fillStyle = "#8F9BB0"; x.textAlign = "right"; x.fillText(f, W - 60, H - 44);
     },
   },
 
@@ -137,7 +140,7 @@ export const PLANTILLAS = {
         }
         if (B) sello(x, d.qr, t.pie ? W - 80 - B : (W - B) / 2, y + 22, 130, tinta);
       }
-      x.fillStyle = "rgba(59,42,30,.7)"; x.font = "500 21px Inter"; x.textAlign = "center"; x.fillText("byepass.cl", W / 2, H - 50);
+      x.fillStyle = "rgba(59,42,30,.7)"; x.font = "500 21px Inter"; x.textAlign = "center"; x.fillText(firma(d.modo), W / 2, H - 50);
     },
   },
 
@@ -165,7 +168,7 @@ export const PLANTILLAS = {
       }
       if (B) sello(x, d.qr, (W - B) / 2, bottom + 12, 150, "#2B1657");
       if (t.pie){ x.fillStyle = "#FFFFFF"; ajustado(x, t.pie, W / 2, H - 92, W - 120, k => `700 ${k}px Inter`, 40, 24); }
-      x.fillStyle = "rgba(227,214,255,.6)"; x.font = "500 22px Inter"; x.textAlign = "center"; x.fillText("byepass.cl", W / 2, H - 40);
+      x.fillStyle = "rgba(227,214,255,.6)"; x.font = "500 22px Inter"; x.textAlign = "center"; x.fillText(firma(d.modo), W / 2, H - 40);
     },
   },
 };

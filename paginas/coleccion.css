@@ -399,7 +399,7 @@
 @media (max-width:640px){#tabColeccion .btn.chico,#tabColeccion .co-sub button{min-height:44px}}
 
 /* ═══ Mi QR de cambio y el cruce (cruce.js) ═══ */
-#tabColeccion .qr-c{margin-bottom:18px}
+#tabColeccion .qr-c{margin-top:18px}
 #tabColeccion .qr-c .tit{display:flex;align-items:center;gap:10px}
 #tabColeccion .qr-c .co-baj{max-width:62ch;margin-bottom:12px}
 #tabColeccion .pill.ok{background:color-mix(in srgb,var(--ok) 18%,transparent);color:var(--ok)}
@@ -430,3 +430,84 @@
   #tabColeccion .qr-pase img{margin:0 auto}
 }
 #tabColeccion .img-qr{display:flex;gap:8px;align-items:center;margin-top:var(--e3,12px)}
+
+/* ═══ Ordenado (dic 2026): pestañas pegadas, menú «Más», busco en lista, fotos que aparecen al llegar ═══ */
+#tabColeccion .co-subw{position:sticky;top:var(--co-pegado-sub,77px);z-index:6;background:var(--pagina);padding:8px 0;margin:-8px 0 18px}
+#tabColeccion .co-subw .co-sub{margin:0}
+#tabColeccion .co-movil{display:none}
+#tabColeccion details.mas{position:relative}
+#tabColeccion details.mas summary{list-style:none}
+#tabColeccion details.mas summary::-webkit-details-marker{display:none}
+#tabColeccion details.mas summary::after{content:"▾";margin-left:6px;font-size:10px}
+#tabColeccion .mas-menu{position:absolute;right:0;top:calc(100% + 6px);z-index:20;min-width:240px;display:grid;padding:6px;background:var(--sup);border:1px solid var(--divider);border-radius:12px;box-shadow:var(--sombra-flotante)}
+#tabColeccion .mas-menu button{display:flex;align-items:center;gap:8px;min-height:44px;padding:8px 12px;border:0;border-radius:8px;background:none;color:var(--texto);font:inherit;font-size:14px;text-align:left}
+#tabColeccion .mas-menu button:hover{background:var(--sup-alta)}
+#tabColeccion .mas-menu #coSon[aria-pressed=true]::after{content:"Activado";margin-left:auto;font-size:12px;color:var(--apagado)}
+#tabColeccion .b-lista{list-style:none;margin:0;padding:0}
+#tabColeccion .b-lista li + li{border-top:1px solid var(--divider)}
+#tabColeccion .b-fila{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;padding:10px 4px;border:0;background:none;color:inherit;text-align:left;border-radius:8px}
+#tabColeccion .b-fila:hover{background:var(--sup-alta)}
+#tabColeccion .b-fila b{display:block;font-size:14px}
+#tabColeccion .b-fila small{display:block;font-size:12px;color:var(--apagado);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#tabColeccion .b-fila small.b-q{color:var(--texto);opacity:.75}
+#tabColeccion .b-ir{font-size:22px;color:var(--apagado)}
+#tabColeccion .b-urg{display:flex!important;align-items:center;gap:8px;font-weight:500!important}
+#tabColeccion .b-urg input{width:auto!important;margin:0!important}
+#tabColeccion .co-ver-x{display:none}
+/* las fotos de TCGdex tardan: mientras llegan la carta late suave; si el aviso de carga se perdiera, igual aparecen a los 8 s */
+#tabColeccion .carta img{transition:opacity .25s}
+#tabColeccion .carta img:not(.ok){opacity:0;animation:coYa 0s 8s forwards}
+#tabColeccion .carta:has(img:not(.ok)){animation:coLate 1.4s ease-in-out infinite alternate}
+@keyframes coYa{to{opacity:1}}
+@keyframes coLate{to{background:var(--divider)}}
+
+@media (max-width:980px){
+  #tabColeccion .zona .panel-c{display:none}
+  #tabColeccion .co-movil{display:inline-flex}
+  #tabColeccion .b-dos .sumar{order:0}
+  /* Sets: la carta tocada sube desde abajo */
+  #tabColeccion .s-wrap #coVer{display:none}
+  #tabColeccion .s-wrap #coVer.on{display:block;position:fixed;left:0;right:0;top:auto;bottom:0;z-index:50;max-height:78vh;overflow-y:auto;border-radius:18px 18px 0 0;box-shadow:0 -10px 30px #0A122055;padding-top:18px}
+  #tabColeccion #coVer.on .co-ver-x{display:grid}
+  #tabColeccion #coVer .carta{max-width:170px}
+}
+@media (max-width:640px){
+  #tabColeccion .co-cab{margin-bottom:10px;gap:12px;align-items:center}
+  #tabColeccion .co-cab h1{font-size:30px}
+  #tabColeccion .co-desc{display:none}
+  #tabColeccion .co-baj{margin-top:4px;font-size:13px}
+  #tabColeccion .co-cab .co-acc{width:100%}
+  #tabColeccion .co-cab .co-acc .btn{flex:1;justify-content:center}
+  /* las cifras en una sola fila que se desliza */
+  #tabColeccion .co-cifras{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:18px;padding:10px 0 12px}
+  #tabColeccion .co-cifras > div{flex:none;display:flex;align-items:baseline;gap:5px}
+  #tabColeccion .co-cifras b{display:inline;font-size:22px}
+  #tabColeccion .co-sub button{padding-inline:4px;font-size:13.5px}
+  #tabColeccion .card{padding:16px}
+  /* el estante: una fila que se desliza, con tapas chicas */
+  #tabColeccion .estante{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:118px;gap:14px;overflow-x:auto;scroll-snap-type:x proximity;padding:12px 10px 6px;margin-inline:-10px;scroll-padding-inline:10px;scrollbar-width:none}
+  #tabColeccion .estante > *{scroll-snap-align:start}
+  #tabColeccion .tapa .grabado{font-size:12.5px}
+  #tabColeccion .item .pie{margin-top:8px;font-size:11.5px}
+  #tabColeccion .item .pie b{font-size:12.5px}
+  #tabColeccion .item:hover{transform:none}
+  #tabColeccion .nueva{font-size:12.5px}
+  #tabColeccion .zona{margin-top:22px}
+  #tabColeccion .mesa-c > .tit{gap:8px}
+  #tabColeccion .mesa-c > .tit h2{font-size:18px}
+  #tabColeccion .acc-c{width:100%}
+  #tabColeccion .acc-c > .btn,#tabColeccion .acc-c > details{flex:1}
+  #tabColeccion .acc-c > .btn,#tabColeccion .acc-c summary.btn{width:100%;justify-content:center}
+  #tabColeccion .numeros{grid-template-columns:repeat(auto-fill,minmax(38px,1fr));gap:4px}
+  #tabColeccion .numeros button{height:32px;font-size:11.5px}
+  #tabColeccion .x-grid{max-height:56vh}
+}
+/* celular: con una carpeta abierta el estante (ya chico) sigue arriba para saltar a otra; no hace falta «‹ Mis carpetas» */
+@media (max-width:640px){
+  #tabColeccion #coCarp.mesa > .estante{display:grid}
+  #tabColeccion #coCarp.mesa .co-volver{display:none}
+  #tabColeccion #coCarp > .tit .co-nota0{font-size:13px}
+}
+#tabColeccion .co-sub button[aria-selected="true"]{background:var(--texto);color:var(--pagina)}
+#tabColeccion #coEdC > .carta,#tabColeccion #coEdC > .falta-img{max-width:150px;margin:0 auto 12px}
+#tabColeccion [data-vista="cambio"] .cambio-c{margin-top:0}

@@ -1,5 +1,5 @@
 /* ============================================================
-   cruce.js — «Mi QR de cambio» y el cruce que se abre al escanearlo (Mi colección → Busco y cambio).
+   cruce.js — «Mi QR de cambio» y el cruce que se abre al escanearlo (Mi colección → Cambio).
    ------------------------------------------------------------
    «El pase»: quien activa «Compartir mi colección» publica en qrCambio/<código> su colección para mostrar:
      { u: uid, n: nombre corto («Nicolás V.»), t, b: su busco, c: sus cartas (copias c, para cambio x, valor v, carpeta f),
@@ -74,9 +74,8 @@ export function montarCruce({ db, uid, F, datos, guardar, nuevaClave, avisar, im
     const c = datos().qr;
     if (!c){
       caja.innerHTML = `<div class="tit"><h2>Mi QR</h2></div>
-        <p class="co-baj">Un QR fijo que lleva a tu colección: tus carpetas con sus cartas, lo que buscas y lo que tienes para cambio, con el valor que les pusiste.
-        Lo puede abrir cualquiera que lo escanee, aunque no tenga cuenta; con su sesión iniciada además ve qué cartas pueden cambiar. Puedes ponerlo en tus imágenes y PDF.
-        Se muestra tu nombre corto, nunca tu correo ni tus datos de contacto.</p>
+        <p class="co-baj">Un QR fijo a tu colección: carpetas, busco y para cambio, con tus valores. Lo abre cualquiera que lo escanee, y quien tenga sesión ve qué pueden cambiar.
+        Solo se muestra tu nombre corto, nunca tu correo.</p>
         <button class="btn primario" type="button" data-qr="on">Compartir mi colección</button>`;
       return;
     }
@@ -91,7 +90,7 @@ export function montarCruce({ db, uid, F, datos, guardar, nuevaClave, avisar, im
     if (nombre === null) miNombre().then(pintar);
   }
   let qrImgDe = () => "", QR = null;
-  import("./qr.js?v=5a2a1a168fbe").then(m => { QR = m; qrImgDe = m.qrImg; pintar(); });
+  import("./qr.js?v=0dd4b7493c51").then(m => { QR = m; qrImgDe = m.qrImg; pintar(); });
   const AVISO = "Las imágenes, PDF y QR que ya compartiste van a dejar de funcionar.";
   caja.onclick = ev => {
     const b = ev.target.closest("[data-qr]"); if (!b) return;
