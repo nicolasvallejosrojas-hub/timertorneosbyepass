@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script src="config.js?v=30fa0bf4d191"></script>
+<script src="config.js?v=b19cf795816d"></script>
 <title>Afiche del torneo — ByePass</title>
-<link rel="stylesheet" href="/tokens.css?v=30fa0bf4d191">
+<link rel="stylesheet" href="/tokens.css?v=b19cf795816d">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap">
 <!--
@@ -16,165 +16,239 @@
   - Se abre desde el calendario del panel («Afiche» en cada torneo), que lo rellena por la dirección:
     ?sala=&dia=&mes=&hora=&evento=&detalle=&direccion=&inscripcion=&qr=&color=
     El resto (imágenes, posiciones, cajas) queda guardado en este navegador, por tienda.
+  - Editor: barra de arriba (formato, deshacer, descargar) y panel en tres pestañas (Texto, Imágenes, Diseño).
+    Lo que se toca en el afiche (una caja, el logo o el título) se ajusta en la tarjeta «elegido» del panel.
   - Se arrastra el fondo con el mouse y la rueda lo acerca. El QR sale de qr.js, sin servicio externo.
   - Los campos de un afiche son las claves de DEF (abajo, en el script).
 -->
 
-<link rel="stylesheet" href="/paginas/afiche.css?v=30fa0bf4d191">
-<link rel="stylesheet" href="/sistema.css?v=30fa0bf4d191">
-<script src="/tema.js?v=30fa0bf4d191"></script>
-<script src="/sistema.js?v=30fa0bf4d191" defer></script>
+<link rel="stylesheet" href="/paginas/afiche.css?v=b19cf795816d">
+<link rel="stylesheet" href="/sistema.css?v=b19cf795816d">
+<script src="/tema.js?v=b19cf795816d"></script>
+<script src="/sistema.js?v=b19cf795816d" defer></script>
 </head>
 <body data-pagina="afiche">
-<aside id="panel">
-<header class="bp-editor-header"><a class="bp-brand" href="index.html" aria-label="ByePass, inicio"><span class="bp-symbol" aria-hidden="true"><svg viewBox="-3.85 -0.01 41.15 41.15" aria-hidden="true"><g fill="var(--bp-logo-fondo,var(--pagina))" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="17" y="9" width="19" height="27" rx="3.6" transform="rotate(-42 18 38)"/><rect x="17" y="9" width="19" height="27" rx="3.6" transform="rotate(-28 18 38)"/><rect x="17" y="9" width="19" height="27" rx="3.6" transform="rotate(-14 18 38)"/><g><rect x="17" y="9" width="19" height="27" rx="3.6"/><path fill="none" stroke-width="1.9" stroke-linecap="round" d="M22.6 15.5v13h4.9a3.3 3.3 0 0 0 0-6.6h-4.9h4.2a3.2 3.2 0 0 0 0-6.4z"/></g></g></svg></span><span class="bp-word" aria-hidden="true">ye<span>Pass</span></span></a></header>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-atras" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></symbol>
+  <symbol id="i-abajo" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+  <symbol id="i-cerrar" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-deshacer" viewBox="0 0 24 24"><path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></symbol>
+  <symbol id="i-rehacer" viewBox="0 0 24 24"><path d="M15 14l5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13"/></symbol>
+  <symbol id="i-mas" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="19" cy="12" r="1.2"/></symbol>
+  <symbol id="i-sumar" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-imagen" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="9" cy="10" r="1.8"/><path d="M21 16l-5-5-9 9"/></symbol>
+</svg>
+
+<div class="cab">
+  <header class="bp-editor-header"><a class="bp-brand" href="index.html" aria-label="ByePass, inicio"><span class="bp-symbol" aria-hidden="true"><svg viewBox="-3.85 -0.01 41.15 41.15" aria-hidden="true"><g fill="var(--bp-logo-fondo,var(--pagina))" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="17" y="9" width="19" height="27" rx="3.6" transform="rotate(-42 18 38)"/><rect x="17" y="9" width="19" height="27" rx="3.6" transform="rotate(-28 18 38)"/><rect x="17" y="9" width="19" height="27" rx="3.6" transform="rotate(-14 18 38)"/><g><rect x="17" y="9" width="19" height="27" rx="3.6"/><path fill="none" stroke-width="1.9" stroke-linecap="round" d="M22.6 15.5v13h4.9a3.3 3.3 0 0 0 0-6.6h-4.9h4.2a3.2 3.2 0 0 0 0-6.4z"/></g></g></svg></span><span class="bp-word" aria-hidden="true">ye<span>Pass</span></span></a></header>
+  <a class="volver" href="admin.html"><svg class="i" aria-hidden="true"><use href="#i-atras"/></svg>Volver al panel</a>
   <h1>Afiche del torneo</h1>
-  <p class="nota"><a href="admin.html" style="color:#8fb4ff">← Volver al panel</a></p>
-  <p class="nota">Arrastra el fondo sobre el post para moverlo y usa la rueda del mouse para acercarlo. Lo que escribas queda guardado en este navegador.</p>
+</div>
 
-  <fieldset><legend>Formato</legend>
-    <div class="botones">
-      <button class="sec" data-formato="post">Post 1080×1350</button>
-      <button class="sec" data-formato="historia">Historia 1080×1920</button>
-      <button class="sec" data-formato="banner">Banner 1920×400</button>
-      <button class="sec" data-formato="chico">Banner 600×200</button>
-    </div>
-  </fieldset>
+<aside id="panel" aria-label="Editor del afiche">
+  <div class="seg pestanas" role="tablist" aria-label="Partes del afiche">
+    <button type="button" role="tab" id="t-texto" aria-controls="p-texto" aria-selected="true">Texto</button>
+    <button type="button" role="tab" id="t-imagenes" aria-controls="p-imagenes" aria-selected="false" tabindex="-1">Imágenes</button>
+    <button type="button" role="tab" id="t-diseno" aria-controls="p-diseno" aria-selected="false" tabindex="-1">Diseño</button>
+  </div>
 
-  <fieldset><legend>Cajas</legend>
-    <p class="nota" style="margin-top:8px">Haz clic en una caja del post para elegirla: arrástrala para moverla y tira del punto azul de la esquina para cambiar su tamaño. Con las flechas del teclado se mueve de a 1 px (con Shift, de a 10). Al pasar por el centro se pega a la línea rosada.</p>
-    <div class="botones">
-      <button data-nueva="azul">+ Caja azul</button>
-      <button class="sec" data-nueva="blanca">+ Caja blanca</button>
-      <button class="sec" data-nueva="texto">+ Texto suelto</button>
-    </div>
-    <div id="editorCaja" hidden>
-      <p class="nota" style="margin:14px 0 0;color:#c3c9d6"><b id="cNombre"></b></p>
-      <div class="soloExtra">
-        <label for="af-c-texto">Texto (una línea por renglón)</label><textarea id="af-c-texto" data-c="texto" rows="3"></textarea>
-        <div class="fila">
-          <div><label for="af-c-tipo">Estilo</label><select id="af-c-tipo" data-c="tipo"><option value="azul">Azul</option><option value="blanca">Blanca</option><option value="texto">Solo texto</option></select></div>
-          <div><label for="af-c-peso">Letra</label><select id="af-c-peso" data-c="peso"><option value="500">Normal</option><option value="700">Negrita</option><option value="800">Gruesa</option></select></div>
-          <div><label for="af-c-alinear">Alinear</label><select id="af-c-alinear" data-c="alinear"><option value="left">Izquierda</option><option value="center">Centro</option><option value="right">Derecha</option></select></div>
-        </div>
+  <!-- Lo que se tocó en el afiche: una caja de siempre (fija), una agregada (extra) o el logo/título (img) -->
+  <section id="editorCaja" class="elegido" hidden aria-labelledby="cNombre">
+    <div class="elegido-cab"><h2 id="cNombre"></h2><button type="button" class="icono" id="cListo" aria-label="Soltar la selección" title="Soltar (Esc)"><svg class="i" aria-hidden="true"><use href="#i-cerrar"/></svg></button></div>
+    <div class="soloExtra">
+      <label for="af-c-texto">Texto <span class="valor">una línea por renglón</span></label>
+      <textarea id="af-c-texto" data-c="texto" rows="3"></textarea>
+      <label for="af-c-tipo">Estilo</label><select id="af-c-tipo" data-c="tipo"><option value="azul">Caja de color</option><option value="blanca">Caja blanca</option><option value="texto">Solo texto, sin caja</option></select>
+      <div class="fila">
+        <div><label for="af-c-peso">Letra</label><select id="af-c-peso" data-c="peso"><option value="500">Normal</option><option value="700">Negrita</option><option value="800">Gruesa</option></select></div>
+        <div><label for="af-c-alinear">Alinear</label><select id="af-c-alinear" data-c="alinear"><option value="left">Izquierda</option><option value="center">Centro</option><option value="right">Derecha</option></select></div>
       </div>
-      <label for="af-c-letra">Tamaño de letra <span id="cLetraVer"></span> <span style="font-weight:500;color:#7d8596">· 100% = lo más grande que cabe</span></label>
+    </div>
+    <div class="soloCaja">
+      <label for="af-c-letra">Tamaño de letra <span class="valor" id="cLetraVer"></span></label>
       <input id="af-c-letra" type="range" data-c="letra" min="0.3" max="1" step="0.01">
+    </div>
+    <div class="soloImg">
+      <label for="cAncho">Ancho <span class="valor" id="cAnchoVer"></span></label>
+      <input id="cAncho" type="range" min="40" max="600" step="1">
+    </div>
+    <div class="botones">
+      <button type="button" class="sec soloFija" id="cTexto">Editar texto</button>
+      <button type="button" class="sec" id="cCentrar">Centrar</button>
+      <button type="button" class="sec soloExtra" id="cDuplicar">Duplicar</button>
+      <button type="button" class="sec soloExtra" id="cFrente">Traer al frente</button>
+      <button type="button" class="sec soloFija" id="cRestablecer">Volver a su lugar</button>
+      <button type="button" class="sec peligro soloExtra" id="cBorrar">Eliminar</button>
+      <button type="button" class="sec peligro soloImg" id="cQuitarImg">Quitar</button>
+    </div>
+    <details class="exacta soloCaja"><summary>Posición exacta</summary>
       <div class="fila">
         <div><label for="af-c-x">X</label><input id="af-c-x" type="number" data-c="x" step="1"></div>
         <div><label for="af-c-y">Y</label><input id="af-c-y" type="number" data-c="y" step="1"></div>
         <div><label for="af-c-w">Ancho</label><input id="af-c-w" type="number" data-c="w" step="1" min="40"></div>
         <div><label for="af-c-h">Alto</label><input id="af-c-h" type="number" data-c="h" step="1" min="30"></div>
       </div>
-      <div class="botones">
-        <button class="sec soloExtra" id="cDuplicar">Duplicar</button>
-        <button class="sec soloExtra" id="cFrente">Traer al frente</button>
-        <button class="sec soloExtra" id="cBorrar">Eliminar</button>
-        <button class="sec soloFija" id="cRestablecer">Volver a su lugar</button>
-        <button class="sec" id="cListo">Listo</button>
+    </details>
+  </section>
+
+  <section id="p-texto" role="tabpanel" aria-labelledby="t-texto">
+    <div class="grupo">
+      <div class="grupo-cab"><h2>Fecha</h2><label class="interruptor">Mostrar<input type="checkbox" role="switch" data-mostrar="fecha" aria-label="Mostrar la fecha"></label></div>
+      <div class="campos fila">
+        <div><label for="af-k-dia">Día</label><input id="af-k-dia" type="text" data-k="dia" inputmode="numeric"></div>
+        <div><label for="af-k-mes">Mes</label><input id="af-k-mes" type="text" data-k="mes"></div>
       </div>
     </div>
-  </fieldset>
-
-  <fieldset><legend>Fondo</legend>
-    <div class="botones">
-      <label class="boton">Elegir imagen<input type="file" accept="image/*" data-img="fondo"></label>
-      <button class="sec" data-quitar="fondo">Quitar</button>
+    <div class="grupo">
+      <div class="grupo-cab"><h2>Torneo</h2><label class="interruptor">Mostrar<input type="checkbox" role="switch" data-mostrar="info" aria-label="Mostrar el cuadro del torneo"></label></div>
+      <div class="campos">
+        <label for="af-k-evento">Nombre</label><input id="af-k-evento" type="text" data-k="evento">
+        <div class="fila">
+          <div><label for="af-k-hora">Hora</label><input id="af-k-hora" type="text" data-k="hora"></div>
+          <div><label for="af-k-detalle">Detalle</label><input id="af-k-detalle" type="text" data-k="detalle"></div>
+        </div>
+      </div>
     </div>
-    <label for="af-k-fondoZoom">Acercar <span data-ver="fondoZoom"></span></label>
-    <input id="af-k-fondoZoom" type="range" data-k="fondoZoom" min="1" max="3" step="0.01">
-    <label for="af-k-velo">Oscurecer <span data-ver="velo"></span></label>
-    <input id="af-k-velo" type="range" data-k="velo" min="0" max="0.8" step="0.01">
-    <div class="botones"><button class="sec" id="centrar">Centrar fondo</button></div>
-  </fieldset>
-
-  <fieldset><legend>Logo y título</legend>
-    <div class="botones">
-      <label class="boton">Logo<input type="file" accept="image/*" data-img="logo"></label>
-      <button class="sec" data-quitar="logo">Quitar</button>
-      <label class="boton">Título<input type="file" accept="image/*" data-img="titulo"></label>
-      <button class="sec" data-quitar="titulo">Quitar</button>
+    <div class="grupo">
+      <div class="grupo-cab"><h2>Inscripciones</h2><label class="interruptor">Mostrar<input type="checkbox" role="switch" data-mostrar="inscribe" aria-label="Mostrar las inscripciones"></label></div>
+      <div class="campos">
+        <label for="af-k-inscripcion">Texto <span class="valor">una línea por renglón</span></label><textarea id="af-k-inscripcion" data-k="inscripcion" rows="2"></textarea>
+      </div>
     </div>
-    <p class="nota">El logo y el título se arrastran sobre el afiche; aquí también se ajustan.</p>
-    <label for="af-k-logoAncho">Ancho del logo</label>
-    <input id="af-k-logoAncho" type="range" data-k="logoAncho" min="40" max="600" step="1">
-    <div class="fila">
-      <div><label for="af-k-logoX">Logo: de lado a lado</label><input id="af-k-logoX" type="range" data-k="logoX" data-lim="ancho" min="0" max="1080" step="1"></div>
-      <div><label for="af-k-logoY">Logo: de arriba a abajo</label><input id="af-k-logoY" type="range" data-k="logoY" data-lim="alto" min="0" max="1350" step="1"></div>
+    <div class="grupo">
+      <div class="grupo-cab"><h2>Dirección</h2><label class="interruptor">Mostrar<input type="checkbox" role="switch" data-mostrar="direccion" aria-label="Mostrar la dirección"></label></div>
+      <div class="campos"><label for="af-k-direccion" class="oculto-v">Dirección</label><input id="af-k-direccion" type="text" data-k="direccion"></div>
     </div>
-    <div class="fila">
-      <div><label for="af-k-tituloAncho">Ancho del título</label><input id="af-k-tituloAncho" type="range" data-k="tituloAncho" min="100" max="1920" step="1"></div>
-      <div><label for="af-k-tituloY">Altura del título</label><input id="af-k-tituloY" type="range" data-k="tituloY" data-lim="alto" min="0" max="1350" step="1"></div>
+    <div class="grupo">
+      <div class="grupo-cab"><h2>Código QR</h2><label class="interruptor">Mostrar<input type="checkbox" role="switch" data-mostrar="qr" aria-label="Mostrar el código QR"></label></div>
+      <div class="campos">
+        <label for="af-k-qr">Enlace al que lleva</label><input id="af-k-qr" type="url" data-k="qr" placeholder="https://byepass.cl/…">
+        <p class="ayuda">Sin enlace, el afiche sale sin QR.</p>
+      </div>
     </div>
-    <label for="af-k-tituloX">Título: de lado a lado (su centro)</label>
-    <input id="af-k-tituloX" type="range" data-k="tituloX" data-lim="ancho" min="0" max="1080" step="1">
-  </fieldset>
+  </section>
 
-  <fieldset><legend>Fecha</legend>
-    <div class="fila">
-      <div><label for="af-k-dia">Día</label><input id="af-k-dia" type="text" data-k="dia"></div>
-      <div><label for="af-k-mes">Mes</label><input id="af-k-mes" type="text" data-k="mes"></div>
+  <section id="p-imagenes" role="tabpanel" aria-labelledby="t-imagenes" hidden>
+    <div class="grupo">
+      <div class="ranura">
+        <span class="mini"><img data-mini="fondo" alt=""><svg class="i" aria-hidden="true"><use href="#i-imagen"/></svg></span>
+        <div><h2>Fondo</h2><p class="ayuda" data-estado="fondo"></p></div>
+        <div class="botones"><label class="boton sec">Elegir<input type="file" accept="image/*" data-img="fondo"></label><button type="button" class="sec" data-quitar="fondo">Quitar</button></div>
+      </div>
+      <label for="af-k-fondoZoom">Acercar <span class="valor" data-ver="fondoZoom"></span></label>
+      <input id="af-k-fondoZoom" type="range" data-k="fondoZoom" min="1" max="3" step="0.01">
+      <label for="af-k-velo">Oscurecer <span class="valor" data-ver="velo"></span></label>
+      <input id="af-k-velo" type="range" data-k="velo" min="0" max="0.8" step="0.01">
+      <div class="botones"><button type="button" class="sec" id="centrar">Centrar fondo</button></div>
+      <p class="ayuda">Arrastra el fondo sobre el afiche para encuadrarlo. También puedes soltar una foto encima.</p>
     </div>
-  </fieldset>
-
-  <fieldset><legend>Cuadro blanco</legend>
-    <label for="af-k-hora">Hora</label><input id="af-k-hora" type="text" data-k="hora">
-    <label for="af-k-evento">Evento</label><input id="af-k-evento" type="text" data-k="evento">
-    <label for="af-k-detalle">Detalle</label><input id="af-k-detalle" type="text" data-k="detalle">
-  </fieldset>
-
-  <fieldset><legend>Cuadros azules</legend>
-    <label for="af-k-inscripcion">Inscripciones (una línea por renglón)</label><textarea id="af-k-inscripcion" data-k="inscripcion" rows="2"></textarea>
-    <label for="af-k-direccion">Dirección</label><input id="af-k-direccion" type="text" data-k="direccion">
-    <label for="af-k-color">Color</label><input id="af-k-color" type="color" data-k="color">
-  </fieldset>
-
-  <fieldset><legend>Código QR</legend>
-    <label for="af-k-qr">Enlace del QR (vacío: sin QR)</label><input id="af-k-qr" type="text" data-k="qr" placeholder="https://byepass.cl/…">
-  </fieldset>
-
-  <fieldset><legend>Descargar</legend>
-    <div class="botones">
-      <button id="pngActual">PNG de este formato</button>
-      <button class="sec" id="pngAmbos">PNG post + historia</button>
+    <div class="grupo">
+      <div class="ranura">
+        <span class="mini contener"><img data-mini="logo" alt=""><svg class="i" aria-hidden="true"><use href="#i-imagen"/></svg></span>
+        <div><h2>Logo</h2><p class="ayuda" data-estado="logo"></p></div>
+        <div class="botones"><label class="boton sec">Elegir<input type="file" accept="image/*" data-img="logo"></label><button type="button" class="sec" data-quitar="logo">Quitar</button></div>
+      </div>
     </div>
-    <p class="nota" id="pngMsg" style="margin-top:8px"></p>
-  </fieldset>
-
-  <fieldset><legend>Automatizar</legend>
-    <p class="nota" style="margin-top:8px">Guarda este afiche como archivo para volver a abrirlo después.</p>
-    <div class="botones">
-      <button id="bajarJson">Descargar JSON</button>
-      <label class="boton sec">Abrir JSON<input type="file" accept=".json,application/json" id="abrirJson"></label>
-      <button class="sec" id="reiniciar">Reiniciar</button>
+    <div class="grupo">
+      <div class="ranura">
+        <span class="mini contener"><img data-mini="titulo" alt=""><svg class="i" aria-hidden="true"><use href="#i-imagen"/></svg></span>
+        <div><h2>Título</h2><p class="ayuda" data-estado="titulo"></p></div>
+        <div class="botones"><label class="boton sec">Elegir<input type="file" accept="image/*" data-img="titulo"></label><button type="button" class="sec" data-quitar="titulo">Quitar</button></div>
+      </div>
+      <p class="ayuda">Una imagen con el nombre del torneo o el logo de la expansión. Tócala en el afiche para moverla o cambiar su tamaño.</p>
     </div>
-  </fieldset>
+  </section>
+
+  <section id="p-diseno" role="tabpanel" aria-labelledby="t-diseno" hidden>
+    <div class="grupo">
+      <h2>Color de las cajas</h2>
+      <div class="muestras" id="muestras" role="group" aria-label="Colores sugeridos"></div>
+      <div class="fila color-fila">
+        <div><label for="af-k-color">Otro color</label><input id="af-k-color" type="color" data-k="color"></div>
+        <button type="button" class="sec" id="colorLogo">Tomar del logo</button>
+      </div>
+      <p class="aviso" id="colorAviso" hidden>Con este color el texto blanco se lee poco. Prueba uno más oscuro.</p>
+    </div>
+    <div class="grupo">
+      <h2>Agregar al afiche</h2>
+      <div class="botones">
+        <button type="button" class="sec" data-nueva="azul"><svg class="i" aria-hidden="true"><use href="#i-sumar"/></svg>Caja de color</button>
+        <button type="button" class="sec" data-nueva="blanca"><svg class="i" aria-hidden="true"><use href="#i-sumar"/></svg>Caja blanca</button>
+        <button type="button" class="sec" data-nueva="texto"><svg class="i" aria-hidden="true"><use href="#i-sumar"/></svg>Texto suelto</button>
+      </div>
+      <ul class="lista" id="listaCajas" aria-label="Cajas agregadas"></ul>
+    </div>
+    <div class="grupo" id="grupoZonas">
+      <h2>Historia</h2>
+      <label class="interruptor ancho">Marcar lo que tapa Instagram<input type="checkbox" role="switch" id="verZonas" checked></label>
+      <p class="ayuda">Arriba va el nombre de la cuenta y abajo la caja para responder: ahí deja solo el fondo. Las marcas no salen en el PNG.</p>
+    </div>
+  </section>
 </aside>
 
 <main id="vista">
-  <div id="marco">
-    <div id="post">
-      <img id="fondo" alt="">
-      <div id="velo"></div>
-      <img id="titulo" alt="">
-      <img id="logo" alt="">
-      <div id="info" data-caja="info">
-        <div id="iHora" class="linea"></div>
-        <div id="iEvento" class="linea"></div>
-        <div id="iDetalle" class="linea"></div>
+  <div class="barra">
+    <div class="seg formatos" role="group" aria-label="Formato">
+      <button type="button" data-formato="post" title="1080×1350 px">Post<small>1080×1350</small></button>
+      <button type="button" data-formato="historia" title="1080×1920 px">Historia<small>1080×1920</small></button>
+      <button type="button" data-formato="banner" title="1920×400 px">Banner<small>1920×400</small></button>
+      <button type="button" data-formato="chico" title="600×200 px">Banner chico<small>600×200</small></button>
+    </div>
+    <div class="acciones">
+      <button type="button" class="icono" id="deshacer" aria-label="Deshacer" title="Deshacer (Ctrl+Z)" disabled><svg class="i" aria-hidden="true"><use href="#i-deshacer"/></svg></button>
+      <button type="button" class="icono" id="rehacer" aria-label="Rehacer" title="Rehacer (Ctrl+Shift+Z)" disabled><svg class="i" aria-hidden="true"><use href="#i-rehacer"/></svg></button>
+      <details class="menu">
+        <summary class="icono" aria-label="Guardar o abrir el diseño" title="Guardar o abrir el diseño"><svg class="i" aria-hidden="true"><use href="#i-mas"/></svg></summary>
+        <div class="menu-lista">
+          <button type="button" id="bajarJson">Guardar diseño en un archivo</button>
+          <label class="item">Abrir un diseño guardado<input type="file" accept=".json,application/json" id="abrirJson"></label>
+          <hr>
+          <button type="button" id="reiniciar">Empezar de cero</button>
+        </div>
+      </details>
+      <div class="partido">
+        <button type="button" class="principal" id="pngActual" title="PNG del formato que estás viendo">Descargar</button>
+        <details class="menu">
+          <summary class="principal" aria-label="Más formas de descargar"><svg class="i" aria-hidden="true"><use href="#i-abajo"/></svg></summary>
+          <div class="menu-lista">
+            <button type="button" id="pngAmbos">PNG del post y la historia</button>
+            <button type="button" id="pngTodos">PNG de los 4 formatos</button>
+            <hr>
+            <button type="button" id="pngCopiar">Copiar imagen</button>
+            <button type="button" id="pngCompartir" hidden>Compartir…</button>
+          </div>
+        </details>
       </div>
-      <div id="fecha" class="azul" data-caja="fecha">
-        <div id="fDia"></div>
-        <div id="fMes" class="linea"></div>
-      </div>
-      <div id="inscribe" class="azul" data-caja="inscribe"></div>
-      <div id="direccion" class="azul" data-caja="direccion"><div class="linea"></div></div>
-      <div id="qr" class="blanca" data-caja="qr"><img id="qrImg" alt="Código QR"></div>
-      <!-- aquí van las cajas agregadas (.extra) -->
-      <div id="guia"></div>
-      <div id="sel"><div class="asa"></div></div>
     </div>
   </div>
+  <div id="lienzo">
+    <div id="marco">
+      <div id="post">
+        <img id="fondo" alt="">
+        <div id="velo"></div>
+        <img id="titulo" alt="">
+        <img id="logo" alt="">
+        <div id="info" data-caja="info">
+          <div id="iHora" class="linea"></div>
+          <div id="iEvento" class="linea"></div>
+          <div id="iDetalle" class="linea"></div>
+        </div>
+        <div id="fecha" class="azul" data-caja="fecha">
+          <div id="fDia"></div>
+          <div id="fMes" class="linea"></div>
+        </div>
+        <div id="inscribe" class="azul" data-caja="inscribe"></div>
+        <div id="direccion" class="azul" data-caja="direccion"><div class="linea"></div></div>
+        <div id="qr" class="blanca" data-caja="qr"><img id="qrImg" alt="Código QR"></div>
+        <!-- aquí van las cajas agregadas (.extra) -->
+        <div id="zonas" aria-hidden="true"><div class="zona arriba"><span>Lo tapa Instagram</span></div><div class="zona abajo"><span>Lo tapa Instagram</span></div></div>
+        <div id="guia"></div>
+        <div id="guiaH"></div>
+        <div id="sel"><div class="asa"></div></div>
+      </div>
+    </div>
+  </div>
+  <p class="pista" id="pngMsg" aria-live="polite"></p>
 </main>
 
 <script>
@@ -197,7 +271,8 @@ const DEF = {
   qr: "",   // enlace que lleva el QR (qr.js); vacío: sin QR
   /* Dónde va cada cuadro, en coordenadas del post 1080×1350. "ancla" dice si en la
      historia baja con la franja de arriba (250 px) o con la de abajo (312 px).
-     El texto se agranda o achica para llenar la caja; letra (≤ 1) lo achica desde ahí. */
+     El texto se agranda o achica para llenar la caja; letra (≤ 1) lo achica desde ahí.
+     oculto: true lo saca del afiche sin borrar su texto (interruptor «Mostrar»). */
   pos: {
     info:      { x: 345, y: 870,  w: 567, h: 142, ancla: "abajo", letra: .89 },
     fecha:     { x: 140, y: 838,  w: 222, h: 206, ancla: "abajo", letra: .89 },
@@ -228,7 +303,7 @@ const PROPIA = {
   },
 };
 const GEO = ["x", "y", "w", "h"];
-const NOMBRES = { info: "Cuadro blanco", fecha: "Fecha", inscribe: "Inscripciones", direccion: "Dirección", qr: "Código QR" };
+const NOMBRES = { info: "Torneo", fecha: "Fecha", inscribe: "Inscripciones", direccion: "Dirección", qr: "Código QR", logo: "Logo", titulo: "Título" };
 const RENDER = new URLSearchParams(location.search).has("render");
 const URLP = new URLSearchParams(location.search), GUARDA = "byepass-afiche:" + (URLP.get("sala") || "");   // un borrador por tienda
 const $ = id => document.getElementById(id);
@@ -249,7 +324,7 @@ function geo(c){
   }
   return c[f];
 }
-let P, sel = null;   // sel: la caja elegida en el editor (clave de P.pos o id de P.cajas)
+let P, sel = null;   // sel: lo elegido en el editor (clave de P.pos, id de P.cajas, "logo" o "titulo")
 /* Carga un post completando lo que falte; copia pos y cajas para no tocar DEF. */
 function usar(datos){
   P = { ...DEF, ...datos };
@@ -258,6 +333,7 @@ function usar(datos){
   P.cajas = (Array.isArray(datos.cajas) ? datos.cajas : []).map(c => ({ ...CAJA, ...c }));
 }
 const caja = id => P.pos[id] || P.cajas.find(c => c.id === id);
+const IMG = id => id === "logo" || id === "titulo";
 if (!RENDER){ let g = {}; try { g = JSON.parse(localStorage.getItem(GUARDA) || "{}"); } catch(e){ console.warn("No se pudo completar una operación opcional", e); } usar(g); }
 else { usar({}); document.body.classList.add("render"); }
 /* Desde el panel: la dirección trae el texto del torneo; lo demás (imágenes, posiciones, cajas) se conserva. */
@@ -319,7 +395,7 @@ function llenarTexto(el, texto, letra){
   const cabe = s => { const ls = partir(s); return ls.length * s * lh <= h && ls.every(l => medir.measureText(l).width <= w * .98); };
   const s = busqueda(cabe, 4, 600) * Math.min(1, letra);
   el.style.fontSize = s + "px";
-  for (const l of partir(s)){ const d = document.createElement("div"); d.className = "linea"; d.textContent = l || " "; el.append(d); }
+  for (const l of partir(s)){ const d = document.createElement("div"); d.className = "linea"; d.textContent = l || " "; el.append(d); }
   el.querySelectorAll(".linea").forEach(d => encajar(d, s));   // por si el navegador mide distinto
 }
 /* Cuadros con varias piezas (fecha, cuadro blanco, dirección): todas crecen o se
@@ -338,36 +414,38 @@ function llenarPiezas(el, piezas, letra){
 /* Los cuadros de siempre y los agregados, cada uno en su lugar y con su letra. */
 function pintarCajas(){
   for (const id in P.pos) colocar($(id), P.pos[id]);
-  const k = id => P.pos[id].letra;
+  const k = id => P.pos[id].letra, ver = (id, si) => $(id).style.display = si && !P.pos[id].oculto ? "" : "none";
+  ver("fecha", true);
   $("fDia").textContent = P.dia; $("fMes").textContent = P.mes;
   llenarPiezas($("fecha"), [[$("fDia"), 150], [$("fMes"), 38]], k("fecha"));
+  ver("info", true);
   txt($("iHora"), P.hora); txt($("iEvento"), P.evento); txt($("iDetalle"), P.detalle);
   llenarPiezas($("info"), [[$("iHora"), 27], [$("iEvento"), 37], [$("iDetalle"), 28]], k("info"));
-  $("inscribe").style.display = P.inscripcion ? "" : "none";
+  ver("inscribe", P.inscripcion);
   llenarTexto($("inscribe"), P.inscripcion, k("inscribe"));
-  $("direccion").style.display = P.direccion ? "" : "none";
+  ver("direccion", P.direccion);
   txt($("direccion").firstElementChild, P.direccion);
   llenarPiezas($("direccion"), [[$("direccion").firstElementChild, 32]], k("direccion"));
   let qrSrc = ""; try { qrSrc = P.qr && window.qrImg ? qrImg(P.qr) : ""; } catch(e){ console.warn("No se pudo completar una operación opcional", e); }   // un enlace de más de 213 caracteres no cabe: sin QR
-  $("qr").style.display = qrSrc ? "" : "none"; img($("qrImg"), qrSrc);
+  ver("qr", qrSrc); img($("qrImg"), qrSrc);
 
   post.querySelectorAll(".extra").forEach(el => el.remove());
   for (const c of P.cajas){
     const el = document.createElement("div");
     el.className = "extra " + c.tipo; el.dataset.caja = c.id;
     el.style.textAlign = c.alinear; el.style.fontWeight = c.peso;
-    post.insertBefore(el, $("guia"));
+    post.insertBefore(el, $("zonas"));
     colocar(el, c);
     llenarTexto(el, c.texto, c.letra);
   }
   marcarSel();
 }
-const elDe = id => id && post.querySelector('[data-caja="' + id + '"]');
+const elDe = id => IMG(id) ? $(id) : id && post.querySelector('[data-caja="' + id + '"]');
 function marcarSel(){
-  const s = $("sel"), el = !RENDER && elDe(sel);
-  s.style.display = el ? "" : "none";
-  if (!el) return;
-  s.style.left = el.offsetLeft + "px"; s.style.top = el.offsetTop + "px";
+  const s = $("sel"), el = !RENDER && elDe(sel), ver = el && el.style.display !== "none";
+  s.style.display = ver ? "" : "none";
+  if (!ver) return;
+  s.style.left = el.offsetLeft - (sel === "titulo" ? el.offsetWidth / 2 : 0) + "px"; s.style.top = el.offsetTop + "px";   // el título se centra con translateX(-50%)
   s.style.width = el.offsetWidth + "px"; s.style.height = el.offsetHeight + "px";
 }
 
@@ -383,12 +461,9 @@ function pintar(){
   $("titulo").style.left = P[clave("tituloX")] + "px";
   pintarCajas();
   if (!RENDER){
-    verEditor();
-    document.querySelectorAll("[data-lim]").forEach(el => el.max = el.dataset.lim === "ancho" ? ANCHO() : ALTO());
-    document.querySelectorAll("[data-k]").forEach(el => { if (document.activeElement !== el) el.value = P[clave(el.dataset.k)]; });
-    document.querySelectorAll("[data-formato]").forEach(b => b.classList.toggle("sec", b.dataset.formato !== P.formato));
-    document.querySelectorAll("[data-ver]").forEach(el => el.textContent = Math.round(P[el.dataset.ver] * 100) + "%");
+    pintarPanel();
     try { localStorage.setItem(GUARDA, JSON.stringify(P)); } catch(e){ console.warn("No se pudo completar una operación opcional", e); }   // una imagen muy grande puede no caber: no pasa nada
+    anotar();
   }
 }
 
@@ -481,10 +556,62 @@ async function aPng(){
 }
 window.aPng = aPng;
 
+/* ------------------------------------------------ color
+   Contraste del blanco sobre el color de las cajas (WCAG) y el color dominante de una imagen. */
+const rgbDe = hex => [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16));
+const hexDe = rgb => "#" + rgb.map(v => Math.round(v).toString(16).padStart(2, "0")).join("");
+const luz = rgb => rgb.map(v => (v /= 255) <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4).reduce((a, v, i) => a + v * [.2126, .7152, .0722][i], 0);
+const contraBlanco = rgb => 1.05 / (luz(rgb) + .05);
+/* El tono que más pesa entre los píxeles con color (12 tonos, cada píxel pesa su saturación),
+   oscurecido hasta que el texto blanco se lea (4,5:1). null si la imagen no tiene color. */
+function colorDe(im){
+  const n = 48, c = document.createElement("canvas"); c.width = c.height = n;
+  const g = c.getContext("2d", { willReadFrequently: true }); g.drawImage(im, 0, 0, n, n);
+  const d = g.getImageData(0, 0, n, n).data, tonos = Array.from({ length: 12 }, () => [0, 0, 0, 0]);
+  for (let i = 0; i < d.length; i += 4){
+    const r = d[i], v = d[i + 1], b = d[i + 2], max = Math.max(r, v, b), min = Math.min(r, v, b), sat = max ? (max - min) / max : 0;
+    if (d[i + 3] < 128 || sat < .25 || max < 40) continue;   // transparente, gris o casi negro
+    const t = max === r ? (v - b) / (max - min) : max === v ? 2 + (b - r) / (max - min) : 4 + (r - v) / (max - min);
+    const x = tonos[Math.floor(((t + 6) % 6) * 2) % 12]; x[0] += sat; x[1] += r * sat; x[2] += v * sat; x[3] += b * sat;
+  }
+  const m = tonos.reduce((a, x) => x[0] > a[0] ? x : a);
+  if (!m[0]) return null;
+  let rgb = [m[1] / m[0], m[2] / m[0], m[3] / m[0]];
+  while (contraBlanco(rgb) < 4.5) rgb = rgb.map(v => v * .92);
+  return hexDe(rgb);
+}
+
+/* ------------------------------------------------ deshacer
+   Una foto del afiche cada vez que se queda quieto (400 ms). Las imágenes no se copian:
+   se guarda la misma cadena, así 60 pasos con un fondo de 3 MB no pesan 180 MB. */
+const HIST = { atras: [], adelante: [], ult: null, t: 0 }, IMGS = ["fondo", "logo", "titulo"];
+const foto = () => ({ s: JSON.stringify({ ...P, fondo: "", logo: "", titulo: "" }), im: IMGS.map(k => P[k]) });
+function registrar(){
+  clearTimeout(HIST.t);
+  const f = foto(), u = HIST.ult;
+  if (u && u.s === f.s && u.im.every((v, i) => v === f.im[i])) return;
+  if (u){ HIST.atras.push(u); if (HIST.atras.length > 60) HIST.atras.shift(); HIST.adelante = []; }
+  HIST.ult = f; botonesHist();
+}
+const anotar = () => { clearTimeout(HIST.t); HIST.t = setTimeout(registrar, 400); };
+function volver(de, a){
+  registrar();
+  if (!de.length) return;
+  a.push(HIST.ult); HIST.ult = de.pop();
+  P = JSON.parse(HIST.ult.s); IMGS.forEach((k, i) => P[k] = HIST.ult.im[i]);
+  pintar(); botonesHist();
+}
+const deshacer = () => volver(HIST.atras, HIST.adelante), rehacer = () => volver(HIST.adelante, HIST.atras);
+function botonesHist(){ if (!RENDER){ $("deshacer").disabled = !HIST.atras.length; $("rehacer").disabled = !HIST.adelante.length; } }
+
 /* ------------------------------------------------ editor */
+const MUESTRAS = [["#243B60", "Azul marino"], ["#1D4F91", "Azul"], ["#0E5A4A", "Verde"], ["#5B2A86", "Morado"], ["#8A1C3B", "Burdeo"], ["#9A3412", "Ladrillo"], ["#1F2023", "Negro"]];
+const CAMPO = { fecha: "af-k-dia", info: "af-k-evento", inscribe: "af-k-inscripcion", direccion: "af-k-direccion", qr: "af-k-qr" };
+const PISTA = matchMedia("(pointer: coarse)").matches ? "Toca una caja, el logo o el título para elegirlo y arrástralo para moverlo." : "Arrastra para mover · la rueda acerca el fondo · Ctrl+Z deshace";
+const avisar = t => $("pngMsg").textContent = t;
 function escalar(){
   if (RENDER) return;
-  const v = $("vista"), s = Math.min((v.clientWidth - 40) / ANCHO(), (v.clientHeight - 40) / ALTO());
+  const v = $("lienzo"), s = Math.min((v.clientWidth - 40) / ANCHO(), (v.clientHeight - 40) / ALTO());
   post.style.transform = "scale(" + s + ")";
   $("marco").style.width = ANCHO() * s + "px"; $("marco").style.height = ALTO() * s + "px";
   post.dataset.s = s; post.style.setProperty("--s", s);
@@ -500,14 +627,18 @@ function reanclar(c){
   c.y = top - corrido(c.ancla);
 }
 function verEditor(){
-  const c = caja(sel);
-  if (!c) sel = null;
-  $("editorCaja").hidden = !c;
-  if (!c) return;
-  const fija = !!P.pos[sel];
-  $("cNombre").textContent = fija ? NOMBRES[sel] + " (su texto se cambia más abajo)" : "Caja agregada";
-  document.querySelectorAll(".soloExtra").forEach(el => el.style.display = fija ? "none" : "");
-  document.querySelectorAll(".soloFija").forEach(el => el.style.display = fija ? "" : "none");
+  const im = IMG(sel) && P[sel], c = !im && caja(sel);
+  if (!im && !c) sel = null;
+  $("editorCaja").hidden = !sel;
+  if (!sel) return;
+  $("editorCaja").dataset.modo = im ? "img" : P.pos[sel] ? "fija" : "extra";
+  $("cNombre").textContent = NOMBRES[sel] || "Caja agregada";
+  if (im){
+    const a = $("cAncho"), [lo, hi] = sel === "logo" ? [40, 600] : [100, 1920];
+    a.min = lo; a.max = hi; if (document.activeElement !== a) a.value = P[clave(sel + "Ancho")];
+    $("cAnchoVer").textContent = P[clave(sel + "Ancho")] + " px";
+    return;
+  }
   document.querySelectorAll("[data-c]").forEach(el => {
     const k = el.dataset.c;
     if (document.activeElement === el || !(k in c)) return;
@@ -515,59 +646,138 @@ function verEditor(){
   });
   $("cLetraVer").textContent = Math.round(c.letra * 100) + "%";
 }
+/* Todo lo del panel que depende del afiche: se repinta con él. */
+function pintarPanel(){
+  verEditor();
+  document.querySelectorAll("[data-k]").forEach(el => { if (document.activeElement !== el) el.value = P[clave(el.dataset.k)]; });
+  document.querySelectorAll("[data-formato]").forEach(b => b.setAttribute("aria-pressed", b.dataset.formato === P.formato));
+  document.querySelectorAll("[data-ver]").forEach(el => el.textContent = Math.round(P[el.dataset.ver] * 100) + "%");
+  document.querySelectorAll("[data-mostrar]").forEach(el => el.checked = !P.pos[el.dataset.mostrar].oculto);
+  for (const k of IMGS){
+    img(document.querySelector('[data-mini="' + k + '"]'), P[k]);
+    document.querySelector('[data-quitar="' + k + '"]').disabled = !P[k];
+    document.querySelector('[data-estado="' + k + '"]').textContent = P[k] ? (k === "fondo" ? "Arrástralo para encuadrar" : "Tócalo en el afiche para ajustarlo") : "Sin imagen";
+  }
+  const color = P.color.toLowerCase();
+  $("muestras").querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b.dataset.color.toLowerCase() === color));
+  $("colorAviso").hidden = !/^#[0-9a-f]{6}$/.test(color) || contraBlanco(rgbDe(color)) >= 4.5;
+  $("colorLogo").disabled = !P.logo;
+  $("grupoZonas").hidden = P.formato !== "historia";
+  post.classList.toggle("zonas", $("verZonas").checked);
+  /* la lista de cajas agregadas; si el foco estaba en una, vuelve a la misma */
+  const lista = $("listaCajas"), foco = document.activeElement?.dataset?.lista;
+  lista.replaceChildren(...(P.cajas.length ? P.cajas.map(c => {
+    const li = document.createElement("li"), b = document.createElement("button"), t = document.createElement("span"), m = document.createElement("small");
+    b.type = "button"; b.dataset.lista = c.id; b.setAttribute("aria-pressed", sel === c.id);
+    t.textContent = (c.texto || "").split("\n")[0] || "(vacía)"; m.textContent = { azul: "De color", blanca: "Blanca", texto: "Solo texto" }[c.tipo] || "";
+    b.append(t, m); li.append(b); return li;
+  }) : [Object.assign(document.createElement("li"), { className: "vacia", textContent: "Lo que agregues aparece aquí para elegirlo." })]));
+  if (foco) lista.querySelector('[data-lista="' + foco + '"]')?.focus();
+}
+
 if (!RENDER){
   addEventListener("resize", escalar); escalar();
+  avisar(PISTA);
+
+  /* pestañas: clic o flechas */
+  const tabs = [...document.querySelectorAll('[role="tab"]')];
+  const verTab = t => tabs.forEach(b => { const si = b === t; b.setAttribute("aria-selected", si); b.tabIndex = si ? 0 : -1; $(b.getAttribute("aria-controls")).hidden = !si; });
+  tabs.forEach((b, i) => {
+    b.onclick = () => verTab(b);
+    b.onkeydown = e => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (!d) return; e.preventDefault(); const n = tabs[(i + d + tabs.length) % tabs.length]; verTab(n); n.focus(); };
+  });
+
+  /* menús de la barra: se cierra uno al abrir otro, al tocar afuera o al elegir */
+  const menus = [...document.querySelectorAll("details.menu")], cerrarMenus = () => menus.forEach(m => m.open = false);
+  menus.forEach(m => {
+    m.addEventListener("toggle", () => { if (m.open) menus.forEach(o => o !== m && (o.open = false)); });
+    m.querySelector(".menu-lista").addEventListener("click", e => { if (e.target.closest("button")) m.open = false; });
+  });
+  document.addEventListener("pointerdown", e => menus.forEach(m => { if (!m.contains(e.target)) m.open = false; }));
 
   document.querySelectorAll("[data-k]").forEach(el => el.addEventListener("input", () => {
     P[clave(el.dataset.k)] = el.type === "range" ? +el.value : el.value; pintar();
   }));
+  document.querySelectorAll("[data-mostrar]").forEach(el => el.onchange = () => {
+    const id = el.dataset.mostrar; P.pos[id].oculto = !el.checked; if (sel === id) sel = null; pintar();
+  });
   const leer = f => new Promise(r => { const fr = new FileReader(); fr.onload = () => r(fr.result); fr.readAsDataURL(f); });
+  const ponerImg = async (k, f) => { P[k] = await leer(f); if (k === "fondo") Object.assign(P, { fondoZoom: 1, fondoX: 0, fondoY: 0 }); pintar(); };
   document.querySelectorAll("[data-img]").forEach(el => el.addEventListener("change", async () => {
-    if (!el.files[0]) return;
-    P[el.dataset.img] = await leer(el.files[0]); el.value = "";
-    if (el.dataset.img === "fondo") Object.assign(P, { fondoZoom: 1, fondoX: 0, fondoY: 0 });
-    pintar();
+    if (el.files[0]) await ponerImg(el.dataset.img, el.files[0]); el.value = "";
   }));
   document.querySelectorAll("[data-quitar]").forEach(b => b.onclick = () => { P[b.dataset.quitar] = ""; pintar(); });
   document.querySelectorAll("[data-formato]").forEach(b => b.onclick = () => { P.formato = b.dataset.formato; pintar(); });
   $("centrar").onclick = () => { Object.assign(P, { fondoZoom: 1, fondoX: 0, fondoY: 0 }); pintar(); };
-  $("reiniciar").onclick = () => { if (confirm("¿Volver a la plantilla en blanco?")){ usar({}); sel = null; pintar(); } };
+  $("reiniciar").onclick = () => { usar({}); sel = null; pintar(); avisar("Volviste a la plantilla en blanco. Ctrl+Z lo deshace."); };
+  $("verZonas").onchange = pintar;
 
-  /* Sobre el post: una caja se elige y se arrastra (o se agranda desde su esquina);
-     fuera de las cajas se arrastra el fondo. */
+  /* una foto soltada sobre el afiche pasa a ser el fondo */
+  const vista = $("vista");
+  vista.addEventListener("dragover", e => { e.preventDefault(); vista.classList.add("soltar"); });
+  vista.addEventListener("dragleave", e => { if (!vista.contains(e.relatedTarget)) vista.classList.remove("soltar"); });
+  vista.addEventListener("drop", e => {
+    e.preventDefault(); vista.classList.remove("soltar");
+    const f = [...e.dataTransfer.files].find(f => f.type.startsWith("image/"));
+    if (f) ponerImg("fondo", f); else avisar("Suelta una imagen (JPG, PNG o WebP) para usarla de fondo.");
+  });
+
+  /* colores sugeridos, más el de la tienda si llegó por la dirección */
+  const deTienda = /^#[0-9a-f]{6}$/i.test(URLP.get("color") || "") && !MUESTRAS.some(([h]) => h.toLowerCase() === URLP.get("color").toLowerCase());
+  for (const [hex, nombre] of (deTienda ? [[URLP.get("color"), "Color de tu tienda"]] : []).concat(MUESTRAS)){
+    const b = document.createElement("button");
+    b.type = "button"; b.dataset.color = hex; b.style.background = hex; b.setAttribute("aria-label", nombre); b.title = nombre;
+    b.onclick = () => { P.color = hex; pintar(); };
+    $("muestras").append(b);
+  }
+  $("colorLogo").onclick = async () => {
+    try {
+      await $("logo").decode();
+      const c = colorDe($("logo"));
+      if (c){ P.color = c; pintar(); avisar("Color tomado del logo."); } else avisar("El logo casi no tiene color: elige uno de la lista.");
+    } catch(e){ avisar("No se pudo leer el color del logo. Vuelve a elegirlo en Imágenes."); }
+  };
+
+  /* Sobre el post: una caja, el logo o el título se eligen y se arrastran (o se agrandan
+     desde la esquina); fuera de ellos se arrastra el fondo. */
+  const guias = (x, y) => { $("guia").style.display = x ? "block" : "none"; $("guiaH").style.display = y ? "block" : "none"; };
   let ini = null;
   post.addEventListener("pointerdown", e => {
     const el = e.target.closest("[data-caja]");
-    if (e.target.closest(".asa") && caja(sel)){ const g = geo(caja(sel)); ini = { modo: "tam", x: e.clientX, y: e.clientY, w: g.w, h: g.h }; }
+    if (e.target.closest(".asa") && IMG(sel)) ini = { modo: "ancho", x: e.clientX, w: P[clave(sel + "Ancho")] };
+    else if (e.target.closest(".asa") && caja(sel)){ const g = geo(caja(sel)); ini = { modo: "tam", x: e.clientX, y: e.clientY, w: g.w, h: g.h }; }
     else if (el){ elegir(el.dataset.caja); const g = geo(caja(sel)); ini = { modo: "mover", x: e.clientX, y: e.clientY, cx: g.x, cy: g.y }; }
-    else if (e.target.id === "logo" || e.target.id === "titulo"){   // el logo o el título: se mueven solos (su tamaño, con «Ancho»)
-      elegir(null); const id = e.target.id;
-      ini = { modo: id, x: e.clientX, y: e.clientY, ix: P[clave(id + "X")], iy: P[clave(id === "logo" ? "logoY" : "tituloY")] };
-    }
+    else if (IMG(e.target.id)){ const id = e.target.id; elegir(id); ini = { modo: "img", id, x: e.clientX, y: e.clientY, ix: P[clave(id + "X")], iy: P[clave(id + "Y")] }; }
     else { elegir(null); ini = { modo: "fondo", x: e.clientX, y: e.clientY, fx: P.fondoX, fy: P.fondoY }; }
     post.setPointerCapture(e.pointerId); post.classList.add("arrastrando");
   });
   post.addEventListener("pointermove", e => {
     if (!ini) return;
-    const s = +post.dataset.s, dx = (e.clientX - ini.x) / s, dy = (e.clientY - ini.y) / s;
+    const s = +post.dataset.s, dx = (e.clientX - ini.x) / s, dy = (e.clientY - ini.y) / s, mx = ANCHO() / 2, my = ALTO() / 2;
     if (ini.modo === "fondo"){ P.fondoX = ini.fx + dx; P.fondoY = ini.fy + dy; pintarFondo(); return; }
-    if (ini.modo === "logo" || ini.modo === "titulo"){
-      const id = ini.modo, el = $(id), medio = ANCHO() / 2;
-      let x = Math.round(ini.ix + dx);
-      /* se pega al centro: el título por su centro, el logo por el suyo */
-      const centro = id === "titulo" ? x : x + el.offsetWidth / 2, pegado = Math.abs(centro - medio) < 12;
-      if (pegado) x = id === "titulo" ? Math.round(medio) : Math.round(medio - el.offsetWidth / 2);
-      $("guia").style.display = pegado ? "block" : "none";
-      P[clave(id + "X")] = x; P[clave(id === "logo" ? "logoY" : "tituloY")] = Math.round(ini.iy + dy);
-      el.style.left = x + "px"; el.style.top = P[clave(id === "logo" ? "logoY" : "tituloY")] + ARRIBA() + "px";
+    if (ini.modo === "ancho"){   // el título está centrado: crece hacia los dos lados
+      const [lo, hi] = sel === "logo" ? [40, 600] : [100, 1920];
+      P[clave(sel + "Ancho")] = Math.round(Math.min(hi, Math.max(lo, ini.w + dx * (sel === "titulo" ? 2 : 1))));
+      $(sel).style.width = P[clave(sel + "Ancho")] + "px"; marcarSel(); verEditor(); return;
+    }
+    if (ini.modo === "img"){   // se pega al centro: el título por su centro, el logo por el suyo
+      const id = ini.id, el = $(id);
+      let x = Math.round(ini.ix + dx), y = Math.round(ini.iy + dy);
+      const pegX = Math.abs((id === "titulo" ? x : x + el.offsetWidth / 2) - mx) < 12, pegY = Math.abs(y + ARRIBA() + el.offsetHeight / 2 - my) < 12;
+      if (pegX) x = Math.round(id === "titulo" ? mx : mx - el.offsetWidth / 2);
+      if (pegY) y = Math.round(my - el.offsetHeight / 2 - ARRIBA());
+      guias(pegX, pegY);
+      P[clave(id + "X")] = x; P[clave(id + "Y")] = y;
+      el.style.left = x + "px"; el.style.top = y + ARRIBA() + "px"; marcarSel();
       return;
     }
-    const c = caja(sel), g = geo(c), el = elDe(sel), medio = ANCHO() / 2;
-    if (ini.modo === "mover"){
+    const c = caja(sel), g = geo(c), el = elDe(sel);
+    if (ini.modo === "mover"){   // se pega al centro, a lo ancho y a lo alto
       g.x = Math.round(ini.cx + dx); g.y = Math.round(ini.cy + dy);
-      const centrada = Math.abs(g.x + el.offsetWidth / 2 - medio) < 12;   // se pega al centro
-      if (centrada) g.x = Math.round(medio - el.offsetWidth / 2);
-      $("guia").style.display = centrada ? "block" : "none";
+      const w = el.offsetWidth, h = el.offsetHeight, pegX = Math.abs(g.x + w / 2 - mx) < 12, pegY = Math.abs(g.y + corrido(c.ancla) + h / 2 - my) < 12;
+      if (pegX) g.x = Math.round(mx - w / 2);
+      if (pegY) g.y = Math.round(my - h / 2 - corrido(c.ancla));
+      guias(pegX, pegY);
       colocar(el, c); marcarSel();
     } else {
       g.w = Math.max(40, Math.round(ini.w + dx)); g.h = Math.max(30, Math.round(ini.h + dy));
@@ -577,27 +787,38 @@ if (!RENDER){
   });
   post.addEventListener("pointerup", () => {
     if (ini && ini.modo === "mover") reanclar(caja(sel));
-    ini = null; $("guia").style.display = "none"; post.classList.remove("arrastrando"); pintar();
+    ini = null; guias(false, false); post.classList.remove("arrastrando"); pintar();
   });
-  $("vista").addEventListener("pointerdown", e => { if (e.target === $("vista") || e.target === $("marco")) elegir(null); });
+  $("lienzo").addEventListener("pointerdown", e => { if (e.target === $("lienzo") || e.target === $("marco")) elegir(null); });
 
-  /* Teclado: flechas mueven la caja elegida, Supr la borra, Esc la suelta. */
+  /* Teclado: Ctrl+Z deshace; con algo elegido, las flechas lo mueven, Supr lo borra y Esc lo suelta. */
   addEventListener("keydown", e => {
-    const c = caja(sel);
-    if (!c || /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName)) return;
+    if (e.defaultPrevented) return;
+    const escribe = /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName), tecla = e.key.toLowerCase();
+    if ((e.ctrlKey || e.metaKey) && !escribe && (tecla === "z" || tecla === "y")){ e.preventDefault(); e.shiftKey || tecla === "y" ? rehacer() : deshacer(); return; }
+    if (e.key === "Escape"){ if (menus.some(m => m.open)) cerrarMenus(); else if (!escribe) elegir(null); return; }
+    if (!sel || escribe) return;
     const paso = e.shiftKey ? 10 : 1, mov = { ArrowLeft: [-paso, 0], ArrowRight: [paso, 0], ArrowUp: [0, -paso], ArrowDown: [0, paso] }[e.key];
-    if (mov){ e.preventDefault(); const g = geo(c); g.x += mov[0]; g.y += mov[1]; pintar(); }
-    else if ((e.key === "Delete" || e.key === "Backspace") && !P.pos[sel]){ e.preventDefault(); borrar(); }
-    else if (e.key === "Escape") elegir(null);
+    if (mov){
+      e.preventDefault();
+      if (IMG(sel)){ P[clave(sel + "X")] += mov[0]; P[clave(sel + "Y")] += mov[1]; } else { const g = geo(caja(sel)); g.x += mov[0]; g.y += mov[1]; }
+      pintar();
+    }
+    else if (e.key === "Delete" || e.key === "Backspace"){
+      if (IMG(sel)){ e.preventDefault(); P[sel] = ""; elegir(null); }
+      else if (!P.pos[sel]){ e.preventDefault(); borrar(); }
+    }
   });
+  $("deshacer").onclick = deshacer; $("rehacer").onclick = rehacer;
 
-  /* Panel de la caja elegida. */
+  /* La tarjeta de lo elegido. */
   document.querySelectorAll("[data-c]").forEach(el => el.addEventListener("input", () => {
     const c = caja(sel); if (!c) return;
     const k = el.dataset.c, v = el.type === "number" || el.type === "range" ? +el.value : el.value;
     if (GEO.includes(k)) geo(c)[k] = k === "y" ? v - corrido(c.ancla) : v; else c[k] = v;
     pintar();
   }));
+  $("cAncho").addEventListener("input", e => { if (IMG(sel)){ P[clave(sel + "Ancho")] = +e.target.value; pintar(); } });
   document.querySelectorAll("[data-nueva]").forEach(b => b.onclick = () => {
     const tipo = b.dataset.nueva, w = tipo === "texto" ? 700 : 600, h = tipo === "texto" ? 60 : 90;
     const c = { ...CAJA, id: "c" + Date.now().toString(36), tipo, w, h, x: 540 - w / 2, y: Math.round(ALTO() / 2 - h / 2), ancla: "arriba",
@@ -605,8 +826,9 @@ if (!RENDER){
     c.y -= corrido("arriba");   // que aparezca al medio de lo que se ve
     if (propia()){ const bw = Math.min(w, ANCHO() - 40), bh = Math.min(h, ALTO() - 40); c[P.formato] = { x: (ANCHO() - bw) / 2, y: (ALTO() - bh) / 2, w: bw, h: bh }; }
     P.cajas.push(c); reanclar(c); elegir(c.id);
-    const t = document.querySelector('[data-c="texto"]'); t.focus(); t.select();
+    const t = $("af-c-texto"); t.focus(); t.select();
   });
+  $("listaCajas").onclick = e => { const b = e.target.closest("[data-lista]"); if (b) elegir(b.dataset.lista); };
   function borrar(){ P.cajas = P.cajas.filter(c => c.id !== sel); elegir(null); }
   $("cBorrar").onclick = borrar;
   $("cDuplicar").onclick = () => { const c = { ...caja(sel), id: "c" + Date.now().toString(36) }; for (const f in PROPIA) if (c[f]) c[f] = { ...c[f] }; geo(c).y += 30; P.cajas.push(c); elegir(c.id); };
@@ -614,44 +836,65 @@ if (!RENDER){
   $("cRestablecer").onclick = () => {   // cada formato vuelve a su propio lugar, sin mover los otros
     const antes = P.pos[sel];
     if (propia()) delete antes[P.formato];
-    else { P.pos[sel] = { ...DEF.pos[sel] }; for (const f in PROPIA) if (antes[f]) P.pos[sel][f] = antes[f]; }
+    else { P.pos[sel] = { ...DEF.pos[sel], oculto: antes.oculto }; for (const f in PROPIA) if (antes[f]) P.pos[sel][f] = antes[f]; }
     pintar();
   };
+  $("cCentrar").onclick = () => {
+    if (IMG(sel)) P[clave(sel + "X")] = Math.round(sel === "titulo" ? ANCHO() / 2 : (ANCHO() - $("logo").offsetWidth) / 2);
+    else { const g = geo(caja(sel)); g.x = Math.round((ANCHO() - g.w) / 2); }
+    pintar();
+  };
+  $("cQuitarImg").onclick = () => { if (IMG(sel)){ P[sel] = ""; elegir(null); } };
+  $("cTexto").onclick = () => { verTab($("t-texto")); $(CAMPO[sel]).focus(); };
   $("cListo").onclick = () => elegir(null);
   post.addEventListener("wheel", e => { e.preventDefault(); P.fondoZoom = Math.min(3, Math.max(1, P.fondoZoom * (e.deltaY < 0 ? 1.05 : 1 / 1.05))); pintar(); }, { passive: false });
 
+  /* Descargar, copiar y compartir. */
   const bajar = (href, nombre) => { const a = document.createElement("a"); a.href = href; a.download = nombre; a.click(); };
-  const nombreBase = () => (P.archivo || P.evento || "post").toLowerCase().normalize("NFD").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  const nombreBase = () => (P.archivo || P.evento || "post").toLowerCase().normalize("NFD").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "afiche";
+  const fallo = e => avisar(e && e.name === "SecurityError"
+    ? "El navegador no deja exportar una imagen abierta por ruta o enlace. Vuelve a elegirla en Imágenes."
+    : "No se pudo generar la imagen.");
   async function descargarPng(formatos){
     const antes = P.formato;
-    $("pngMsg").textContent = "Generando…";
+    avisar("Generando…");
     try {
       for (const f of formatos){
         P.formato = f; pintar();
         await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
         bajar(await aPng(), nombreBase() + (formatos.length > 1 ? "-" + f : "") + ".png");
       }
-      $("pngMsg").textContent = "Listo: revisa tus descargas.";
-    } catch(e){
-      $("pngMsg").textContent = e && e.name === "SecurityError"
-        ? "El navegador no deja exportar una imagen abierta por ruta o enlace. Vuelve a elegirla con el botón de su sección."
-        : "No se pudo generar el PNG.";
-    }
+      avisar(formatos.length > 1 ? "Listo: " + formatos.length + " imágenes en tus descargas." : "Listo: revisa tus descargas.");
+    } catch(e){ fallo(e); }
     P.formato = antes; pintar();
   }
+  const aBlob = async () => { const b = atob((await aPng()).split(",")[1]); return new Blob([Uint8Array.from(b, ch => ch.charCodeAt(0))], { type: "image/png" }); };
   $("pngActual").onclick = () => descargarPng([P.formato]);
   $("pngAmbos").onclick = () => descargarPng(["post", "historia"]);
+  $("pngTodos").onclick = () => descargarPng(Object.keys(TAM));
+  $("pngCopiar").onclick = async () => {
+    avisar("Generando…");
+    try { await navigator.clipboard.write([new ClipboardItem({ "image/png": aBlob() })]); avisar("Imagen copiada: pégala en el chat o en la publicación."); }
+    catch(e){ e && e.name === "SecurityError" ? fallo(e) : avisar("Este navegador no deja copiar imágenes. Usa Descargar PNG."); }
+  };
+  try { $("pngCompartir").hidden = !navigator.canShare?.({ files: [new File([""], "a.png", { type: "image/png" })] }); } catch(e){ /* sin Web Share */ }
+  $("pngCompartir").onclick = async () => {
+    avisar("Generando…");
+    try { await navigator.share({ files: [new File([await aBlob()], nombreBase() + ".png", { type: "image/png" })] }); avisar(PISTA); }
+    catch(e){ e && e.name === "AbortError" ? avisar(PISTA) : e && e.name === "SecurityError" ? fallo(e) : avisar("No se pudo compartir. Usa Descargar PNG."); }
+  };
 
   $("bajarJson").onclick = () => {
     const a = document.createElement("a");
     a.href = URL.createObjectURL(new Blob([JSON.stringify(P, null, 2)], { type: "application/json" }));
-    a.download = (P.evento || "post").toLowerCase().normalize("NFD").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") + ".json";
+    a.download = nombreBase() + ".json";
     a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
   };
   $("abrirJson").onchange = async e => {
     const f = e.target.files[0]; if (!f) return;
-    try { const d = JSON.parse(await f.text()); usar(Array.isArray(d) ? d[0] : d); sel = null; pintar(); }
-    catch(err){ alert("Ese archivo no es un JSON válido."); }
+    cerrarMenus();
+    try { const d = JSON.parse(await f.text()); usar(Array.isArray(d) ? d[0] : d); sel = null; pintar(); avisar("Diseño abierto."); }
+    catch(err){ avisar("Ese archivo no es un diseño de afiche (.json)."); }
     e.target.value = "";
   };
 }
@@ -659,7 +902,7 @@ pintar();
 document.fonts.ready.then(pintar);
 </script>
 <script type="module">
-  import { qrImg } from "./qr.js?v=30fa0bf4d191";
+  import { qrImg } from "./qr.js?v=b19cf795816d";
   window.qrImg = qrImg; pintar();
 </script>
 </body>

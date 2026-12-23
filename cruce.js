@@ -90,7 +90,7 @@ export function montarCruce({ db, uid, F, datos, guardar, nuevaClave, avisar, im
     if (nombre === null) miNombre().then(pintar);
   }
   let qrImgDe = () => "", QR = null;
-  import("./qr.js?v=30fa0bf4d191").then(m => { QR = m; qrImgDe = m.qrImg; pintar(); });
+  import("./qr.js?v=b19cf795816d").then(m => { QR = m; qrImgDe = m.qrImg; pintar(); });
   const AVISO = "Las imágenes, PDF y QR que ya compartiste van a dejar de funcionar.";
   caja.onclick = ev => {
     const b = ev.target.closest("[data-qr]"); if (!b) return;
