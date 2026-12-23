@@ -1039,7 +1039,7 @@ export async function montar(db, uid, raiz){
   const SET_NOMBRE = () => $("coXSet")?.selectedOptions[0]?.textContent;
 
   /* ═══ Proxies e imagen del busco ═══ */
-  const proxies = (cartas, titulo) => import("./proxies.js?v=b19cf795816d").then(m => m.abrirProxies(cartas, titulo)).catch(() => avisar("No se pudo abrir la impresión", "Revisa la conexión."));
+  const proxies = (cartas, titulo) => import("./proxies.js?v=ca6fa4b1fe30").then(m => m.abrirProxies(cartas, titulo)).catch(() => avisar("No se pudo abrir la impresión", "Revisa la conexión."));
   const aProxy = c => ({ foto: c.img ? foto(c.img, "high") : "", nombre: c.n, cant: 1 });
   $("coBPx").onclick = () => proxies(Object.values(D.busco || {}).map(aProxy), "Mi busco");
   $("coPx").onclick = () => proxies(deCarpeta(sel).filter(([, c]) => c.m).map(([, c]) => aProxy(c)), `Lo que falta en «${(carpeta(sel) || SIN).n}»`);
@@ -1049,7 +1049,7 @@ export async function montar(db, uid, raiz){
   const NOTA_Q = { acabado: "Cualquier acabado", impresion: "Cualquier impresión" };
   const img_ = { p: (() => { try { return localStorage.getItem("coleccion.plantilla"); } catch(e){ return null; } })() || "byepass", fmt: "post", modo: "busco", fondo: null, libre: false, mov: {}, esc: {}, tam: 1, toca: null, cajas: [], lienzo: null, arr: null, espera: 0,
     qr: (() => { try { return localStorage.getItem("coleccion.qrImg") !== "0"; } catch(e){ return true; } })(), qrm: null };
-  const BI = () => import("./buscoimg.js?v=b19cf795816d");
+  const BI = () => import("./buscoimg.js?v=ca6fa4b1fe30");
   async function verImagen(){
     const m = await BI().catch(() => null);
     if (!m){ $("coImgV").innerHTML = '<p class="nota">No se pudo cargar. Revisa la conexión.</p>'; return; }
@@ -1072,7 +1072,7 @@ export async function montar(db, uid, raiz){
     img_.op = { m, max, lista, cambio: venta ? [] : cambio };
     const conQR = !!(img_.qr && D.qr && CR);   // el QR (permanente) a la colección, si la persona lo comparte
     $("coImgQR").checked = conQR; $("coImgQR").disabled = !D.qr || !CR; $("coImgQRN").hidden = !!D.qr;
-    img_.qrm = conQR ? await import("./qr.js?v=b19cf795816d").then(q => q.qrMatriz(CR.url(D.qr))).catch(() => null) : null;
+    img_.qrm = conQR ? await import("./qr.js?v=ca6fa4b1fe30").then(q => q.qrMatriz(CR.url(D.qr))).catch(() => null) : null;
     bajado = null;   // cambió algo: «Compartir» manda la imagen nueva
     const r = await m.dibujar(opImagen(lista)).catch(() => null);
     $("coImgV").classList.remove("cargando");
@@ -1169,7 +1169,7 @@ export async function montar(db, uid, raiz){
     const o = img_.op; if (!o || !img_.lienzo) return;
     $("coImgPdf").disabled = true;
     try {
-      const { armarPdf } = await import("./ventapdf.js?v=b19cf795816d");
+      const { armarPdf } = await import("./ventapdf.js?v=ca6fa4b1fe30");
       const grupos = o.max && o.lista.length > o.max ? Array.from({ length: Math.ceil(o.lista.length / o.max) }, (_, i) => o.lista.slice(i * o.max, (i + 1) * o.max)) : [null];
       const hojas = [];
       for (const [i, g] of grupos.entries()){
@@ -1334,7 +1334,7 @@ export async function montar(db, uid, raiz){
   /* Mi QR y el cruce (cruce.js). Si se llegó escaneando un QR (?cruce=), se abre una vez y se saca de la dirección. */
   let CR = null;
   const PEDIDO = new URLSearchParams(location.search).get("cruce");
-  const cruce = import("./cruce.js?v=b19cf795816d").then(m => CR = m.montarCruce({ db, uid, F, datos: () => D, guardar, nuevaClave, avisar, img, e, pesos, ICO, mismaFila, setDe }))
+  const cruce = import("./cruce.js?v=ca6fa4b1fe30").then(m => CR = m.montarCruce({ db, uid, F, datos: () => D, guardar, nuevaClave, avisar, img, e, pesos, ICO, mismaFila, setDe }))
     .catch(err => console.warn("Mi colección: no se pudo cargar el QR de cambio", err));
   onValue(base, s => { const v = s.val() || {}; D = { cartas: v.cartas || {}, carpetas: v.carpetas || {}, busco: v.busco || {}, qr: v.qr || null }; pintar(); traerFaltas();
     /* las que guardaste sin foto toman la de su carta extra (solo en pantalla) */

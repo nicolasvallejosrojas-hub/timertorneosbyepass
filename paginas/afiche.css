@@ -1,258 +1,268 @@
-/* afiche.html — el editor (Inter y los tokens del sitio) y el afiche que se exporta (Montserrat, medidas fijas). */
-:root{
-    --azul:#243B60;
-    --azul-osc:color-mix(in srgb, var(--azul) 62%, #000);
-    --azul-texto:color-mix(in srgb, var(--azul) 82%, #000);
-  }
-  *{box-sizing:border-box}
-
-  /* ------------------------------------------------ armazón: cabecera y panel a la izquierda, afiche a la derecha */
-  [data-pagina="afiche"]{margin:0;background:var(--pagina);color:var(--texto);font-family:var(--fuente,Inter,system-ui,sans-serif);
-    display:grid;grid-template-columns:376px minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);grid-template-areas:"cab vista" "panel vista";
-    height:100vh;height:100dvh;overflow:hidden}
-  .cab{grid-area:cab;background:var(--sup);border-right:1px solid var(--divider);padding:24px 24px 6px}
-  .cab .bp-editor-header{margin-bottom:20px}
-  .cab .bp-theme{display:grid;place-items:center;width:36px;height:36px;padding:0;border:1px solid var(--divider);border-radius:50%;background:transparent;color:var(--texto);cursor:pointer}
-  .volver{display:inline-flex;align-items:center;gap:2px;margin-left:-4px;font-size:14px;font-weight:500;color:var(--accion-texto);text-decoration:none}
-  .volver:hover{text-decoration:underline;text-underline-offset:3px}
-  .volver svg{width:18px;height:18px}
-  .cab h1{font-size:26px;font-weight:700;letter-spacing:-.03em;line-height:1.15;margin:6px 0 0}
-  #panel{grid-area:panel;background:var(--sup);border-right:1px solid var(--divider);overflow:auto;overscroll-behavior:contain;padding:18px 24px 56px}
-  #vista{grid-area:vista;background:var(--campo);display:flex;flex-direction:column;min-width:0;min-height:0}
-
-  /* ------------------------------------------------ piezas del editor */
-  svg.i{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
-  #panel h2{font-size:15px;font-weight:600;letter-spacing:-.01em;line-height:1.3;margin:0}
-  #panel label{display:block;font-size:13px;font-weight:500;color:var(--apagado);margin:14px 0 6px}
-  #panel label.boton{display:inline-flex;margin:0;font-size:14px;color:var(--texto)}   /* «Elegir» es un botón aunque sea un label */
-  .valor{float:right;font-weight:400;font-variant-numeric:tabular-nums;color:var(--apagado)}
-  .oculto-v{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-  #panel :is(input[type=text],input[type=url],input[type=number],select,textarea){width:100%;padding:10px 12px;border:0;border-radius:10px;
-    background:var(--relleno);color:var(--texto);font:400 15px/1.4 var(--fuente,Inter,system-ui,sans-serif)}
-  #panel :is(input,select,textarea):focus-visible{outline:none;box-shadow:inset 0 0 0 2px var(--accion)}
-  #panel ::placeholder{color:var(--rotulo)}
-  #panel textarea{resize:vertical;min-height:68px}
-  #panel input[type=range]{display:block;width:100%;min-height:32px;margin:0;accent-color:var(--texto)}
-  #panel input[type=color]{display:block;width:100%;height:42px;padding:4px;border:0;border-radius:10px;background:var(--relleno);cursor:pointer}
-  .fila{display:flex;gap:10px}.fila>*{flex:1;min-width:0}
-  .ayuda{font-size:13px;line-height:1.5;color:var(--apagado);margin:10px 0 0}
-  .botones{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:14px}
-  .aviso{margin:12px 0 0;padding:11px 14px;border-radius:12px;background:var(--aviso-mal);color:var(--texto);font-size:13px;line-height:1.45}
-
-  :is(.sec,.principal,.boton){position:relative;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;padding:0 14px;
-    border:0;border-radius:10px;font:500 14px/1 var(--fuente,Inter,system-ui,sans-serif);text-decoration:none;cursor:pointer;
-    transition:background var(--motion-fast,.15s)}
-  .sec{background:var(--sup-alta);color:var(--texto)}
-  .sec:hover:not(:disabled){background:color-mix(in srgb,var(--sup-alta) 86%,var(--texto))}
-  .sec svg{width:16px;height:16px;margin-left:-2px}
-  .sec.peligro{background:var(--alerta);color:var(--texto)}
-  .sec.peligro:hover{background:color-mix(in srgb,var(--alerta) 85%,var(--texto))}
-  .principal{background:var(--accion);color:var(--sobre-accion);font-weight:600}
-  .principal:hover{background:color-mix(in srgb,var(--accion) 88%,#000)}
-  .icono{display:grid;place-items:center;width:40px;height:40px;padding:0;border:0;border-radius:10px;background:transparent;color:var(--texto);cursor:pointer;transition:background var(--motion-fast,.15s)}
-  .icono:hover:not(:disabled){background:var(--sup-alta)}
-  .icono svg{width:20px;height:20px}
-  :is(button,summary):disabled{opacity:.4;cursor:default}
-  :is(button,summary,a):focus-visible,:is(.boton,.item):focus-within{outline:2px solid var(--accion);outline-offset:2px}
-  :is(.boton,.item) input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
-
-  /* interruptor: apagado en superficie, prendido en verde (lo encendido va en verde) */
-  #panel .interruptor{display:inline-flex;align-items:center;gap:10px;margin:0;font-size:13px;color:var(--apagado);cursor:pointer}
-  #panel .interruptor.ancho{display:flex;justify-content:space-between;margin-top:12px;font-size:14px;color:var(--texto)}
-  .interruptor input{appearance:none;position:relative;flex:none;width:40px;height:24px;margin:0;border-radius:12px;background:var(--sup-alta);
-    box-shadow:inset 0 0 0 1px var(--divider);cursor:pointer;transition:background var(--motion-fast,.15s)}
-  .interruptor input::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;
-    box-shadow:0 1px 3px #0f1c3040;transition:transform var(--motion-fast,.15s)}
-  .interruptor input:checked{background:var(--ok);box-shadow:none}
-  .interruptor input:checked::after{transform:translateX(16px)}
-  .interruptor input:focus-visible{outline:2px solid var(--accion);outline-offset:2px}
-
-  /* pestañas (control segmentado del sistema) */
-  /* el riel va en el velo de los campos: se separa de la superficie de día y de noche, y la pestaña elegida sube a la superficie */
-  #panel .pestanas,.barra .formatos{border:0;background:var(--relleno)}   /* gana a .seg de sistema.css, que carga después */
-  .pestanas{display:grid;grid-template-columns:repeat(3,1fr);margin-bottom:18px}
-  .pestanas button{min-height:40px;border:0;background:transparent;color:var(--apagado);font:500 14px var(--fuente,Inter,system-ui,sans-serif);cursor:pointer}
-  .pestanas button[aria-selected="true"]{font-weight:600}
-
-  /* grupos de una pestaña: se separan con una línea, no con cajas dentro de cajas */
-  .grupo{padding:18px 0}
-  .grupo:first-child{padding-top:2px}
-  .grupo + .grupo{border-top:1px solid var(--divider)}
-  .grupo-cab{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:28px}
-  .campos{transition:opacity var(--motion-fast,.15s)}
-  .grupo:has([data-mostrar]:not(:checked)) .campos{opacity:.45}
-
-  /* lo elegido en el afiche: anillo de tinta, como todo lo elegido */
-  .elegido{margin:0 0 10px;padding:14px 16px 16px;border-radius:12px;background:var(--campo);box-shadow:inset 0 0 0 2px var(--texto)}
-  .elegido-cab{display:flex;align-items:center;justify-content:space-between;gap:12px}
-  .elegido-cab .icono{width:34px;height:34px;margin:-6px -8px -6px 0}
-  .elegido-cab .icono svg{width:18px;height:18px}
-  .elegido:not([data-modo="extra"]) .soloExtra,.elegido:not([data-modo="fija"]) .soloFija,
-  .elegido:not([data-modo="img"]) .soloImg,.elegido[data-modo="img"] .soloCaja{display:none}
-  .exacta{margin-top:14px}
-  .exacta summary{display:inline-flex;align-items:center;min-height:32px;font-size:13px;font-weight:500;color:var(--apagado);cursor:pointer;list-style:none}
-  .exacta summary::-webkit-details-marker{display:none}
-  .exacta summary::after{content:"";width:6px;height:6px;margin-left:8px;border:solid currentColor;border-width:0 1.6px 1.6px 0;transform:rotate(45deg) translateY(-2px);transition:transform var(--motion-fast,.15s)}
-  .exacta[open] summary::after{transform:rotate(-135deg) translate(-1px,-1px)}
-  .exacta .fila label{margin-top:6px}
-
-  /* imágenes: miniatura, nombre y botones en una fila */
-  .ranura{display:grid;grid-template-columns:56px minmax(0,1fr) auto;align-items:center;gap:14px}
-  .ranura .ayuda{margin-top:2px}
-  .ranura .botones{margin:0;flex-wrap:nowrap}
-  .ranura + label{margin-top:18px}
-  .mini{display:grid;place-items:center;width:56px;height:56px;border-radius:10px;overflow:hidden;background:var(--campo);color:var(--rotulo)}
-  .mini img{width:100%;height:100%;object-fit:cover}
-  .mini.contener img{object-fit:contain;padding:6px}
-  .mini svg{width:22px;height:22px}
-  .mini:has(img[src]) svg{display:none}
-
-  /* diseño: colores y cajas agregadas */
-  .muestras{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
-  .muestras button{width:34px;height:34px;padding:0;border:0;border-radius:50%;cursor:pointer;box-shadow:inset 0 0 0 1px #ffffff2e;transition:box-shadow var(--motion-fast,.15s)}
-  .muestras button[aria-pressed="true"]{box-shadow:0 0 0 2px var(--sup),0 0 0 4px var(--texto)}
-  .color-fila{align-items:flex-end}
-  .color-fila > .sec{flex:none;min-height:42px}
-  .lista{display:grid;gap:6px;margin:14px 0 0;padding:0;list-style:none}
-  .lista button{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:44px;padding:0 14px;border:0;border-radius:10px;
-    background:var(--campo);color:var(--texto);font:500 14px var(--fuente,Inter,system-ui,sans-serif);text-align:left;cursor:pointer}
-  .lista button span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-  .lista small{flex:none;font-size:12px;font-weight:400;color:var(--apagado)}
-  .lista button[aria-pressed="true"]{background:var(--texto);color:var(--pagina)}
-  .lista button[aria-pressed="true"] small{color:inherit;opacity:.75}
-  .lista .vacia{font-size:13px;line-height:1.5;color:var(--apagado)}
-
-  /* ------------------------------------------------ barra de arriba: formato, deshacer y descargar */
-  .barra{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;background:var(--sup);border-bottom:1px solid var(--divider)}
-  .formatos{display:flex}
-  .formatos button{display:grid;justify-items:center;align-content:center;gap:2px;min-height:44px;padding:0 10px;border:0;background:transparent;
-    color:var(--apagado);font:500 14px/1.15 var(--fuente,Inter,system-ui,sans-serif);cursor:pointer}
-  .formatos button[aria-pressed="true"]{color:var(--texto);font-weight:600}
-  .formatos small{font-size:11px;font-weight:400;color:var(--apagado);font-variant-numeric:tabular-nums}
-  @media(max-width:1320px){.formatos small{display:none}}
-  .acciones{display:flex;align-items:center;gap:4px;margin-left:auto}
-  .partido{display:flex;margin-left:6px}
-  .partido > .principal{border-radius:10px 0 0 10px}
-  .partido summary.principal{padding:0 10px;border-radius:0 10px 10px 0;box-shadow:inset 1px 0 0 color-mix(in srgb,var(--sobre-accion) 35%,transparent)}
-  .partido summary svg{width:18px;height:18px}
-  details.menu{position:relative}
-  details.menu > summary{list-style:none}
-  details.menu > summary::-webkit-details-marker{display:none}
-  .menu-lista{position:absolute;right:0;top:calc(100% + 8px);z-index:10;display:grid;min-width:240px;padding:6px;border-radius:12px;background:var(--sup);
-    box-shadow:0 14px 34px #0f1c3029,0 2px 6px #0f1c301a}
-  .menu-lista :is(button,.item){position:relative;display:flex;align-items:center;min-height:42px;margin:0;padding:0 12px;border:0;border-radius:8px;background:transparent;
-    color:var(--texto);font:400 14px var(--fuente,Inter,system-ui,sans-serif);text-align:left;cursor:pointer}
-  .menu-lista :is(button,.item):hover{background:var(--campo)}
-  .menu-lista hr{margin:6px 4px;border:0;border-top:1px solid var(--divider)}
-
-  /* ------------------------------------------------ lienzo */
-  #lienzo{position:relative;flex:1;min-height:0;display:grid;place-items:center;overflow:hidden;transition:box-shadow var(--motion-fast,.15s)}
-  #vista.soltar #lienzo{box-shadow:inset 0 0 0 3px var(--texto)}
-  #marco{position:relative;box-shadow:0 12px 32px #0f1c3029}
-  .pista{margin:0;padding:0 20px 14px;min-height:34px;text-align:center;font-size:13px;line-height:1.5;color:var(--apagado)}
-
-  /* ------------------------------------------------ el post */
-  #post{--arriba:0px;--abajo:0px;position:absolute;left:0;top:0;width:1080px;height:1350px;overflow:hidden;transform-origin:0 0;
-        background:radial-gradient(120% 90% at 50% 20%, #304768 0%, #1B2C49 55%, #121E30 100%);
-        font-family:Montserrat,sans-serif;cursor:grab;user-select:none}
-  #post.arrastrando{cursor:grabbing}
-  #post.historia{height:1920px;--arriba:250px;--abajo:312px}
-  #post.banner{width:1920px;height:400px}
-  #post.chico{width:600px;height:200px}
-  /* a 600×200 el relleno, las esquinas y la sombra del post se comen la caja: a escala (k = .35 en aPng) */
-  #post.chico :is(.azul,.blanca,#info){border-radius:5.6px;box-shadow:0 5px 12px rgba(0,0,0,.42)}
-  #post.chico .azul{box-shadow:inset 0 2px 0 rgba(255,255,255,.28),0 5px 12px rgba(0,0,0,.45)}
-  #post.chico #info{padding:0 8px 0 12px}
-  #post.chico #fecha{padding:0 4px}
-  #post.chico #fMes{margin-top:3px}
-  #post.chico #qr{padding:4px}
-  #post.chico #inscribe{padding:4px 8px}
-  #post.chico #direccion{padding:0 8px}
-  #post.chico .extra{padding:4px 8px}
-  #post > *{position:absolute}
-  #fondo{max-width:none;pointer-events:none}
-  #velo{inset:0;background:#000;pointer-events:none}
-  #logo,#titulo{cursor:grab;touch-action:none;user-select:none;-webkit-user-drag:none}   /* se arrastran (afiche.html) */
-  #post.arrastrando :is(#logo,#titulo){cursor:grabbing}
-  body.render :is(#logo,#titulo){cursor:default}
-  #titulo{transform:translateX(-50%)}
-
-  .azul{background:linear-gradient(180deg, var(--azul) 0%, var(--azul-osc) 100%);color:#fff;border-radius:16px;
-        box-shadow:inset 0 2px 0 rgba(255,255,255,.28), 0 14px 34px rgba(0,0,0,.45)}
-  .linea{white-space:nowrap;overflow:hidden;width:100%}
-
-  /* Las cajas se ubican desde el script (left, top, width, min-height): ver P.pos y P.cajas. */
-  [data-caja]{cursor:move}
-  [data-caja] > *{flex-shrink:0}   /* que el texto no se aplaste: así se nota cuando no cabe */
-  .blanca,#info{background:#fff;border-radius:16px;color:var(--azul-texto);box-shadow:0 14px 34px rgba(0,0,0,.4)}
-  #info{padding:0 26px 0 40px;display:flex;flex-direction:column;justify-content:center;gap:2px}
-  #iHora{font-weight:500;font-size:27px;line-height:1.15}
-  #iEvento{font-weight:800;font-size:37px;line-height:1.1;letter-spacing:.01em}
-  #iDetalle{font-weight:500;font-size:28px;line-height:1.15}
-
-  #fecha{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 12px}
-  #fDia{font-weight:800;font-size:150px;line-height:.9;letter-spacing:-.03em;text-align:center}
-  #fMes{font-weight:700;font-size:38px;line-height:1.1;margin-top:8px;text-align:center}
-
-  #qr{padding:10px;display:flex}
-  #qrImg{width:100%;height:100%;object-fit:contain;pointer-events:none}
-  #inscribe{padding:12px 24px;display:flex;flex-direction:column;justify-content:center;
-            text-align:center;font-weight:700;font-size:24px;line-height:1.35;border:2px solid rgba(190,215,255,.45)}
-  #direccion{padding:0 24px;display:flex;align-items:center;justify-content:center;
-             font-weight:700;font-size:32px;border:2px solid rgba(190,215,255,.35)}
-  #direccion .linea{text-align:center}
-  #info .linea,#direccion .linea{white-space:normal}   /* estos se parten en renglones si hace falta */
-
-  /* cajas agregadas desde el panel */
-  .extra{display:flex;flex-direction:column;justify-content:center;padding:10px 24px;line-height:1.25}
-  .extra.azul{border:2px solid rgba(190,215,255,.4)}
-  .extra.texto{color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.6)}
-
-  /* ayudas del editor (no salen en el PNG): selección, guías de centro y lo que tapa Instagram en la historia */
-  #sel{pointer-events:none;outline:calc(3px / var(--s,1)) dashed #4da3ff;outline-offset:calc(4px / var(--s,1))}
-  #sel .asa{position:absolute;right:calc(-14px / var(--s,1));bottom:calc(-14px / var(--s,1));width:calc(22px / var(--s,1));height:calc(22px / var(--s,1));
-            border-radius:50%;background:#4da3ff;border:calc(2px / var(--s,1)) solid #fff;pointer-events:auto;cursor:nwse-resize;touch-action:none}
-  #guia{top:0;bottom:0;left:calc(50% - 1px);width:2px;background:#ff4d8d;pointer-events:none;display:none}
-  #guiaH{left:0;right:0;top:calc(50% - 1px);height:2px;background:#ff4d8d;pointer-events:none;display:none}
-  #zonas{inset:0;pointer-events:none;display:none}
-  #post.historia.zonas #zonas{display:block}
-  .zona{position:absolute;left:0;right:0;display:grid;place-items:center;
-        background:repeating-linear-gradient(135deg,rgba(255,77,141,.16) 0 18px,transparent 18px 36px);border:3px dashed rgba(255,77,141,.75)}
-  .zona.arriba{top:0;height:250px;border-top:0}
-  .zona.abajo{bottom:0;height:312px;border-bottom:0}
-  .zona span{font:700 30px Montserrat,sans-serif;color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.6);letter-spacing:.02em}
-  body.render :is(#sel,#guia,#guiaH,#zonas){display:none!important}
-
-  /* ------------------------------------------------ ?render: solo el post */
-  body.render[data-pagina="afiche"]{display:block;height:auto;overflow:visible;background:transparent}
-  body.render :is(.cab,#panel,.barra,.pista){display:none}
-  body.render #vista{display:block;overflow:visible;background:transparent}
-  body.render #lienzo{display:block;overflow:visible}
-  body.render #marco{box-shadow:none}
-  body.render #post{position:fixed;transform:none!important;cursor:default}
-
-/* ------------------------------------------------ celular: la cabecera, el afiche con su barra y abajo el panel */
-@media(max-width:760px){
-  [data-pagina="afiche"]:not(.render){grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto;grid-template-areas:"cab" "vista" "panel";
-    height:auto;min-height:100dvh;overflow:visible}
-  .cab{border-right:0;padding:20px 20px 16px}
-  .cab .bp-editor-header{margin-bottom:14px}
-  .cab h1{font-size:22px}
-  #panel{border-right:0;overflow:visible;padding:20px 20px 48px}
-  .barra{padding:12px 16px;gap:10px}
-  .formatos{display:grid;grid-template-columns:repeat(4,1fr);width:100%}
-  .formatos button{padding:0 4px;font-size:13px}
-  .formatos small{display:none}
-  .acciones{width:100%}
-  .partido{margin-left:auto}
-  :is(.sec,.principal,.boton){min-height:44px}
-  .icono{width:44px;height:44px}
-  [data-pagina="afiche"]:not(.render) #lienzo{flex:none;height:calc((100vw - 40px) * 1.25 + 40px)}
-  [data-pagina="afiche"]:not(.render) #vista:has(#post.historia) #lienzo{height:calc((100vw - 40px) * 1.77778 + 40px)}
-  [data-pagina="afiche"]:not(.render) #vista:has(#post.banner) #lienzo{height:calc((100vw - 40px) * .20833 + 40px)}
-  [data-pagina="afiche"]:not(.render) #vista:has(#post.chico) #lienzo{height:calc((100vw - 40px) * .33333 + 40px)}
-  .pista{padding-bottom:16px}
-}
-@media (prefers-reduced-motion:reduce){
-  [data-pagina="afiche"] *{transition:none!important}
-}
+/* afiche.html — el editor (Inter y los tokens del sitio) y el afiche que se exporta (Montserrat, medidas fijas). */
+:root{
+    --azul:#243B60;
+    --azul-osc:color-mix(in srgb, var(--azul) 62%, #000);
+    --azul-texto:color-mix(in srgb, var(--azul) 82%, #000);
+  }
+  *{box-sizing:border-box}
+
+  /* ------------------------------------------------ armazón: cabecera y panel a la izquierda, afiche a la derecha */
+  [data-pagina="afiche"]{margin:0;background:var(--pagina);color:var(--texto);font-family:var(--fuente,Inter,system-ui,sans-serif);
+    display:grid;grid-template-columns:376px minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);grid-template-areas:"cab vista" "panel vista";
+    height:100vh;height:100dvh;overflow:hidden}
+  .cab{grid-area:cab;background:var(--sup);border-right:1px solid var(--divider);padding:24px 24px 6px}
+  .cab .bp-editor-header{margin-bottom:20px}
+  .cab .bp-theme{display:grid;place-items:center;width:36px;height:36px;padding:0;border:1px solid var(--divider);border-radius:50%;background:transparent;color:var(--texto);cursor:pointer}
+  .volver{display:inline-flex;align-items:center;gap:2px;margin-left:-4px;font-size:14px;font-weight:500;color:var(--accion-texto);text-decoration:none}
+  .volver:hover{text-decoration:underline;text-underline-offset:3px}
+  .volver svg{width:18px;height:18px}
+  .cab h1{font-size:26px;font-weight:700;letter-spacing:-.03em;line-height:1.15;margin:6px 0 0}
+  #panel{grid-area:panel;background:var(--sup);border-right:1px solid var(--divider);overflow:auto;overscroll-behavior:contain;padding:18px 24px 56px}
+  #vista{grid-area:vista;background:var(--campo);display:flex;flex-direction:column;min-width:0;min-height:0}
+
+  /* ------------------------------------------------ piezas del editor */
+  svg.i{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+  #panel h2{font-size:15px;font-weight:600;letter-spacing:-.01em;line-height:1.3;margin:0}
+  #panel label{display:block;font-size:13px;font-weight:500;color:var(--apagado);margin:14px 0 6px}
+  #panel label.boton{display:inline-flex;margin:0;font-size:14px;color:var(--texto)}   /* «Elegir» es un botón aunque sea un label */
+  .valor{float:right;font-weight:400;font-variant-numeric:tabular-nums;color:var(--apagado)}
+  .oculto-v{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  #panel :is(input[type=text],input[type=url],input[type=number],select,textarea){width:100%;padding:10px 12px;border:0;border-radius:10px;
+    background:var(--relleno);color:var(--texto);font:400 15px/1.4 var(--fuente,Inter,system-ui,sans-serif)}
+  #panel :is(input,select,textarea):focus-visible{outline:none;box-shadow:inset 0 0 0 2px var(--accion)}
+  #panel ::placeholder{color:var(--rotulo)}
+  #panel textarea{resize:vertical;min-height:68px}
+  #panel input[type=range]{display:block;width:100%;min-height:32px;margin:0;accent-color:var(--texto)}
+  #panel input[type=color]{display:block;width:100%;height:42px;padding:4px;border:0;border-radius:10px;background:var(--relleno);cursor:pointer}
+  .fila{display:flex;gap:10px}.fila>*{flex:1;min-width:0}
+  .ayuda{font-size:13px;line-height:1.5;color:var(--apagado);margin:10px 0 0}
+  .botones{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:14px}
+  .aviso{margin:12px 0 0;padding:11px 14px;border-radius:12px;background:var(--aviso-mal);color:var(--texto);font-size:13px;line-height:1.45}
+
+  :is(.sec,.principal,.boton){position:relative;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;padding:0 14px;
+    border:0;border-radius:10px;font:500 14px/1 var(--fuente,Inter,system-ui,sans-serif);text-decoration:none;cursor:pointer;
+    transition:background var(--motion-fast,.15s)}
+  .sec{background:var(--sup-alta);color:var(--texto)}
+  .sec:hover:not(:disabled){background:color-mix(in srgb,var(--sup-alta) 86%,var(--texto))}
+  .sec svg{width:16px;height:16px;margin-left:-2px}
+  .sec.peligro{background:var(--alerta);color:var(--texto)}
+  .sec.peligro:hover{background:color-mix(in srgb,var(--alerta) 85%,var(--texto))}
+  .principal{background:var(--accion);color:var(--sobre-accion);font-weight:600}
+  .principal:hover{background:color-mix(in srgb,var(--accion) 88%,#000)}
+  .icono{display:grid;place-items:center;width:40px;height:40px;padding:0;border:0;border-radius:10px;background:transparent;color:var(--texto);cursor:pointer;transition:background var(--motion-fast,.15s)}
+  .icono:hover:not(:disabled){background:var(--sup-alta)}
+  .icono svg{width:20px;height:20px}
+  :is(button,summary):disabled{opacity:.4;cursor:default}
+  :is(button,summary,a):focus-visible,:is(.boton,.item):focus-within{outline:2px solid var(--accion);outline-offset:2px}
+  :is(.boton,.item) input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+
+  /* interruptor: apagado en superficie, prendido en verde (lo encendido va en verde) */
+  #panel .interruptor{display:inline-flex;align-items:center;gap:10px;margin:0;font-size:13px;color:var(--apagado);cursor:pointer}
+  #panel .interruptor.ancho{display:flex;justify-content:space-between;margin-top:12px;font-size:14px;color:var(--texto)}
+  .interruptor input{appearance:none;position:relative;flex:none;width:40px;height:24px;margin:0;border-radius:12px;background:var(--sup-alta);
+    box-shadow:inset 0 0 0 1px var(--divider);cursor:pointer;transition:background var(--motion-fast,.15s)}
+  .interruptor input::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;
+    box-shadow:0 1px 3px #0f1c3040;transition:transform var(--motion-fast,.15s)}
+  .interruptor input:checked{background:var(--ok);box-shadow:none}
+  .interruptor input:checked::after{transform:translateX(16px)}
+  .interruptor input:focus-visible{outline:2px solid var(--accion);outline-offset:2px}
+
+  /* pestañas (control segmentado del sistema) */
+  /* el riel va en el velo de los campos: se separa de la superficie de día y de noche, y la pestaña elegida sube a la superficie */
+  #panel .pestanas,.barra .formatos{border:0;background:var(--relleno)}   /* gana a .seg de sistema.css, que carga después */
+  .pestanas{display:grid;grid-template-columns:repeat(3,1fr);margin-bottom:18px}
+  .pestanas button{min-height:40px;border:0;background:transparent;color:var(--apagado);font:500 14px var(--fuente,Inter,system-ui,sans-serif);cursor:pointer}
+  .pestanas button[aria-selected="true"]{font-weight:600}
+
+  /* grupos de una pestaña: se separan con una línea, no con cajas dentro de cajas */
+  .grupo{padding:18px 0}
+  .grupo:first-child{padding-top:2px}
+  .grupo + .grupo{border-top:1px solid var(--divider)}
+  .grupo-cab{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:28px}
+  .campos{transition:opacity var(--motion-fast,.15s)}
+  .grupo:has([data-mostrar]:not(:checked)) .campos{opacity:.45}
+
+  /* lo elegido en el afiche: anillo de tinta, como todo lo elegido */
+  .elegido{margin:0 0 10px;padding:14px 16px 16px;border-radius:12px;background:var(--campo);box-shadow:inset 0 0 0 2px var(--texto)}
+  .elegido-cab{display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .elegido-cab .icono{width:34px;height:34px;margin:-6px -8px -6px 0}
+  .elegido-cab .icono svg{width:18px;height:18px}
+  /* modos: fija (fecha, torneo…), extra (texto agregado), eximg (imagen agregada), img (logo o título) */
+  .elegido:not([data-modo="extra"]) .soloExtra,.elegido:not([data-modo="fija"]) .soloFija,
+  .elegido:not([data-modo="img"]) .soloImg,.elegido:not([data-modo="eximg"]) .soloEximg,
+  .elegido:is([data-modo="img"],[data-modo="eximg"]) .soloLetra,.elegido[data-modo="img"] .soloPos,
+  .elegido:is([data-modo="fija"],[data-modo="img"]) .soloAgregada{display:none}
+  .exacta{margin-top:14px}
+  .exacta summary{display:inline-flex;align-items:center;min-height:32px;font-size:13px;font-weight:500;color:var(--apagado);cursor:pointer;list-style:none}
+  .exacta summary::-webkit-details-marker{display:none}
+  .exacta summary::after{content:"";width:6px;height:6px;margin-left:8px;border:solid currentColor;border-width:0 1.6px 1.6px 0;transform:rotate(45deg) translateY(-2px);transition:transform var(--motion-fast,.15s)}
+  .exacta[open] summary::after{transform:rotate(-135deg) translate(-1px,-1px)}
+  .exacta .fila label{margin-top:6px}
+
+  /* imágenes: miniatura, nombre y botones en una fila */
+  .ranura{display:grid;grid-template-columns:56px minmax(0,1fr) auto;align-items:center;gap:14px}
+  .ranura .ayuda{margin-top:2px}
+  .ranura .botones{margin:0;flex-wrap:nowrap}
+  .ranura + label{margin-top:18px}
+  .mini{display:grid;place-items:center;width:56px;height:56px;border-radius:10px;overflow:hidden;background:var(--campo);color:var(--rotulo)}
+  .mini img{width:100%;height:100%;object-fit:cover}
+  .mini.contener img{object-fit:contain;padding:6px}
+  .mini svg{width:22px;height:22px}
+  .mini:has(img[src]) svg{display:none}
+
+  /* diseño: colores y cajas agregadas */
+  .muestras{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+  .muestras button{width:34px;height:34px;padding:0;border:0;border-radius:50%;cursor:pointer;box-shadow:inset 0 0 0 1px #ffffff2e;transition:box-shadow var(--motion-fast,.15s)}
+  .muestras button[aria-pressed="true"]{box-shadow:0 0 0 2px var(--sup),0 0 0 4px var(--texto)}
+  .color-fila{align-items:flex-end}
+  .color-fila > .sec{flex:none;min-height:42px}
+  .lista{display:grid;gap:6px;margin:14px 0 0;padding:0;list-style:none}
+  .lista button{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:44px;padding:0 14px;border:0;border-radius:10px;
+    background:var(--campo);color:var(--texto);font:500 14px var(--fuente,Inter,system-ui,sans-serif);text-align:left;cursor:pointer}
+  .lista button span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .lista small{flex:none;font-size:12px;font-weight:400;color:var(--apagado)}
+  .lista button[aria-pressed="true"]{background:var(--texto);color:var(--pagina)}
+  .lista button[aria-pressed="true"] small{color:inherit;opacity:.75}
+  .lista .vacia{font-size:13px;line-height:1.5;color:var(--apagado)}
+
+  /* ------------------------------------------------ barra de arriba: formato, deshacer y descargar */
+  .barra{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;background:var(--sup);border-bottom:1px solid var(--divider)}
+  .formatos{display:flex}
+  .formatos button{display:grid;justify-items:center;align-content:center;gap:2px;min-height:44px;padding:0 10px;border:0;background:transparent;
+    color:var(--apagado);font:500 14px/1.15 var(--fuente,Inter,system-ui,sans-serif);cursor:pointer}
+  .formatos button[aria-pressed="true"]{color:var(--texto);font-weight:600}
+  .formatos small{font-size:11px;font-weight:400;color:var(--apagado);font-variant-numeric:tabular-nums}
+  @media(max-width:1320px){.formatos small{display:none}}
+  .acciones{display:flex;align-items:center;gap:4px;margin-left:auto}
+  .partido{display:flex;margin-left:6px}
+  .partido > .principal{border-radius:10px 0 0 10px}
+  .partido summary.principal{padding:0 10px;border-radius:0 10px 10px 0;box-shadow:inset 1px 0 0 color-mix(in srgb,var(--sobre-accion) 35%,transparent)}
+  .partido summary svg{width:18px;height:18px}
+  details.menu{position:relative}
+  details.menu > summary{list-style:none}
+  details.menu > summary::-webkit-details-marker{display:none}
+  .menu-lista{position:absolute;right:0;top:calc(100% + 8px);z-index:10;display:grid;min-width:240px;padding:6px;border-radius:12px;background:var(--sup);
+    box-shadow:0 14px 34px #0f1c3029,0 2px 6px #0f1c301a}
+  .menu-lista :is(button,.item){position:relative;display:flex;align-items:center;min-height:42px;margin:0;padding:0 12px;border:0;border-radius:8px;background:transparent;
+    color:var(--texto);font:400 14px var(--fuente,Inter,system-ui,sans-serif);text-align:left;cursor:pointer}
+  .menu-lista :is(button,.item):hover{background:var(--campo)}
+  .menu-lista hr{margin:6px 4px;border:0;border-top:1px solid var(--divider)}
+
+  /* ------------------------------------------------ lienzo */
+  #lienzo{position:relative;flex:1;min-height:0;display:grid;place-items:center;overflow:hidden;transition:box-shadow var(--motion-fast,.15s)}
+  #vista.soltar #lienzo{box-shadow:inset 0 0 0 3px var(--texto)}
+  #marco{position:relative;box-shadow:0 12px 32px #0f1c3029}
+  .agregar{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding:4px 16px 10px}
+  .agregar :is(.sec,.boton){background:var(--sup);box-shadow:0 1px 3px #0f1c3014}
+  .agregar :is(.sec,.boton):hover{background:var(--sup-alta)}
+  .agregar svg{width:16px;height:16px;margin-left:-2px}
+  .pista{margin:0;padding:0 20px 14px;min-height:34px;text-align:center;font-size:13px;line-height:1.5;color:var(--apagado)}
+
+  /* ------------------------------------------------ el post */
+  #post{--arriba:0px;--abajo:0px;position:absolute;left:0;top:0;width:1080px;height:1350px;overflow:hidden;transform-origin:0 0;
+        background:radial-gradient(120% 90% at 50% 20%, #304768 0%, #1B2C49 55%, #121E30 100%);
+        font-family:Montserrat,sans-serif;cursor:grab;user-select:none}
+  #post.arrastrando{cursor:grabbing}
+  #post.historia{height:1920px;--arriba:250px;--abajo:312px}
+  #post.banner{width:1920px;height:400px}
+  #post.chico{width:600px;height:200px}
+  /* a 600×200 el relleno, las esquinas y la sombra del post se comen la caja: a escala (k = .35 en aPng) */
+  #post.chico :is(.azul,.blanca,#info){border-radius:5.6px;box-shadow:0 5px 12px rgba(0,0,0,.42)}
+  #post.chico .azul{box-shadow:inset 0 2px 0 rgba(255,255,255,.28),0 5px 12px rgba(0,0,0,.45)}
+  #post.chico #info{padding:0 8px 0 12px}
+  #post.chico #fecha{padding:0 4px}
+  #post.chico #fMes{margin-top:3px}
+  #post.chico #qr{padding:4px}
+  #post.chico #inscribe{padding:4px 8px}
+  #post.chico #direccion{padding:0 8px}
+  #post.chico .extra{padding:4px 8px}
+  #post > *{position:absolute}
+  #fondo{max-width:none;pointer-events:none}
+  #velo{inset:0;background:#000;pointer-events:none}
+  #logo,#titulo{cursor:grab;touch-action:none;user-select:none;-webkit-user-drag:none}   /* se arrastran (afiche.html) */
+  #post.arrastrando :is(#logo,#titulo){cursor:grabbing}
+  body.render :is(#logo,#titulo){cursor:default}
+  #titulo{transform:translateX(-50%)}
+
+  .azul{background:linear-gradient(180deg, var(--azul) 0%, var(--azul-osc) 100%);color:#fff;border-radius:16px;
+        box-shadow:inset 0 2px 0 rgba(255,255,255,.28), 0 14px 34px rgba(0,0,0,.45)}
+  .linea{white-space:nowrap;overflow:hidden;width:100%}
+
+  /* Las cajas se ubican desde el script (left, top, width, min-height): ver P.pos y P.cajas. */
+  [data-caja]{cursor:move}
+  [data-caja] > *{flex-shrink:0}   /* que el texto no se aplaste: así se nota cuando no cabe */
+  .blanca,#info{background:#fff;border-radius:16px;color:var(--azul-texto);box-shadow:0 14px 34px rgba(0,0,0,.4)}
+  #info{padding:0 26px 0 40px;display:flex;flex-direction:column;justify-content:center;gap:2px}
+  #iHora{font-weight:500;font-size:27px;line-height:1.15}
+  #iEvento{font-weight:800;font-size:37px;line-height:1.1;letter-spacing:.01em}
+  #iDetalle{font-weight:500;font-size:28px;line-height:1.15}
+
+  #fecha{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 12px}
+  #fDia{font-weight:800;font-size:150px;line-height:.9;letter-spacing:-.03em;text-align:center}
+  #fMes{font-weight:700;font-size:38px;line-height:1.1;margin-top:8px;text-align:center}
+
+  #qr{padding:10px;display:flex}
+  #qrImg{width:100%;height:100%;object-fit:contain;pointer-events:none}
+  #inscribe{padding:12px 24px;display:flex;flex-direction:column;justify-content:center;
+            text-align:center;font-weight:700;font-size:24px;line-height:1.35;border:2px solid rgba(190,215,255,.45)}
+  #direccion{padding:0 24px;display:flex;align-items:center;justify-content:center;
+             font-weight:700;font-size:32px;border:2px solid rgba(190,215,255,.35)}
+  #direccion .linea{text-align:center}
+  #info .linea,#direccion .linea{white-space:normal}   /* estos se parten en renglones si hace falta */
+
+  /* cajas agregadas desde el panel */
+  .extra{display:flex;flex-direction:column;justify-content:center;padding:10px 24px;line-height:1.25}
+  .extra.azul{border:2px solid rgba(190,215,255,.4)}
+  .extra.texto{color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.6)}
+  #post .extra.imagen{display:block;padding:0}
+  .extra.imagen img{display:block;width:100%;height:100%;object-fit:contain;pointer-events:none}
+
+  /* ayudas del editor (no salen en el PNG): selección, guías de centro y lo que tapa Instagram en la historia */
+  #sel{pointer-events:none;outline:calc(3px / var(--s,1)) dashed #4da3ff;outline-offset:calc(4px / var(--s,1))}
+  #sel .asa{position:absolute;right:calc(-14px / var(--s,1));bottom:calc(-14px / var(--s,1));width:calc(22px / var(--s,1));height:calc(22px / var(--s,1));
+            border-radius:50%;background:#4da3ff;border:calc(2px / var(--s,1)) solid #fff;pointer-events:auto;cursor:nwse-resize;touch-action:none}
+  #guia{top:0;bottom:0;left:calc(50% - 1px);width:2px;background:#ff4d8d;pointer-events:none;display:none}
+  #guiaH{left:0;right:0;top:calc(50% - 1px);height:2px;background:#ff4d8d;pointer-events:none;display:none}
+  #zonas{inset:0;pointer-events:none;display:none}
+  #post.historia.zonas #zonas{display:block}
+  .zona{position:absolute;left:0;right:0;display:grid;place-items:center;
+        background:repeating-linear-gradient(135deg,rgba(255,77,141,.16) 0 18px,transparent 18px 36px);border:3px dashed rgba(255,77,141,.75)}
+  .zona.arriba{top:0;height:250px;border-top:0}
+  .zona.abajo{bottom:0;height:312px;border-bottom:0}
+  .zona span{font:700 30px Montserrat,sans-serif;color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.6);letter-spacing:.02em}
+  body.render :is(#sel,#guia,#guiaH,#zonas){display:none!important}
+
+  /* ------------------------------------------------ ?render: solo el post */
+  body.render[data-pagina="afiche"]{display:block;height:auto;overflow:visible;background:transparent}
+  body.render :is(.cab,#panel,.barra,.agregar,.pista){display:none}
+  body.render #vista{display:block;overflow:visible;background:transparent}
+  body.render #lienzo{display:block;overflow:visible}
+  body.render #marco{box-shadow:none}
+  body.render #post{position:fixed;transform:none!important;cursor:default}
+
+/* ------------------------------------------------ celular: la cabecera, el afiche con su barra y abajo el panel */
+@media(max-width:760px){
+  [data-pagina="afiche"]:not(.render){grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto;grid-template-areas:"cab" "vista" "panel";
+    height:auto;min-height:100dvh;overflow:visible}
+  .cab{border-right:0;padding:20px 20px 16px}
+  .cab .bp-editor-header{margin-bottom:14px}
+  .cab h1{font-size:22px}
+  #panel{border-right:0;overflow:visible;padding:20px 20px 48px}
+  .barra{padding:12px 16px;gap:10px}
+  .formatos{display:grid;grid-template-columns:repeat(4,1fr);width:100%}
+  .formatos button{padding:0 4px;font-size:13px}
+  .formatos small{display:none}
+  .acciones{width:100%}
+  .partido{margin-left:auto}
+  :is(.sec,.principal,.boton){min-height:44px}
+  .icono{width:44px;height:44px}
+  [data-pagina="afiche"]:not(.render) #lienzo{flex:none;height:calc((100vw - 40px) * 1.25 + 40px)}
+  [data-pagina="afiche"]:not(.render) #vista:has(#post.historia) #lienzo{height:calc((100vw - 40px) * 1.77778 + 40px)}
+  [data-pagina="afiche"]:not(.render) #vista:has(#post.banner) #lienzo{height:calc((100vw - 40px) * .20833 + 40px)}
+  [data-pagina="afiche"]:not(.render) #vista:has(#post.chico) #lienzo{height:calc((100vw - 40px) * .33333 + 40px)}
+  .pista{padding-bottom:16px}
+  .agregar{padding:8px 16px 6px}
+}
+@media (prefers-reduced-motion:reduce){
+  [data-pagina="afiche"] *{transition:none!important}
+}
