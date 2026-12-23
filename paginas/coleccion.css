@@ -545,19 +545,19 @@
 #tabColeccion .mn-tapa.grande{width:30px;height:41px;border-radius:2px 7px 7px 2px}
 #tabColeccion .mn-tapa.grande::after{left:7px;top:-3px;width:5px;height:10px}
 /* en el celular sube desde abajo, con el fondo oscurecido */
-#tabColeccion #coMenu.hoja{left:0;right:0;bottom:0;top:auto;width:100%;max-width:none;max-height:86vh;overflow-y:auto;border-radius:20px 20px 0 0;border-width:1px 0 0;padding-bottom:env(safe-area-inset-bottom)}
-#tabColeccion #coMenu.hoja::backdrop{background:#0A122080}
-#tabColeccion #coMenu.hoja[open]{animation:coHoja .26s var(--co-ease)}
+#tabColeccion #coMenu.co-hoja{left:0;right:0;bottom:0;top:auto;width:100%;max-width:none;max-height:86vh;overflow-y:auto;border-radius:20px 20px 0 0;border-width:1px 0 0;padding-bottom:env(safe-area-inset-bottom)}
+#tabColeccion #coMenu.co-hoja::backdrop{background:#0A122080}
+#tabColeccion #coMenu.co-hoja[open]{animation:coHoja .26s var(--co-ease)}
 @keyframes coHoja{from{transform:translateY(40px);opacity:.4}}
-#tabColeccion .hoja #coMenuC::before{content:"";display:block;width:40px;height:4px;margin:9px auto 0;border-radius:9px;background:var(--divider)}
-#tabColeccion .hoja .mn-cab{padding:12px 18px 14px}
-#tabColeccion .hoja .mn-cab .carta{width:46px}
-#tabColeccion .hoja .mn-cab b{font-size:16px}
-#tabColeccion .hoja .mn-l{padding:8px 10px 14px}
-#tabColeccion .hoja .mn-l > button{min-height:50px;font-size:15.5px;gap:14px;padding-inline:12px}
-#tabColeccion .hoja .mn-l > button .ico{width:21px;height:21px}
-#tabColeccion .hoja .mn-cant{padding:8px 8px 10px 12px;font-size:15.5px}
-#tabColeccion .hoja .mn-cant button{width:44px;height:44px}
+#tabColeccion .co-hoja #coMenuC::before{content:"";display:block;width:40px;height:4px;margin:9px auto 0;border-radius:9px;background:var(--divider)}
+#tabColeccion .co-hoja .mn-cab{padding:12px 18px 14px}
+#tabColeccion .co-hoja .mn-cab .carta{width:46px}
+#tabColeccion .co-hoja .mn-cab b{font-size:16px}
+#tabColeccion .co-hoja .mn-l{padding:8px 10px 14px}
+#tabColeccion .co-hoja .mn-l > button{min-height:50px;font-size:15.5px;gap:14px;padding-inline:12px}
+#tabColeccion .co-hoja .mn-l > button .ico{width:21px;height:21px}
+#tabColeccion .co-hoja .mn-cant{padding:8px 8px 10px 12px;font-size:15.5px}
+#tabColeccion .co-hoja .mn-cant button{width:44px;height:44px}
 /* la carta en grande */
 #tabColeccion #coVC{width:auto;max-width:94vw;background:none;box-shadow:none;overflow:visible}
 #tabColeccion #coVC img{display:block;max-height:86vh;max-width:min(92vw,470px);border-radius:4.6%/3.3%;box-shadow:0 30px 60px -22px #000d;cursor:zoom-out}
@@ -624,3 +624,38 @@
 #tabColeccion .b-cab h4{margin-bottom:0}
 /* el panel junto a la carpeta: 3 columnas y su propio scroll, para que 40 resultados no alarguen la página */
 #tabColeccion #coPRes{grid-template-columns:repeat(3,minmax(0,1fr));max-height:min(620px,72vh);overflow-y:auto;overscroll-behavior:contain}
+
+/* ═══ Busco y cambio: grilla de cartas, como los bolsillos ═══ */
+#tabColeccion .co-gr{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:18px 14px}
+#tabColeccion .co-gr > li{min-width:0}
+#tabColeccion .gc{position:relative;display:flex;flex-direction:column;gap:3px;width:100%;min-width:0;padding:0;border:0;background:none;color:inherit;text-align:left;font:inherit;cursor:pointer;user-select:none;-webkit-touch-callout:none}
+#tabColeccion .gc .carta,#tabColeccion .gc .sin-foto{margin-bottom:6px;transition:transform .18s var(--co-ease),box-shadow .18s}
+#tabColeccion .gc:hover .carta{transform:translateY(-3px);box-shadow:0 10px 20px -10px #000c}
+#tabColeccion .gc:focus-visible{outline:2px solid var(--accion);outline-offset:4px;border-radius:6px}
+#tabColeccion .gc b{font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#tabColeccion .gc small{font-size:11.5px;color:var(--apagado);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#tabColeccion .gc small.q{color:var(--texto);opacity:.8}
+#tabColeccion .gc .valor{font-size:13px;font-weight:700;color:var(--ok)}
+#tabColeccion .gc .st{position:absolute;top:6px;right:6px;z-index:2;font-style:normal;font-size:10.5px;font-weight:700;background:#F3CF64;color:#192B49;border-radius:999px;padding:1px 7px}
+#tabColeccion .gc .st.urg{right:auto;left:6px;background:var(--aviso-accion);color:var(--podio1-texto)}
+#tabColeccion .co-gr .vacia,#tabColeccion .co-gr > p{grid-column:1/-1;color:var(--apagado);font-size:13.5px;padding:8px 0}
+#tabColeccion .card > .ab-acc{margin-top:14px}
+#tabColeccion [data-vista="cambio"] .qr-c{margin-top:18px}
+#tabColeccion #coKF{width:100%}
+@media (min-width:981px){ #tabColeccion .solo-angosto{display:none} }
+@media (max-width:640px){
+  #tabColeccion .co-gr{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 10px}
+  #tabColeccion .gc b{font-size:12px}
+  #tabColeccion .gc small,#tabColeccion .gc .valor{font-size:11px}
+  #tabColeccion .card > .ab-acc{margin-right:-16px}
+}
+
+/* Carpetas: «Mis carpetas» o «Por set» */
+#tabColeccion .co-modo{display:inline-grid;grid-auto-flow:column;margin:0 0 18px}
+#tabColeccion .co-modo[hidden],#tabColeccion.en-carpeta > .co-modo{display:none}
+#tabColeccion .co-cambio{margin-top:18px}
+#tabColeccion .gc .sin-precio{font-size:12px;font-weight:600;color:var(--accion-texto,var(--accion))}
+/* precio dentro del menú de una carta a la venta */
+#tabColeccion .mn-precio{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:8px;padding:4px 6px 8px 10px;font-size:14px;font-weight:500}
+#tabColeccion .mn-precio input{min-width:0;padding:8px 10px;font-weight:700}
+#tabColeccion .co-hoja .mn-precio{padding:8px 8px 10px 12px;font-size:15.5px}

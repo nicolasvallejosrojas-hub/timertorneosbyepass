@@ -90,7 +90,7 @@ export function montarCruce({ db, uid, F, datos, guardar, nuevaClave, avisar, im
     if (nombre === null) miNombre().then(pintar);
   }
   let qrImgDe = () => "", QR = null;
-  import("./qr.js?v=fbfdcc48f1d2").then(m => { QR = m; qrImgDe = m.qrImg; pintar(); });
+  import("./qr.js?v=30fa0bf4d191").then(m => { QR = m; qrImgDe = m.qrImg; pintar(); });
   const AVISO = "Las imágenes, PDF y QR que ya compartiste van a dejar de funcionar.";
   caja.onclick = ev => {
     const b = ev.target.closest("[data-qr]"); if (!b) return;
@@ -148,7 +148,7 @@ export function montarCruce({ db, uid, F, datos, guardar, nuevaClave, avisar, im
       } else {
         const c = D.cartas[ck]; if (!c) continue;
         if (c.c <= 1) r["cartas/" + ck] = null;
-        else { r[`cartas/${ck}/c`] = c.c - 1; r[`cartas/${ck}/x`] = c.x > 1 ? Math.min(c.x - 1, c.c - 1) : null; }
+        else { r[`cartas/${ck}/c`] = c.c - 1; r[`cartas/${ck}/x`] = c.x > 1 ? Math.min(c.x - 1, c.c - 1) : null; if (c.y > c.c - 1) r[`cartas/${ck}/y`] = c.c - 1 || null; }
       }
     }
     guardar(r, ["Cambio anotado", "Tu colección y tu busco quedaron al día."]).then(() => dlg.close());
