@@ -11,7 +11,7 @@
    dibujar({ plantilla, fmt, busco, cambio, textos, fondo, mov, foto, modo, qr }) → { canvas, cajas: [{ k, X, Y, w, h }] }
    modo "venta": las cartas para cambio con su precio (van en busco; la plantilla Oferta no aplica). max = cuántas caben
    en una imagen: el PDF las reparte en hojas de ese tamaño.
-     busco: [{ k, n, s, num, img, l?, nota }]   cambio: [{ k, n, img, x, nota }]   img = ruta TCGdex o ""   foto(ruta, "low"|"high") → url
+     busco: [{ k, n, s, num, img, l?, nota, precio? }]   precio (venta) = texto que va sobre la carta, abajo al centro   cambio: [{ k, n, img, x, nota }]   img = ruta TCGdex o ""   foto(ruta, "low"|"high") → url
    ============================================================ */
 const W = 1080, ALTO = { post: 1350, historia: 1920 };
 /* la firma al pie de todas las imágenes y PDF: invita a armar la propia */
@@ -65,8 +65,15 @@ function carta(x, b, im, X, Y, w, h, fondo, tinta){
   }
   x.restore();
 }
+/* venta: el precio en una píldora sobre la parte de abajo de la carta (la etiqueta de abajo se corta si es larga) */
+function precio(x, t, X, Y, w, h, { fondo, tinta }){
+  const f = Math.max(14, w * .12); x.font = `800 ${f}px Inter`;
+  const pw = Math.min(w * .92, x.measureText(t).width + f * 1.1), ph = f * 1.5, py = Y + h - ph - w * .05;
+  x.fillStyle = fondo; caja(x, X + (w - pw) / 2, py, pw, ph, ph / 2); x.fill();
+  x.fillStyle = tinta; x.textAlign = "center"; x.fillText(corto(x, t, pw - f * .5), X + w / 2, py + ph / 2 + f * .36);
+}
 /* pone las cartas (en su celda o donde las dejó la persona) con su etiqueta; anota dónde quedó cada una */
-async function poner(x, ls, g, d, { fondo = "#26324A", tinta = "#DCE2EE", marco = null, sombra = null, etiqueta, color, lab }){
+async function poner(x, ls, g, d, { fondo = "#26324A", tinta = "#DCE2EE", marco = null, sombra = null, etiqueta, color, lab, pildora = { fondo: "#F58D76", tinta: "#101A2C" } }){
   const ims = await fotos(ls, g.w * 1.5, d.foto), mov = d.mov || {}, esc = d.esc || {};
   /* cada carta puede tener su tamaño (esc); sin mover, queda centrada en su celda */
   const cs = ls.map((b, i) => { const s = esc[b.k] || 1, w = g.w * s, h = g.h * s, [gx, gy] = g.pos(i);
@@ -77,8 +84,9 @@ async function poner(x, ls, g, d, { fondo = "#26324A", tinta = "#DCE2EE", marco 
     if (marco){ x.fillStyle = marco; if (sombra){ x.shadowColor = sombra; x.shadowBlur = 10; } x.fillRect(X - m, Y - m, w + 2 * m, h + 2 * m); x.shadowColor = "transparent"; }
     else if (sombra){ x.shadowColor = sombra; x.shadowBlur = 16; x.shadowOffsetY = 4; x.fillStyle = "#000"; caja(x, X, Y, w, h, w * .045); x.fill(); x.shadowColor = "transparent"; x.shadowOffsetY = 0; }
     carta(x, b, im, X, Y, w, h, fondo, tinta);
+    if (b.precio) precio(x, b.precio, X, Y, w, h, pildora);
     const t = etiqueta(b);
-    if (t){ x.fillStyle = color; x.textAlign = "center"; x.font = `600 ${Math.min(28, Math.max(13, w * .085))}px Inter`; x.fillText(corto(x, t, w + 10), X + w / 2, Y + h + lab * Math.max(1, w / g.w)); }
+    if (t){ x.fillStyle = color; const s = Math.min(28, Math.max(13, w * .085)); ajustado(x, t, X + w / 2, Y + h + lab * Math.max(1, w / g.w), w + 10, k => `600 ${k}px Inter`, s, Math.min(s, 11)); }   // achica hasta 11 px antes de cortar
     d.cajas.push({ k: b.k, X, Y, w, h });
   }
 }
@@ -130,7 +138,7 @@ export const PLANTILLAS = {
       raya(y); y += 26;
       const B = d.qr ? lado(d.qr, 130) : 0, bottom = H - (t.pie || B ? (H > 1400 ? 340 : 280) : 110), ls = celdas(d.busco, 24, "b:mas");
       await poner(x, ls, grilla(ls.length, 80, y, W - 160, bottom - y, 24, 40, d.tam), d,
-        { fondo: "#CDBB98", tinta, marco: "#FBF5E8", sombra: "rgba(60,40,20,.3)", etiqueta: b => b.nota && b.nota.toUpperCase(), color: tinta, lab: 34 });
+        { fondo: "#CDBB98", tinta, marco: "#FBF5E8", sombra: "rgba(60,40,20,.3)", etiqueta: b => b.nota && b.nota.toUpperCase(), color: tinta, lab: 34, pildora: { fondo: tinta, tinta: "#FBF5E8" } });
       if (t.pie || B){
         y = bottom + 20; raya(y);
         const cx = B ? (80 + W - 80 - B - 24) / 2 : W / 2, an = B ? W - 160 - B - 48 : W - 180;
