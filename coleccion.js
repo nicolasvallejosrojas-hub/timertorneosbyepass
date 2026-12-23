@@ -94,7 +94,20 @@ const ICO = {
   son: '<svg class="ico" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z"/><path class="ondas" d="M15.5 9a4 4 0 010 6M18 6.5a7.5 7.5 0 010 11"/></svg>',
   cerca: '<svg class="ico" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>',
   cerrar: '<svg class="ico" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>',
-  lupa: '<svg class="ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg>'
+  lupa: '<svg class="ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg>',
+  menos: '<svg class="ico" viewBox="0 0 24 24"><path d="M5 12h14"/></svg>',
+  atras: '<svg class="ico" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>',
+  adelante: '<svg class="ico" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>',
+  lapiz: '<svg class="ico" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg>',
+  ojo: '<svg class="ico" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg>',
+  cambio: '<svg class="ico" viewBox="0 0 24 24"><path d="M4 8h14l-3.5-3.5M20 16H6l3.5 3.5"/></svg>',
+  mover: '<svg class="ico" viewBox="0 0 24 24"><path d="M12 3v18M3 12h18M9 6l3-3 3 3M9 18l3 3 3-3M6 9l-3 3 3 3M18 9l3 3-3 3"/></svg>',
+  carpeta: '<svg class="ico" viewBox="0 0 24 24"><path d="M3 7.5A2.5 2.5 0 015.5 5H9l2 2h7.5A2.5 2.5 0 0121 9.5v7a2.5 2.5 0 01-2.5 2.5h-13A2.5 2.5 0 013 16.5z"/></svg>',
+  imagen: '<svg class="ico" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></svg>',
+  basura: '<svg class="ico" viewBox="0 0 24 24"><path d="M4 7h16M9.5 7V4.5h5V7M6.5 7l1 13h9l1-13M10 11v5.5M14 11v5.5"/></svg>',
+  paleta: '<svg class="ico" viewBox="0 0 24 24"><path d="M12 3a9 9 0 100 18c1.4 0 2-.9 2-1.9 0-1.2-1-1.6-1-2.6s.8-1.5 1.8-1.5H17a4 4 0 004-4C21 6.5 17 3 12 3z"/><circle cx="7.5" cy="11.5" r="1"/><circle cx="10" cy="7.5" r="1"/><circle cx="15" cy="7.5" r="1"/></svg>',
+  venta: '<svg class="ico" viewBox="0 0 24 24"><path d="M3.5 12.5V4.5a1 1 0 011-1h8l8 8a1.5 1.5 0 010 2.1l-6.9 6.9a1.5 1.5 0 01-2.1 0z"/><circle cx="8" cy="8" r="1.6"/></svg>',
+  imprimir: '<svg class="ico" viewBox="0 0 24 24"><path d="M7 9V3.5h10V9M7 17H4.5v-7.5h15V17H17M7 14h10v6.5H7z"/></svg>'
 };
 
 export async function montar(db, uid, raiz){
@@ -107,7 +120,7 @@ export async function montar(db, uid, raiz){
   let vista = "carpetas", sel = null, hojaC = 0, ordenando = false, arr = null, moviendo = false, tomada = null, arrC = null;
   let setSel = null, sVista = "num", sFiltro = "todas", sHoja = 0, elegida = null, SET = null;
   /* Celular vertical: la carpeta muestra una página (lado 0 = izquierda, 1 = derecha) y se voltea; en horizontal, las dos. */
-  const UNA = matchMedia("(max-width:640px) and (orientation:portrait)"), ANGOSTO = matchMedia("(max-width:980px)");
+  const UNA = matchMedia("(max-width:640px) and (orientation:portrait)"), ANGOSTO = matchMedia("(max-width:980px)"), FINO = matchMedia("(pointer:fine)");
   let ladoC = 0, ladoS = 0;
   const unaPag = (ab, lado) => { ab.classList.toggle("una", UNA.matches); ab.dataset.lado = lado; };
   /* «Hoja 2 de 5» o, de a una página, «Página 3 de 10»; y si se puede ir atrás o adelante */
@@ -127,15 +140,21 @@ export async function montar(db, uid, raiz){
   <p class="co-cargando" id="coCarg">Cargando tu colección…</p>
 
   <section data-vista="carpetas" id="coCarp" hidden aria-label="Carpetas">
-    <div class="tit"><p class="co-nota0">Toca una carpeta para abrirla y agregarle cartas. Arrástralas para ordenarlas.</p>
+    <div class="tit est-tit"><div><h2>Tus carpetas</h2><p class="co-nota0" id="coEstNota"></p></div>
       <button class="btn chico" type="button" id="coOrd" aria-pressed="false">${ICO.ordenar}<span>Ordenar</span></button></div>
     <div class="estante" id="coEst" aria-label="Tus carpetas"></div>
     <div class="zona" id="coZona">
+      <div class="ab-cab"><button class="btn chico co-volver" type="button" id="coVolver">${ICO.atras}Carpetas</button><h2 id="coAbTit"></h2></div>
+      <div class="ab-acc" role="toolbar" aria-label="Opciones de la carpeta">
+        <button class="ab-b primario" type="button" id="coAbAg">${ICO.mas}<span>Agregar cartas</span></button>
+        <button class="ab-b" type="button" id="coMov" aria-pressed="false">${ICO.mover}<span>Mover cartas</span></button>
+        <button class="ab-b" type="button" id="coTapaBtn">${ICO.paleta}<span>Editar tapa</span></button>
+        <button class="ab-b" type="button" id="coCPdf" title="Imagen o PDF de venta con las cartas de esta carpeta">${ICO.venta}<span>PDF de venta</span></button>
+        <button class="ab-b" type="button" id="coCerca" title="También con doble clic o doble toque en la carpeta">${ICO.cerca}<span>Ver de cerca</span></button>
+        <button class="ab-b" type="button" id="coPx" title="Imprimir proxies de las cartas que te faltan">${ICO.imprimir}<span>Proxies</span></button>
+        <button class="ab-b" type="button" id="coSon" aria-pressed="true" title="Sonido al pasar las hojas">${ICO.son}<span>Sonido</span></button>
+      </div>
       <section class="mesa-c" aria-labelledby="coAbTit">
-        <div class="tit"><button class="btn chico co-volver" type="button" id="coVolver">‹ Mis carpetas</button><h2 id="coAbTit"></h2>
-          <span class="acc-c"><button class="btn primario chico co-movil" type="button" data-abrir="coleccion">${ICO.mas}Agregar</button><button class="btn chico" type="button" id="coMov" aria-pressed="false">${ICO.ordenar}<span>Mover</span></button>
-            <details class="mas"><summary class="btn chico">Más</summary><div class="mas-menu">
-              <button type="button" id="coCerca" title="También con doble clic o doble toque en la carpeta">${ICO.cerca}Ver de cerca</button><button type="button" id="coTapaBtn">Editar tapa</button><button type="button" id="coCPdf">PDF o imagen de venta de esta carpeta</button><button type="button" id="coPx">Imprimir proxies de las que faltan</button><button type="button" id="coSon">${ICO.son}Sonido al pasar las hojas</button></div></details></span></div>
         <div class="mesa-vista"><div class="abierto" id="coAb"><div class="pag" id="coIzq"></div><div class="lomoC"></div><div class="pag" id="coDer"></div><span class="tiradorC"></span></div></div>
         <div class="paginar"><button class="btn chico" type="button" id="coAnt">‹ Anterior</button><span id="coPag"></span><button class="btn chico" type="button" id="coSig">Siguiente ›</button></div>
         <p class="nota" id="coAbNota"></p>
@@ -267,6 +286,9 @@ export async function montar(db, uid, raiz){
     </div>
   </dialog>
 
+  <dialog class="co-menu" id="coMenu" aria-label="Opciones"><div id="coMenuC"></div></dialog>
+  <dialog class="co-dlg vista-c" id="coVC" aria-label="Carta en grande"><button class="cerrar" type="button" data-cerrar aria-label="Cerrar">${ICO.cerrar}</button><img alt="" data-cerrar></dialog>
+
   <dialog class="co-dlg chico" id="coEd" aria-labelledby="coEdN">
     <button class="cerrar" type="button" data-cerrar aria-label="Cerrar">${ICO.cerrar}</button><div class="dlg-der" id="coEdC"></div>
   </dialog>
@@ -278,12 +300,16 @@ export async function montar(db, uid, raiz){
   </dialog>
 
   <datalist id="coAcabados">${["Normal", "Holo", "Reverse", "Cosmos Holo", "Cosmos Holo promo", "Holo con sello", "Promo con sello", "Reverse Poké Ball", "Reverse Master Ball", "Reverse Energía", "Full Art", "Arte alternativo", "1.ª edición"].map(x => `<option value="${x}">`).join("")}</datalist>
-  <div class="aviso-flot co-toast" id="coToast" role="status"><span class="ic">${ICO.ok}</span><span><b id="coTB"></b><small id="coTS"></small></span></div>`;
+  <div class="aviso-flot co-toast" id="coToast" role="status"><span class="ic">${ICO.ok}</span><span><b id="coTB"></b><small id="coTS"></small></span><button type="button" class="co-desh" id="coTD" hidden>Deshacer</button></div>`;
 
   /* ── utilidades ── */
   let tId;
-  const avisar = (b, s = "") => { $("coTB").textContent = b; $("coTS").textContent = s; $("coToast").classList.add("on"); clearTimeout(tId); tId = setTimeout(() => $("coToast").classList.remove("on"), 2600); };
-  const guardar = (rutas, ok) => update(base, rutas).then(() => ok && avisar(...[].concat(ok))).catch(err => { console.warn("Mi colección: no se pudo guardar", err); avisar("No se pudo guardar", "Revisa la conexión e inténtalo de nuevo."); });
+  /* deshacer: si viene, el aviso trae «Deshacer» y dura más */
+  /* con una ventana modal abierta el aviso va dentro de ella: si no, queda detrás del fondo oscuro */
+  const avisar = (b, s = "", deshacer) => { (raiz.querySelector("dialog.co-dlg:modal") || raiz).append($("coToast")); $("coTB").textContent = b; $("coTS").textContent = s; $("coToast").classList.add("on"); $("coToast").classList.toggle("accion", !!deshacer);
+    $("coTD").hidden = !deshacer; $("coTD").onclick = deshacer ? () => { $("coToast").classList.remove("on"); deshacer(); } : null;
+    clearTimeout(tId); tId = setTimeout(() => $("coToast").classList.remove("on", "accion"), deshacer ? 6000 : 2600); };
+  const guardar = (rutas, ok, deshacer) => update(base, rutas).then(() => { if (ok){ const [b, s] = [].concat(ok); avisar(b, s, deshacer); } }).catch(err => { console.warn("Mi colección: no se pudo guardar", err); avisar("No se pudo guardar", "Revisa la conexión e inténtalo de nuevo."); });
   const nuevaClave = () => push(base).key;
   /* Algunas cartas (promos, mazos de entrenador…) no tienen foto en TCGdex: se muestra una tarjeta con su nombre. */
   const sinFoto = (nom, num) => `<div class="carta sin-foto">${nom ? `<b>${e(nom)}</b>` : ""}${num ? `<small>${e(num)}</small>` : ""}<i>Sin foto en TCGdex</i></div>`;
@@ -326,13 +352,14 @@ export async function montar(db, uid, raiz){
     const cs = carpetas(), sin = total("");
     if (sel === "" ? !sin && cs.length : !D.carpetas?.[sel]) sel = cs[0]?.[0] ?? "";   // la carpeta borrada, o «Sin carpeta» que quedó vacía
     $("coEst").classList.toggle("ordenando", ordenando);
-    $("coEst").innerHTML = cs.map(([k, c], i) => `<div class="item ${k === sel ? "sel" : ""}" draggable="${!ordenando}" data-k="${k}" tabindex="0" role="button" aria-label="Carpeta ${e(c.n)}">${tapa(c)}
+    $("coEst").innerHTML = cs.map(([k, c], i) => `<div class="item ${k === sel ? "sel" : ""}" draggable="${!ordenando && FINO.matches}" data-k="${k}" tabindex="0" role="button" aria-label="Carpeta ${e(c.n)}">${tapa(c)}
       <div class="pie"><span><b>${e(c.n)}</b>${total(k)} cartas</span><span class="mover"><button type="button" data-m="-1" ${i ? "" : "disabled"} aria-label="Mover antes">‹</button><button type="button" data-m="1" ${i < cs.length - 1 ? "" : "disabled"} aria-label="Mover después">›</button></span></div></div>`).join("")
       + (sin || !cs.length ? `<div class="item ${sel === "" ? "sel" : ""}" data-k="" tabindex="0" role="button" aria-label="Cartas sin carpeta">${tapa(SIN)}<div class="pie"><span><b>Sin carpeta</b>${sin} cartas</span></div></div>` : "")
       + `<button class="nueva" type="button" id="coNueva">${ICO.mas}Nueva carpeta</button>`;
     $("coOrd").hidden = cs.length < 2;
+    $("coEstNota").textContent = ordenando ? "Usa las flechas de cada carpeta para cambiarla de lugar." : FINO.matches ? "Clic para abrirla, clic derecho para sus opciones. Arrástralas para ordenarlas." : "Tócala para abrirla; mantenla presionada para ver sus opciones.";
   }
-  const pk = b => `<div class="pk ${b.bus ? "bus" : ""} ${b.cls || ""}" ${b.i !== undefined ? `data-i="${b.i}"` : ""} ${b.k ? `data-c="${b.k}" draggable="true" tabindex="0" role="button" aria-label="${e(b.alt)}"` : b.n ? `data-n="${e(b.id)}" tabindex="0" role="button" aria-label="${e(b.alt || "Carta " + b.n)}"` : b.lugar ? `tabindex="0" role="button" aria-label="${e(b.lugar)}"` : ""}><div class="funda">`
+  const pk = b => `<div class="pk ${b.bus ? "bus" : ""} ${b.cls || ""}" ${b.i !== undefined ? `data-i="${b.i}"` : ""} ${b.k ? `data-c="${b.k}" draggable="${FINO.matches}" tabindex="0" role="button" aria-label="${e(b.alt)}"` : b.n ? `data-n="${e(b.id)}" tabindex="0" role="button" aria-label="${e(b.alt || "Carta " + b.n)}"` : b.lugar ? `tabindex="0" role="button" aria-label="${e(b.lugar)}"` : ""}><div class="funda">`
     + (b.img || b.nom ? `${b.img ? `<div class="carta"><img src="${e(foto(b.img))}" alt="" loading="lazy"></div>` : sinFoto(b.nom, b.num)}${b.a ? `<span class="acab">${e(b.a)}</span>` : ""}${b.x > 1 ? `<span class="copias">×${b.x}</span>` : ""}`
       : b.n ? `<div class="num"><b>${e(b.n)}</b><small>${b.bus ? "busco" : "falta"}</small></div>` : "") + "</div></div>";
   function pintarAbierta(){
@@ -361,7 +388,8 @@ export async function montar(db, uid, raiz){
     $("coAbTit").innerHTML = `${e(k.n || "Sin nombre")}<span>${total(sel)} cartas${faltan ? ` · ${faltan} te faltan` : ""}</span>`;
     $("coMov").hidden = !filas.length; $("coTapaBtn").hidden = !D.carpetas?.[sel]; $("coPx").hidden = !faltan; $("coCPdf").hidden = !filas.some(([, c]) => !c.m);
     $("coAbNota").textContent = moviendo ? (tomada === null ? "Toca la carta que quieres mover." : "Ahora toca el bolsillo donde la quieres (si tiene una carta, se cambian de lugar).")
-      : "Toca una carta para editarla (cantidad, carpeta, para cambio). Doble toque: verla de cerca.";
+      : FINO.matches ? "Clic en una carta para editarla y clic derecho para los atajos (copias, cambio, sacarla…). Doble clic: la carpeta de cerca."
+      : "Toca una carta para editarla; mantenla presionada para los atajos (copias, cambio, sacarla…).";
   }
   function pintarEditor(){
     const k = D.carpetas?.[sel];
@@ -379,15 +407,21 @@ export async function montar(db, uid, raiz){
     $("coTdAy").textContent = imp ? "Arrastra la ilustración para encuadrarla y ajusta su tamaño." : "Elige los colores y, si quieres, una carta de la carpeta para la portada.";
   }
   /* Abrir una carpeta: queda sobre la mesa, a la izquierda, con el buscador al lado. */
+  /* Abrir una carpeta es entrar a su pantalla (como en una app): el «atrás» del teléfono vuelve a las carpetas. */
+  let volverA = 0;
   const elegir = (k, abrir) => { sel = k; hojaC = 0; ladoC = 0; moviendo = false; tomada = null; pintarEstante(); pintarAbierta(); pintarEditor();
     if (!abrir) return;
-    $("coCarp").classList.add("mesa");
+    if (!$("coCarp").classList.contains("mesa")){ volverA = scrollY; $("coCarp").classList.add("mesa"); raiz.classList.add("en-carpeta");
+      if (!history.state?.coCarpeta) history.pushState({ ...history.state, coCarpeta: 1 }, ""); }
     $("coAb").classList.remove("abre"); void $("coAb").offsetWidth; $("coAb").classList.add("abre");
-    $("coZona").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
-    if (matchMedia("(min-width: 981px)").matches) $("coPQ").focus({ preventScroll: true }); };
+    raiz.scrollIntoView({ block: "start" }); };
+  const cerrarCarpeta = () => { dejarDeMover(); $("coCarp").classList.remove("mesa"); raiz.classList.remove("en-carpeta"); scrollTo(0, volverA); $("coEst").querySelector(".item.sel")?.focus({ preventScroll: true }); };
+  const salirCarpeta = () => history.state?.coCarpeta ? history.back() : cerrarCarpeta();
+  addEventListener("popstate", () => { if (!history.state?.coCarpeta && $("coCarp").classList.contains("mesa")) cerrarCarpeta(); });
+  $("coAbAg").onclick = () => { if (ANGOSTO.matches) return abrirAgregar("coleccion"); $("coPQ").focus({ preventScroll: true }); $("coPF").scrollIntoView({ block: "nearest", behavior: "smooth" }); };
   const abrirTapa = () => { pintarEditor(); $("coTd").showModal(); };
   $("coTapaBtn").onclick = abrirTapa;
-  $("coVolver").onclick = () => { $("coCarp").classList.remove("mesa"); dejarDeMover(); $("coEst").querySelector(".item.sel")?.focus(); };
+  $("coVolver").onclick = salirCarpeta;
   /* Cambia la carpeta en pantalla al tiro y la guarda; el onValue repinta igual cuando vuelve. */
   const cambiar = (cambios, aviso) => { Object.assign(D.carpetas[sel], cambios); pintarEstante(); pintarAbierta(); pintarEditor();
     guardar(Object.fromEntries(Object.entries(cambios).map(([c, v]) => [`carpetas/${sel}/${c}`, v ?? null])), aviso); };
@@ -413,6 +447,8 @@ export async function montar(db, uid, raiz){
   $("coZAb").onclick = ev => { const p = ev.target.closest(".pk[data-c]"); if (p) editarCarta(p.dataset.c); };
   $("coZAb").onkeydown = ev => { const p = ev.target.closest(".pk[data-c]"); if (p && (ev.key === "Enter" || ev.key === " ")){ ev.preventDefault(); editarCarta(p.dataset.c); } };
   const reordenar = lista => guardar(Object.fromEntries(lista.map((k, i) => [`carpetas/${k}/o`, i])));
+  const moverCarpeta = (k, d) => { const l = carpetas().map(([f]) => f), i = l.indexOf(k), j = i + d; if (i < 0 || j < 0 || j >= l.length) return;
+    [l[i], l[j]] = [l[j], l[i]]; l.forEach((f, n) => D.carpetas[f].o = n); pintarEstante(); reordenar(l); };
   $("coEst").addEventListener("click", ev => {
     if (ev.target.closest("#coNueva")){
       const k = nuevaClave(), o = carpetas().reduce((m, [, c]) => Math.max(m, c.o ?? 0), -1) + 1;
@@ -421,8 +457,7 @@ export async function montar(db, uid, raiz){
       guardar({ ["carpetas/" + k]: D.carpetas[k] }); return;
     }
     const m = ev.target.closest("[data-m]"), it = ev.target.closest(".item");
-    if (m){ const l = carpetas().map(([k]) => k), i = l.indexOf(it.dataset.k), j = i + +m.dataset.m; [l[i], l[j]] = [l[j], l[i]];
-      l.forEach((k, n) => D.carpetas[k].o = n); pintarEstante(); reordenar(l); return; }
+    if (m) return moverCarpeta(it.dataset.k, +m.dataset.m);
     if (it && !ordenando) elegir(it.dataset.k, true);
   });
   $("coEst").addEventListener("keydown", ev => { const it = ev.target.closest(".item"); if (it && (ev.key === "Enter" || ev.key === " ")){ ev.preventDefault(); elegir(it.dataset.k, true); } });
@@ -469,12 +504,13 @@ export async function montar(db, uid, raiz){
     if (!confirm(`¿Borrar la carpeta «${k.n}»?` + (cs.length ? ` Sus ${total(sel)} cartas quedan en «Sin carpeta».` : ""))) return;
     const r = { ["carpetas/" + sel]: null };
     cs.forEach(([c, x]) => { if (x.m) r["cartas/" + c] = null; else { r[`cartas/${c}/f`] = null; r[`cartas/${c}/o`] = null; } });
-    const n = k.n; sel = ""; $("coTd").close(); $("coCarp").classList.remove("mesa"); guardar(r, ["Carpeta borrada", `«${n}». Sus cartas siguen en tu colección.`]);
+    const n = k.n; sel = ""; $("coTd").close(); if ($("coCarp").classList.contains("mesa")) salirCarpeta(); guardar(r, ["Carpeta borrada", `«${n}». Sus cartas siguen en tu colección.`]);
   };
   /* Ordenar las cartas: con «Ordenar cartas» se toca la carta y luego el bolsillo (sirve en el celular y con teclado);
      en el computador también se arrastra. Se guarda el lugar «o» de todas las cartas de la carpeta. */
-  function dejarDeMover(){ moviendo = false; tomada = null; $("coMov").setAttribute("aria-pressed", false); $("coMov").querySelector("span").textContent = "Mover"; }
-  $("coMov").onclick = () => { const v = !moviendo; dejarDeMover(); moviendo = v; $("coMov").setAttribute("aria-pressed", v); $("coMov").querySelector("span").textContent = v ? "Listo" : "Mover"; pintarAbierta(); };
+  const marcaMover = () => { $("coMov").setAttribute("aria-pressed", moviendo); $("coMov").querySelector("span").textContent = moviendo ? "Listo" : "Mover cartas"; };
+  function dejarDeMover(){ moviendo = false; tomada = null; marcaMover(); }
+  $("coMov").onclick = () => { const v = !moviendo; dejarDeMover(); moviendo = v; marcaMover(); pintarAbierta(); };
   function moverA(de, a){
     if (de === a || a > 998) return;
     const r = mover(acomodar(deCarpeta(sel)), de, a);
@@ -513,8 +549,7 @@ export async function montar(db, uid, raiz){
       $("coEdC").innerHTML = `<div class="falta-img">${img(c.img, c.n, "high")}</div><h4 id="coEdN">${e(c.n)}</h4><p class="meta">${e(c.s || setDe(c.id))} · ${e(c.id.slice(c.id.lastIndexOf("-") + 1))} · ${e(conIdioma(c.a, c.l))}</p>
         <p class="nota">Te falta. Su bolsillo queda reservado en «${e((carpeta(c.f || "") || SIN).n)}».</p>
         <button class="btn primario" type="button" id="coEdOk">Ya la tengo</button><button class="btn peligro" type="button" id="coEdQ">Quitar de la carpeta</button>`;
-      $("coEdOk").onclick = () => { $("coEd").close(); const b = Object.entries(D.busco || {}).find(([, x]) => x.id === c.id);
-        guardar({ [`cartas/${k}/m`]: null, ...(b ? { ["busco/" + b[0]]: null } : {}) }, ["¡Conseguida!", c.n + (b ? " · salió de tu busco" : "")]); };
+      $("coEdOk").onclick = () => { $("coEd").close(); tengo(k); };
       $("coEdQ").onclick = () => { $("coEd").close();
         const b = enBusco(c.id), otra = Object.entries(D.cartas).some(([o, x]) => o !== k && x.m && x.id === c.id);
         guardar({ ["cartas/" + k]: null, ...(b && !otra ? { ["busco/" + b[0]]: null } : {}) }, ["Quitada de la carpeta", c.n + (b && !otra ? " · salió de tu busco" : "")]); };
@@ -531,12 +566,117 @@ export async function montar(db, uid, raiz){
       const n = Math.min(999, Math.max(1, Math.round(+$("coEdCa").value) || 1)), x = Math.min(n, Math.max(0, Math.round(+$("coEdX").value) || 0)), f = $("coEdF").value, l = $("coEdL").value, v = Math.min(99999999, +$("coEdV").value.replace(/\D/g, "") || 0);   // «$12.500» o «12500» → 12500
       const r = { [`cartas/${k}/c`]: n, [`cartas/${k}/x`]: x || null, [`cartas/${k}/f`]: f || null, [`cartas/${k}/l`]: l || null, [`cartas/${k}/v`]: v || null, ...(f !== (c.f || "") ? { [`cartas/${k}/o`]: null } : {}) };
       const otra = mismaFila(D.cartas, c.id, c.a, f, l);   // si ya hay una fila igual en la carpeta de destino, se juntan
-      if (otra && otra !== k){ const o = D.cartas[otra]; Object.assign(r, { [`cartas/${k}`]: null, [`cartas/${otra}/c`]: Math.min(999, o.c + n), [`cartas/${otra}/x`]: Math.min(999, (o.x || 0) + x) || null, [`cartas/${otra}/v`]: v || o.v || null }); }
+      if (otra && otra !== k){ const o = D.cartas[otra]; for (const p in r) if (p.startsWith(`cartas/${k}/`)) delete r[p];   // Firebase no acepta una ruta y su padre en el mismo update
+        Object.assign(r, { [`cartas/${k}`]: null, [`cartas/${otra}/c`]: Math.min(999, o.c + n), [`cartas/${otra}/x`]: Math.min(999, (o.x || 0) + x) || null, [`cartas/${otra}/v`]: v || o.v || null }); }
       $("coEd").close(); guardar(r, ["Guardado", c.n]);
     };
     $("coEdQ").onclick = () => { $("coEd").close(); guardar({ ["cartas/" + k]: null }, ["Quitada de tu colección", c.n]); };
     $("coEd").showModal();
   }
+
+  const tengo = k => { const c = D.cartas[k], b = Object.entries(D.busco || {}).find(([, x]) => x.id === c.id);
+    guardar({ [`cartas/${k}/m`]: null, ...(b ? { ["busco/" + b[0]]: null } : {}) }, ["¡Conseguida!", c.n + (b ? " · salió de tu busco" : "")]); };
+
+  /* ═══ Atajos: clic derecho o mantener presionado. En el computador el menú sale junto al puntero; en el celular sube desde abajo. ═══ */
+  const opc = (a, ico, t, cls = "") => `<button type="button" role="menuitem" data-a="${a}" class="${cls}">${ICO[ico]}<span>${t}</span></button>`;
+  const lomito = (x, cls = "") => `<span class="mn-tapa ${cls}" style="--c:${e(x.d)};--z:${e(x.z)}"></span>`;
+  let alElegir = null, soltando = false, bolsilloDestino = null;
+  function abrirMenu(cab, items, ev, fn){
+    const m = $("coMenu"), hoja = ANGOSTO.matches || ev?.pointerType === "touch" || !ev?.clientX;
+    $("coMenuC").innerHTML = (cab ? `<div class="mn-cab">${cab}</div>` : "") + `<div class="mn-l" role="menu">${items}</div>`;
+    alElegir = fn; m.classList.toggle("hoja", hoja); m.style.left = m.style.top = "";
+    if (!m.open) m.showModal();
+    if (!hoja){ const r = m.getBoundingClientRect();
+      m.style.left = Math.max(8, Math.min(ev.clientX, innerWidth - r.width - 8)) + "px"; m.style.top = Math.max(8, Math.min(ev.clientY, innerHeight - r.height - 8)) + "px"; }
+    if (!hoja || !ev?.pointerType) m.querySelector("[data-a]:not(:disabled)")?.focus({ preventScroll: true });
+  }
+  $("coMenu").addEventListener("click", ev => {
+    if (soltando) return;   // el dedo que lo abrió se levanta encima del menú: ese no cuenta
+    if (ev.target === $("coMenu")) return $("coMenu").close();
+    const b = ev.target.closest("[data-a]"); if (b && !b.disabled) alElegir?.(b.dataset.a);
+  });
+  document.addEventListener("pointerup", () => { if (soltando) setTimeout(() => soltando = false, 80); }, true);
+  /* mantener presionado con el dedo hace lo mismo que el clic derecho */
+  function conMenu(el, cual, abrir){
+    let t = null, x0 = 0, y0 = 0;
+    el.addEventListener("contextmenu", ev => { const o = ev.target.closest(cual); if (!o || moviendo || ordenando) return; ev.preventDefault(); if (!$("coMenu").open) abrir(o, ev); });
+    el.addEventListener("pointerdown", ev => { if (ev.pointerType !== "touch" || moviendo || ordenando) return; const o = ev.target.closest(cual); if (!o) return;
+      x0 = ev.clientX; y0 = ev.clientY; clearTimeout(t);
+      t = setTimeout(() => { t = null; soltando = true; navigator.vibrate?.(10); abrir(o, ev); }, 450); });
+    el.addEventListener("pointermove", ev => { if (t && Math.hypot(ev.clientX - x0, ev.clientY - y0) > 10){ clearTimeout(t); t = null; } });
+    ["pointerup", "pointercancel"].forEach(n => el.addEventListener(n, () => { clearTimeout(t); t = null; }));
+  }
+  /* una carta de la carpeta abierta */
+  function menuCarta(k, i, ev){
+    const c = D.cartas?.[k]; if (!c) return;
+    const num = c.id.slice(c.id.lastIndexOf("-") + 1);
+    const cab = `${img(c.img, c.n, "low", num)}<div><b>${e(c.n)}</b><small>${e(c.s || setDe(c.id))} · ${e(num)} · ${e(conIdioma(c.a, c.l))}</small>${c.m ? '<small class="mn-falta">Te falta: el bolsillo está reservado</small>' : ""}</div>`;
+    abrirMenu(cab, (c.m ? opc("tengo", "ok", "Ya la tengo")
+        : `<div class="mn-cant"><span>Copias</span><button type="button" data-a="menos" aria-label="Una copia menos" ${c.c > 1 ? "" : "disabled"}>${ICO.menos}</button><output aria-live="polite">${c.c}</output><button type="button" data-a="mas" aria-label="Una copia más" ${c.c < 999 ? "" : "disabled"}>${ICO.mas}</button></div>`
+          + opc("editar", "lapiz", "Editar todo…"))
+      + (c.img ? opc("ver", "ojo", "Ver en grande") : "")
+      + (c.m ? "" : opc("cambio", "cambio", c.x ? "Ya no está para cambio" : "Dejar para cambio"))
+      + opc("bolsillo", "mover", "Cambiar de bolsillo")
+      + opc("carpeta", "carpeta", "Pasar a otra carpeta…")
+      + (D.carpetas?.[sel] && c.img ? opc("portada", "imagen", "Usar de portada") : "")
+      + opc("quitar", "basura", c.m ? "Quitar la reserva" : "Sacar de la carpeta", "peligro"), ev, a => {
+      if (a === "menos" || a === "mas"){ const n = c.c + (a === "mas" ? 1 : -1); if (n < 1 || n > 999) return;
+        c.c = n; if (c.x > n) c.x = n; pintarAbierta(); pintarCifras(); menuCarta(k, i, ev);   // queda abierto para seguir sumando
+        return guardar({ [`cartas/${k}/c`]: n, [`cartas/${k}/x`]: c.x || null }); }
+      if (a === "carpeta") return menuPasar(k, i, ev);
+      $("coMenu").close();
+      if (a === "editar") return editarCarta(k);
+      if (a === "ver"){ const g = $("coVC").querySelector("img"); g.removeAttribute("src"); g.alt = c.n; g.src = foto(c.img, "high"); return $("coVC").showModal(); }
+      if (a === "tengo") return tengo(k);
+      if (a === "cambio") return guardar({ [`cartas/${k}/x`]: c.x ? null : c.c }, [c.x ? "Ya no está para cambio" : "Lista para cambio", c.n + (!c.x && c.c > 1 ? ` · sus ${c.c} copias` : "")]);
+      if (a === "bolsillo"){ dejarDeMover(); moviendo = true; tomada = i; marcaMover(); return pintarAbierta(); }
+      if (a === "portada") return cambiar({ p: c.img, m: D.carpetas[sel].m || "ventana" }, ["Nueva portada", c.n]);
+      if (a === "quitar") quitarDeCarpeta(k, i);
+    });
+  }
+  function menuPasar(k, i, ev){
+    const c = D.cartas[k], destinos = [...carpetas().filter(([f]) => f !== sel), ...(sel ? [["", SIN]] : [])];
+    abrirMenu(`<div><b>Pasar a otra carpeta</b><small>${e(c.n)}</small></div>`, opc("volver", "atras", "Volver")
+      + destinos.map(([f, x]) => `<button type="button" role="menuitem" data-a="f:${f}">${lomito(x)}<span>${e(x.n)}</span></button>`).join(""), ev, a => {
+      if (a === "volver") return menuCarta(k, i, ev);
+      $("coMenu").close(); pasarA(k, a.slice(2)); });
+  }
+  /* Al sacar una carta, las demás se quedan fijas en su bolsillo: el suyo queda vacío (si no, se correrían a llenarlo). */
+  const fijar = sin => { const r = {}; acomodar(deCarpeta(sel)).forEach((x, o) => { if (x && x !== sin && D.cartas[x].o !== o) r[`cartas/${x}/o`] = o; }); return r; };
+  function pasarA(k, f){
+    const c = D.cartas[k], otra = !c.m && mismaFila(D.cartas, c.id, c.a, f, c.l), r = fijar(k);
+    if (otra){ const o = D.cartas[otra]; Object.assign(r, { [`cartas/${k}`]: null, [`cartas/${otra}/c`]: Math.min(999, o.c + c.c), [`cartas/${otra}/x`]: Math.min(999, (o.x || 0) + (c.x || 0)) || null, [`cartas/${otra}/v`]: c.v || o.v || null }); }
+    else Object.assign(r, { [`cartas/${k}/f`]: f || null, [`cartas/${k}/o`]: null });
+    guardar(r, [`Pasada a «${(carpeta(f) || SIN).n}»`, c.n + (otra ? " · se juntó con la que ya tenías" : "")]);
+  }
+  function quitarDeCarpeta(k, i){
+    const c = D.cartas[k], b = c.m && enBusco(c.id), otra = c.m && Object.entries(D.cartas).some(([o, x]) => o !== k && x.m && x.id === c.id), bus = b && !otra;
+    guardar({ ...fijar(k), ["cartas/" + k]: null, ...(bus ? { ["busco/" + b[0]]: null } : {}) }, [c.m ? "Reserva quitada" : "Sacada de la carpeta", `${c.n} · el bolsillo quedó vacío`],
+      () => guardar({ ["cartas/" + k]: { ...c, o: i }, ...(bus ? { ["busco/" + b[0]]: b[1] } : {}) }, ["Volvió a su bolsillo", c.n]));
+  }
+  /* un bolsillo vacío: agregar una carta justo ahí */
+  const menuVacio = (i, ev) => abrirMenu("", opc("aqui", "mas", "Agregar una carta en este bolsillo"), ev, () => { $("coMenu").close(); bolsilloDestino = i; abrirAgregar("coleccion"); });
+  /* una carpeta del estante */
+  function menuFolder(k, ev){
+    const x = carpeta(k) || SIN, real = !!D.carpetas?.[k], l = carpetas().map(([f]) => f), i = l.indexOf(k);
+    abrirMenu(`${lomito(x, "grande")}<div><b>${e(x.n || "Sin nombre")}</b><small>${total(k)} cartas</small></div>`,
+      opc("abrir", "carpeta", "Abrir") + opc("agregar", "mas", "Agregar cartas") + (real ? opc("tapa", "paleta", "Editar tapa y nombre") : "")
+      + (total(k) ? opc("venta", "venta", "Venta: PDF o imagen") : "") + opc("cerca", "cerca", "Ver de cerca")
+      + (real && i > 0 ? opc("antes", "atras", "Mover antes") : "") + (real && i < l.length - 1 ? opc("despues", "adelante", "Mover después") : "")
+      + (real ? opc("borrar", "basura", "Borrar carpeta", "peligro") : ""), ev, a => {
+      $("coMenu").close();
+      if (a === "antes" || a === "despues") return moverCarpeta(k, a === "antes" ? -1 : 1);
+      if (a === "venta") return abrirImagen("venta", k);
+      elegir(k, a === "abrir" || a === "cerca" || a === "agregar");
+      if (a === "tapa") abrirTapa();
+      if (a === "cerca") abrirZoom();
+      if (a === "agregar") $("coAbAg").click();
+      if (a === "borrar") $("coBorrar").click();
+    });
+  }
+  const enBolsillo = (p, ev) => p.dataset.c ? menuCarta(p.dataset.c, +p.dataset.i, ev) : menuVacio(+p.dataset.i, ev);
+  conMenu($("coAb"), ".pk[data-i]", enBolsillo); conMenu($("coZAb"), ".pk[data-c]", enBolsillo);
+  conMenu($("coEst"), ".item[data-k]", (it, ev) => menuFolder(it.dataset.k, ev));
 
   /* ═══ Sets ═══ */
   async function pintarSets(){
@@ -742,7 +882,7 @@ export async function montar(db, uid, raiz){
   const SET_NOMBRE = () => $("coXSet")?.selectedOptions[0]?.textContent;
 
   /* ═══ Proxies e imagen del busco ═══ */
-  const proxies = (cartas, titulo) => import("./proxies.js?v=570b773e69cd").then(m => m.abrirProxies(cartas, titulo)).catch(() => avisar("No se pudo abrir la impresión", "Revisa la conexión."));
+  const proxies = (cartas, titulo) => import("./proxies.js?v=fbfdcc48f1d2").then(m => m.abrirProxies(cartas, titulo)).catch(() => avisar("No se pudo abrir la impresión", "Revisa la conexión."));
   const aProxy = c => ({ foto: c.img ? foto(c.img, "high") : "", nombre: c.n, cant: 1 });
   $("coBPx").onclick = () => proxies(Object.values(D.busco || {}).map(aProxy), "Mi busco");
   $("coPx").onclick = () => proxies(deCarpeta(sel).filter(([, c]) => c.m).map(([, c]) => aProxy(c)), `Lo que falta en «${(carpeta(sel) || SIN).n}»`);
@@ -752,7 +892,7 @@ export async function montar(db, uid, raiz){
   const NOTA_Q = { acabado: "Cualquier acabado", impresion: "Cualquier impresión" };
   const img_ = { p: (() => { try { return localStorage.getItem("coleccion.plantilla"); } catch(e){ return null; } })() || "byepass", fmt: "post", modo: "busco", fondo: null, libre: false, mov: {}, esc: {}, tam: 1, toca: null, cajas: [], lienzo: null, arr: null, espera: 0,
     qr: (() => { try { return localStorage.getItem("coleccion.qrImg") !== "0"; } catch(e){ return true; } })(), qrm: null };
-  const BI = () => import("./buscoimg.js?v=570b773e69cd");
+  const BI = () => import("./buscoimg.js?v=fbfdcc48f1d2");
   async function verImagen(){
     const m = await BI().catch(() => null);
     if (!m){ $("coImgV").innerHTML = '<p class="nota">No se pudo cargar. Revisa la conexión.</p>'; return; }
@@ -775,7 +915,7 @@ export async function montar(db, uid, raiz){
     img_.op = { m, max, lista, cambio: venta ? [] : cambio };
     const conQR = !!(img_.qr && D.qr && CR);   // el QR (permanente) a la colección, si la persona lo comparte
     $("coImgQR").checked = conQR; $("coImgQR").disabled = !D.qr || !CR; $("coImgQRN").hidden = !!D.qr;
-    img_.qrm = conQR ? await import("./qr.js?v=570b773e69cd").then(q => q.qrMatriz(CR.url(D.qr))).catch(() => null) : null;
+    img_.qrm = conQR ? await import("./qr.js?v=fbfdcc48f1d2").then(q => q.qrMatriz(CR.url(D.qr))).catch(() => null) : null;
     bajado = null;   // cambió algo: «Compartir» manda la imagen nueva
     const r = await m.dibujar(opImagen(lista)).catch(() => null);
     $("coImgV").classList.remove("cargando");
@@ -872,7 +1012,7 @@ export async function montar(db, uid, raiz){
     const o = img_.op; if (!o || !img_.lienzo) return;
     $("coImgPdf").disabled = true;
     try {
-      const { armarPdf } = await import("./ventapdf.js?v=570b773e69cd");
+      const { armarPdf } = await import("./ventapdf.js?v=fbfdcc48f1d2");
       const grupos = o.max && o.lista.length > o.max ? Array.from({ length: Math.ceil(o.lista.length / o.max) }, (_, i) => o.lista.slice(i * o.max, (i + 1) * o.max)) : [null];
       const hojas = [];
       for (const [i, g] of grupos.entries()){
@@ -895,13 +1035,14 @@ export async function montar(db, uid, raiz){
      El mismo buscador sirve en dos lugares: el diálogo «Agregar carta» (elige carpeta o va al busco) y el panel al lado de
      la carpeta abierta (todo queda en esa carpeta, y el buscador sigue abierto para agregar la siguiente). */
   function agregar(J, a, n, f, falta, l){
+    const lugar = bolsilloDestino !== null && (f || "") === (sel || "") ? { o: bolsilloDestino } : {}; bolsilloDestino = null;   // «Agregar una carta en este bolsillo»
     const fila = { id: J.id, n: String(J.name).slice(0, 80), s: String(J.set?.name || setDe(J.id)).slice(0, 80), img: rutaFoto(J.image), a, ...(l ? { l } : {}), t: Date.now() };
     const aqui = Object.entries(D.cartas || {}).filter(([, c]) => c.id === J.id && (c.f || "") === (f || ""));
     const donde = f ? `En «${D.carpetas[f]?.n}»` : "Sin carpeta";
     let r, aviso, clave;
     if (falta){
       if (aqui.some(([, c]) => c.a === a && (c.l || "") === (l || ""))) return avisar("Ya está en esta carpeta", `${J.name} · ${conIdioma(a, l)}`);
-      clave = nuevaClave(); r = { ["cartas/" + clave]: { ...fila, c: 1, m: true, ...(f ? { f } : {}) }, ...(enBusco(J.id) ? {} : aBuscoDe(fila)) };
+      clave = nuevaClave(); r = { ["cartas/" + clave]: { ...fila, c: 1, m: true, ...lugar, ...(f ? { f } : {}) }, ...(enBusco(J.id) ? {} : aBuscoDe(fila)) };
       aviso = [`Bolsillo reservado: ${J.name}`, `${donde} · ${conIdioma(a, l)} · te falta` + (enBusco(J.id) ? "" : " · quedó en tu busco")];
     } else {
       /* Si tenía su bolsillo reservado («me falta»), la carta llega a ese bolsillo. */
@@ -910,7 +1051,7 @@ export async function montar(db, uid, raiz){
       const ya = mismaFila(D.cartas, J.id, a, f, l), hueco = aqui.find(([, c]) => calza(c) && c.a === a) || (!ya && aqui.find(([, c]) => calza(c)));
       clave = hueco?.[0] || ya || nuevaClave();
       r = hueco ? { [`cartas/${clave}/m`]: null, [`cartas/${clave}/a`]: a, [`cartas/${clave}/c`]: n, [`cartas/${clave}/l`]: l || hueco[1].l || null }
-        : ya ? { [`cartas/${ya}/c`]: Math.min(999, D.cartas[ya].c + n) } : { ["cartas/" + clave]: { ...fila, c: n, ...(f ? { f } : {}) } };
+        : ya ? { [`cartas/${ya}/c`]: Math.min(999, D.cartas[ya].c + n) } : { ["cartas/" + clave]: { ...fila, c: n, ...lugar, ...(f ? { f } : {}) } };
       /* Si estaba en el busco con esa exigencia, sale del busco. */
       const b = Object.entries(D.busco || {}).find(([, x]) => x.id === J.id && (x.q !== "exacta" || !x.a || x.a === a) && (!x.l || x.l === l));
       if (b) r["busco/" + b[0]] = null;
@@ -918,7 +1059,7 @@ export async function montar(db, uid, raiz){
     }
     /* Que se vea la hoja donde quedó. */
     if (f !== sel) sel = f;
-    const bols = acomodar(deCarpeta(f)); let i = bols.indexOf(clave); if (i < 0){ i = bols.indexOf(null); if (i < 0) i = bols.length; }
+    const bols = acomodar(deCarpeta(f)); let i = lugar.o ?? bols.indexOf(clave); if (i < 0){ i = bols.indexOf(null); if (i < 0) i = bols.length; }
     hojaC = Math.floor(i / POR_HOJA); ladoC = Math.floor(i % POR_HOJA / 9);
     guardar(r, aviso);
   }
@@ -932,7 +1073,7 @@ export async function montar(db, uid, raiz){
   }
   /* cajas: form, q (input), res (resultados), det (detalle). modo(): "coleccion" | "busco". fija(): la carpeta fija o undefined. */
   function buscador({ form, q, res, det, modo, fija, listo: alListo, volver }){
-    let busca = null, J = null, pausa;
+    let busca = null, J = null, pausa, ult = null;
     form.onsubmit = ev => { ev.preventDefault(); buscar(q.value.trim()); };
     q.oninput = () => { clearTimeout(pausa); const t = q.value.trim(); if (t.length >= 3) pausa = setTimeout(() => buscar(t), 400); };
     async function buscar(t){
@@ -943,13 +1084,18 @@ export async function montar(db, uid, raiz){
       try { [l, S, P] = await Promise.all([fetch(API + "cards?name=" + encodeURIComponent(t), { signal: busca.signal }).then(r => r.ok ? r.json() : []), sets(), pocket()]); }
       catch(err){ if (err.name !== "AbortError") res.innerHTML = '<p class="nota">No se pudo buscar en TCGdex. Revisa la conexión.</p>'; return; }
       const orden = c => (S.get(setDe(c.id)) || { orden: -1 }).orden;
-      const r = l.filter(c => !P.has(setDe(c.id)) && !esPocket(rutaFoto(c.image))).sort((a, b) => orden(b) - orden(a) || String(a.localId).localeCompare(String(b.localId), "es", { numeric: true }));
-      res.innerHTML = r.slice(0, 40).map(c => `<button type="button" data-id="${e(c.id)}" aria-pressed="false">${img(rutaFoto(c.image), "", "low", c.localId)}<span><b>${e(c.name)}</b>${e((S.get(setDe(c.id)) || {}).nombre || setDe(c.id))} · ${e(c.localId)}</span></button>`).join("")
+      const r = l.filter(c => !P.has(setDe(c.id)) && !esPocket(rutaFoto(c.image))).sort((a, b) => !a.image - !b.image || orden(b) - orden(a) || String(a.localId).localeCompare(String(b.localId), "es", { numeric: true }));
+      ult = { r, S }; pintar();
+    }
+    /* el sticker amarillo ×N es el mismo de los bolsillos: las copias que ya tienes (en cualquier carpeta) */
+    function pintar(){
+      if (!ult) return; const { r, S } = ult, ya = {};
+      for (const x of Object.values(D.cartas || {})) if (!x.m) ya[x.id] = (ya[x.id] || 0) + x.c;
+      res.innerHTML = r.slice(0, 40).map(c => `<button type="button" data-id="${e(c.id)}" aria-pressed="${c.id === J?.id}"${ya[c.id] ? ` title="Ya tienes ${ya[c.id]}"` : ""}>${ya[c.id] ? `<i class="r-ya">×${ya[c.id]}</i>` : ""}${img(rutaFoto(c.image), "", "low", c.localId)}<span><b>${e(c.name)}</b>${e((S.get(setDe(c.id)) || {}).nombre || setDe(c.id))} · ${e(c.localId)}</span></button>`).join("")
         + (r.length > 40 ? `<p class="nota">Hay ${r.length} resultados: escribe más para afinar (por ejemplo «charizard ex»).</p>` : "")
         || '<p class="nota">No encontramos cartas con ese nombre. Prueba en inglés, como sale en la carta, o solo una parte («charizard»).</p>';
     }
-    res.onclick = ev => { const b = ev.target.closest("[data-id]"); if (!b) return; res.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b)); detalle(b.dataset.id)
-      .then(() => { if (ANGOSTO.matches && !volver) det.scrollIntoView({ block: "start", behavior: "smooth" }); }); };   // en el celular el detalle queda bajo los resultados
+    res.onclick = ev => { const b = ev.target.closest("[data-id]"); if (!b) return; res.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b)); detalle(b.dataset.id); };
     async function detalle(id){
       J = null; det.hidden = false; det.innerHTML = '<div class="vacio">Cargando la carta…</div>';
       const j = await cartaTcg(id);
@@ -957,13 +1103,13 @@ export async function montar(db, uid, raiz){
       J = j;
       const fs = [...new Set((j.variants_detailed || []).map(acabado))], bus = modo() === "busco", f = fija();
       det.innerHTML = `${volver ? '<button class="btn chico b-volver" type="button">‹ Resultados</button>' : ""}
-        <div class="b-cab">${img(rutaFoto(j.image), j.name, "high")}<div><h4>${e(j.name)}</h4><p class="meta">${e(j.set?.name || setDe(j.id))} · ${e(j.localId)}${j.rarity ? " · " + e(j.rarity) : ""}</p></div></div>
+        <div class="b-cab">${img(rutaFoto(j.image), j.name, "high")}<div><h4>${e(j.name)}</h4><p class="meta">${e(j.set?.name || setDe(j.id))} · ${e(j.localId)}${j.rarity && j.rarity !== "None" ? " · " + e(j.rarity) : ""}</p></div></div>
         <label>Acabado</label><div class="chips b-ac">${(fs.length ? fs : ["Normal"]).map((x, i) => `<button type="button" aria-pressed="${i === 0}">${e(x)}</button>`).join("")}<button type="button" class="b-otro" aria-pressed="false">Otro…</button></div>
         <input class="b-otroin" type="text" list="coAcabados" maxlength="40" placeholder="Ej: Cosmos Holo promo" aria-label="Escribe el acabado" hidden>
         <label>Idioma<select class="b-id">${opIdioma(idiomaUlt(), bus ? "Cualquier idioma" : "Sin indicar")}</select></label>
         ${bus ? `<label>Me sirve<select class="b-qui">${Object.entries(QUIERO).map(([v, t]) => `<option value="${v}">${t}</option>`).join("")}</select></label>`
           : `${f === undefined ? "" : '<label>¿La tienes?</label><div class="seg b-est" role="group" aria-label="¿La tienes?"><button type="button" data-e="tengo" aria-pressed="true">La tengo</button><button type="button" data-e="falta" aria-pressed="false">Me falta</button></div>'}
-            <div class="dos"><label>Cantidad<input class="b-ca" type="number" min="1" max="999" value="1"></label>
+            <div class="dos"><div class="b-can"><span class="b-lab">Cantidad</span><div class="mn-cant b-paso"><button type="button" class="b-menos" aria-label="Una menos">${ICO.menos}</button><input class="b-ca" type="number" inputmode="numeric" min="1" max="999" value="1" aria-label="Cantidad"><button type="button" class="b-mas" aria-label="Una más">${ICO.mas}</button></div></div>
             ${f === undefined ? `<label>Carpeta<select class="b-cp">${carpetas().map(([k, c]) => `<option value="${k}" ${k === sel ? "selected" : ""}>${e(c.n)}</option>`).join("")}<option value="" ${sel === "" ? "selected" : ""}>Sin carpeta</option></select></label>` : ""}</div>`}
         <button class="btn primario b-ok" type="button" data-falta="Reservar su bolsillo en «${e((carpeta(f) || SIN).n)}»">${bus ? "Agregar a mi busco" : f === undefined ? "Agregar a mi colección" : `Agregar a «${e((carpeta(f) || SIN).n)}»`}</button>`;
     }
@@ -972,9 +1118,11 @@ export async function montar(db, uid, raiz){
       /* «Otro…»: TCGdex no tiene todas las versiones (por ejemplo un Cosmos Holo promo); el acabado se elige de la lista o se escribe. */
       const c = ev.target.closest(".b-ac button"); if (c){ det.querySelectorAll(".b-ac button").forEach(x => x.setAttribute("aria-pressed", x === c));
         const otro = c.classList.contains("b-otro"), inp = det.querySelector(".b-otroin"); inp.hidden = !otro; if (otro) inp.focus(); return; }
+      const p = ev.target.closest(".b-paso button");
+      if (p){ const i = det.querySelector(".b-ca"); i.value = Math.min(999, Math.max(1, (Math.round(+i.value) || 1) + (p.classList.contains("b-mas") ? 1 : -1))); return; }
       const t = ev.target.closest(".b-est button");
       if (t){ det.querySelectorAll(".b-est button").forEach(x => x.setAttribute("aria-pressed", x === t)); const ok = det.querySelector(".b-ok"), fa = t.dataset.e === "falta";
-        det.querySelector(".b-ca").closest("label").hidden = fa; ok.dataset.tengo ??= ok.textContent; ok.textContent = fa ? ok.dataset.falta : ok.dataset.tengo; return; }
+        det.querySelector(".b-can").hidden = fa; ok.dataset.tengo ??= ok.textContent; ok.textContent = fa ? ok.dataset.falta : ok.dataset.tengo; return; }
       if (!ev.target.closest(".b-ok") || !J) return;
       const pul = det.querySelector(".b-ac [aria-pressed=true]"), a = (pul.classList.contains("b-otro") ? det.querySelector(".b-otroin").value.trim() : pul.textContent).slice(0, 40);
       if (!a) return avisar("Escribe el acabado", "Por ejemplo «Cosmos Holo promo».");
@@ -982,24 +1130,28 @@ export async function montar(db, uid, raiz){
       if (modo() === "busco") aBusco(J, a, det.querySelector(".b-qui").value, l);
       else { const f = fija(); agregar(J, a, Math.min(999, Math.max(1, Math.round(+det.querySelector(".b-ca").value) || 1)), f === undefined ? det.querySelector(".b-cp").value : f,
         det.querySelector(".b-est [aria-pressed=true]")?.dataset.e === "falta", l); }
-      alListo();
+      alListo(); setTimeout(pintar);
     });
     return { detalle, limpiar(){ J = null; det.innerHTML = '<div class="vacio">Elige una carta de la lista.</div>'; res.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", false)); } };
   }
-  let destino = "coleccion";
-  const enDialogo = buscador({ form: $("coAgF"), q: $("coAgQ"), res: $("coAgRes"), det: $("coAgDet"), modo: () => destino, fija: () => undefined, listo: () => $("coAg").close() });
+  /* la ventana sigue abierta para sumar varias seguidas; se cierra sola si se abrió para una carta o un bolsillo puntual */
+  let destino = "coleccion", unaSola = false;
+  const enDialogo = buscador({ form: $("coAgF"), q: $("coAgQ"), res: $("coAgRes"), det: $("coAgDet"), modo: () => destino, fija: () => undefined,
+    volver: () => $("coAg").classList.remove("en-det"), listo: () => unaSola ? $("coAg").close() : $("coAg").classList.remove("en-det") });
+  $("coAgRes").addEventListener("click", ev => { if (ev.target.closest("[data-id]")) $("coAg").classList.add("en-det"); });
   const verResultados = () => { $("coPDet").hidden = true; $("coPRes").hidden = false; };
   const enPanel = buscador({ form: $("coPF"), q: $("coPQ"), res: $("coPRes"), det: $("coPDet"), modo: () => "coleccion", fija: () => sel, volver: verResultados,
     listo: () => { verResultados(); $("coPQ").focus({ preventScroll: true }); } });
   $("coPRes").addEventListener("click", ev => { if (ev.target.closest("[data-id]")) $("coPRes").hidden = true; });
+  $("coAg").addEventListener("close", () => { bolsilloDestino = null; raiz.append($("coToast")); });
   function abrirAgregar(modo, id){
-    destino = modo;
+    destino = modo; unaSola = !!id || bolsilloDestino !== null; $("coAg").classList.toggle("en-det", !!id);
     $("coAgTit").textContent = modo === "busco" ? "Agregar a tu busco" : "Agregar carta";
     enDialogo.limpiar(); $("coAg").showModal();
     if (id) enDialogo.detalle(id); else $("coAgQ").focus();
   }
   raiz.addEventListener("click", ev => { const a = ev.target.closest("[data-abrir]"); if (a) abrirAgregar(a.dataset.abrir); });
-  raiz.querySelectorAll("dialog").forEach(d => d.addEventListener("click", ev => { if (ev.target === d || ev.target.closest("[data-cerrar]")) d.close(); }));
+  raiz.querySelectorAll("dialog:not(.co-menu)").forEach(d => d.addEventListener("click", ev => { if (ev.target === d || ev.target.closest("[data-cerrar]")) d.close(); }));
   /* «Más»: se cierra al elegir algo o al tocar fuera */
   document.addEventListener("click", ev => raiz.querySelectorAll("details.mas[open]").forEach(m => { if (!m.contains(ev.target) || ev.target.closest(".mas-menu button")) m.open = false; }));
   /* las fotos aparecen suaves cuando llegan (mientras tanto, la carta late); el load no sube, por eso se escucha en captura */
@@ -1025,7 +1177,7 @@ export async function montar(db, uid, raiz){
   /* Mi QR y el cruce (cruce.js). Si se llegó escaneando un QR (?cruce=), se abre una vez y se saca de la dirección. */
   let CR = null;
   const PEDIDO = new URLSearchParams(location.search).get("cruce");
-  const cruce = import("./cruce.js?v=570b773e69cd").then(m => CR = m.montarCruce({ db, uid, F, datos: () => D, guardar, nuevaClave, avisar, img, e, pesos, ICO, mismaFila, setDe }))
+  const cruce = import("./cruce.js?v=fbfdcc48f1d2").then(m => CR = m.montarCruce({ db, uid, F, datos: () => D, guardar, nuevaClave, avisar, img, e, pesos, ICO, mismaFila, setDe }))
     .catch(err => console.warn("Mi colección: no se pudo cargar el QR de cambio", err));
   onValue(base, s => { const v = s.val() || {}; D = { cartas: v.cartas || {}, carpetas: v.carpetas || {}, busco: v.busco || {}, qr: v.qr || null }; pintar(); traerFaltas();
     if (PEDIDO && /^[A-Za-z0-9_-]{20}$/.test(PEDIDO) && !cruce.hecho){ cruce.hecho = true; ir("cambio");

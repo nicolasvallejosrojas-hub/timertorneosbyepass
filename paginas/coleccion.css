@@ -90,7 +90,7 @@
 #tabColeccion .mesa-vista .abierto,#tabColeccion .z-mesa .abierto{touch-action:manipulation}
 #tabColeccion .mesa-vista .abierto.abre{animation:coAbre .45s cubic-bezier(.2,.8,.25,1)}
 @keyframes coAbre{from{transform:rotateX(38deg) translateY(18px);opacity:.3}}
-#tabColeccion .panel-c{position:sticky;top:var(--co-pegado);max-height:calc(100vh - var(--co-pegado) - 16px);overflow-y:auto;padding:18px}
+#tabColeccion .panel-c{padding:18px}
 #tabColeccion .panel-c h3{font-size:15px;font-weight:700;display:flex;align-items:center;gap:7px}
 #tabColeccion .panel-c h3 .ico{width:17px;height:17px}
 #tabColeccion .co-dest{font-size:12.5px;color:var(--apagado);margin:12px 0 0}
@@ -168,7 +168,6 @@
 #tabColeccion .leyb i.si{background:var(--sup-alta);border-color:transparent}
 #tabColeccion .leyb i.rep{box-shadow:inset 0 -3px 0 #F3CF64}
 #tabColeccion .leyb i.bus{border:1px dashed var(--accion)}
-#tabColeccion .ver{position:sticky;top:var(--co-pegado)}
 #tabColeccion .ver .carta{max-width:210px;margin:0 auto 16px}
 #tabColeccion .ver h4,#tabColeccion .dlg-der h4{font-size:18px;font-weight:700;letter-spacing:-.4px}
 #tabColeccion .meta{font-size:13px;color:var(--apagado);margin:2px 0 14px}
@@ -327,7 +326,7 @@
 
 /* Sumar a tu busco: panel al lado de la lista */
 #tabColeccion .cambio-c{margin-top:18px}
-#tabColeccion .sumar{display:flex;flex-direction:column;gap:12px;position:sticky;top:var(--co-pegado)}
+#tabColeccion .sumar{display:flex;flex-direction:column;gap:12px}
 #tabColeccion .sumar h2{margin:0}
 #tabColeccion .sumar .seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr}
 #tabColeccion .x-ctl{display:flex;flex-direction:column;gap:8px}
@@ -390,11 +389,6 @@
 #tabColeccion .abierto.una.pasa-sig .pag{animation:coHojaSig .45s cubic-bezier(.3,.7,.3,1);transform-origin:0 50%}
 #tabColeccion .abierto.una.pasa-ant .pag{animation:coHojaAnt .45s cubic-bezier(.3,.7,.3,1);transform-origin:100% 50%}
 #tabColeccion .fila-b .valor{color:var(--ok);font-weight:700}
-/* «Sumar a tu busco» en escritorio: cabe entero bajo la barra; lo que se alarga es la grilla de cartas, con su propio scroll */
-@media (min-width:981px){
-  #tabColeccion .sumar{max-height:calc(100vh - var(--co-pegado) - 16px)}
-  #tabColeccion .sumar .x-grid{flex:1 1 auto;min-height:140px;max-height:none}
-}
 /* En el celular los botones chicos y las pestañas llegan a 44 px de alto, para el dedo */
 @media (max-width:640px){#tabColeccion .btn.chico,#tabColeccion .co-sub button{min-height:44px}}
 
@@ -432,9 +426,8 @@
 #tabColeccion .img-qr{display:flex;gap:8px;align-items:center;margin-top:var(--e3,12px)}
 
 /* ═══ Ordenado (dic 2026): pestañas pegadas, menú «Más», busco en lista, fotos que aparecen al llegar ═══ */
-#tabColeccion .co-subw{position:sticky;top:var(--co-pegado-sub,77px);z-index:6;background:var(--pagina);padding:8px 0;margin:-8px 0 18px}
+#tabColeccion .co-subw{margin:0 0 22px}
 #tabColeccion .co-subw .co-sub{margin:0}
-#tabColeccion .co-movil{display:none}
 #tabColeccion details.mas{position:relative}
 #tabColeccion details.mas summary{list-style:none}
 #tabColeccion details.mas summary::-webkit-details-marker{display:none}
@@ -463,7 +456,6 @@
 
 @media (max-width:980px){
   #tabColeccion .zona .panel-c{display:none}
-  #tabColeccion .co-movil{display:inline-flex}
   #tabColeccion .b-dos .sumar{order:0}
   /* Sets: la carta tocada sube desde abajo */
   #tabColeccion .s-wrap #coVer{display:none}
@@ -484,30 +476,151 @@
   #tabColeccion .co-cifras b{display:inline;font-size:22px}
   #tabColeccion .co-sub button{padding-inline:4px;font-size:13.5px}
   #tabColeccion .card{padding:16px}
-  /* el estante: una fila que se desliza, con tapas chicas */
-  #tabColeccion .estante{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:118px;gap:14px;overflow-x:auto;scroll-snap-type:x proximity;padding:12px 10px 6px;margin-inline:-10px;scroll-padding-inline:10px;scrollbar-width:none}
-  #tabColeccion .estante > *{scroll-snap-align:start}
+  /* el estante: tres tapas por fila, como una biblioteca */
+  #tabColeccion .estante{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 14px;padding-top:6px}
   #tabColeccion .tapa .grabado{font-size:12.5px}
   #tabColeccion .item .pie{margin-top:8px;font-size:11.5px}
   #tabColeccion .item .pie b{font-size:12.5px}
   #tabColeccion .item:hover{transform:none}
   #tabColeccion .nueva{font-size:12.5px}
   #tabColeccion .zona{margin-top:22px}
-  #tabColeccion .mesa-c > .tit{gap:8px}
-  #tabColeccion .mesa-c > .tit h2{font-size:18px}
-  #tabColeccion .acc-c{width:100%}
-  #tabColeccion .acc-c > .btn,#tabColeccion .acc-c > details{flex:1}
-  #tabColeccion .acc-c > .btn,#tabColeccion .acc-c summary.btn{width:100%;justify-content:center}
   #tabColeccion .numeros{grid-template-columns:repeat(auto-fill,minmax(38px,1fr));gap:4px}
   #tabColeccion .numeros button{height:32px;font-size:11.5px}
   #tabColeccion .x-grid{max-height:56vh}
 }
-/* celular: con una carpeta abierta el estante (ya chico) sigue arriba para saltar a otra; no hace falta «‹ Mis carpetas» */
-@media (max-width:640px){
-  #tabColeccion #coCarp.mesa > .estante{display:grid}
-  #tabColeccion #coCarp.mesa .co-volver{display:none}
-  #tabColeccion #coCarp > .tit .co-nota0{font-size:13px}
-}
 #tabColeccion .co-sub button[aria-selected="true"]{background:var(--texto);color:var(--pagina)}
 #tabColeccion #coEdC > .carta,#tabColeccion #coEdC > .falta-img{max-width:150px;margin:0 auto 12px}
 #tabColeccion [data-vista="cambio"] .cambio-c{margin-top:0}
+
+/* ═══ La carpeta en su propia pantalla (dic 2026) ═══
+   Abrir una carpeta es entrar a ella: se guardan el encabezado, las cifras y las pestañas; «‹ Carpetas» (o el atrás del teléfono) vuelve. */
+#tabColeccion.en-carpeta > .co-cab,#tabColeccion.en-carpeta > .co-cifras,#tabColeccion.en-carpeta > .co-subw{display:none}
+#tabColeccion #coCarp:not(.mesa) .zona{display:none}
+#tabColeccion .est-tit{align-items:flex-end}
+#tabColeccion .est-tit h2{font-size:21px;font-weight:700;letter-spacing:-.5px}
+#tabColeccion .est-tit .co-nota0{font-size:13px;margin-top:4px}
+#tabColeccion .ab-cab{display:flex;flex-direction:column;align-items:flex-start;gap:12px;margin-bottom:16px}
+#tabColeccion .co-volver{gap:4px;padding-left:8px}
+#tabColeccion .co-volver .ico{width:16px;height:16px}
+#tabColeccion #coAbTit{font-size:clamp(24px,3vw,30px);font-weight:700;letter-spacing:-.7px;line-height:1.1}
+#tabColeccion #coAbTit span{display:block;margin-top:6px;font:400 14px/1.3 Inter,system-ui,sans-serif;letter-spacing:0;color:var(--apagado)}
+/* las opciones de la carpeta, todas a la vista */
+#tabColeccion .ab-acc{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+#tabColeccion .ab-b{display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:0 14px;border:0;border-radius:var(--radio-chico);background:var(--sup-alta);color:var(--texto);font:600 13.5px/1.15 Inter,system-ui,sans-serif;white-space:nowrap;transition:background .15s,color .15s}
+#tabColeccion .ab-b:hover{background:var(--sup-hover)}
+#tabColeccion .ab-b:focus-visible{outline:2px solid var(--accion);outline-offset:2px}
+#tabColeccion .ab-b .ico{width:17px;height:17px}
+#tabColeccion .ab-b.primario{background:var(--accion);color:var(--sobre-accion)}
+#tabColeccion .ab-b.primario:hover{background:var(--accion-clara)}
+#tabColeccion .ab-b[aria-pressed=true]:not(#coSon){background:var(--texto);color:var(--pagina)}
+#tabColeccion .ab-b[hidden]{display:none}
+@media (min-width:981px){ #tabColeccion #coCarp.mesa .zona{margin-top:4px} }
+
+/* ═══ Menú de atajos (clic derecho / mantener presionado) ═══ */
+#tabColeccion #coMenu{position:fixed;inset:auto;margin:0;padding:0;min-width:260px;max-width:310px;border:1px solid var(--divider);border-radius:14px;background:var(--sup);color:var(--texto);box-shadow:0 18px 40px -14px #0A122080,0 2px 6px #0A122026;overflow:hidden}
+#tabColeccion #coMenu::backdrop{background:transparent}
+#tabColeccion #coMenu[open]{animation:coMenu .16s var(--co-ease)}
+@keyframes coMenu{from{opacity:0;transform:scale(.97)}}
+#tabColeccion .mn-cab{display:flex;align-items:center;gap:12px;padding:12px 14px;border-bottom:1px solid var(--divider)}
+#tabColeccion .mn-cab .carta{width:38px;flex:none;border-radius:3px}
+#tabColeccion .mn-cab > div{min-width:0}
+#tabColeccion .mn-cab b{display:block;font-size:14px;line-height:1.25}
+#tabColeccion .mn-cab small{display:block;font-size:12px;color:var(--apagado);margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#tabColeccion .mn-cab small.mn-falta{color:var(--accion-texto)}
+#tabColeccion .mn-l{display:grid;padding:6px}
+#tabColeccion .mn-l > button{display:flex;align-items:center;gap:12px;min-height:40px;padding:8px 10px;border:0;border-radius:8px;background:none;color:var(--texto);font:500 14px/1.2 Inter,system-ui,sans-serif;text-align:left}
+#tabColeccion .mn-l > button:hover,#tabColeccion .mn-l > button:focus-visible{background:var(--sup-alta);outline:none}
+#tabColeccion .mn-l > button .ico{color:var(--apagado)}
+#tabColeccion .mn-l > button.peligro{position:relative;margin-top:7px;color:var(--negativo)}
+#tabColeccion .mn-l > button.peligro::before{content:"";position:absolute;left:10px;right:10px;top:-4px;border-top:1px solid var(--divider)}
+#tabColeccion .mn-l > button.peligro .ico{color:inherit}
+#tabColeccion .mn-cant{display:flex;align-items:center;gap:8px;padding:4px 6px 8px 10px;font-size:14px;font-weight:500}
+#tabColeccion .mn-cant span{flex:1}
+#tabColeccion .mn-cant button{display:grid;place-items:center;width:36px;height:36px;border:0;border-radius:50%;background:var(--sup-alta);color:var(--texto)}
+#tabColeccion .mn-cant button:hover{background:var(--sup-hover)}
+#tabColeccion .mn-cant button:disabled{opacity:.35;cursor:default}
+#tabColeccion .mn-cant output{min-width:30px;text-align:center;font-weight:700;font-variant-numeric:tabular-nums}
+#tabColeccion .mn-tapa{flex:none;width:16px;height:22px;border-radius:2px 5px 5px 2px;background:var(--c);box-shadow:inset 3px 0 0 #0005,0 1px 2px #0004;position:relative}
+#tabColeccion .mn-tapa::after{content:"";position:absolute;left:4px;top:-2px;width:3px;height:6px;border-radius:1px;background:var(--z)}
+#tabColeccion .mn-tapa.grande{width:30px;height:41px;border-radius:2px 7px 7px 2px}
+#tabColeccion .mn-tapa.grande::after{left:7px;top:-3px;width:5px;height:10px}
+/* en el celular sube desde abajo, con el fondo oscurecido */
+#tabColeccion #coMenu.hoja{left:0;right:0;bottom:0;top:auto;width:100%;max-width:none;max-height:86vh;overflow-y:auto;border-radius:20px 20px 0 0;border-width:1px 0 0;padding-bottom:env(safe-area-inset-bottom)}
+#tabColeccion #coMenu.hoja::backdrop{background:#0A122080}
+#tabColeccion #coMenu.hoja[open]{animation:coHoja .26s var(--co-ease)}
+@keyframes coHoja{from{transform:translateY(40px);opacity:.4}}
+#tabColeccion .hoja #coMenuC::before{content:"";display:block;width:40px;height:4px;margin:9px auto 0;border-radius:9px;background:var(--divider)}
+#tabColeccion .hoja .mn-cab{padding:12px 18px 14px}
+#tabColeccion .hoja .mn-cab .carta{width:46px}
+#tabColeccion .hoja .mn-cab b{font-size:16px}
+#tabColeccion .hoja .mn-l{padding:8px 10px 14px}
+#tabColeccion .hoja .mn-l > button{min-height:50px;font-size:15.5px;gap:14px;padding-inline:12px}
+#tabColeccion .hoja .mn-l > button .ico{width:21px;height:21px}
+#tabColeccion .hoja .mn-cant{padding:8px 8px 10px 12px;font-size:15.5px}
+#tabColeccion .hoja .mn-cant button{width:44px;height:44px}
+/* la carta en grande */
+#tabColeccion #coVC{width:auto;max-width:94vw;background:none;box-shadow:none;overflow:visible}
+#tabColeccion #coVC img{display:block;max-height:86vh;max-width:min(92vw,470px);border-radius:4.6%/3.3%;box-shadow:0 30px 60px -22px #000d;cursor:zoom-out}
+#tabColeccion #coVC .cerrar{right:-6px;top:-6px}
+/* el aviso con «Deshacer» */
+#tabColeccion .co-toast.accion{pointer-events:auto}
+#tabColeccion .co-desh{margin-left:6px;min-height:36px;padding:0 14px;border:0;border-radius:999px;background:#192B49;color:#F8F7F2;font:600 13px Inter,system-ui,sans-serif}
+/* mantener presionado no selecciona texto ni abre el menú de la imagen */
+#tabColeccion .pk,#tabColeccion .item{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#tabColeccion .pk img{-webkit-user-drag:none}
+
+@media (max-width:640px){
+  #tabColeccion .ab-cab{gap:10px;margin-bottom:14px}
+  /* las opciones como botones de app: ícono arriba, nombre abajo, en una fila que se desliza */
+  #tabColeccion .ab-acc{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:8px;margin-bottom:16px;padding:2px 2px 4px;scroll-snap-type:x proximity}
+  #tabColeccion .ab-acc::-webkit-scrollbar{display:none}
+  #tabColeccion .ab-b{flex:none;flex-direction:column;justify-content:center;gap:6px;width:74px;min-height:70px;padding:10px 6px;border-radius:14px;font-size:11.5px;line-height:1.15;white-space:normal;text-align:center;scroll-snap-align:start}
+  #tabColeccion .ab-b .ico{width:22px;height:22px}
+  #tabColeccion .est-tit{flex-wrap:nowrap}
+}
+/* el nombre y las opciones de la carpeta van a todo el ancho, sobre la carpeta y el buscador */
+#tabColeccion .zona > .ab-cab,#tabColeccion .zona > .ab-acc{grid-column:1/-1;margin-bottom:0}
+#tabColeccion .zona{row-gap:16px}
+/* en el computador «Sonido» es solo el ícono, al final de la fila */
+@media (min-width:641px){
+  #tabColeccion #coSon{margin-left:auto;padding:0 11px}
+  #tabColeccion #coSon span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+}
+#tabColeccion #coVC{border:0}
+
+/* ═══ Agregar carta ═══ */
+#tabColeccion .resultados button{position:relative}
+#tabColeccion .resultados .r-ya{position:absolute;right:8px;top:8px;z-index:2;font-style:normal;font-size:10.5px;font-weight:700;background:#F3CF64;color:#192B49;border-radius:999px;padding:1px 6px}
+#tabColeccion .b-lab{display:block;font-size:12.5px;font-weight:600;margin:12px 0 6px}
+#tabColeccion .b-paso{padding:0;gap:6px}
+#tabColeccion .b-paso input{flex:1;min-width:0;width:0!important;margin:0!important;text-align:center;font-weight:700;-moz-appearance:textfield}
+#tabColeccion .b-paso input::-webkit-inner-spin-button,#tabColeccion .b-paso input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+#tabColeccion .b-paso button{flex:none;width:40px;height:40px}
+#tabColeccion .b-can[hidden]{display:none}
+@media (min-width:981px){ #tabColeccion #coAg .b-volver{display:none} }
+/* angosto: los resultados y la carta elegida son dos pantallas, como en una app */
+@media (max-width:980px){
+  #tabColeccion #coAg:not(.en-det) .dlg-der,#tabColeccion #coAg.en-det .dlg-izq{display:none}
+  #tabColeccion #coAg .dlg-izq{border-bottom:0}
+  #tabColeccion #coAg .dlg-der{border-radius:18px;background:var(--sup)}
+  #tabColeccion #coAg .b-cab .carta{max-width:200px}
+}
+@media (max-width:640px){
+  #tabColeccion #coAg{inset:0;width:100%;max-width:none;height:100dvh;max-height:none;margin:0;border-radius:0;border:0}
+  #tabColeccion #coAg[open]{display:flex;flex-direction:column}
+  #tabColeccion #coAg .dlg{flex:1;min-height:0;display:flex;flex-direction:column}
+  #tabColeccion #coAg .dlg-izq{flex:1;min-height:0;display:flex;flex-direction:column;padding:18px 16px 0}
+  #tabColeccion #coAg .dlg-izq h2{padding-right:44px}
+  #tabColeccion #coAg .co-baj{font-size:12.5px}
+  #tabColeccion #coAg .buscar{margin:12px 0 8px}
+  #tabColeccion #coAg .resultados{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;margin:0 -16px;padding:4px 12px calc(20px + env(safe-area-inset-bottom));align-content:start}
+  #tabColeccion #coAg .dlg-der{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;border-radius:0;padding:16px 16px 0}
+  #tabColeccion #coAg .dlg-der .b-ok{position:sticky;bottom:calc(14px + env(safe-area-inset-bottom));margin-bottom:calc(14px + env(safe-area-inset-bottom));min-height:50px;box-shadow:0 0 0 14px var(--sup)}
+  #tabColeccion #coAg .cerrar{top:12px;right:12px}
+}
+#tabColeccion #coAg .b-volver{width:auto;margin:0 0 12px}
+#tabColeccion .dos > *{min-width:0}
+#tabColeccion .co-toast{width:max-content}
+#tabColeccion .b-cab h4{margin-bottom:0}
+/* el panel junto a la carpeta: 3 columnas y su propio scroll, para que 40 resultados no alarguen la página */
+#tabColeccion #coPRes{grid-template-columns:repeat(3,minmax(0,1fr));max-height:min(620px,72vh);overflow-y:auto;overscroll-behavior:contain}
