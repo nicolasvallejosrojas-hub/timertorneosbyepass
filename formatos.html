@@ -8,18 +8,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#243B60">
-<script src="tema.js?v=89f6d54feb7c"></script>
+<script src="tema.js?v=eda54b717a1a"></script>
 <meta name="description" content="Formatos alternativos de Pokémon TCG: sin ex, uno de cada, era Megaevolución, sorteo de expansiones, espejo, GLC y por era, con un revisor de listas.">
 <title>Formatos alternativos — ByePass</title>
 <link rel="canonical" href="https://byepass.cl/formatos">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&family=Newsreader:ital,opsz,wght@0,6..72,200..300;1,6..72,200&display=swap">
-<link rel="stylesheet" href="tokens.css?v=89f6d54feb7c">
-<link rel="stylesheet" href="estilo.css?v=89f6d54feb7c">
-<link rel="stylesheet" href="/paginas/recursos.css?v=89f6d54feb7c">
-<link rel="stylesheet" href="/sistema.css?v=89f6d54feb7c">
-<script src="/sistema.js?v=89f6d54feb7c" defer></script>
+<link rel="stylesheet" href="tokens.css?v=eda54b717a1a">
+<link rel="stylesheet" href="estilo.css?v=eda54b717a1a">
+<link rel="stylesheet" href="/paginas/recursos.css?v=eda54b717a1a">
+<link rel="stylesheet" href="/sistema.css?v=eda54b717a1a">
+<script src="/sistema.js?v=eda54b717a1a" defer></script>
 </head>
 <body data-pagina="recursos">
   <!-- ▌BLOQUE 1 · Marcado -->
@@ -100,7 +100,7 @@
         <article class="fo-fmt" id="glc">
           <h3 data-t="o21">Gym Leader Challenge (GLC)</h3>
           <p class="fo-idea" data-t="o22">Como un líder de gimnasio: todo el mazo de un solo tipo. Barato y muy variado; tiene su propia comunidad.</p>
-          <ul class="fo-reglas" data-t="o23"><li>Cartas desde Negro y Blanco.</li><li>Todos los Pokémon del mismo tipo.</li><li>Una copia de cada carta, salvo la Energía básica.</li><li>Sin Pokémon con regla (ex, V, GX…), sin AS TÁCTICO y sin Prisma Estrella.</li><li>Reglas completas y lista de prohibidas en <a href='https://gymleaderchallenge.com' target='_blank' rel='noopener'>gymleaderchallenge.com</a>; lo explicamos en el <a href='blog.html'>Blog</a>.</li></ul>
+          <ul class="fo-reglas" data-t="o23"><li>Cartas desde Negro y Blanco.</li><li>Todos los Pokémon del mismo tipo. Desde el 15 de febrero de 2027 rige la «regla Eevee»: si una evolución no tiene preevoluciones de su tipo, su línea se completa con las de otro (Scizor Metálico con Scyther de Planta). Si existe una de su tipo, va esa, y la última etapa decide en qué mazo vale.</li><li>Una copia de cada carta, salvo la Energía básica.</li><li>Sin Pokémon con regla (ex, V, GX…), sin AS TÁCTICO y sin Prisma Estrella.</li><li>Reglas completas y lista de prohibidas en <a href='https://gymleaderchallenge.com' target='_blank' rel='noopener'>gymleaderchallenge.com</a>; lo explicamos en el <a href='blog.html'>Blog</a>.</li></ul>
         </article>
 
         <article class="fo-fmt" id="eras">
@@ -138,12 +138,12 @@
   </main>
   <div class="em-editor oculto" id="editar-caja"><span id="editarEstado" role="status"></span><button type="button" id="editar" aria-pressed="false">Editar textos</button></div>
 
-<script src="config.js?v=89f6d54feb7c"></script>
+<script src="config.js?v=eda54b717a1a"></script>
 <!-- ▌BLOQUE 2 · Script -->
 <script type="module">
-import { pagina } from "./recursos-pagina.js?v=89f6d54feb7c";
+import { pagina } from "./recursos-pagina.js?v=eda54b717a1a";
 pagina("formatos");
-import { cargarEstandar, leerLista, norm, esEnergiaBasica } from "./listamazo.js?v=89f6d54feb7c";
+import { cargarEstandar, leerLista, norm, esEnergiaBasica } from "./listamazo.js?v=eda54b717a1a";
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 const sin0 = n => String(n).replace(/^0+(?=\d)/, "");
