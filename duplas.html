@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<!-- duplas.html — la Liga de Duplas de una tienda: equipos de 2 (y reservas) que juegan 2 mesas por ronda durante varias fechas.
+     ?sala=<tienda>                 las ligas de la tienda (y, para quien organiza, crear una)
+     ?sala=<tienda>&liga=<liga>     la liga: tabla, equipos, mi equipo (crear, invitar, listas) y, para la tienda, Organizar
+     &eq=<equipo>&inv=<código>      una invitación a un equipo
+     La lógica (revisión de listas, tabla, finales, pozo) está en duplas.js; las reglas, en reglas-firebase.json (ligas, ligaDe,
+     ligaInv, ligaSinDupla, ligaListas, ligaRevision). Pruebas: pruebas/probar-duplas.mjs y probar-duplas-reglas.mjs. -->
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#243B60">
+<script src="tema.js?v=3d463df266e9"></script>
+<meta name="description" content="Liga de Duplas de Pokémon TCG: equipos de dos, tabla, fechas y listas de mazo.">
+<title>Liga de Duplas — ByePass</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&family=Newsreader:opsz,wght@6..72,300&display=swap">
+<link rel="stylesheet" href="tokens.css?v=3d463df266e9">
+<link rel="stylesheet" href="estilo.css?v=3d463df266e9">
+<link rel="stylesheet" href="armador.css?v=3d463df266e9">
+<link rel="stylesheet" href="/paginas/duplas.css?v=3d463df266e9">
+<link rel="stylesheet" href="/sistema.css?v=3d463df266e9">
+<script src="/sistema.js?v=3d463df266e9" defer></script>
+</head>
+<body data-pagina="duplas">
+  <header class="sup"><a class="marca bp-brand" href="index.html" aria-label="ByePass, inicio"><span class="bp-symbol" aria-hidden="true"><svg viewBox="-3.85 -0.01 41.15 41.15" aria-hidden="true"><g fill="var(--bp-logo-fondo,var(--pagina))" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="17" y="9" width="19" height="27" rx="3.6" transform="rotate(-42 18 38)"/><rect x="17" y="9" width="19" height="27" rx="3.6" transform="rotate(-28 18 38)"/><rect x="17" y="9" width="19" height="27" rx="3.6" transform="rotate(-14 18 38)"/><g><rect x="17" y="9" width="19" height="27" rx="3.6"/><path fill="none" stroke-width="1.9" stroke-linecap="round" d="M22.6 15.5v13h4.9a3.3 3.3 0 0 0 0-6.6h-4.9h4.2a3.2 3.2 0 0 0 0-6.4z"/></g></g></svg></span><span class="bp-word" aria-hidden="true">ye<span>Pass</span></span></a>
+    <nav><a id="aMuro" href="muro.html">Mi muro</a><a id="aEntrar" href="cuenta.html" hidden>Entrar</a></nav></header>
+
+  <main class="lg" id="contenido">
+    <p class="estado" id="estado">Cargando…</p>
+    <div class="aviso mal" id="noHay" role="alert" hidden></div>
+
+    <!-- las ligas de una tienda -->
+    <section class="lg-sec" id="vLigas" hidden></section>
+
+    <!-- una liga -->
+    <div class="lg-sec" id="vLiga" hidden>
+      <p class="volver"><a id="aTienda" href="#">← Volver</a></p>
+      <header class="hero" id="hero"></header>
+      <div class="datos" id="datos"></div>
+      <div class="seg tabs" role="tablist" aria-label="Secciones de la liga" id="tabs">
+        <button type="button" role="tab" data-tab="tabla">Tabla</button>
+        <button type="button" role="tab" data-tab="equipos">Equipos</button>
+        <button type="button" role="tab" data-tab="mio">Mi equipo</button>
+        <button type="button" role="tab" data-tab="org" hidden>Organizar</button>
+      </div>
+      <section class="lg-sec" id="pTabla" hidden></section>
+      <section class="lg-sec" id="pEquipos" hidden></section>
+      <section class="lg-sec" id="pMio" hidden>
+        <div class="lg-sec" id="mioCont"></div>
+        <!-- el editor de las dos listas: no se vuelve a pintar con cada cambio de la base (el armador vive adentro) -->
+        <div class="caja" id="editor" hidden>
+          <h3 id="edTit">Listas</h3>
+          <p class="nota" id="edNota"></p>
+          <div class="mazoTabs">
+            <button type="button" class="mazoTab" data-mazo="m1" aria-pressed="true"><b>Mazo 1</b><small id="edM1"></small></button>
+            <button type="button" class="mazoTab" data-mazo="m2" aria-pressed="false"><b>Mazo 2</b><small id="edM2"></small></button>
+          </div>
+          <label class="campo"><span>Quién juega este mazo</span><select id="edJug"></select></label>
+          <div class="armar" id="cajaLista"></div>
+          <div class="comodines" id="edCom"></div>
+          <ul class="errores" id="edErr"></ul>
+          <div class="fila"><button type="button" class="btn primario" id="edEnviar">Enviar las dos listas</button><span class="nota" id="edMsg" role="status"></span></div>
+        </div>
+      </section>
+      <section class="lg-sec" id="pOrg" hidden>
+        <div class="sub" id="subOrg" role="group" aria-label="Organizar">
+          <button type="button" data-sub="ajustes">Ajustes</button><button type="button" data-sub="equipos">Equipos</button>
+          <button type="button" data-sub="listas">Listas</button><button type="button" data-sub="fecha">Jugar una fecha</button><button type="button" data-sub="finales">Finales</button>
+        </div>
+        <div class="lg-sec" id="orgCont"></div>
+      </section>
+    </div>
+  </main>
+
+<script src="config.js?v=3d463df266e9"></script>
+<script type="module">
+import { ref, get, set, update, onValue, push, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { db, auth, enEmulador } from "./sesion.js?v=3d463df266e9";
+import { slug, nombreTienda, iniciales } from "./sala.js?v=3d463df266e9";
+import { emparejar, rondasSugeridas, rondasDe, aPairings, GANA_A, GANA_B, EMPATE } from "./torneo.js?v=3d463df266e9";
+import * as D from "./duplas.js?v=3d463df266e9";
+import { hoja, imprimir, cargarEstandar } from "./listamazo.js?v=3d463df266e9";
+import { armador } from "./armador.js?v=3d463df266e9";
+import { opciones, montar, refrescar } from "./selpoke.js?v=3d463df266e9";
+import { vocabulario, pokemonTodos } from "./partidas.js?v=3d463df266e9";
+import { sprHTML } from "./metaimg.js?v=3d463df266e9";
+
+const $ = id => document.getElementById(id);
+const q = new URLSearchParams(location.search);
+const T = slug(q.get("sala"), 28), L = String(q.get("liga") || "").replace(/[^a-z0-9-]/g, "").slice(0, 30);
+const INV = { eq: String(q.get("eq") || "").replace(/[^A-Za-z0-9_-]/g, "").slice(0, 30), c: String(q.get("inv") || "").replace(/[^a-z0-9]/g, "").slice(0, 16) };
+const EMU = enEmulador() ? "emu=1&" : "";
+const aqui = (liga = L, extra = "") => "duplas.html?" + EMU + "sala=" + T + (liga ? "&liga=" + liga : "") + extra;
+const R = { liga: "ligas/" + T + "/" + L };
+
+let U = null, NOMBRE = "", STAFF = false, NOMBRE_T = T, PERFIL_T = null;
+let LG = undefined, LIGAS = undefined, MIEQ = null, MISIN = null, INVS = {}, MILISTA = null, MIREV = null, INVITA = undefined;
+let LISTAS = {}, REVS = {}, SIN = {};
+let TAB = ["tabla", "equipos", "mio", "org"].includes(location.hash.slice(1)) ? location.hash.slice(1) : (INV.c ? "mio" : "tabla");
+let SUB = "ajustes", F_ORG = 0, F_LIS = 0, ABIERTO = "";
+let BASE = null;
+cargarEstandar().then(b => { BASE = b; pintar(); }, () => {});
+
+/* ---------------- utilidades ---------------- */
+const info = () => (LG && LG.info) || {};
+const conf = k => info()[k] ?? D.DEF[k];
+const equipos = () => (LG && LG.equipos) || {};
+const eq = id => equipos()[id];
+const fechasInfo = () => Object.entries(info().fechas || {}).map(([n, f]) => ({ n: +n, ...(f || {}) })).filter(f => f.n > 0).sort((a, b) => a.n - b.n);
+const fDatos = n => ((LG && LG.fechas) || {})[n] || {};
+const estadoFecha = n => { const f = fDatos(n), i = (info().fechas || {})[n] || {}; return f.cerrada ? "cerrada" : f.torneo ? "jugando" : (i.cierre && i.cierre <= Date.now()) ? "esperando" : "listas"; };
+const fechaListas = () => (fechasInfo().find(f => estadoFecha(f.n) === "listas") || {}).n || 0;
+const diaTxt = (iso, largo) => iso ? new Date(iso + "T12:00").toLocaleDateString("es-CL", largo ? { weekday: "long", day: "numeric", month: "long" } : { day: "numeric", month: "short" }).replace(".", "") : "Por fijar";
+const horaTxt = ms => new Date(ms).toLocaleString("es-CL", { weekday: "long", day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" });
+const yoEnEquipo = () => !!(U && MIEQ && eq(MIEQ) && (eq(MIEQ).miembros || {})[U.uid]);
+const soyCapitan = () => yoEnEquipo() && eq(MIEQ).capitan === U.uid;
+const nomJ = (e, uid) => ((e && e.miembros) || {})[uid] ? e.miembros[uid].n : "";
+const efoto = (e, tam = "") => '<span class="efoto ' + tam + '" style="--c:' + esc((e && e.color) || "#1B2C49") + '" data-foto="' + esc((e && e.foto) || "") + '" aria-hidden="true"><span class="ini">' + esc(iniciales((e && e.nombre) || "?")) + "</span></span>";
+/* Pone el HTML solo si cambió: lo que alguien está escribiendo no se borra con cada cambio de la base. */
+const poner = (el, html) => { if (el._h === html) return false; el._h = html; el.innerHTML = html; return true; };
+const msg = (id, t, mal) => { const el = $(id); if (el){ el.textContent = t; el.style.color = mal ? "var(--negativo)" : ""; } };
+const fallo = e => (e && /permission|PERMISSION/.test(e.message || e.code || "")) ? "No se pudo: no tienes permiso para esto (o la liga cerró)." : "No se pudo guardar. Revisa la conexión.";
+async function hacer(btn, fn, idMsg){
+  if (btn) btn.disabled = true;
+  try { await fn(); } catch(e){ console.error(e); if (idMsg) msg(idMsg, fallo(e), true); else alert(fallo(e)); }
+  finally { if (btn) btn.disabled = false; }
+}
+
+/* La foto de cada equipo: los sprites de sus Pokémon (metaimg.js), una vez por foto. */
+const SPRS = new Map();
+async function hidratar(){
+  for (const el of document.querySelectorAll("[data-foto]:not([data-ok])")){
+    el.dataset.ok = "1";
+    const f = el.dataset.foto;
+    if (!f) continue;
+    if (!SPRS.has(f)) SPRS.set(f, sprHTML(D.fotoDe({ foto: f })).catch(() => ""));
+    const h = await SPRS.get(f);
+    if (h && h.includes("<img")) el.innerHTML = h;
+  }
+}
+
+/* ---------------- suscripciones: se rehacen solas cuando cambia la ruta ---------------- */
+const SUBS = {};
+function sub(clave, ruta, alLlegar){
+  if ((SUBS[clave] && SUBS[clave].ruta) === (ruta || null)) return;
+  if (SUBS[clave]){ SUBS[clave].off(); delete SUBS[clave]; }
+  if (!ruta){ alLlegar(null); return; }
+  /* se anota antes de onValue: si el dato ya está en caché, el aviso llega al tiro y pintar() vuelve a pasar por acá */
+  const x = SUBS[clave] = { ruta, off: () => {} };
+  x.off = onValue(ref(db, ruta), s => { alLlegar(s.val()); pintar(); }, () => { alLlegar(null); pintar(); });
+}
+function suscribir(){
+  sub("liga", L ? R.liga : null, v => { LG = v || {}; });
+  sub("ligas", !L && T ? "ligas/" + T : null, v => { LIGAS = v || {}; });
+  sub("mieq", U && L ? "ligaDe/" + U.uid + "/" + T + "/" + L : null, v => { MIEQ = v; });
+  sub("misin", U && L ? "ligaSinDupla/" + T + "/" + L + "/" + U.uid : null, v => { MISIN = v; });
+  const f = fechaListas();
+  sub("invs", soyCapitan() ? "ligaInv/" + T + "/" + L + "/" + MIEQ : null, v => { INVS = v || {}; });
+  sub("milista", yoEnEquipo() && f ? "ligaListas/" + T + "/" + L + "/" + f + "/" + MIEQ : null, v => { MILISTA = v; ED.cargado = null; });
+  sub("mirev", yoEnEquipo() && f ? "ligaRevision/" + T + "/" + L + "/" + f + "/" + MIEQ : null, v => { MIREV = v; });
+  sub("listas", STAFF && L ? "ligaListas/" + T + "/" + L : null, v => { LISTAS = v || {}; });
+  sub("revs", STAFF && L ? "ligaRevision/" + T + "/" + L : null, v => { REVS = v || {}; });
+  sub("sin", STAFF && L ? "ligaSinDupla/" + T + "/" + L : null, v => { SIN = v || {}; });
+}
+
+/* ---------------- arranque ---------------- */
+function noHay(t){ $("estado").hidden = true; $("noHay").textContent = t; $("noHay").hidden = false; }
+if (!T) noHay("Falta la tienda en la dirección (…?sala=<tienda>).");
+else {
+  get(ref(db, "tiendas/" + T + "/perfil")).then(s => { PERFIL_T = s.val(); NOMBRE_T = nombreTienda(PERFIL_T, T); pintar(); }, () => {});
+  $("aTienda").href = "tienda.html?" + EMU + "sala=" + T;
+  $("aEntrar").href = "cuenta.html?" + EMU + "volver=" + encodeURIComponent(aqui(L, INV.c ? "&eq=" + INV.eq + "&inv=" + INV.c : ""));
+  onAuthStateChanged(auth, async u => {
+    U = u && !u.isAnonymous ? u : null; STAFF = false; NOMBRE = "";
+    $("aEntrar").hidden = !!U; $("aMuro").hidden = !U;
+    if (U){
+      const [p, own, mem, adm] = await Promise.all([get(ref(db, "usuarios/" + U.uid + "/nombre")), get(ref(db, "salas/" + T + "/owner")),
+        get(ref(db, "tiendas/" + T + "/miembros/" + U.uid)), get(ref(db, "admins/" + U.uid))].map(x => x.catch(() => null)));
+      NOMBRE = String((p && p.val()) || U.displayName || "").trim().slice(0, 40);
+      STAFF = (own && own.val() === U.uid) || !!(mem && mem.exists()) || (adm && adm.val() === true);
+    }
+    /* la invitación solo se puede leer con cuenta (reglas: ligaInv/…/$c) */
+    INVITA = INV.c && INV.eq && L && U ? await get(ref(db, "ligaInv/" + T + "/" + L + "/" + INV.eq + "/" + INV.c)).then(s => s.val(), () => null) : null;
+    pintar();
+  });
+}
+
+/* ---------------- pintar ---------------- */
+function pintar(){
+  if (!T) return;
+  suscribir();
+  if (!L) return pintarLigas();
+  if (LG === undefined) return;
+  if (!LG.info) return noHay("Esta liga no existe o la tienda la borró.");
+  $("estado").hidden = true; $("noHay").hidden = true; $("vLiga").hidden = false;
+  document.title = info().nombre + " — " + NOMBRE_T + " — ByePass";
+  $("aTienda").textContent = "← " + NOMBRE_T;
+  pintarCab();
+  document.querySelector('[data-tab="org"]').hidden = !STAFF;
+  const tab = TAB === "org" && !STAFF ? "tabla" : TAB;   // sin pisar TAB: STAFF llega después del primer pintado
+  document.querySelectorAll("#tabs [data-tab]").forEach(b => b.setAttribute("aria-selected", b.dataset.tab === tab));
+  ["tabla", "equipos", "mio", "org"].forEach(t => $("p" + t[0].toUpperCase() + t.slice(1)).hidden = t !== tab);
+  ({ tabla: pintarTabla, equipos: pintarEquipos, mio: pintarMio, org: pintarOrg })[tab]();
+  hidratar();
+}
+$("tabs").addEventListener("click", e => { const b = e.target.closest("[data-tab]"); if (!b) return; TAB = b.dataset.tab; history.replaceState(null, "", "#" + TAB); pintar(); });
+
+function pintarLigas(){
+  if (LIGAS === undefined) return;
+  $("estado").hidden = true; $("vLigas").hidden = false;
+  const ls = Object.entries(LIGAS || {}).filter(([, l]) => l && l.info).sort((a, b) => (b[1].info.creada || 0) - (a[1].info.creada || 0));
+  poner($("vLigas"), '<p class="volver"><a href="tienda.html?' + EMU + "sala=" + T + '">← ' + esc(NOMBRE_T) + "</a></p>" +
+    "<header><h2>Ligas de <i>duplas</i></h2><p>" + esc(NOMBRE_T) + "</p></header>" +
+    (ls.length ? '<div class="caja"><ul class="lista">' + ls.map(([id, l]) => '<li><div class="cr"><b>' + esc(l.info.nombre) + "</b><small>" +
+      esc([l.info.temporada, Object.keys(l.equipos || {}).length + " equipos", l.info.abierta ? "inscripción abierta" : ""].filter(Boolean).join(" · ")) +
+      '</small></div><a class="btn chico" href="' + esc(aqui(id)) + '">Ver la liga</a></li>').join("") + "</ul></div>"
+      : '<p class="vacio">Esta tienda todavía no tiene ligas de duplas.</p>') +
+    (STAFF ? '<form class="caja" id="fNueva"><h3>Nueva liga</h3><label class="campo"><span>Nombre</span><input id="nNombre" maxlength="60" required placeholder="Liga de Duplas 2027"></label>' +
+      '<div class="fila"><button class="btn primario">Crear la liga</button><span class="nota" id="nMsg" role="status"></span></div></form>' : ""));
+}
+async function crearLiga(nombre, btn){
+  if (nombre.length < 3) return msg("nMsg", "Ponle un nombre de al menos 3 letras.", true);
+  let id = slug(nombre, 26).replace(/[^a-z0-9-]/g, "-").replace(/^-+|-+$/g, "") || "liga";
+  if (id.length < 3) id = "liga-" + id;
+  if (LIGAS && LIGAS[id]) id = (id + "-" + Date.now().toString(36).slice(-4)).slice(0, 30);
+  const hoy = new Date(), fechas = {};
+  await hacer(btn, async () => {
+    await set(ref(db, "ligas/" + T + "/" + id + "/info"), { nombre, creada: Date.now(), abierta: true, ...D.DEF, reparto: D.REPARTO, temporada: "Temporada " + hoy.getFullYear(), fechas });
+    location.href = aqui(id) + "#org";
+  }, "nMsg");
+}
+
+/* ---------------- cabecera ---------------- */
+function pintarCab(){
+  const i = info(), n = fechasInfo().length, total = D.pozo(LG);
+  poner($("hero"), '<p class="k">' + esc([NOMBRE_T, i.temporada].filter(Boolean).join(" · ")) + "</p><h1>Liga de <i>Duplas</i></h1>" +
+    (i.nombre && i.nombre !== "Liga de Duplas" ? '<p class="d"><b>' + esc(i.nombre) + "</b></p>" : "") +
+    '<p class="d">Equipos de 2 jugadores y hasta ' + (conf("maxMiembros") - 2) + " reservas. Cada ronda, tu equipo enfrenta a otro en 2 mesas al mismo tiempo." +
+    (i.nota ? " " + esc(i.nota) : "") + "</p>");
+  poner($("datos"), [[n || "—", n === 1 ? "fecha" : "fechas"], [D.pesos(conf("costo")), "por jugador, por fecha"],
+    [D.pesos(total), "en el pozo, de " + D.pesos(conf("meta"))], [Object.keys(equipos()).length, "equipos inscritos"]]
+    .map(([b, s]) => '<div class="dato"><b>' + esc(String(b)) + "</b><span>" + esc(s) + "</span></div>").join(""));
+}
+
+/* ---------------- Tabla ---------------- */
+function pintarTabla(){
+  const i = info(), tab = D.tablaLiga(LG), total = D.pozo(LG), meta = +conf("meta") || 0, rep = i.reparto || D.REPARTO;
+  const vacio = !total, pr = D.premios(vacio ? meta : total, rep), prMeta = D.premios(meta, rep), fs = fechasInfo();
+  const llenas = fs.filter(f => fDatos(f.n).pozo).length;
+  const premio = (l, monto, montoMeta) => '<div class="fila-p"><span class="l">' + l + '</span><span class="m">' + D.pesos(monto) + '</span><span class="j">' +
+    D.pesos(monto / 2) + " por jugador" + (!vacio && total < meta ? " · con la meta: " + D.pesos(montoMeta) : "") + "</span></div>";
+  const zona = (k, t, pct) => '<div class="zona ' + k + '"><h3>' + t + " <small>" + pct + "% del pozo</small></h3>" +
+    premio("Campeón", pr[k][0], prMeta[k][0]) + premio("Segundo", pr[k][1], prMeta[k][1]) + premio("Semifinalistas, cada uno", pr[k][2], prMeta[k][2]) + "</div>";
+  const prox = fs.find(f => estadoFecha(f.n) !== "cerrada");
+  const filas = tab.map(p => '<tr class="' + (p.zona === "top" ? "t" : p.zona === "anti" ? "a" : "") + (p.id === MIEQ ? " mio" : "") + '"><td><span>' + p.puesto + "</span></td>" +
+    '<td><span class="eqn">' + efoto(eq(p.id) || { nombre: p.nombre }, "chica") + esc(p.nombre) + "</span></td>" +
+    '<td class="pts">' + p.pts + "</td><td>" + p.pg + "</td><td>" + p.w + "-" + p.e + "-" + p.l + "</td><td>" + p.fechas + "</td></tr>").join("");
+  poner($("pTabla"),
+    '<section class="pozo"><div class="cifra"><b>' + D.pesos(total) + "</b><span>recaudado de " + D.pesos(meta) + "</span></div>" +
+      (fs.length ? '<div class="pbarra" aria-hidden="true">' + fs.map(f => '<i class="' + (fDatos(f.n).pozo ? "lleno" : "") + '"></i>').join("") + "</div>" : "") +
+      '<p class="nota">Lo que se paga en la inscripción va completo al pozo de las finales' + (llenas ? "; la tienda lo anota después de cada fecha" : "") +
+      ". Si se supera la meta, suben todos los premios: cada lugar se lleva su mismo porcentaje." + (vacio ? " Los montos de abajo son los de la meta." : "") + "</p>" +
+      '<div class="premios">' + zona("top", "Top 4", rep.top[0] + rep.top[1] + rep.top[2] * 2) + zona("anti", "Anti Top 4", rep.anti[0] + rep.anti[1] + rep.anti[2] * 2) + "</div></section>" +
+    (LG.finales ? pintarLlaves(false) : "") +
+    '<section class="lg-sec"><header><h2>La <i>tabla</i></h2><p>Del 1° al 4° van a la final Top 4 y del 5° al 8°, a la Anti Top 4, entre los equipos con al menos ' +
+      conf("minFechas") + " fechas jugadas. Desempate: partidas ganadas, % de victorias de los rivales y cara a cara.</p></header>" +
+      (tab.length ? '<div class="tabla"><table><thead><tr><th>#</th><th>Equipo</th><th>Pts</th><th>Partidas</th><th>Récord</th><th>Fechas</th></tr></thead><tbody>' + filas + "</tbody></table></div>"
+        : '<p class="vacio">Todavía no hay equipos inscritos.</p>') + "</section>" +
+    '<section class="lg-sec"><header><h2>Las <i>fechas</i></h2>' + (prox ? "<p>La próxima es la fecha " + prox.n + ", el " + esc(diaTxt(prox.dia, true)) + ".</p>" : "") + "</header>" +
+      (fs.length || i.finalesDia ? '<div class="fechas">' + fs.map(f => '<div class="fecha' + (f === prox ? " prox" : "") + (estadoFecha(f.n) === "cerrada" ? " hecha" : "") + '"><small>Fecha ' + f.n +
+        "</small><b>" + esc(f.dia ? String(+f.dia.slice(8)) : "—") + "</b><span>" + esc(f.dia ? diaTxt(f.dia).replace(/^\d+\s*/, "") : "por fijar") + "</span></div>").join("") +
+        (i.finalesDia ? '<div class="fecha final"><small>Finales</small><b>' + esc(String(+i.finalesDia.slice(8))) + "</b><span>" + esc(diaTxt(i.finalesDia).replace(/^\d+\s*/, "")) + "</span></div>" : "") + "</div>"
+        : '<p class="nota">La tienda todavía no publica las fechas.</p>') + "</section>" +
+    pintarBases());
+}
+function pintarBases(){
+  const c = conf("comodines"), m = conf("maxMiembros");
+  const b = [["Equipos", ["Entre 2 y " + m + " integrantes: 2 titulares y hasta " + (m - 2) + " reservas. Un capitán crea el equipo e invita al resto.",
+      "En cada fecha juegan 2. Los cambios se hacen entre fechas, nunca a mitad de una. Nadie juega por dos equipos."]],
+    ["Mazos", ["Formato Estándar. Cada Pokémon, según el nombre impreso en la carta, va en un solo mazo del equipo.",
+      c ? "Excepción: hasta " + c + " Pokémon comodín por equipo pueden ir en los dos mazos, por ejemplo Meowth ex o Fezandipiti ex. Se marcan en la lista." : "No hay comodines: ningún Pokémon se repite.",
+      "El equipo envía las 2 listas desde «Mi equipo» antes del cierre de cada fecha, con quién juega cada una."]],
+    ["Rondas y puntaje", ["Suizo por equipos, 2 mesas por ronda. Gana el equipo que gana más mesas: victoria 3, empate 1, derrota 0. El bye cuenta como 2-0.",
+      "Desempate: partidas individuales ganadas, % de victorias de los rivales y resultado entre ambos."]],
+    ["Finales", ["Clasifican los 8 primeros con al menos " + conf("minFechas") + " fechas jugadas. Semifinales 1° contra 4° y 2° contra 3°; en la Anti Top 4, 5° contra 8° y 6° contra 7°.",
+      "Dos mesas al mejor de 3. Si quedan 1-1, gana el de más juegos ganados; si siguen iguales, el que terminó más arriba."]],
+    ["Inscripción y pozo", [D.pesos(conf("costo")) + " por jugador y fecha; paga solo quien juega. Todo va al pozo, con una meta de " + D.pesos(conf("meta")) + "."]]];
+  return '<section class="lg-sec"><header><h2>Las <i>bases</i></h2></header><div class="caja bases">' + b.map(([t, xs]) =>
+    "<details><summary><b>" + t + '</b></summary><ul class="errores">' + xs.map(x => "<li>" + esc(x) + "</li>").join("") + "</ul></details>").join("") + "</div></section>";
+}
+function pintarLlaves(editable){
+  const F = LG.finales || {}, tab = D.tablaLiga(LG), seed = id => (tab.find(p => p.id === id) || {}).puesto || "";
+  const nom = id => id ? esc((eq(id) || {}).nombre || "Equipo retirado") + ' <small class="nota">(' + seed(id) + "°)</small>" : "Por definir";
+  const inp = (z, s, m, k, v) => '<input type="number" min="0" max="3" inputmode="numeric" aria-label="Juegos" data-serie="' + z + "." + s + "." + m + "." + k + '" value="' + (v ?? "") + '">';
+  const serie = (z, s, x, tit) => {
+    if (!x) return "";
+    const g = D.ganadorSerie(x);
+    if (!editable) return '<div class="match"><header><span>' + tit + '</span><span class="r">' + (g ? "Gana " + esc((eq(g) || {}).nombre || "") : "Por jugar") + "</span></header>" +
+      '<div class="mesa"><span>' + nom(x.a) + "</span><b>" + (x.m1 ? x.m1[0] + "-" + x.m1[1] + " · " + x.m2[0] + "-" + x.m2[1] : "") + "</b></div><div class=\"mesa\"><span>" + nom(x.b) + "</span></div></div>";
+    return '<div class="match"><header><span>' + tit + '</span><span class="r">' + (g ? "Gana " + esc((eq(g) || {}).nombre || "") : "Anota los juegos de cada mesa") + "</span></header>" +
+      '<div class="serie"><span></span><small class="nota">Mesa 1</small><small class="nota">Mesa 2</small></div>' +
+      '<div class="serie"><span>' + nom(x.a) + "</span>" + inp(z, s, "m1", 0, (x.m1 || [])[0]) + inp(z, s, "m2", 0, (x.m2 || [])[0]) + "</div>" +
+      '<div class="serie"><span>' + nom(x.b) + "</span>" + inp(z, s, "m1", 1, (x.m1 || [])[1]) + inp(z, s, "m2", 1, (x.m2 || [])[1]) + "</div></div>";
+  };
+  const llave = (z, t) => {
+    const l = F[z]; if (!l) return "";
+    const p = D.podio(l), rep = info().reparto || D.REPARTO, pr = D.premios(D.pozo(LG), rep)[z];
+    return '<div class="caja"><h3>' + t + "</h3>" + serie(z, "s1", l.s1, "Semifinal 1") + serie(z, "s2", l.s2, "Semifinal 2") + serie(z, "f", l.f, "Final") +
+      (p.campeon ? '<p class="nota"><b>Campeón: ' + esc((eq(p.campeon) || {}).nombre || "") + "</b> (" + D.pesos(pr[0]) + ") · Segundo: " + esc((eq(p.segundo) || {}).nombre || "") + " (" + D.pesos(pr[1]) + ")</p>" : "") + "</div>";
+  };
+  return '<section class="lg-sec"><header><h2>Las <i>finales</i></h2></header><div class="llaves">' + llave("top", "Top 4") + llave("anti", "Anti Top 4") + "</div></section>";
+}
+
+/* ---------------- Equipos ---------------- */
+const tarjeta = (id, e) => '<article class="eq' + (id === MIEQ ? " mio" : "") + '"><header>' + efoto(e) + "<div><b>" + esc(e.nombre) + "</b><small>" +
+  D.miembros(e).length + " de " + conf("maxMiembros") + " integrantes</small></div></header><ul>" + D.miembros(e).map(m => "<li><span>" + esc(m.n) +
+  (m.uid === e.capitan ? ' <span class="chip cap">Capitán</span>' : "") + '</span><span class="chip">' + (D.ROL[m.rol] || "") + "</span></li>").join("") + "</ul></article>";
+function pintarEquipos(){
+  const es = Object.entries(equipos()).sort((a, b) => (a[1].creado || 0) - (b[1].creado || 0));
+  poner($("pEquipos"), "<header><h2>Los <i>equipos</i></h2><p>" + es.length + (es.length === 1 ? " equipo inscrito" : " equipos inscritos") + ".</p></header>" +
+    (es.length ? '<div class="equipos">' + es.map(([id, e]) => tarjeta(id, e)).join("") + "</div>" : '<p class="vacio">Todavía no hay equipos. ¡Arma el primero desde «Mi equipo»!</p>'));
+}
+
+/* ---------------- Mi equipo ---------------- */
+/* El buscador de Pokémon de la foto (selpoke.js): la lista se carga una vez y se monta en cada formulario nuevo. */
+let VOC = null, INV_TXT = "";
+function fotoLista(){
+  const inp = $("eqFoto");
+  if (!inp || inp._sel) return;
+  (VOC ??= Promise.all([cargarEstandar().catch(() => null), pokemonTodos()]).then(([b, t]) => opciones(vocabulario(b, t))))
+    .then(() => { if (document.body.contains(inp)) montar(inp); });
+}
+document.addEventListener("submit", e => {
+  const f = e.target, btn = f.querySelector("button.primario");
+  const fn = { fEquipo: () => yoEnEquipo() ? guardarEquipo(btn) : crearEquipo(btn), fNueva: () => crearLiga($("nNombre").value.trim(), btn), fAjustes: () => guardarAjustes(btn) }[f.id];
+  if (fn){ e.preventDefault(); fn(); }
+});
+const colores = sel => '<div class="colores" role="radiogroup" aria-label="Color del equipo">' + Object.entries(D.COLORES).map(([c, n], i) =>
+  '<label title="' + n + '"><input type="radio" name="eqColor" value="' + c + '"' + ((sel ? sel === c : !i) ? " checked" : "") + ' aria-label="' + n + '"><span style="--c:' + c + '"></span></label>').join("") + "</div>";
+const formEquipo = (e, tit, boton) => '<form class="caja" id="fEquipo"><h3>' + tit + "</h3>" +
+  '<label class="campo"><span>Nombre del equipo</span><input id="eqNombre" maxlength="40" required value="' + esc((e && e.nombre) || "") + '" placeholder="Ej.: Los Dragones"></label>' +
+  '<div class="campo"><span>Foto del equipo: 1 o 2 Pokémon</span><input id="eqFoto" value="' + esc((e && e.foto) || "") + '" placeholder="Dragapult ex + Budew"></div>' +
+  '<div class="campo"><span>Color</span>' + colores(e && e.color) + "</div>" +
+  (e ? "" : '<label class="campo"><span>Tu nombre en el equipo</span><input id="eqYo" maxlength="40" required value="' + esc(NOMBRE) + '"></label>') +
+  '<div class="fila"><button class="btn primario">' + boton + '</button><span class="nota" id="eqMsg" role="status"></span></div></form>';
+const datosForm = () => ({ nombre: $("eqNombre").value.trim().slice(0, 40), foto: $("eqFoto").value.trim().slice(0, 80),
+  color: (document.querySelector('[name="eqColor"]:checked') || {}).value || "#1B2C49" });
+
+function pintarMio(){
+  const c = $("mioCont"), i = info();
+  $("editor").hidden = true;
+  if (!U){
+    poner(c, (INV.c ? pintarInvitacion() : "") + '<div class="caja"><h3>Entra con tu cuenta</h3><p class="nota">Para crear un equipo, unirte al de alguien o mandar tus listas necesitas tu cuenta de ByePass.</p>' +
+      '<div class="fila"><a class="btn primario" href="' + esc($("aEntrar").href) + '">Entrar o crear cuenta</a></div></div>');
+    return;
+  }
+  if (!yoEnEquipo()){
+    poner(c, (INV.c ? pintarInvitacion() : "") +
+      (i.abierta ? (invitado() ? '<details class="caja"><summary><b>Prefiero armar otro equipo</b></summary>' + formEquipo(null, "Arma tu equipo", "Crear el equipo") + "</details>" : formEquipo(null, "Arma tu equipo", "Crear el equipo")) +
+        '<div class="caja"><h3>¿No tienes dupla?</h3><p class="nota">Anótate y la tienda te arma un equipo con otro jugador de la lista.</p>' +
+        (MISIN ? '<p>Estás en la lista' + (MISIN.nota ? ": «" + esc(MISIN.nota) + "»" : "") + '.</p><div class="fila"><button type="button" class="btn" data-acc="sinSalir">Salir de la lista</button></div>'
+          : '<label class="campo"><span>Algo para la tienda (opcional)</span><input id="sinNota" maxlength="200" placeholder="Juego Gardevoir, puedo los sábados"></label><div class="fila"><button type="button" class="btn" data-acc="sinAnotar">Anotarme sin dupla</button><span class="nota" id="sinMsg" role="status"></span></div>') + "</div>"
+        : '<p class="aviso">La inscripción de equipos está cerrada. Habla con ' + esc(NOMBRE_T) + " si quieres sumarte.</p>"));
+    fotoLista();
+    return;
+  }
+  const e = eq(MIEQ), cap = soyCapitan(), ms = D.miembros(e), invs = Object.entries(INVS || {}).filter(([, v]) => v && v.creado > Date.now() - 14 * 864e5);
+  const lleno = ms.length + invs.length >= conf("maxMiembros");
+  poner(c, '<div class="caja"><div class="eq mio" style="padding:0;box-shadow:none"><header>' + efoto(e, "grande") + "<div><b>" + esc(e.nombre) + "</b><small>" +
+      (cap ? "Eres el capitán" : "Capitán: " + esc(nomJ(e, e.capitan))) + "</small></div></header></div>" +
+    '<ul class="lista">' + ms.map(m => '<li><div class="cr"><b>' + esc(m.n) + (m.uid === U.uid ? " (tú)" : "") + "</b><small>" + (D.ROL[m.rol] || "") + (m.uid === e.capitan ? " · capitán" : "") + "</small></div>" +
+      (cap && m.uid !== U.uid ? '<button type="button" class="btn chico" data-acc="rol" data-id="' + m.uid + '">' + (m.rol === "titular" ? "Pasar a reserva" : "Pasar a titular") + "</button>" +
+        '<button type="button" class="btn chico" data-acc="capitan" data-id="' + m.uid + '">Hacer capitán</button><button type="button" class="btn chico peligro" data-acc="sacar" data-id="' + m.uid + '">Sacar</button>' : "") +
+      (cap && m.uid === U.uid ? '<button type="button" class="btn chico" data-acc="rol" data-id="' + m.uid + '">' + (m.rol === "titular" ? "Pasar a reserva" : "Pasar a titular") + "</button>" : "") +
+      "</li>").join("") + "</ul>" +
+    (cap ? "" : '<div class="fila"><button type="button" class="btn chico secundario" data-acc="salir">Salirme del equipo</button></div>') + "</div>" +
+    (cap ? '<div class="caja"><h3>Invitar a tu equipo</h3><p class="nota">Cada invitación es un enlace para una persona: sirve una vez y dura 14 días. Mándalo por WhatsApp o donde quieras.</p>' +
+      (invs.length ? '<ul class="lista">' + invs.map(([k, v]) => '<li><div class="cr"><b>Invitación</b><small>Creada el ' + esc(horaTxt(v.creado)) + "</small></div>" +
+        '<button type="button" class="btn chico" data-acc="copiarInv" data-id="' + k + '">Copiar enlace</button>' + (navigator.share ? '<button type="button" class="btn chico" data-acc="compartirInv" data-id="' + k + '">Compartir</button>' : "") +
+        '<button type="button" class="btn chico secundario" data-acc="anularInv" data-id="' + k + '">Anular</button></li>').join("") + "</ul>" : "") +
+      '<div class="fila"><button type="button" class="btn primario" data-acc="invitar"' + (lleno ? " disabled" : "") + ">Crear una invitación</button>" +
+      '<span class="nota" id="invMsg" role="status">' + esc(lleno ? "El equipo ya está completo (" + conf("maxMiembros") + " con las invitaciones pendientes)." : INV_TXT) + "</span></div></div>" : "") +
+    (fechaListas() ? "" : '<div class="caja"><h3>Listas</h3><p class="nota">No hay una fecha con listas abiertas ahora. Cuando la tienda abra la próxima, las mandas desde acá.</p></div>') +
+    (cap ? '<details class="caja"><summary><b>Editar el equipo</b></summary>' + formEquipo(e, "Nombre, foto y color", "Guardar los cambios") +
+      '<p class="nota">Para salirte como capitán, primero hazle capitán a otro integrante. Si disuelves el equipo, todos quedan libres.</p>' +
+      '<div class="fila"><button type="button" class="btn peligro" data-acc="disolver">Disolver el equipo</button></div></details>' : ""));
+  fotoLista(); notaEditor(); pintarEditor();
+}
+const invitado = () => !!(INV.c && U && INVITA && eq(INV.eq) && !yoEnEquipo());
+function pintarInvitacion(){
+  const e = eq(INV.eq);
+  if (!U) return e ? '<p class="aviso">Te invitaron a «' + esc(e.nombre) + '». Entra con tu cuenta (o créala) para aceptar la invitación.</p>' : "";
+  if (INVITA === undefined) return '<p class="nota">Revisando la invitación…</p>';
+  if (!e || !INVITA) return '<p class="aviso mal">Esta invitación ya se usó, la anularon o venció. Pídele otra al capitán.</p>';
+  if (yoEnEquipo()) return MIEQ === INV.eq ? "" : '<p class="aviso">Te invitaron a «' + esc(e.nombre) + '», pero ya estás en un equipo de esta liga. Para cambiarte, primero sal del tuyo.</p>';
+  return '<div class="caja"><h3>Te invitaron a un equipo</h3><div class="eq" style="padding:0">' + tarjeta(INV.eq, e).replace(/^<article class="eq[^"]*">|<\/article>$/g, "") + "</div>" +
+    (U ? '<label class="campo"><span>Tu nombre en el equipo</span><input id="invYo" maxlength="40" value="' + esc(NOMBRE) + '"></label>' +
+      '<div class="fila"><button type="button" class="btn primario" data-acc="unirme">Unirme a ' + esc(e.nombre) + '</button><span class="nota" id="unMsg" role="status"></span></div>'
+      : '<p class="nota">Entra con tu cuenta para aceptarla.</p>') + "</div>";
+}
+/* Arriba del editor: qué fecha, hasta cuándo, quién las envió y qué dijo la tienda. */
+function notaEditor(){
+  const f = fechaListas(), fi = (info().fechas || {})[f] || {};
+  if (!f) return;
+  const r = MIREV, cambio = r && MILISTA && (MILISTA.ts || 0) > (r.ts || 0);
+  $("edTit").textContent = "Listas de la fecha " + f + (fi.dia ? " · " + diaTxt(fi.dia, true) : "");
+  $("edNota").textContent = (fi.cierre ? ("Se pueden cambiar hasta el " + horaTxt(fi.cierre)).replace(/\.?$/, ". ") : "") +
+    (MILISTA ? "Enviadas el " + horaTxt(MILISTA.ts) + " por " + (nomJ(eq(MIEQ), MILISTA.por) || "alguien del equipo") + "." : "Todavía no las envían.") +
+    (r ? (cambio ? " Cambiaron después de la revisión de la tienda." : r.estado === "ok" ? " La tienda las revisó: están bien." : " La tienda pide corregir: " + (r.nota || "revisa las listas") + ".") : "");
+}
+
+/* El editor de las dos listas: un solo armador (armador.js) que se cambia entre el Mazo 1 y el Mazo 2. */
+let A = null;
+const ED = { cur: "m1", m1: { lista: "", j: "" }, m2: { lista: "", j: "" }, com: {}, cargado: null, sucio: false, f: 0 };
+function pintarEditor(){
+  const f = fechaListas();
+  $("editor").hidden = !f;
+  if (!f) return;
+  if (!A) A = armador({ estandar: true, pista: "Busca cada carta por su nombre o código. Primero el Mazo 1; después cambia al Mazo 2 arriba.", alCambiar: () => { ED[ED.cur].lista = A.lista(); ED.sucio = true; revisarEd(); } });
+  if (ED.cargado !== f + ":" + ((MILISTA && MILISTA.ts) || 0)){
+    if (ED.sucio && ED.f === f) msg("edMsg", MILISTA ? "Alguien del equipo envió listas mientras editabas. Si envías, se reemplazan por las tuyas." : "");
+    else {
+      const tit = D.miembros(eq(MIEQ)).filter(m => m.rol === "titular");
+      ED.f = f; ED.sucio = false;
+      ED.m1 = { lista: (MILISTA && MILISTA.m1 && MILISTA.m1.lista) || "", j: (MILISTA && MILISTA.m1 && MILISTA.m1.j) || (tit[0] || {}).uid || "" };
+      ED.m2 = { lista: (MILISTA && MILISTA.m2 && MILISTA.m2.lista) || "", j: (MILISTA && MILISTA.m2 && MILISTA.m2.j) || (tit[1] || {}).uid || "" };
+      ED.com = { ...((MILISTA && MILISTA.com) || {}) };
+      A.poner(ED[ED.cur].lista);
+    }
+    ED.cargado = f + ":" + ((MILISTA && MILISTA.ts) || 0);
+  }
+  $("edJug").innerHTML = '<option value="">Por definir</option>' + D.miembros(eq(MIEQ)).map(m => '<option value="' + m.uid + '">' + esc(m.n) + " · " + (D.ROL[m.rol] || "") + "</option>").join("");
+  $("edJug").value = ED[ED.cur].j;
+  revisarEd();
+}
+function revisarEd(){
+  A.revisar();
+  const v = D.revisarListas(ED.m1.lista, ED.m2.lista, { base: BASE, com: ED.com, max: conf("comodines") });
+  const cuenta = m => { const r = m === "m1" ? v.r1 : v.r2; return (r.total ? r.total + " cartas" : "vacía") + (ED[m].j ? " · " + nomJ(eq(MIEQ), ED[m].j) : ""); };
+  $("edM1").textContent = cuenta("m1"); $("edM2").textContent = cuenta("m2");
+  $("edCom").innerHTML = v.repetidos.length ? "<p class=\"nota\">Están en los dos mazos. Marca como comodín los que van en ambos (máximo " + conf("comodines") + "):</p>" +
+    v.repetidos.map(x => '<label><input type="checkbox" data-com="' + esc(x.k) + '" data-nom="' + esc(x.nombre) + '"' + (ED.com[x.k] ? " checked" : "") + "> " + esc(x.nombre) + "</label>").join("") : "";
+  const vacias = !v.r1.total && !v.r2.total;
+  $("edErr").innerHTML = vacias ? "" : [...v.errores.map(e => '<li class="mal">' + esc(e) + "</li>"), ...v.avisos.filter(a => !/No aparecen en la lista|Estos Pokémon no están|Más de 4/.test(a)).map(a => '<li class="av">' + esc(a) + "</li>")].join("") ||
+    '<li class="ok">Las dos listas están bien: 60 cartas cada una y ningún Pokémon repetido sin marcar.</li>';
+  $("edEnviar").disabled = !v.ok || !ED.m1.j || !ED.m2.j || ED.m1.j === ED.m2.j;
+  msg("edMsg", !v.ok ? "" : !ED.m1.j || !ED.m2.j ? "Elige quién juega cada mazo." : ED.m1.j === ED.m2.j ? "Cada mazo lo juega una persona distinta." : ED.sucio ? "Tienes cambios sin enviar." : MILISTA ? "Enviadas." : "");
+}
+document.querySelectorAll(".mazoTab").forEach(b => b.onclick = () => {
+  ED[ED.cur].lista = A.lista(); ED.cur = b.dataset.mazo;
+  document.querySelectorAll(".mazoTab").forEach(x => x.setAttribute("aria-pressed", x === b));
+  A.poner(ED[ED.cur].lista); $("edJug").value = ED[ED.cur].j; revisarEd();
+});
+$("edJug").onchange = () => { ED[ED.cur].j = $("edJug").value; ED.sucio = true; revisarEd(); };
+$("edCom").onchange = e => { const x = e.target.closest("[data-com]"); if (!x) return; if (x.checked) ED.com[x.dataset.com] = x.dataset.nom; else delete ED.com[x.dataset.com]; ED.sucio = true; revisarEd(); };
+$("edEnviar").onclick = () => hacer($("edEnviar"), async () => {
+  ED[ED.cur].lista = A.lista();
+  const v = D.revisarListas(ED.m1.lista, ED.m2.lista, { base: BASE, com: ED.com, max: conf("comodines") });
+  const com = Object.fromEntries(v.marcados.map(x => [x.k, x.nombre]));
+  await set(ref(db, "ligaListas/" + T + "/" + L + "/" + ED.f + "/" + MIEQ), { m1: { lista: ED.m1.lista, j: ED.m1.j }, m2: { lista: ED.m2.lista, j: ED.m2.j }, com, por: U.uid, ts: serverTimestamp() });
+  ED.sucio = false; msg("edMsg", "Enviadas. La tienda las va a revisar.");
+}, "edMsg");
+
+/* ---------------- acciones de Mi equipo ---------------- */
+async function crearEquipo(btn){
+  const d = datosForm(), yo = $("eqYo").value.trim().slice(0, 40);
+  if (d.nombre.length < 2) return msg("eqMsg", "Ponle un nombre al equipo.", true);
+  if (yo.length < 2) return msg("eqMsg", "Escribe tu nombre (como te conocen en la tienda).", true);
+  const id = push(ref(db, R.liga + "/equipos")).key, ahora = Date.now();
+  await hacer(btn, () => update(ref(db), { [R.liga + "/equipos/" + id]: { ...d, capitan: U.uid, creado: ahora, miembros: { [U.uid]: { n: yo, rol: "titular", desde: ahora } } },
+    ["ligaDe/" + U.uid + "/" + T + "/" + L]: id, ...(MISIN ? { ["ligaSinDupla/" + T + "/" + L + "/" + U.uid]: null } : {}) }), "eqMsg");
+}
+async function guardarEquipo(btn){
+  const d = datosForm();
+  if (d.nombre.length < 2) return msg("eqMsg", "Ponle un nombre al equipo.", true);
+  await hacer(btn, async () => { await update(ref(db, R.liga + "/equipos/" + MIEQ), d); msg("eqMsg", "Guardado."); }, "eqMsg");
+}
+const enlaceInv = k => location.origin + location.pathname + "?" + EMU + "sala=" + T + "&liga=" + L + "&eq=" + MIEQ + "&inv=" + k + "#mio";
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-acc]"); if (!b) return;
+  const id = b.dataset.id, e0 = eq(MIEQ), base = R.liga + "/equipos/" + MIEQ;
+  const A_ = {
+    sinAnotar: () => hacer(b, () => set(ref(db, "ligaSinDupla/" + T + "/" + L + "/" + U.uid), { n: (NOMBRE || "Jugador").slice(0, 40).padEnd(2, "."), nota: ($("sinNota").value || "").trim().slice(0, 200), creado: Date.now() }), "sinMsg"),
+    sinSalir: () => hacer(b, () => set(ref(db, "ligaSinDupla/" + T + "/" + L + "/" + U.uid), null)),
+    unirme: () => {
+      const n = ($("invYo").value || "").trim().slice(0, 40), e = eq(INV.eq);
+      if (n.length < 2) return msg("unMsg", "Escribe tu nombre.", true);
+      const tit = D.miembros(e).filter(m => m.rol === "titular").length;
+      return hacer(b, async () => {
+        await update(ref(db), { [R.liga + "/equipos/" + INV.eq + "/miembros/" + U.uid]: { n, rol: tit < 2 ? "titular" : "reserva", desde: Date.now(), inv: INV.c },
+          ["ligaDe/" + U.uid + "/" + T + "/" + L]: INV.eq, ["ligaInv/" + T + "/" + L + "/" + INV.eq + "/" + INV.c]: null,
+          ...(MISIN ? { ["ligaSinDupla/" + T + "/" + L + "/" + U.uid]: null } : {}) });
+        history.replaceState(null, "", aqui(L) + "#mio");
+      }, "unMsg");
+    },
+    salir: () => confirm("¿Salirte de «" + e0.nombre + "»?") && hacer(b, () => update(ref(db), { [base + "/miembros/" + U.uid]: null, ["ligaDe/" + U.uid + "/" + T + "/" + L]: null })),
+    rol: () => hacer(b, () => set(ref(db, base + "/miembros/" + id + "/rol"), e0.miembros[id].rol === "titular" ? "reserva" : "titular")),
+    capitan: () => confirm("¿Hacer capitán a " + nomJ(e0, id) + "? Dejas de poder invitar y editar el equipo.") && hacer(b, () => set(ref(db, base + "/capitan"), id)),
+    sacar: () => confirm("¿Sacar a " + nomJ(e0, id) + " del equipo?") && hacer(b, () => update(ref(db), { [base + "/miembros/" + id]: null, ["ligaDe/" + id + "/" + T + "/" + L]: null })),
+    disolver: () => confirm("¿Disolver «" + e0.nombre + "»? Todos quedan sin equipo y se pierden las invitaciones.") && hacer(b, () => update(ref(db), {
+      [base]: null, ["ligaInv/" + T + "/" + L + "/" + MIEQ]: null, ...Object.fromEntries(Object.keys(e0.miembros || {}).map(u => ["ligaDe/" + u + "/" + T + "/" + L, null])) })),
+    invitar: () => hacer(b, async () => { const k = D.codigo(); await set(ref(db, "ligaInv/" + T + "/" + L + "/" + MIEQ + "/" + k), { creado: Date.now(), por: nomJ(e0, U.uid).slice(0, 40) });
+      INV_TXT = await navigator.clipboard.writeText(enlaceInv(k)).then(() => "Invitación creada y enlace copiado: pégalo en WhatsApp.", () => "Invitación creada: usa «Copiar enlace»."); msg("invMsg", INV_TXT); }, "invMsg"),
+    copiarInv: () => navigator.clipboard.writeText(enlaceInv(id)).then(() => msg("invMsg", INV_TXT = "Enlace copiado."), () => prompt("Copia el enlace:", enlaceInv(id))),
+    compartirInv: () => navigator.share({ title: "Únete a " + e0.nombre, text: "Te invito a mi equipo de la " + info().nombre + " en " + NOMBRE_T + ".", url: enlaceInv(id) }).catch(() => {}),
+    anularInv: () => hacer(b, () => set(ref(db, "ligaInv/" + T + "/" + L + "/" + MIEQ + "/" + id), null)),
+  };
+  const fn = A_[b.dataset.acc] || ORG[b.dataset.acc];
+  if (fn){ e.preventDefault(); fn(b, id); }
+});
+
+/* ---------------- Organizar (solo la tienda) ---------------- */
+$("subOrg").onclick = e => { const b = e.target.closest("[data-sub]"); if (!b) return; SUB = b.dataset.sub; pintar(); };
+function pintarOrg(){
+  document.querySelectorAll("#subOrg [data-sub]").forEach(b => b.setAttribute("aria-pressed", b.dataset.sub === SUB));
+  poner($("orgCont"), ({ ajustes: orgAjustes, equipos: orgEquipos, listas: orgListas, fecha: orgFecha, finales: orgFinales })[SUB]());
+}
+const selFecha = (id, n) => '<label class="campo"><span>Fecha</span><select id="' + id + '">' + fechasInfo().map(f => '<option value="' + f.n + '"' + (f.n === n ? " selected" : "") + ">Fecha " + f.n +
+  (f.dia ? " · " + diaTxt(f.dia) : "") + " · " + ({ listas: "listas abiertas", esperando: "listas cerradas", jugando: "en juego", cerrada: "terminada" })[estadoFecha(f.n)] + "</option>").join("") + "</select></label>";
+document.addEventListener("change", e => {
+  if (e.target.id === "selFOrg"){ F_ORG = +e.target.value; pintar(); }
+  if (e.target.id === "selFLis"){ F_LIS = +e.target.value; pintar(); }
+  if (e.target.id === "ajN") pintarFechasAjustes();
+  if (e.target.dataset.serie) guardarSerie(e.target);
+  if (e.target.id === "pozoF") hacer(null, () => set(ref(db, R.liga + "/fechas/" + F_ORG + "/pozo"), Math.max(0, Math.round(+e.target.value || 0))));
+});
+
+function orgAjustes(){
+  const i = info(), fs = fechasInfo(), n = fs.length || 8;
+  return '<form class="caja" id="fAjustes"><h3>La liga</h3><div class="rejilla">' +
+    '<label class="campo"><span>Nombre</span><input id="ajNombre" maxlength="60" value="' + esc(i.nombre || "") + '"></label>' +
+    '<label class="campo"><span>Temporada</span><input id="ajTemp" maxlength="40" value="' + esc(i.temporada || "") + '"></label>' +
+    '<label class="campo"><span>Inscripción por jugador ($)</span><input id="ajCosto" type="number" min="0" step="500" value="' + conf("costo") + '"></label>' +
+    '<label class="campo"><span>Meta del pozo ($)</span><input id="ajMeta" type="number" min="0" step="1000" value="' + conf("meta") + '"></label>' +
+    '<label class="campo"><span>Comodines por equipo</span><input id="ajCom" type="number" min="0" max="6" value="' + conf("comodines") + '"></label>' +
+    '<label class="campo"><span>Integrantes máximos</span><input id="ajMax" type="number" min="2" max="6" value="' + conf("maxMiembros") + '"></label>' +
+    '<label class="campo"><span>Fechas mínimas para la final</span><input id="ajMin" type="number" min="0" max="20" value="' + conf("minFechas") + '"></label>' +
+    '<label class="campo"><span>Las listas se cierran (hora del día anterior)</span><input id="ajHora" type="time" value="' + esc(i.cierreHora || "20:00") + '"></label></div>' +
+    '<label class="campo"><span>Lugar, hora y otros datos (se ven arriba)</span><textarea id="ajNota" maxlength="400">' + esc(i.nota || "") + "</textarea></label>" +
+    '<label class="fila"><input type="checkbox" id="ajAbierta"' + (i.abierta ? " checked" : "") + "> Inscripción abierta: se pueden crear equipos y unirse con invitaciones</label>" +
+    '<h3>Fechas</h3><label class="campo" style="max-width:220px"><span>Cuántas fechas</span><input id="ajN" type="number" min="1" max="20" value="' + n + '"></label>' +
+    '<div class="rejilla" id="ajFechas">' + inputsFechas(n) + "</div>" +
+    '<label class="campo" style="max-width:220px"><span>Día de las finales</span><input id="ajFinal" type="date" value="' + esc(i.finalesDia || "") + '"></label>' +
+    '<div class="fila"><button class="btn primario">Guardar</button><span class="nota" id="ajMsg" role="status"></span></div>' +
+    '<p class="nota">Enlace para los jugadores: <a href="' + esc(aqui()) + '">' + esc(location.origin + location.pathname.replace(/[^/]*$/, "") + aqui()) + "</a></p>" +
+    '<div class="fila"><button type="button" class="btn chico peligro" data-acc="borrarLiga">Borrar la liga</button></div></form>';
+}
+const inputsFechas = n => Array.from({ length: n }, (_, k) => '<label class="campo"><span>Fecha ' + (k + 1) + '</span><input type="date" data-fecha="' + (k + 1) + '" value="' +
+  esc(((info().fechas || {})[k + 1] || {}).dia || "") + '"></label>').join("");
+function pintarFechasAjustes(){
+  const vals = {}; document.querySelectorAll("[data-fecha]").forEach(x => vals[x.dataset.fecha] = x.value);
+  $("ajFechas").innerHTML = inputsFechas(Math.min(20, Math.max(1, +$("ajN").value || 1)));
+  document.querySelectorAll("[data-fecha]").forEach(x => { if (vals[x.dataset.fecha]) x.value = vals[x.dataset.fecha]; });
+}
+async function guardarAjustes(btn){
+  const hora = $("ajHora").value || "20:00", [hh, mm] = hora.split(":").map(Number), fechas = {};
+  document.querySelectorAll("[data-fecha]").forEach(x => {
+    const n = +x.dataset.fecha, dia = x.value;
+    if (!dia){ fechas[n] = { dia: "" }; return; }
+    const [y, m, d] = dia.split("-").map(Number);
+    fechas[n] = { dia, cierre: new Date(y, m - 1, d - 1, hh, mm).getTime() };
+  });
+  const nombre = $("ajNombre").value.trim();
+  if (nombre.length < 3) return msg("ajMsg", "El nombre necesita al menos 3 letras.", true);
+  const num = (id, min, max) => Math.min(max, Math.max(min, Math.round(+$(id).value || 0)));
+  await hacer(btn, async () => {
+    await update(ref(db, R.liga + "/info"), { nombre, temporada: $("ajTemp").value.trim().slice(0, 40), costo: num("ajCosto", 0, 1e6), meta: num("ajMeta", 0, 1e8),
+      comodines: num("ajCom", 0, 6), maxMiembros: num("ajMax", 2, 6), minFechas: num("ajMin", 0, 20), cierreHora: hora, nota: $("ajNota").value.trim().slice(0, 400),
+      abierta: $("ajAbierta").checked, fechas, finalesDia: $("ajFinal").value || "" });
+    msg("ajMsg", "Guardado.");
+  }, "ajMsg");
+}
+
+function orgEquipos(){
+  const es = Object.entries(equipos()), enEq = new Set(es.flatMap(([, e]) => Object.keys(e.miembros || {})));
+  const sin = Object.entries(SIN || {}).filter(([u]) => !enEq.has(u));
+  return '<div class="caja"><h3>Equipos <small class="nota">' + es.length + "</small></h3>" + (es.length ? '<ul class="lista">' + es.map(([id, e]) =>
+      '<li><span class="eqn" style="display:flex;gap:10px;align-items:center">' + efoto(e, "chica") + '</span><div class="cr"><b>' + esc(e.nombre) + "</b><small>" +
+      D.miembros(e).map(m => esc(m.n) + " (" + (D.ROL[m.rol] || "") + (m.uid === e.capitan ? ", capitán" : "") + ")").join(" · ") + "</small></div>" +
+      D.miembros(e).filter(m => m.uid !== e.capitan).map(m => '<button type="button" class="btn chico secundario" data-acc="orgSacar" data-id="' + id + "|" + m.uid + '">Sacar a ' + esc(m.n) + "</button>").join("") +
+      '<button type="button" class="btn chico peligro" data-acc="orgBorrarEq" data-id="' + id + '">Borrar equipo</button></li>').join("") + "</ul>" : '<p class="nota">Todavía no hay equipos.</p>') + "</div>" +
+    '<div class="caja"><h3>Sin dupla <small class="nota">' + sin.length + "</small></h3>" + (sin.length ? '<p class="nota">Marca a quienes van juntos (el primero queda de capitán) y ponle nombre al equipo.</p><ul class="lista">' +
+      sin.map(([u, s]) => '<li><label class="fila"><input type="checkbox" data-sin="' + u + '"> <span class="cr"><b>' + esc(s.n) + "</b><small>" + esc(s.nota || "") + "</small></span></label></li>").join("") + "</ul>" +
+      '<div class="fila"><input id="sinEq" maxlength="40" placeholder="Nombre del equipo" aria-label="Nombre del equipo"><button type="button" class="btn primario" data-acc="orgArmar">Armar el equipo</button><span class="nota" id="armMsg" role="status"></span></div>'
+      : '<p class="nota">Nadie está buscando dupla.</p>') + "</div>";
+}
+function orgListas(){
+  const fs = fechasInfo();
+  if (!fs.length) return '<p class="aviso">Primero pon las fechas en Ajustes.</p>';
+  if (!F_LIS || !fs.some(f => f.n === F_LIS)) F_LIS = (fs.find(f => estadoFecha(f.n) !== "cerrada") || fs[fs.length - 1]).n;
+  const Ls = LISTAS[F_LIS] || {}, Rs = REVS[F_LIS] || {}, es = Object.entries(equipos());
+  const fila = ([id, e]) => {
+    const l = Ls[id], r = Rs[id], v = l ? D.revisarListas(l.m1 && l.m1.lista, l.m2 && l.m2.lista, { base: BASE, com: l.com || {}, max: conf("comodines") }) : null;
+    const cambio = l && r && (l.ts || 0) > (r.ts || 0);
+    const est = !l ? '<span class="chip">Sin listas</span>' : (v.ok ? '<span class="chip ok">Revisión automática bien</span>' : '<span class="chip mal">' + v.errores.length + (v.errores.length === 1 ? " problema" : " problemas") + "</span>") +
+      " " + (r && !cambio ? (r.estado === "ok" ? '<span class="chip ok">Aprobadas</span>' : '<span class="chip mal">Corregir</span>') : cambio ? '<span class="chip">Cambiaron</span>' : '<span class="chip">Sin revisar</span>');
+    const abierto = ABIERTO === F_LIS + "|" + id;
+    return '<li><span>' + efoto(e, "chica") + '</span><div class="cr"><b>' + esc(e.nombre) + "</b><small>" + (l ? "Enviadas el " + esc(horaTxt(l.ts)) : "Todavía no envían") + "</small></div>" + est +
+      (l ? '<button type="button" class="btn chico" data-acc="orgAbrir" data-id="' + id + '">' + (abierto ? "Cerrar" : "Revisar") + "</button>" : "") + "</li>" +
+      (abierto && l ? '<li class="rev"><div class="dos">' + ["m1", "m2"].map((m, k) => '<div class="lg-sec"><b>Mazo ' + (k + 1) + " · " + esc(nomJ(e, (l[m] || {}).j) || "sin jugador") +
+        '</b><pre class="listaTxt">' + esc((l[m] || {}).lista || "") + "</pre></div>").join("") + "</div>" +
+        '<p class="nota">Comodines marcados: ' + (Object.values(l.com || {}).map(esc).join(", ") || "ninguno") + "</p>" +
+        '<ul class="errores">' + (v.errores.map(x => '<li class="mal">' + esc(x) + "</li>").join("") + v.avisos.map(x => '<li class="av">' + esc(x) + "</li>").join("") || '<li class="ok">Sin problemas en la revisión automática.</li>') + "</ul>" +
+        '<label class="campo"><span>Nota para el equipo (si hay que corregir)</span><input id="revNota" maxlength="300" value="' + esc((r && r.nota) || "") + '"></label>' +
+        '<div class="fila"><button type="button" class="btn primario" data-acc="orgOk" data-id="' + id + '">Están bien</button><button type="button" class="btn" data-acc="orgCorregir" data-id="' + id + '">Pedir corrección</button>' +
+        '<button type="button" class="btn secundario" data-acc="orgImprimir" data-id="' + id + '">Imprimir las dos hojas</button></div></li>' : "");
+  };
+  return '<div class="caja">' + selFecha("selFLis", F_LIS) + '<p class="nota">Cada equipo ve su revisión en «Mi equipo». La revisión automática mira las 60 cartas, Estándar y los Pokémon repetidos entre los dos mazos.</p>' +
+    '<ul class="lista">' + es.map(fila).join("") + "</ul>" +
+    '<div class="fila"><button type="button" class="btn secundario" data-acc="orgImprimirTodo">Imprimir todas las listas de la fecha</button></div></div>';
+}
+const hojaDe = (id, m) => { const l = (LISTAS[F_LIS] || {})[id] || {}, e = eq(id) || {}, fi = (info().fechas || {})[F_LIS] || {};
+  return hoja({ nombre: nomJ(e, (l[m] || {}).j) || "", apellido: "", playerId: "", nacimiento: "", nick: e.nombre + " · Mazo " + m.slice(1), lista: (l[m] || {}).lista || "", actualizado: l.ts },
+    { titulo: info().nombre + " · Fecha " + F_LIS, fecha: fi.dia || "", tienda: NOMBRE_T, formato: "estandar", inicioMs: fi.dia ? Date.parse(fi.dia + "T12:00") : 0 }, BASE); };
+
+/* Una fecha en juego: el torneo de torneo.js con un equipo por «jugador»; cada mesa lleva m1 y m2 (las dos partidas). */
+function orgFecha(){
+  const fs = fechasInfo();
+  if (!fs.length) return '<p class="aviso">Primero pon las fechas en Ajustes.</p>';
+  if (!F_ORG || !fs.some(f => f.n === F_ORG)) F_ORG = (fs.find(f => estadoFecha(f.n) !== "cerrada") || fs[fs.length - 1]).n;
+  const fd = fDatos(F_ORG), t = fd.torneo, es = Object.entries(equipos());
+  let h = '<div class="caja">' + selFecha("selFOrg", F_ORG);
+  if (!t){
+    const conLista = new Set(Object.keys(LISTAS[F_ORG] || {}));
+    h += "<h3>Equipos que juegan</h3>" + (es.length ? '<ul class="lista">' + es.map(([id, e]) => '<li><label class="fila"><input type="checkbox" data-juega="' + id + '"' + (!conLista.size || conLista.has(id) ? " checked" : "") + "> " +
+      esc(e.nombre) + (conLista.has(id) ? "" : ' <span class="chip">sin listas</span>') + "</label></li>").join("") + "</ul>" : '<p class="nota">No hay equipos.</p>') +
+      '<label class="campo" style="max-width:220px"><span>Rondas</span><input id="fRondas" type="number" min="1" max="12" value="' + rondasSugeridas(Math.max(2, conLista.size || es.length)) + '"></label>' +
+      '<div class="fila"><button type="button" class="btn primario" data-acc="orgEmpezar"' + (es.length < 2 ? " disabled" : "") + ">Empezar la fecha " + F_ORG + '</button><span class="nota" id="fMsg" role="status"></span></div></div>';
+    return h;
+  }
+  const rs = rondasDe(t), ult = rs[rs.length - 1], hechas = ult && ult.mesas.every(m => !m.b || m.r != null);
+  const J = (id, m) => nomJ(eq(id), (((LISTAS[F_ORG] || {})[id] || {})[m] || {}).j) || "Mazo " + m.slice(1);
+  const N = id => esc((eq(id) || (t.jugadores || {})[id] || {}).nombre || "Equipo");
+  const boton = (n, i, m, v, txt, act) => '<button type="button" data-acc="orgRes" data-id="' + [n, i, m, v].join("|") + '" aria-pressed="' + (act === v) + '">' + txt + "</button>";
+  h += '<p class="nota">' + Object.keys(t.jugadores || {}).length + " equipos · " + (t.rondas || "?") + " rondas" + (fd.cerrada ? " · fecha terminada" : "") + "</p>" +
+    '<label class="campo" style="max-width:260px"><span>Pozo de esta fecha ($)</span><input id="pozoF" type="number" min="0" step="1000" value="' + (fd.pozo || 0) + '"></label>';
+  h += rs.slice().reverse().map(({ n, mesas }) => '<div class="ronda"><h3>Ronda ' + n + "</h3>" + mesas.map((m, i) => {
+    if (!m.b) return '<div class="match"><header><span>' + N(m.a) + '</span><span class="r">Bye: gana 2-0</span></header></div>';
+    const r = m.r == null ? "En juego" : m.r === GANA_A ? "Gana " + N(m.a) : m.r === GANA_B ? "Gana " + N(m.b) : "Empate";
+    const ed = !fd.cerrada && n === ult.n;
+    return '<div class="match"><header><span>' + N(m.a) + " vs " + N(m.b) + '</span><span class="r">' + r + "</span></header>" + ["m1", "m2"].map(k =>
+      '<div class="mesa"><span>Mesa ' + k.slice(1) + ": " + esc(J(m.a, k)) + " vs " + esc(J(m.b, k)) + "</span>" +
+      (ed ? '<span class="res">' + boton(n, i, k, GANA_A, "Gana " + esc(J(m.a, k)), m[k]) + boton(n, i, k, EMPATE, "Empate", m[k]) + boton(n, i, k, GANA_B, "Gana " + esc(J(m.b, k)), m[k]) + "</span>"
+        : "<b>" + (m[k] === GANA_A ? esc(J(m.a, k)) : m[k] === GANA_B ? esc(J(m.b, k)) : m[k] === EMPATE ? "Empate" : "—") + "</b>") + "</div>").join("") + "</div>";
+  }).join("") + "</div>").join("");
+  const fin = rs.length >= (t.rondas || 1);
+  h += '<div class="fila">' + (fd.cerrada ? '<button type="button" class="btn" data-acc="orgReabrir">Reabrir la fecha</button>'
+      : (!rs.length || (hechas && !fin) ? '<button type="button" class="btn primario" data-acc="orgEmparejar">Emparejar la ronda ' + (rs.length + 1) + "</button>" : "") +
+        (hechas && fin ? '<button type="button" class="btn primario" data-acc="orgCerrar">Terminar la fecha</button>' : "") +
+        (ult && ult.mesas.every(m => m.m1 == null && m.m2 == null) ? '<button type="button" class="btn secundario" data-acc="orgDeshacer">Deshacer la ronda ' + ult.n + "</button>" : "") +
+        (!rs.length ? '<button type="button" class="btn secundario" data-acc="orgCancelar">Volver a elegir los equipos</button>' : "")) +
+    '<button type="button" class="btn secundario" data-acc="orgPantalla">Mostrar las mesas en el timer de la tienda</button><span class="nota" id="fMsg" role="status"></span></div></div>';
+  return h;
+}
+function orgFinales(){
+  if (LG.finales) return pintarLlaves(true) + '<div class="fila"><button type="button" class="btn secundario" data-acc="orgRehacerFinales">Rehacer las llaves con la tabla de ahora</button></div>';
+  const tab = D.tablaLiga(LG), ll = D.armarFinales(tab);
+  return '<div class="caja"><h3>Finales</h3><p class="nota">Se arman con la tabla: 1° vs 4° y 2° vs 3° en la Top 4; 5° vs 8° y 6° vs 7° en la Anti Top 4, entre los equipos con al menos ' +
+    conf("minFechas") + " fechas.</p>" + (ll ? "" : '<p class="aviso">Todavía no hay 4 equipos con las fechas mínimas.</p>') +
+    '<div class="fila"><button type="button" class="btn primario" data-acc="orgArmarFinales"' + (ll ? "" : " disabled") + ">Armar las finales</button></div></div>";
+}
+async function guardarSerie(inp){
+  const [z, s, m, k] = inp.dataset.serie.split("."), F = structuredClone(LG.finales || {}), x = F[z] && F[z][s];
+  if (!x) return;
+  const v = inp.value === "" ? null : Math.max(0, Math.min(3, Math.round(+inp.value)));
+  const par = Array.isArray(x[m]) ? x[m].slice() : [null, null]; par[+k] = v;
+  if (par.every(n => n == null)) delete x[m]; else x[m] = par.map(n => n ?? 0);
+  F[z] = D.avanzar(F[z]);
+  await hacer(null, () => set(ref(db, R.liga + "/finales"), F));
+}
+const ORG = {
+  borrarLiga: b => confirm("¿Borrar la liga «" + info().nombre + "» con sus equipos, fechas y finales? No se puede deshacer.") &&
+    hacer(b, async () => { await update(ref(db), { [R.liga]: null, ["ligaInv/" + T + "/" + L]: null, ["ligaListas/" + T + "/" + L]: null, ["ligaRevision/" + T + "/" + L]: null, ["ligaSinDupla/" + T + "/" + L]: null }); location.href = aqui(""); }),
+  orgSacar: (b, id) => { const [e, u] = id.split("|"); return confirm("¿Sacar a " + nomJ(eq(e), u) + " de " + eq(e).nombre + "?") && hacer(b, () => update(ref(db), { [R.liga + "/equipos/" + e + "/miembros/" + u]: null, ["ligaDe/" + u + "/" + T + "/" + L]: null })); },
+  orgBorrarEq: (b, id) => confirm("¿Borrar el equipo «" + eq(id).nombre + "»? Sus integrantes quedan libres.") && hacer(b, () => update(ref(db), { [R.liga + "/equipos/" + id]: null, ["ligaInv/" + T + "/" + L + "/" + id]: null,
+    ...Object.fromEntries(Object.keys(eq(id).miembros || {}).map(u => ["ligaDe/" + u + "/" + T + "/" + L, null])) })),
+  orgArmar: b => {
+    const us = [...document.querySelectorAll("[data-sin]:checked")].map(x => x.dataset.sin), nombre = $("sinEq").value.trim().slice(0, 40);
+    if (us.length < 2) return msg("armMsg", "Marca al menos a dos.", true);
+    if (us.length > conf("maxMiembros")) return msg("armMsg", "Son más de " + conf("maxMiembros") + ".", true);
+    if (nombre.length < 2) return msg("armMsg", "Ponle nombre al equipo.", true);
+    const id = push(ref(db, R.liga + "/equipos")).key, ahora = Date.now();
+    return hacer(b, () => update(ref(db), { [R.liga + "/equipos/" + id]: { nombre, foto: "", color: "#1B2C49", capitan: us[0], creado: ahora,
+      miembros: Object.fromEntries(us.map((u, i) => [u, { n: String(SIN[u].n).slice(0, 40), rol: i < 2 ? "titular" : "reserva", desde: ahora }])) },
+      ...Object.fromEntries(us.flatMap(u => [["ligaDe/" + u + "/" + T + "/" + L, id], ["ligaSinDupla/" + T + "/" + L + "/" + u, null]])) }), "armMsg");
+  },
+  orgAbrir: (b, id) => { ABIERTO = ABIERTO === F_LIS + "|" + id ? "" : F_LIS + "|" + id; pintar(); },
+  orgOk: (b, id) => hacer(b, () => set(ref(db, "ligaRevision/" + T + "/" + L + "/" + F_LIS + "/" + id), { estado: "ok", nota: "", por: (NOMBRE || "La tienda").slice(0, 60), ts: Date.now() })),
+  orgCorregir: (b, id) => { const nota = ($("revNota").value || "").trim().slice(0, 300); if (!nota) { $("revNota").focus(); return alert("Escribe qué hay que corregir."); }
+    return hacer(b, () => set(ref(db, "ligaRevision/" + T + "/" + L + "/" + F_LIS + "/" + id), { estado: "corregir", nota, por: (NOMBRE || "La tienda").slice(0, 60), ts: Date.now() })); },
+  orgImprimir: (b, id) => imprimir([hojaDe(id, "m1"), hojaDe(id, "m2")]),
+  orgImprimirTodo: () => { const ids = Object.keys(LISTAS[F_LIS] || {}).filter(eq); if (!ids.length) return alert("Ningún equipo envió listas para esta fecha."); imprimir(ids.flatMap(id => [hojaDe(id, "m1"), hojaDe(id, "m2")])); },
+  orgEmpezar: b => {
+    const ids = [...document.querySelectorAll("[data-juega]:checked")].map(x => x.dataset.juega);
+    if (ids.length < 2) return msg("fMsg", "Marca al menos dos equipos.", true);
+    const fi = (info().fechas || {})[F_ORG] || {};
+    const torneo = { nombre: info().nombre + " · Fecha " + F_ORG, fecha: fi.dia || "", semilla: Math.floor(Math.random() * 1e9) + 1, rondas: Math.min(12, Math.max(1, +$("fRondas").value || 3)),
+      corte: 0, minutos: 30, creado: Date.now(), jugadores: Object.fromEntries(ids.map(id => [id, { nombre: eq(id).nombre, desde: 1 }])) };
+    return hacer(b, () => update(ref(db, R.liga + "/fechas/" + F_ORG), { torneo, pozo: fDatos(F_ORG).pozo || ids.length * 2 * conf("costo") }), "fMsg");
+  },
+  orgCancelar: b => confirm("¿Volver a elegir los equipos de esta fecha?") && hacer(b, () => set(ref(db, R.liga + "/fechas/" + F_ORG + "/torneo"), null)),
+  orgEmparejar: b => { const t = fDatos(F_ORG).torneo, r = emparejar(t);
+    if (r.revanchas && !confirm("No alcanza para que nadie repita rival en esta fecha. ¿Emparejar igual, con revancha?")) return;
+    return hacer(b, () => set(ref(db, R.liga + "/fechas/" + F_ORG + "/torneo/ronda/" + r.n), { mesas: r.mesas }), "fMsg"); },
+  orgDeshacer: b => { const rs = rondasDe(fDatos(F_ORG).torneo); return confirm("¿Deshacer el emparejamiento de la ronda " + rs[rs.length - 1].n + "?") &&
+    hacer(b, () => set(ref(db, R.liga + "/fechas/" + F_ORG + "/torneo/ronda/" + rs[rs.length - 1].n), null), "fMsg"); },
+  orgRes: (b, id) => { const [n, i, m, v] = id.split("|"), t = fDatos(F_ORG).torneo, mesa = { ...rondasDe(t).find(r => r.n === +n).mesas[+i] };
+    mesa[m] = mesa[m] === +v ? null : +v; const r = D.resultado(mesa), base = R.liga + "/fechas/" + F_ORG + "/torneo/ronda/" + n + "/mesas/" + i;
+    return hacer(b, () => update(ref(db), { [base + "/" + m]: mesa[m], [base + "/r"]: r }), "fMsg"); },
+  orgCerrar: b => hacer(b, () => set(ref(db, R.liga + "/fechas/" + F_ORG + "/cerrada"), true), "fMsg"),
+  orgReabrir: b => hacer(b, () => set(ref(db, R.liga + "/fechas/" + F_ORG + "/cerrada"), null), "fMsg"),
+  orgPantalla: b => { const t = fDatos(F_ORG).torneo; if (!t) return;
+    return hacer(b, async () => { await set(ref(db, "salas/" + T + "/pairings"), aPairings(t)); msg("fMsg", "Listo: las mesas se ven en el timer de la tienda, en «Mesas»."); }, "fMsg"); },
+  orgArmarFinales: b => { const ll = D.armarFinales(D.tablaLiga(LG)); if (!ll) return; return hacer(b, () => set(ref(db, R.liga + "/finales"), ll)); },
+  orgRehacerFinales: b => confirm("¿Rehacer las llaves? Se borran los resultados de las finales.") && hacer(b, () => set(ref(db, R.liga + "/finales"), D.armarFinales(D.tablaLiga(LG)))),
+};
+</script>
+</body>
+</html>
