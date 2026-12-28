@@ -53,23 +53,49 @@ ul.lista>li small{display:block;color:var(--apagado);font-size:var(--t2)}
 .sub button[aria-pressed="true"]{background:var(--texto);color:var(--pagina);font-weight:600}
 
 /* portada de la liga */
-.hero{background:var(--lienzo);color:var(--sobre-lienzo);border-radius:var(--radio-hoja);padding:var(--e5);display:grid;gap:var(--e3)}
-.hero .k{font-size:var(--t2);letter-spacing:.08em;text-transform:uppercase;color:var(--sobre-lienzo-2);margin:0}
-.hero h1{font-size:calc(var(--d2) * 1.5);line-height:1;letter-spacing:-.035em;margin:0;font-weight:700}
-.hero p.d{font-size:var(--t4);line-height:1.5;color:var(--sobre-lienzo-2);margin:0;max-width:52ch}
-.datos{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--e3)}
-.dato{background:var(--sup);border-radius:var(--radio);padding:var(--e4)}
-.dato b{display:block;font-family:var(--fuente-reloj);font-weight:300;font-size:var(--d2);line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
-.dato span{display:block;margin-top:var(--e2);color:var(--apagado);font-size:var(--t2);line-height:1.4}
+.hero{background:var(--lienzo);color:var(--sobre-lienzo);border-radius:var(--radio-hoja);padding:var(--e5);display:grid;gap:var(--e4);overflow:hidden}
+.hero h1.logo-liga{margin:0;min-width:0;max-width:420px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.hero h1.logo-liga svg{display:block;width:100%;height:auto;overflow:visible}
+#hero{display:grid;gap:var(--e3);align-content:center}
+.hero .nom{margin:0;font-weight:700;font-size:var(--t4)}
+.hero .cifra{display:flex;align-items:baseline;gap:var(--e3);flex-wrap:wrap}
+.hero .cifra b{font-family:var(--fuente-reloj);font-weight:300;font-size:calc(var(--d2) * 1.25);line-height:.9;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.hero .cifra span{color:var(--sobre-lienzo-2);font-size:var(--t3)}
+/* la barra del pozo: inclinada como las letras, en el coral del logo (igual en los dos temas) y con las dos flechas en la punta */
+.pista{position:relative;height:28px;overflow:hidden}
+.pista>div{position:absolute;left:4px;right:30px;top:7px;height:14px;border-radius:2px;overflow:hidden;transform:skewX(-14deg);background:color-mix(in srgb,var(--sobre-lienzo) 13%,transparent)}
+.pista i{position:absolute;inset:0;background:#C74432;transform-origin:0 50%;transform:scaleX(var(--f,0))}
+.pista>span{position:absolute;inset:0 30px 0 4px;transform:translateX(calc(var(--f,0) * 100%))}
+.pista svg{position:absolute;left:-3px;top:0;width:31px;height:28px}
+.hero .falta{margin:0;font-size:var(--t2);color:var(--sobre-lienzo-2)}
+.hero .prox{margin:var(--e2) 0 0;padding-top:var(--e3);border-top:1px solid color-mix(in srgb,var(--sobre-lienzo) 14%,transparent);font-size:var(--t3);line-height:1.5;color:var(--sobre-lienzo-2)}
+.hero .prox b{color:var(--sobre-lienzo)}
+@media (min-width:860px){.hero{grid-template-columns:minmax(0,420px) minmax(0,1fr);align-items:center;column-gap:var(--e6)}}
+.linea{display:grid;gap:var(--e2);margin-top:calc(var(--e2) * -1)}
+.linea p{margin:0;font-size:var(--t3);line-height:1.5;color:var(--apagado);max-width:64ch}
+.linea p:first-child{color:var(--texto);font-weight:550}
+
+/* La entrada (una vez al abrir la liga, y otra al tocar el logo): las letras llegan desde la izquierda dejando estela,
+   las dos flechas pasan a toda velocidad y frenan en su lugar, y después la barra del pozo corre hasta donde va. */
+.ld-barras,.ld-letras,.ld-f1,.ld-f2{transform-box:fill-box;transform-origin:100% 50%}
+@media (prefers-reduced-motion:no-preference){
+  .anima .ld-letras{animation:ld-letras .55s cubic-bezier(.16,1,.3,1) both}
+  .anima .ld-barras{animation:ld-barras .7s cubic-bezier(.16,1,.3,1) both}
+  .anima .ld-f1{animation:ld-flecha .62s .2s cubic-bezier(.2,.85,.25,1) both}
+  .anima .ld-f2{animation:ld-flecha .62s .28s cubic-bezier(.2,.85,.25,1) both}
+  .anima .ld-arriba,.anima .ld-etiqueta{animation:ld-llega .5s .42s cubic-bezier(.16,1,.3,1) both}
+  .anima .pista i{animation:ld-llena 1s .6s cubic-bezier(.16,1,.3,1) both}
+  .anima .pista>span{animation:ld-corre 1s .6s cubic-bezier(.16,1,.3,1) both}
+}
+@keyframes ld-letras{from{transform:translateX(-90px);opacity:0}}
+@keyframes ld-barras{from{transform:translateX(-90px) scaleX(0);opacity:0}45%{transform:translateX(-10px) scaleX(1.7);opacity:1}}
+@keyframes ld-flecha{from{transform:translateX(-340px) scaleX(2.4);opacity:0}30%{opacity:1}72%{transform:translateX(14px) scaleX(.9)}}
+@keyframes ld-llega{from{transform:translateX(-24px);opacity:0}}
+@keyframes ld-llena{from{transform:scaleX(0)}}
+@keyframes ld-corre{from{transform:translateX(0)}}
 
 /* pozo */
 .pozo{background:var(--sup);border-radius:var(--radio-hoja);padding:var(--e5);display:grid;gap:var(--e4)}
-.pozo .cifra{display:flex;align-items:baseline;gap:var(--e3);flex-wrap:wrap}
-.pozo .cifra b{font-family:var(--fuente-reloj);font-weight:300;font-size:calc(var(--d2) * 1.6);font-variant-numeric:tabular-nums;line-height:.9;letter-spacing:-.03em}
-.pozo .cifra span{color:var(--apagado);font-size:var(--t4)}
-.pbarra{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px}
-.pbarra i{height:14px;border-radius:4px;background:var(--campo)}
-.pbarra i.lleno{background:var(--texto)}
 .premios{display:grid;grid-template-columns:1fr 1fr;gap:var(--e3)}
 .zona{border-radius:var(--radio);padding:var(--e4);display:grid;gap:var(--e2);align-content:start}
 .zona.top{background:var(--franja);color:var(--sobre-franja)}
@@ -166,7 +192,6 @@ dialog.hojaD form{display:grid;gap:var(--e4)}
 @media (max-width:760px){
   .lg{padding:var(--e3) var(--e3) var(--e6);gap:var(--e4)}
   .hero,.caja,.pozo{padding:var(--e4)}
-  .datos{grid-template-columns:1fr 1fr}
   .premios,.dos,.llaves{grid-template-columns:1fr}
   .tabla th:nth-child(5),.tabla td:nth-child(5),.tabla th:nth-child(6),.tabla td:nth-child(6){display:none}
   .tabs button{min-width:0;padding:0 8px;font-size:var(--t2)}
