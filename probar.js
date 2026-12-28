@@ -24,14 +24,14 @@
    corregidos a mano («probar-roles:<mazo>») y los atacantes («probar-atacantes:<mazo>»).
    esc() es la global de config.js.
    ============================================================ */
-import { norm, esEnergiaBasica as esBasicaNombre } from "./listamazo.js?v=7198450aee38";
-import { mulligan, alMenosUna, premios, distBasicos, promedioBasicos, soloMalos, energiasDist, mulligansPromedio, simular, repartir } from "./probabilidad.js?v=7198450aee38";
-import { armarCartas, motivoNoSePuede, cambiosPosibles, evaluarCambio } from "./analisis.js?v=7198450aee38";
-import { idTcgdex, datoCarta } from "./tcgdex.js?v=7198450aee38";
-import { pct, dif, num, TURNO, leerLS, guardarLS, ayuda, barras, columnas } from "./probar-ui.js?v=7198450aee38";
-import { montarMotores, calcularGrupos } from "./motores.js?v=7198450aee38";
-import { montarAtacantes } from "./atacantes.js?v=7198450aee38";
-import { montarContador } from "./contador.js?v=7198450aee38";
+import { norm, esEnergiaBasica as esBasicaNombre } from "./listamazo.js?v=ddc93b3d1b26";
+import { mulligan, alMenosUna, premios, distBasicos, promedioBasicos, soloMalos, energiasDist, mulligansPromedio, simular, repartir } from "./probabilidad.js?v=ddc93b3d1b26";
+import { armarCartas, motivoNoSePuede, cambiosPosibles, evaluarCambio } from "./analisis.js?v=ddc93b3d1b26";
+import { idTcgdex, datoCarta } from "./tcgdex.js?v=ddc93b3d1b26";
+import { pct, dif, num, TURNO, leerLS, guardarLS, ayuda, barras, columnas } from "./probar-ui.js?v=ddc93b3d1b26";
+import { montarMotores, calcularGrupos } from "./motores.js?v=ddc93b3d1b26";
+import { montarAtacantes } from "./atacantes.js?v=ddc93b3d1b26";
+import { montarContador } from "./contador.js?v=ddc93b3d1b26";
 
 const esEnergiaBasica = c => esBasicaNombre(c.nombre);   // sin tope de copias (listamazo.js)
 /* Cartas conocidas (nombre en inglés de la base): los ejemplos de metas las usan mientras no llega el texto de TCGdex. */

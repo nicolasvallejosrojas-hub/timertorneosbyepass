@@ -18,8 +18,8 @@
 
 /* ▌BLOQUE 1 · Tabla como imagen ═════════════════════════════════════════════════
    Dibuja la tabla en un canvas, sobre el fondo elegido (fondoimg.js), y la comparte o descarga. */
-import { paletaDe, pintarFondo, cargarImagen } from "./fondoimg.js?v=7198450aee38";
-import { dibujarSprites, cabecera, pie, fuentes, C as PLAY } from "./metaimg.js?v=7198450aee38";
+import { paletaDe, pintarFondo, cargarImagen } from "./fondoimg.js?v=ddc93b3d1b26";
+import { dibujarSprites, cabecera, pie, fuentes, C as PLAY } from "./metaimg.js?v=ddc93b3d1b26";
 const W = 1080, PAD = 72, FILA = 66, CAB = 330, PIE = 170;
 
 /* Corta con «…» lo que no cabe en el ancho dado. */
@@ -41,13 +41,15 @@ const NOM_CAT = ["Junior", "Senior", "Masters"];     // cat: 0, 1, 2 (igual que 
    título antes de cada una y cada una con su propio puesto. */
 /* estilo: el fondo elegido (fondoimg.js); puede venir como promesa. Sin él, el lienzo oscuro de siempre.
    plantilla «play»: negro y rojo con el corte en diagonal (como las imágenes del meta, metaimg.js), sin fondo.
-   baraja (opcional, «A + B»): con alguna, cada fila lleva los sprites de su baraja antes del récord. */
+   baraja (opcional, «A + B»): con alguna, cada fila lleva los sprites de su baraja antes del récord.
+   tipo (opcional, «Eléctrico»; el del mazo en GLC): con alguno, una columna TIPO entre la baraja y el récord. */
 export async function dibujarTabla({ torneo, fecha, tienda, filas, estilo, plantilla }){
   const play = plantilla === "play";
   estilo = await estilo; const C = play ? { texto: PLAY.texto, suave: PLAY.apagado, coral: PLAY.rojo, ambar: PLAY.texto, fila: PLAY.fila, linea: PLAY.pista } : paletaDe(estilo);
   await Promise.all(["700 56px Inter", "600 30px Inter", "400 26px Inter", "300 60px Newsreader"].map(f => document.fonts.load(f).catch(e => console.warn("Operación secundaria sin confirmar", e))));
   if (play) await fuentes().catch(() => {});
-  const conBaraja = filas.some(f => f.baraja), SPR_W = 124;
+  const conBaraja = filas.some(f => f.baraja), SPR_W = 124, TIPO_W = filas.some(f => f.tipo) ? 150 : 0;
+  const xSpr = W - PAD - 300 - TIPO_W - SPR_W, xTipo = W - PAD - 300 - TIPO_W + 16;   // xRec - 150 - …
   const hayCats = filas.some(f => f.cat != null && f.cat !== filas[0].cat);
   const lineas = [];
   filas.forEach((f, i) => {
@@ -80,7 +82,8 @@ export async function dibujarTabla({ torneo, fecha, tienda, filas, estilo, plant
   g.font = "600 22px Inter"; g.fillStyle = C.suave;
   g.textAlign = "left"; g.fillText("#", PAD, CAB - 26); g.fillText("JUGADOR", xNom, CAB - 26);
   g.textAlign = "right"; g.fillText("V-D-E", xRec, CAB - 26); g.fillText("PTS", xPts, CAB - 26);
-  if (conBaraja){ g.textAlign = "center"; g.fillText("BARAJA", xRec - 150 - SPR_W / 2, CAB - 26); }
+  if (conBaraja){ g.textAlign = "center"; g.fillText("BARAJA", xSpr + SPR_W / 2, CAB - 26); }
+  if (TIPO_W){ g.textAlign = "left"; g.fillText("TIPO", xTipo, CAB - 26); }
 
   for (const [i, f] of lineas.entries()){
     const y = CAB + i * FILA, base = y + FILA / 2 + 10, podio = f.puesto <= 3;
@@ -97,7 +100,7 @@ export async function dibujarTabla({ torneo, fecha, tienda, filas, estilo, plant
     g.fillStyle = C.texto; g.font = (podio ? "700" : "400") + " 30px Inter";
     /* «Cayó en semifinal» → «Semifinal»: el puesto ya dice que cayó. */
     const etapa = f.etapa && f.etapa !== "Sigue en el corte" ? f.etapa.replace(/^Cayó en /, "") : "";
-    const anchoNom = xRec - 150 - xNom - (etapa ? 190 : 0) - (conBaraja ? SPR_W + 16 : 0);
+    const anchoNom = xRec - 150 - xNom - (etapa ? 190 : 0) - (conBaraja ? SPR_W + 16 : 0) - TIPO_W;
     const nom = cabe(g, f.nombre || "?", anchoNom);
     g.fillText(nom, xNom, base);
     if (etapa){
@@ -109,7 +112,8 @@ export async function dibujarTabla({ torneo, fecha, tienda, filas, estilo, plant
     g.fillText(f.w + "-" + f.l + "-" + f.t, xRec, base);
     g.font = "700 30px Inter"; g.fillStyle = C.texto;
     g.fillText(String(f.pts), xPts, base);
-    if (f.baraja) await dibujarSprites(g, f.baraja.split(" + "), xRec - 150 - SPR_W, y + 7, FILA - 14, SPR_W);
+    if (f.tipo){ g.textAlign = "left"; g.font = "400 26px Inter"; g.fillStyle = C.suave; g.fillText(cabe(g, f.tipo, TIPO_W - 16), xTipo, base); }
+    if (f.baraja) await dibujarSprites(g, f.baraja.split(" + "), xSpr, y + 7, FILA - 14, SPR_W);
   }
 
   /* pie: la marca */

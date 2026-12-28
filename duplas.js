@@ -20,8 +20,8 @@
    Mazo 1 de b; 1 gana a, 2 gana b, 0 empate) y r, el del enfrentamiento, sale de ahí con
    resultado(). Así torneo.js empareja (suizo, sin repetir rival, bye al azar) y suma 3/1/0.
    ============================================================ */
-import { GANA_A, GANA_B, EMPATE, resumen, rondasDe } from "./torneo.js?v=7198450aee38";
-import { leerLista, norm } from "./listamazo.js?v=7198450aee38";
+import { GANA_A, GANA_B, EMPATE, resumen, rondasDe } from "./torneo.js?v=ddc93b3d1b26";
+import { leerLista, norm } from "./listamazo.js?v=ddc93b3d1b26";
 
 export const COLORES = { "#1B2C49": "Navy", "#B4503B": "Coral", "#B88A27": "Mostaza", "#2F6F5F": "Menta", "#54498F": "Lila", "#1D1F24": "Negro" };
 /* % del pozo: campeón, segundo y cada semifinalista (28 + 18 + 12 + 12 = 70 y 10 + 8 + 6 + 6 = 30). */
