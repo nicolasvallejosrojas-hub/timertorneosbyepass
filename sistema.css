@@ -127,4 +127,5 @@ dialog[open] {animation:bp-dialog-in var(--motion-normal) var(--ease-out)}
 .bzLista li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:8px;align-items:start;padding-bottom:8px;border-bottom:1px solid var(--divider);}
 .bzLista li:last-child{border-bottom:0;padding-bottom:0;}
 .bzNom{padding-top:12px;overflow-wrap:anywhere;} .bzNom small{display:block;color:var(--apagado);}
+.bzCampos{display:grid;gap:6px;}   /* la baraja y, en GLC, su tipo debajo */
 @media (max-width:560px){ .bzLista li{grid-template-columns:1fr;} .bzNom{padding-top:0;} }

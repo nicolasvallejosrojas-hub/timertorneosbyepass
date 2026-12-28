@@ -1,40 +1,40 @@
-import { montarIdentidad, aplicarMarca } from './identidad.js?v=02118632d5a6';
-import { planPublicacion } from "./admin-publicacion.js?v=02118632d5a6";
-import { avisarError } from "./errores.js?v=02118632d5a6";
+import { montarIdentidad, aplicarMarca } from './identidad.js?v=e79adfaaaf06';
+import { planPublicacion } from "./admin-publicacion.js?v=e79adfaaaf06";
+import { avisarError } from "./errores.js?v=e79adfaaaf06";
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { getDatabase, connectDatabaseEmulator, ref, onValue, set, get, push, remove, update, query, limitToLast, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 import { initializeAuth, indexedDBLocalPersistence, browserLocalPersistence, browserSessionPersistence, connectAuthEmulator, signInWithEmailAndPassword, signOut, onAuthStateChanged, signInAnonymously } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import { aEpoch, estaVigente, urlGoogle, bajarIcs, fechaLegible, cuantoFalta, ordenar,
-         MES_LARGO, DOWS, mesDesplazado, celdasDelMes, porFecha } from "./agenda.js?v=02118632d5a6";
-import { activarPush, renovarPush, pushActivo } from "./push.js?v=02118632d5a6";
-import { qrImg, qrPng } from "./qr.js?v=02118632d5a6";
-import { slug, SALA, BASE, TIENDA, BASE_T, MAX_TIMERS, numTimer, salaDeTimer, nombreTienda, iniciales, COLOR_TIENDA, INVITADO, PERSONAL, SIN_TIENDA } from "./sala.js?v=02118632d5a6";
-import { vigilar } from "./mantenimiento.js?v=02118632d5a6";
-import { estoyEnLinea } from "./presencia.js?v=02118632d5a6";
-import { barras } from "./graficos.js?v=02118632d5a6";
-import { AUTO, ICONOS, ICONOS_EVENTO, parche, repartoEvento, claveFila, norm as normNombre } from "./insignias.js?v=02118632d5a6";
-import { claveJugador, porCategoria } from "./clasificacion.js?v=02118632d5a6";
-import { planClaves, parecido } from "./jugadores.js?v=02118632d5a6";
-import { importarArchivo, importarTexto, PLANTILLA } from "./importar.js?v=02118632d5a6";
+         MES_LARGO, DOWS, mesDesplazado, celdasDelMes, porFecha } from "./agenda.js?v=e79adfaaaf06";
+import { activarPush, renovarPush, pushActivo } from "./push.js?v=e79adfaaaf06";
+import { qrImg, qrPng } from "./qr.js?v=e79adfaaaf06";
+import { slug, SALA, BASE, TIENDA, BASE_T, MAX_TIMERS, numTimer, salaDeTimer, nombreTienda, iniciales, COLOR_TIENDA, INVITADO, PERSONAL, SIN_TIENDA } from "./sala.js?v=e79adfaaaf06";
+import { vigilar } from "./mantenimiento.js?v=e79adfaaaf06";
+import { estoyEnLinea } from "./presencia.js?v=e79adfaaaf06";
+import { barras } from "./graficos.js?v=e79adfaaaf06";
+import { AUTO, ICONOS, ICONOS_EVENTO, parche, repartoEvento, claveFila, norm as normNombre } from "./insignias.js?v=e79adfaaaf06";
+import { claveJugador, porCategoria } from "./clasificacion.js?v=e79adfaaaf06";
+import { planClaves, parecido } from "./jugadores.js?v=e79adfaaaf06";
+import { importarArchivo, importarTexto, PLANTILLA } from "./importar.js?v=e79adfaaaf06";
 import { rondasDe, resumen, tabla, emparejar, rondasSugeridas, aPairings, aHistorial,
          delCorte, emparejarCorte, clasificacion, tamanoCorte, corteTerminado, nombreCorte, CORTES,
-         GANA_A, GANA_B, EMPATE, DOBLE } from "./torneo.js?v=02118632d5a6";
+         GANA_A, GANA_B, EMPATE, DOBLE } from "./torneo.js?v=e79adfaaaf06";
 import { MAPA as PAL_MAPA, TOKENS as PAL_TOKENS, DEF as PAL_DEF, PRESETS as PAL_SETS,
          leerColor, formatear, extraerColores, contraste, derivar, resolver,
-         revisar, esOriginal, aplicar as palAplicarEn, alDia } from "./paleta.js?v=02118632d5a6";
+         revisar, esOriginal, aplicar as palAplicarEn, alDia } from "./paleta.js?v=e79adfaaaf06";
 /* Los módulos de las imágenes (tabla final, calendario, fondo) pesan y solo se usan al apretar un botón: se bajan entonces. */
-const tablaFinal = () => import("./tablafinal.js?v=02118632d5a6");
-const entregarCalendario = datos => import("./calendarioimg.js?v=02118632d5a6").then(m => m.entregarCalendario(datos));
-const dibujarCalendario = datos => import("./calendarioimg.js?v=02118632d5a6").then(m => m.dibujarCalendario(datos));
-const entregarFechas = datos => import("./calendarioimg.js?v=02118632d5a6").then(m => m.entregarFechas(datos));
-const dibujarFechas = datos => import("./calendarioimg.js?v=02118632d5a6").then(m => m.dibujarFechas(datos));
+const tablaFinal = () => import("./tablafinal.js?v=e79adfaaaf06");
+const entregarCalendario = datos => import("./calendarioimg.js?v=e79adfaaaf06").then(m => m.entregarCalendario(datos));
+const dibujarCalendario = datos => import("./calendarioimg.js?v=e79adfaaaf06").then(m => m.dibujarCalendario(datos));
+const entregarFechas = datos => import("./calendarioimg.js?v=e79adfaaaf06").then(m => m.entregarFechas(datos));
+const dibujarFechas = datos => import("./calendarioimg.js?v=e79adfaaaf06").then(m => m.dibujarFechas(datos));
 let FONDO_DEF = null;   // fondoimg.js: se carga al abrir la pestaña Tienda (fiAbrir)
-import { celdaCsv } from "./csv.js?v=02118632d5a6";
-import { vistaDe, publicable } from "./vistapub.js?v=02118632d5a6";
-import { leerLista, division, hoja, imprimir, ddmmaaaa, cargarEstandar, usarTemporadaDe } from "./listamazo.js?v=02118632d5a6";
-import { pokemonDe, clasificar, hash } from "./arquetipos.js?v=02118632d5a6";
-import { rondasDesde, tipoDe, vocabulario, pokemonTodos, canonica } from "./partidas.js?v=02118632d5a6";
-import { opciones as selOpciones, montar as selMontar, refrescar as selRefrescar } from "./selpoke.js?v=02118632d5a6";
+import { celdaCsv } from "./csv.js?v=e79adfaaaf06";
+import { vistaDe, publicable } from "./vistapub.js?v=e79adfaaaf06";
+import { leerLista, division, hoja, imprimir, ddmmaaaa, cargarEstandar, usarTemporadaDe } from "./listamazo.js?v=e79adfaaaf06";
+import { pokemonDe, clasificar, hash } from "./arquetipos.js?v=e79adfaaaf06";
+import { rondasDesde, tipoDe, vocabulario, pokemonTodos, canonica } from "./partidas.js?v=e79adfaaaf06";
+import { opciones as selOpciones, montar as selMontar, refrescar as selRefrescar } from "./selpoke.js?v=e79adfaaaf06";
 
 /* ▌BLOQUE 11 · Arranque: Firebase, sala y utilidades ════════════════════════════
    Conecta Firebase (app «invitado» si la sala es de invitado), apunta al emulador si corresponde,
@@ -1165,7 +1165,7 @@ function renderClock(){
 let latidoPagina = null;
 const latidoDePagina = () => { if (!latidoPagina) latidoPagina = setInterval(() => { try { renderClock(); } catch(e){ console.warn("No se pudo completar una operación opcional", e); } }, 250); };
 try {
-  const w = new Worker("reloj-worker.js?v=02118632d5a6");
+  const w = new Worker("reloj-worker.js?v=e79adfaaaf06");
   w.onmessage = () => { try { renderClock(); } catch(e){ console.warn("No se pudo completar una operación opcional", e); } };
   w.onerror = latidoDePagina;
 } catch(e){ latidoDePagina(); }
@@ -2397,10 +2397,17 @@ onValue(R_CFG, snap => {
    recargar) y al archivar pasa a cada fila (`b`), que usan Mis partidas (enviarPartidas) y las estadísticas de barajas.
    Clave: «i» + ID de jugador, o «n» + hash del nombre. Si el archivo es de otro torneo (otro nombre), parte vacío. */
 const R_BZ = ref(db, "barajasTorneo/" + TIENDA + "/" + SALA);   // aparte de salas/, que se lee en público: la clave lleva el ID
-let BZ = { torneo: "", b: {} }, BZ_VOC = null, BZ_BASE = null, BZ_L = null, BZ_FIRMA = "", BZ_DELISTA = {};   // BZ_DELISTA: clave → la baraja de su lista inscrita
+let BZ = { torneo: "", b: {}, c: {} }, BZ_VOC = null, BZ_BASE = null, BZ_L = null, BZ_FIRMA = "", BZ_DELISTA = {};   // BZ_DELISTA: clave → la baraja de su lista inscrita
 const claveBz = (p, i, id0 = ID_POR_PUESTO[i]) => { const id = String(id0 || ""); return /^[0-9]{6,8}$/.test(id) ? "i" + id : "n" + hash(normNombre(p.name)); };
 const bzDe = () => parsed && BZ.torneo === parsed.name ? BZ.b : {};
-function escucharBarajas(){ onValue(R_BZ, s => { const v = s.val() || {}; BZ = { torneo: v.torneo || "", b: v.b || {} }; pintarBarajas(); refrescarBzTn(); }, () => {}); }
+const colorDe = () => parsed && BZ.torneo === parsed.name ? BZ.c : {};
+function escucharBarajas(){ onValue(R_BZ, s => { const v = s.val() || {}; BZ = { torneo: v.torneo || "", b: v.b || {}, c: v.c || {} }; pintarBarajas(); refrescarBzTn(); }, () => {}); }
+/* GLC: además de la baraja, el tipo del mazo («color»). Se anota junto a la baraja (en barajasTorneo/…/c) y al archivar
+   pasa a cada fila (`c`). Las claves son las que aceptan las reglas. */
+const COLORES = [["planta", "Planta"], ["fuego", "Fuego"], ["agua", "Agua"], ["electrico", "Eléctrico"], ["psiquico", "Psíquico"], ["lucha", "Lucha"],
+  ["oscuro", "Oscuro"], ["metalico", "Metálico"], ["hada", "Hada"], ["dragon", "Dragón"], ["incoloro", "Incoloro"]];
+const selColor = (attr, k, v, nom) => '<select class="bzColor" ' + attr + '="' + k + '" aria-label="Tipo del mazo de ' + esc(nom) + '"><option value="">Tipo</option>' +
+  COLORES.map(([c, t]) => '<option value="' + c + '"' + (c === v ? " selected" : "") + ">" + t + "</option>").join("") + "</select>";
 /* El vocabulario de Pokémon (para elegir la baraja) se carga una sola vez, para los dos modos. */
 let BZ_CARGA = null;
 const cargarVocBz = () => BZ_CARGA ??= (async () => { const todos = pokemonTodos(); BZ_BASE = await cargarEstandar().catch(() => null); BZ_VOC = vocabulario(BZ_BASE, await todos); selOpciones(BZ_VOC); })();
@@ -2425,29 +2432,32 @@ async function pintarBarajas(){
     return { k: claveBz(p, i), name: p.name, deLista: arquetipoDe(lista, BZ_BASE) };
   }).sort((a, b) => a.name.localeCompare(b.name, "es"));
   BZ_DELISTA = Object.fromEntries(filas.map(f => [f.k, f.deLista]));
-  const b = bzDe(), firma = parsed.name + "|" + filas.map(f => f.k + f.deLista).join(",");
+  const b = bzDe(), c = colorDe(), glc = $("archFm").value === "glc", firma = parsed.name + "|" + glc + "|" + filas.map(f => f.k + f.deLista).join(",");
   if (firma !== BZ_FIRMA){
     BZ_FIRMA = firma;
     $("bzLista").innerHTML = filas.map(f => '<li><div class="bzNom">' + esc(f.name) +
-      (f.deLista ? '<small>De su lista: ' + esc(f.deLista) + "</small>" : "") + '</div><input data-bz="' + f.k + '"></li>').join("");
+      (f.deLista ? '<small>De su lista: ' + esc(f.deLista) + "</small>" : "") + '</div><div class="bzCampos"><input data-bz="' + f.k + '">' +
+      (glc ? selColor("data-bzc", f.k, c[f.k], f.name) : "") + "</div></li>").join("");
     $("bzLista").querySelectorAll("input[data-bz]").forEach(inp => {
       inp.value = b[inp.dataset.bz] || ""; selMontar(inp);
       inp.addEventListener("change", () => guardarBaraja(inp.dataset.bz, canonica(inp.value, BZ_VOC)));
     });
-  } else $("bzLista").querySelectorAll("input[data-bz]").forEach(inp => {
-    const v = b[inp.dataset.bz] || ""; if (inp.value !== v){ inp.value = v; selRefrescar(inp); }
-  });
+    $("bzLista").querySelectorAll("select[data-bzc]").forEach(sel => sel.addEventListener("change", () => guardarBaraja(sel.dataset.bzc, sel.value, undefined, "c")));
+  } else {
+    $("bzLista").querySelectorAll("input[data-bz]").forEach(inp => { const v = b[inp.dataset.bz] || ""; if (inp.value !== v){ inp.value = v; selRefrescar(inp); } });
+    $("bzLista").querySelectorAll("select[data-bzc]").forEach(sel => { sel.value = c[sel.dataset.bzc] || ""; });
+  }
   const n = filas.filter(f => b[f.k] || f.deLista).length;
   $("bzCuenta").textContent = n + " de " + filas.length + " con baraja";
   pintarEtapas();
 }
 /* torneo: el nombre del archivo, o «pagina:<creado>» para el torneo de la página (un sábado y el siguiente se llaman igual). */
-async function guardarBaraja(k, v, torneo = parsed && parsed.name){
+async function guardarBaraja(k, v, torneo = parsed && parsed.name, campo = "b"){   // campo: «b» la baraja, «c» el tipo (GLC)
   const caja = torneo && torneo.startsWith("pagina:") ? $("tnMsg") : $("bzMsg");
   if (!torneo) return;
   try {
-    if (BZ.torneo !== torneo) await set(R_BZ, { torneo, ...(v ? { b: { [k]: v } } : {}) });
-    else await update(R_BZ, { ["b/" + k]: v || null });
+    if (BZ.torneo !== torneo) await set(R_BZ, { torneo, ...(v ? { [campo]: { [k]: v } } : {}) });
+    else await update(R_BZ, { [campo + "/" + k]: v || null });
     caja.textContent = "";
   } catch(e){ caja.innerHTML = '<span class="err">No se guardó la baraja: ' + esc(mensajeConexion(e)) + "</span>"; }
 }
@@ -2490,6 +2500,7 @@ async function archivarTorneo(){
       const fila = { place:p.place, name:p.name, w:p.w, l:p.l, t:p.t, pts:p.pts };
       if (p.cat != null) fila.cat = p.cat;   // 0 Junior, 1 Senior, 2 Masters: el puesto es dentro de su categoría
       const b = bzDe()[claveBz(p, i)]; if (b) fila.b = b;   // la baraja que anotó la tienda (barajas del torneo)
+      const c = $("archFm").value === "glc" && colorDe()[claveBz(p, i)]; if (c) fila.c = c;   // y en GLC, su tipo
       if (e){
         fila.uid = e.uid;
         if (!e.publico){ fila.name = "Jugador reservado"; fila.reservado = true; }
@@ -2560,8 +2571,8 @@ async function tfDibujar(){
 async function abrirTabla(datos){
   TF.datos = datos; TF.cv = null;
   const n = datos.filas.filter(f => f.baraja).length;
-  $("tfNota").textContent = n ? "Con la baraja de " + n + " de " + datos.filas.length + " jugadores (las anotadas en Preparar o las de su lista)."
-    : datos.barajas ? "Si anotas con qué baraja jugó cada uno (en Preparar), sale en la imagen." : "";
+  $("tfNota").textContent = n ? "Con la baraja de " + n + " de " + datos.filas.length + " jugadores (las anotadas en «Barajas» o las de su lista)."
+    : datos.barajas ? "Si anotas con qué baraja jugó cada uno (en «Barajas», más arriba), sale en la imagen." : "";
   $("tfPrev").replaceChildren();
   $("tfDlg").showModal();
   const e = await estiloImagenes();
@@ -2881,34 +2892,23 @@ const rutaT = k => BASE + "/torneo" + (k ? "/" + k : "");
 const rutaJ = id => "jugadores/" + TIENDA + (id ? "/" + id : "");
 let TN = null, BASEJ = {}, MODO = "archivo", modoLeido = false;
 
-/* ── Las tres etapas (Preparar, Jugar, Cerrar). La barra se marca sola según cómo va el torneo y, cuando cambia la
-   etapa, abre esa y pliega las otras; si la persona abre o cierra una a mano, se respeta hasta el próximo cambio.
+/* ── Las tres secciones (jugadores, rondas, cierre) están siempre abiertas; junto a cada título va cómo va esa parte.
    Desde archivo no se sabe cuál es la última ronda: se da por terminada cuando la ronda leída llega a las rondas
-   suizas y tiene todos los resultados (Cerrar se puede abrir igual antes). */
-let ETAPA_TN = 1, RES_TN = ["", "", ""], ET_ULT = "";
+   suizas y tiene todos los resultados. */
+let RES_TN = ["", "", ""];
 function pintarEtapas(){
-  let e, res;
-  if (MODO === "pagina"){ e = ETAPA_TN; res = RES_TN; }
-  else {
+  let res = RES_TN;
+  if (MODO !== "pagina"){
     const tot = parseInt($("rondasTot").value, 10) || 0, bz = $("bzCard").hidden ? "" : $("bzCuenta").textContent;
-    e = !parsed ? 1 : tot && parsed.lastRound >= tot && parsed.phase === "results" ? 3 : 2;
+    const fin = parsed && tot && parsed.lastRound >= tot && parsed.phase === "results";
     res = [!parsed ? "Carga el archivo del torneo" : parsed.standings.length + " jugadores" + (bz ? " · " + bz : ""),
            !parsed ? "Todavía no empieza" : "Ronda " + parsed.lastRound + (tot ? " de " + tot : "") + (parsed.phase === "results" ? " · con todos los resultados" : " · en juego"),
-           SIN_TIENDA ? "La imagen de la tabla final" : e === 3 ? "Archivar e imagen final" : "Cuando termine la última ronda"];
+           SIN_TIENDA ? "La imagen de la tabla final" : fin ? "Listo para archivar" : "Cuando termine la última ronda"];
   }
-  const NOM = ["Preparar", "Jugar", "Cerrar"];
-  $("etapas").innerHTML = NOM.map((t, i) => '<li class="' + (i + 1 < e ? "hecha" : i + 1 === e ? "ahora" : "") + '"><button type="button" data-et="' + (i + 1) + '"' +
-    (i + 1 === e ? ' aria-current="step"' : "") + '><span class="num">' + (i + 1 < e ? "✓" : i + 1) + "</span><b>" + t + "</b><small>" + esc(res[i]) + "</small></button></li>").join("");
-  [1, 2, 3].forEach(i => { $("et" + i + "Res").textContent = res[i - 1]; $("et" + i).classList.toggle("hecha", i < e); $("et" + i).classList.toggle("ahora", i === e);
-    $("et" + i).querySelector(".num").textContent = i < e ? "✓" : i; });
-  if (MODO + e !== ET_ULT){ ET_ULT = MODO + e; [1, 2, 3].forEach(i => $("et" + i).open = i === e); }
+  [1, 2, 3].forEach(i => $("et" + i + "Res").textContent = res[i - 1]);
 }
-$("etapas").onclick = ev => {
-  const b = ev.target.closest("[data-et]"); if (!b) return;
-  const d = $("et" + b.dataset.et); d.open = true;
-  d.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
-};
 $("rondasTot").addEventListener("change", () => pintarEtapas());
+$("archFm").addEventListener("change", () => { BZ_FIRMA = ""; pintarBarajas(); });   // en GLC aparece el tipo junto a cada baraja
 
 /* ── Barajas del torneo de la página: en las mismas barajasTorneo que desde archivo (solo las lee el staff: en salas/
    las vería cualquiera, también el rival de la mesa). Clave «j» + hash del jugador de la base. La anotada vale más que
@@ -2916,6 +2916,9 @@ $("rondasTot").addEventListener("change", () => pintarEtapas());
 const tnClaveBz = () => TN ? ("pagina:" + (TN.creado || TN.nombre)).slice(0, 200) : "";
 const claveBzJ = id => "j" + hash(id);
 const bzTn = () => TN && BZ.torneo === tnClaveBz() ? BZ.b : {};
+const colorTn = () => TN && BZ.torneo === tnClaveBz() ? BZ.c : {};
+const FM_TN = {};   // el formato elegido para cada torneo de la página (el selector se vuelve a pintar con cada cambio)
+const fmTn = () => FM_TN[tnClaveBz()] || fmDeNombre(TN && TN.nombre);
 let BZ_LT = { clave: "", L: null };   // las listas inscritas de la semana del torneo
 function deListaTn(id){
   if (!TN || !BZ_BASE) return "";
@@ -2931,8 +2934,8 @@ function filasBzTn(ids, quitar){
   return '<ul class="bzLista">' + ids.map(id => {
     const J = TN.jugadores[id], dl = deListaTn(id);
     return '<li><div class="bzNom">' + esc(J.nombre) + (quitar ? ' <button class="bzQuitar" type="button" data-quitar="' + esc(id) + '" aria-label="Quitar a ' + esc(J.nombre) + '">×</button>' : "") +
-      "<small>" + (dl ? "De su lista: " + esc(dl) : "Sin lista: escríbela a mano") + '</small></div><input data-bzt="' + claveBzJ(id) + '" aria-label="Baraja de ' + esc(J.nombre) +
-      '" placeholder="' + (dl ? "Otra que la de su lista" : "Baraja") + '"></li>';
+      "<small>" + (dl ? "De su lista: " + esc(dl) : "Sin lista: escríbela a mano") + '</small></div><div class="bzCampos"><input data-bzt="' + claveBzJ(id) + '" aria-label="Baraja de ' + esc(J.nombre) +
+      '" placeholder="' + (dl ? "Otra que la de su lista" : "Baraja") + '">' + (fmTn() === "glc" ? selColor("data-bzct", claveBzJ(id), colorTn()[claveBzJ(id)], J.nombre) : "") + "</div></li>";
   }).join("") + "</ul>";
 }
 async function montarBzTn(){
@@ -2945,6 +2948,7 @@ async function montarBzTn(){
     inp.value = b[inp.dataset.bzt] || ""; selMontar(inp);
     inp.addEventListener("change", () => guardarBaraja(inp.dataset.bzt, canonica(inp.value, BZ_VOC), clave));
   });
+  document.querySelectorAll("#panelP select[data-bzct]").forEach(sel => sel.onchange = () => guardarBaraja(sel.dataset.bzct, sel.value, clave, "c"));
 }
 /* Llega una baraja (de este u otro celular del staff): se vuelve a pintar, salvo mientras se escribe una. */
 function refrescarBzTn(){ if (TN && !document.activeElement?.matches?.("input[data-bzt]")) pintarTorneo(); }
@@ -3041,11 +3045,11 @@ const conArticulo = nombre => (/s$/.test(nombre) ? "los " : "la ") + nombre.toLo
 const opcionesCorte = v => CORTES.map(k => '<option value="' + k + '"' + (k === (v || 0) ? " selected" : "") + ">" +
   (k ? "Top " + k : "Sin top cut") + "</option>").join("");
 const selCorte = () => '<label style="margin:0">Top cut <select id="tnCorteSel" style="margin-left:6px">' + opcionesCorte(TN.corte) + "</select></label>";
-/* El torneo de la página, repartido en las tres etapas: Preparar (inscritos y sus barajas), Jugar (la ronda, la tabla,
+/* El torneo de la página, en las tres secciones: jugadores (inscritos y sus barajas), rondas (la ronda, la tabla,
    los jugadores) y Cerrar (lo que falta, archivar, la imagen). Descartar va a la zona de peligro. */
 function pintarTorneo(){
   if (!TN){
-    ETAPA_TN = 1; RES_TN = ["Crea el torneo", "Todavía no empieza", "Cuando termine la última ronda"];
+    RES_TN = ["Crea el torneo", "Todavía no empieza", "Cuando termine la última ronda"];
     pintarNuevo();
     $("tnJuego").innerHTML = '<div class="muted">Empieza cuando crees el torneo y emparejes la ronda 1.</div>';
     $("tnCierre").innerHTML = '<div class="muted">Se abre al terminar la última ronda.</div>';
@@ -3076,7 +3080,7 @@ function pintarTorneo(){
       '<div class="row" style="margin-top:12px"><button id="tnEmparejar"' + (k < 2 ? " disabled" : "") + ">Emparejar la ronda 1</button></div>";
     juego = '<div class="muted">Empieza cuando emparejes la ronda 1.</div>';
   } else {
-    prep += '<div class="muted" style="margin-top:4px">' + ids.length + " jugadores. Para retirar a alguien, ve a «Jugadores» en Jugar.</div>" +
+    prep += '<div class="muted" style="margin-top:4px">' + ids.length + " jugadores. Para retirar a alguien, ve a «Jugadores» en «Rondas».</div>" +
       cuentaBz + filasBzTn(orden(ids.slice()), false);
     const act = rs[n - 1], antes = resumen(TN, n - 1), pend = act.mesas.filter(m => m.b && m.r == null).length;
     const cortes = delCorte(TN), enCorte = cortes.length > 0, corteAct = esDelCorte(act);
@@ -3108,7 +3112,7 @@ function pintarTorneo(){
       juego += '<button id="tnEmparejar">Emparejar ' + conArticulo(nombreCorte(act.mesas.length)) + "</button>";
     } else {
       fin = true;
-      juego += '<span class="ok">Terminó el torneo: ciérralo en el paso 3.</span>' +
+      juego += '<span class="ok">Terminó el torneo: ciérralo en «Cierre y premios», más abajo.</span>' +
         (enCorte ? "" : selCorte() + '<button class="sec small" id="tnOtra">Jugar una ronda suiza más</button>');
     }
     if (!TN.archivado) juego += '<span style="flex:1"></span><button class="sec small" id="tnDeshacer">Deshacer ' +
@@ -3152,20 +3156,20 @@ function pintarTorneo(){
       (SIN_TIENDA ? '<div class="ok">Terminó el torneo. Descarga la tabla final como imagen para compartirla.</div><div class="row" style="margin-top:10px">' + imgBtn + "</div>" :
         '<div class="row" style="align-items:flex-end">' +
         '<label style="margin:0;white-space:nowrap">Fecha <input type="date" id="tnArchFecha" value="' + esc(TN.fecha) + '" style="width:auto"></label>' +
-        '<label style="margin:0;white-space:nowrap">Formato <select id="tnArchFm" style="width:auto">' + FM_OPC.map(([v, t]) => '<option value="' + v + '"' + (v === fmDeNombre(TN.nombre) ? " selected" : "") + ">" + t + "</option>").join("") + "</select></label>" +
+        '<label style="margin:0;white-space:nowrap">Formato <select id="tnArchFm" style="width:auto">' + FM_OPC.map(([v, t]) => '<option value="' + v + '"' + (v === fmTn() ? " selected" : "") + ">" + t + "</option>").join("") + "</select></label>" +
         '<button id="tnArchivar">Terminar y archivar</button>' + imgBtn + "</div>" +
         '<div class="muted" style="margin-top:8px">Suma a la clasificación del mes y llega a Mis partidas de quien tiene cuenta. ' +
         "Los jugadores ya ven la tabla final en «Posiciones».</div>");
   } else cierre = '<div class="muted">Se abre al terminar la última ronda: lo que falta, archivar y la imagen de la tabla final.</div>';
 
-  ETAPA_TN = !n ? 1 : fin ? 3 : 2;
   RES_TN = [ids.length + (ids.length === 1 ? " jugador" : " jugadores") + " · " + conBz + " con baraja", fin ? n + (n === 1 ? " ronda jugada" : " rondas jugadas") : r2,
-    TN.archivado ? "Archivado ✓" : SIN_TIENDA ? "La imagen de la tabla final" : fin ? "Archivar e imagen final" : "Cuando termine la última ronda"];
+    TN.archivado ? "Archivado ✓" : SIN_TIENDA ? "La imagen de la tabla final" : fin ? "Listo para archivar" : "Cuando termine la última ronda"];
   $("tnPrep").innerHTML = prep; $("tnJuego").innerHTML = juego; $("tnCierre").innerHTML = cierre;
-  $("tnPeligro").innerHTML = TN.archivado ? '<div class="muted">El torneo ya está archivado: para empezar otro, usa «Cerrar el torneo» en Cerrar.</div>' :
+  $("tnPeligro").innerHTML = TN.archivado ? '<div class="muted">El torneo ya está archivado: para empezar otro, usa «Cerrar el torneo» en «Cierre y premios».</div>' :
     '<div class="row"><div class="muted" style="flex:1;min-width:200px">Borra «' + esc(TN.nombre) + "» sin archivarlo" + (n ? " y los jugadores dejan de ver sus mesas" : "") +
     '.</div><button class="mal small" id="tnDescartar">Descartar torneo</button></div>';
   enlazarTorneo(); montarBzTn(); pintarEtapas();
+  if ($("tnArchFm")) $("tnArchFm").onchange = e => { FM_TN[tnClaveBz()] = e.target.value; pintarTorneo(); };   // en GLC aparece el tipo junto a cada baraja
 }
 
 /* Los eventos de la agenda con inscripción de la semana del torneo (7 días antes o después). */
@@ -3291,7 +3295,8 @@ async function archivarPagina(){
   const uids = [];
   const bzA = bzTn();
   h.standings.forEach((fila, i) => { const u = (BASEJ[h.ids[i]] || {}).uid; if (u){ fila.uid = u; uids.push(u); }
-    const b = bzA[claveBzJ(h.ids[i])]; if (b) fila.b = b; });   // la anotada; la de su lista la busca enviarPartidas
+    const b = bzA[claveBzJ(h.ids[i])]; if (b) fila.b = b;   // la anotada; la de su lista la busca enviarPartidas
+    const c = $("tnArchFm").value === "glc" && colorTn()[claveBzJ(h.ids[i])]; if (c) fila.c = c; });
   const rutas = {
     [BASE_T + "/historial/" + clave]: { nombre: TN.nombre, fecha: f, mes: f.slice(0, 7), rondas: h.rondas,
       jugadores: h.standings.length, standings: h.standings, partidas: h.partidas, creado: ahora,
@@ -4900,7 +4905,7 @@ async function fiAbrir(){
   const h = new Date(), a = mesVista ? mesVista.a : h.getFullYear(), m = mesVista ? mesVista.m : h.getMonth();
   if (!fiMes || fiMes.ym !== ymDe(a, m) && !fiMes.cambio){ const d = await imagenDelMes(a, m); fiMes = { ym: ymDe(a, m), a, m, datos: d ? { ...d } : null, cambio: false }; if (fiBorrador) fiControles(); }
   if (fiBorrador) { fiVista(); return; }   // ya cargado: solo refresca la vista (la agenda pudo cambiar)
-  FONDO_DEF = (await import("./fondoimg.js?v=02118632d5a6")).FONDO_DEF;
+  FONDO_DEF = (await import("./fondoimg.js?v=e79adfaaaf06")).FONDO_DEF;
   fiBorrador = { ...FONDO_DEF, ...(await estiloImagenes()) }; fiControles(); fiVista();
 }
 $("fiTipo").onchange = e => { fiBorrador.tipo = e.target.value; fiCambio(); };
@@ -4939,7 +4944,7 @@ $("fiCentrar").onclick = () => { const x = fiEncuadrable(); if (!x) return; Obje
   const prev = $("fiPrev");
   prev.addEventListener("pointerdown", async e => {
     const x = fiEncuadrable(), cv = prev.querySelector("canvas"); if (!x || !cv) return;
-    const { cargarImagen, encuadre } = await import("./fondoimg.js?v=02118632d5a6"), img = await cargarImagen(x.fondo); if (!img) return;
+    const { cargarImagen, encuadre } = await import("./fondoimg.js?v=e79adfaaaf06"), img = await cargarImagen(x.fondo); if (!img) return;
     const p = encuadre(cv.width, cv.height, img, x);
     ini = { x: e.clientX, y: e.clientY, fx: x.focoX || 0, fy: x.focoY || 0, k: cv.width / cv.getBoundingClientRect().width, sobraX: p.w - cv.width, sobraY: p.h - cv.height, obj: x };
     prev.setPointerCapture(e.pointerId); prev.classList.add("arrastrando");

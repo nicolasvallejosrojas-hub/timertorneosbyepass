@@ -52,16 +52,16 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&family=Newsreader:opsz,wght@6..72,300&family=Barlow+Condensed:ital,wght@0,700;1,800&display=swap">
-<link rel="stylesheet" href="tokens.css?v=02118632d5a6">
-<link rel="stylesheet" href="estilo.css?v=02118632d5a6">
+<link rel="stylesheet" href="tokens.css?v=e79adfaaaf06">
+<link rel="stylesheet" href="estilo.css?v=e79adfaaaf06">
 <!-- ▌BLOQUE 1 · Estilos del panel — Acomodo propio del panel: lienzo del timer, rail de apariencia,
      emparejamientos (desde archivo y torneo de la página), ruleta, calendario y QR. Colores, tipografía y
      componentes comunes vienen de estilo.css. -->
 
-<link rel="stylesheet" href="/paginas/admin.css?v=02118632d5a6">
-<link rel="stylesheet" href="/sistema.css?v=02118632d5a6">
-<script src="/tema.js?v=02118632d5a6"></script>
-<script src="/sistema.js?v=02118632d5a6" defer></script>
+<link rel="stylesheet" href="/paginas/admin.css?v=e79adfaaaf06">
+<link rel="stylesheet" href="/sistema.css?v=e79adfaaaf06">
+<script src="/tema.js?v=e79adfaaaf06"></script>
+<script src="/sistema.js?v=e79adfaaaf06" defer></script>
 </head>
 <body data-pagina="admin">
 <header class="bp-app-header"><a class="bp-brand" href="index.html" aria-label="ByePass, inicio"><span class="bp-symbol" aria-hidden="true"><svg viewBox="-3.85 -0.01 41.15 41.15" aria-hidden="true"><g fill="var(--bp-logo-fondo,var(--pagina))" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="17" y="9" width="19" height="27" rx="3.6" transform="rotate(-42 18 38)"/><rect x="17" y="9" width="19" height="27" rx="3.6" transform="rotate(-28 18 38)"/><rect x="17" y="9" width="19" height="27" rx="3.6" transform="rotate(-14 18 38)"/><g><rect x="17" y="9" width="19" height="27" rx="3.6"/><path fill="none" stroke-width="1.9" stroke-linecap="round" d="M22.6 15.5v13h4.9a3.3 3.3 0 0 0 0-6.6h-4.9h4.2a3.2 3.2 0 0 0 0-6.4z"/></g></g></svg></span><span class="bp-word" aria-hidden="true">ye<span>Pass</span></span></a><p>Tu comunidad. Tu torneo.</p></header>
@@ -441,27 +441,26 @@
 </div>
 </div>
 
-<!-- ▌BLOQUE 5 · Pestaña Emparejamientos (marcado) — Dos modos («Desde archivo» y «Torneo de la página») repartidos en
-     tres etapas: Preparar (el archivo o los inscritos, con sus barajas), Jugar (la ronda y publicar) y Cerrar (archivar,
-     imagen final, premios). Abajo: opciones (qué ven los jugadores), torneos archivados y zona de peligro. -->
+<!-- ▌BLOQUE 5 · Pestaña Emparejamientos (marcado) — Dos modos («Desde archivo» y «Torneo de la página»), con todo a la
+     vista en tres secciones: los jugadores (el archivo o los inscritos, con sus barajas), las rondas (la ronda y publicar)
+     y el cierre (archivar, imagen final, premios). Abajo: opciones (qué ven los jugadores), torneos archivados y zona de peligro. -->
 <!-- ============================================================
      EMPAREJAMIENTOS
      ============================================================ -->
 <div class="panel hide" id="panelP">
-<!-- Tres etapas: Preparar, Jugar y Cerrar. La barra de arriba (#etapas) se marca sola según cómo va el torneo y abre la
-     etapa en curso (admin-panel.js, pintarEtapas). Cada modo pone lo suyo en cada etapa: data-solo="archivo" o "pagina". -->
+<!-- Tres secciones siempre abiertas; al lado de cada título, cómo va esa parte (admin-panel.js, pintarEtapas).
+     Cada modo pone lo suyo en cada sección: data-solo="archivo" o "pagina". -->
 <div class="card">
   <div class="modos" role="tablist" aria-label="Cómo se corre el torneo">
     <button role="tab" data-modo="archivo" aria-selected="true">Desde archivo</button>
     <button role="tab" data-modo="pagina" aria-selected="false">Torneo de la página</button>
   </div>
   <div class="muted" id="modoTxt" style="margin-top:8px"></div>
-  <ol class="etapas" id="etapas" aria-label="Etapas del torneo"></ol>
   <div id="parseMsg" class="muted" data-solo="archivo" style="margin-top:8px"></div>
   <div class="row" data-solo="pagina" style="margin-top:8px"><span id="tnMsg" class="muted"></span><span id="tnPub" class="muted"></span></div>
 </div>
 
-<details class="etapa" id="et1" data-e="1"><summary><span class="num">1</span><b>Preparar</b><span class="res" id="et1Res"></span></summary>
+<section class="etapa" id="et1"><header class="etTit"><h2><span data-solo="archivo">Archivo y barajas</span><span data-solo="pagina">Jugadores y barajas</span></h2><span class="res" id="et1Res"></span></header>
 <div class="etCuerpo">
 <div data-solo="archivo">
 <!-- Tarjeta propia, no anidada dentro de la de abajo: vigilar la carpeta y
@@ -526,8 +525,8 @@
   <div id="bjMsg" class="muted" style="margin-top:6px"></div>
 </div>
 </div>
-</div></details>
-<details class="etapa" id="et2" data-e="2"><summary><span class="num">2</span><b>Jugar</b><span class="res" id="et2Res"></span></summary>
+</div></section>
+<section class="etapa" id="et2"><header class="etTit"><h2>Rondas</h2><span class="res" id="et2Res"></span></header>
 <div class="etCuerpo">
 <div data-solo="archivo"><div class="card">
   <div id="preview"></div>
@@ -537,8 +536,8 @@
   </div>
 </div></div>
 <div data-solo="pagina"><div class="card"><div id="tnJuego"></div></div></div>
-</div></details>
-<details class="etapa" id="et3" data-e="3"><summary><span class="num">3</span><b>Cerrar</b><span class="res" id="et3Res"></span></summary>
+</div></section>
+<section class="etapa" id="et3"><header class="etTit"><h2>Cierre y premios</h2><span class="res" id="et3Res"></span></header>
 <div class="etCuerpo">
 <div data-solo="archivo">
 <div class="card">
@@ -577,7 +576,7 @@
   </div>
   <div id="prTabla" class="muted" style="margin-top:10px"></div>
 </div>
-</div></details>
+</div></section>
 
 <details class="card plegable" id="opcCard"><summary>Opciones del torneo</summary>
   <div data-solo="archivo" style="margin-top:8px"><label class="chk"><input type="checkbox" id="autoPub"> Publicar automáticamente al cargar el archivo</label></div>
@@ -1106,30 +1105,30 @@
   <div class="row" style="margin-top:12px;align-items:center"><button id="tfBajar" disabled>Descargar la imagen</button><span id="tfMsg" class="muted"></span></div>
 </dialog>
 
-<script src="config.js?v=02118632d5a6"></script>
+<script src="config.js?v=e79adfaaaf06"></script>
 <!-- Todo lo que el panel carga al arrancar se pide a la vez (si no, cada módulo descubre los suyos recién al llegar). Mismas direcciones y versiones que los import. -->
 <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js">
 <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js">
 <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js">
-<link rel="modulepreload" href="./agenda.js?v=02118632d5a6">
-<link rel="modulepreload" href="./push.js?v=02118632d5a6">
-<link rel="modulepreload" href="./qr.js?v=02118632d5a6">
-<link rel="modulepreload" href="./sala.js?v=02118632d5a6">
-<link rel="modulepreload" href="./mantenimiento.js?v=02118632d5a6">
-<link rel="modulepreload" href="./presencia.js?v=02118632d5a6">
-<link rel="modulepreload" href="./graficos.js?v=02118632d5a6">
-<link rel="modulepreload" href="./insignias.js?v=02118632d5a6">
-<link rel="modulepreload" href="./clasificacion.js?v=02118632d5a6">
-<link rel="modulepreload" href="./jugadores.js?v=02118632d5a6">
-<link rel="modulepreload" href="./importar.js?v=02118632d5a6">
-<link rel="modulepreload" href="./torneo.js?v=02118632d5a6">
-<link rel="modulepreload" href="./paleta.js?v=02118632d5a6">
-<link rel="modulepreload" href="./csv.js?v=02118632d5a6">
-<link rel="modulepreload" href="./vistapub.js?v=02118632d5a6">
-<link rel="modulepreload" href="./listamazo.js?v=02118632d5a6">
+<link rel="modulepreload" href="./agenda.js?v=e79adfaaaf06">
+<link rel="modulepreload" href="./push.js?v=e79adfaaaf06">
+<link rel="modulepreload" href="./qr.js?v=e79adfaaaf06">
+<link rel="modulepreload" href="./sala.js?v=e79adfaaaf06">
+<link rel="modulepreload" href="./mantenimiento.js?v=e79adfaaaf06">
+<link rel="modulepreload" href="./presencia.js?v=e79adfaaaf06">
+<link rel="modulepreload" href="./graficos.js?v=e79adfaaaf06">
+<link rel="modulepreload" href="./insignias.js?v=e79adfaaaf06">
+<link rel="modulepreload" href="./clasificacion.js?v=e79adfaaaf06">
+<link rel="modulepreload" href="./jugadores.js?v=e79adfaaaf06">
+<link rel="modulepreload" href="./importar.js?v=e79adfaaaf06">
+<link rel="modulepreload" href="./torneo.js?v=e79adfaaaf06">
+<link rel="modulepreload" href="./paleta.js?v=e79adfaaaf06">
+<link rel="modulepreload" href="./csv.js?v=e79adfaaaf06">
+<link rel="modulepreload" href="./vistapub.js?v=e79adfaaaf06">
+<link rel="modulepreload" href="./listamazo.js?v=e79adfaaaf06">
 <!-- ▌BLOQUE 10 · Módulos que usa el panel — Imports de Firebase y de los módulos compartidos (sala, agenda,
      insignias, torneo, paleta, listamazo, etc.). Cada uno lleva su ?v= para que el navegador no mezcle
      versiones. -->
-<script type="module" src="./admin-panel.js?v=02118632d5a6"></script>
+<script type="module" src="./admin-panel.js?v=e79adfaaaf06"></script>
 </body>
 </html>
