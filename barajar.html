@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<!-- ▌ÍNDICE de barajar.html
+      1. Marcado: qué es un mazo bien barajado, los métodos (cada uno con una fila de 12 cartas numeradas: el orden después de una pasada),
+         cuántas veces y los errores comunes
+      2. Script: recursos-pagina.js (puerta y textos editables) y las tiras
+-->
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#243B60">
+<script src="tema.js?v=4ac7dbf2981d"></script>
+<meta name="description" content="Cómo barajar tu mazo de Pokémon TCG: mash, riffle, overhand, pile y corte, cuántas veces barajar y los errores comunes en un torneo.">
+<title>Cómo barajar — ByePass</title>
+<link rel="canonical" href="https://byepass.cl/barajar">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&family=Newsreader:ital,opsz,wght@0,6..72,200..300;1,6..72,200&display=swap">
+<link rel="stylesheet" href="tokens.css?v=4ac7dbf2981d">
+<link rel="stylesheet" href="estilo.css?v=4ac7dbf2981d">
+<link rel="stylesheet" href="/paginas/recursos.css?v=4ac7dbf2981d">
+<link rel="stylesheet" href="/sistema.css?v=4ac7dbf2981d">
+<script src="/sistema.js?v=4ac7dbf2981d" defer></script>
+</head>
+<body data-pagina="recursos">
+  <!-- ▌BLOQUE 1 · Marcado -->
+  <header class="sup"><a class="marca bp-brand" href="index.html" aria-label="ByePass, inicio"><span class="bp-symbol" aria-hidden="true"><svg viewBox="-3.85 -0.01 41.15 41.15" aria-hidden="true"><g fill="var(--bp-logo-fondo,var(--pagina))" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="17" y="9" width="19" height="27" rx="3.6" transform="rotate(-42 18 38)"/><rect x="17" y="9" width="19" height="27" rx="3.6" transform="rotate(-28 18 38)"/><rect x="17" y="9" width="19" height="27" rx="3.6" transform="rotate(-14 18 38)"/><g><rect x="17" y="9" width="19" height="27" rx="3.6"/><path fill="none" stroke-width="1.9" stroke-linecap="round" d="M22.6 15.5v13h4.9a3.3 3.3 0 0 0 0-6.6h-4.9h4.2a3.2 3.2 0 0 0 0-6.4z"/></g></g></svg></span><span class="bp-word" aria-hidden="true">ye<span>Pass</span></span></a><span><a href="recursos.html">Recursos</a><a id="aMuro" href="muro.html">Mi muro</a></span></header>
+  <section class="rc rc-obra oculto" id="enObra" aria-labelledby="tObra">
+    <h1 id="tObra">Recursos está en <i>construcción</i></h1>
+    <p>Muy pronto vas a encontrar aquí lo que sirve para jugar Pokémon TCG en Chile. Mientras tanto, pásate por el blog.</p>
+    <a class="btn primario" href="blog.html">Ir al blog</a>
+  </section>
+
+  <main id="principal" class="rc em oculto">
+    <p class="rc-aviso oculto" id="rcAviso">Cerrada: solo la ven los admins. Se abre desde Herramientas → Contenido.</p>
+    <section class="rc-cab">
+      <p class="em-volver"><a href="recursos.html">← Recursos</a></p>
+      <h1 data-t="bj1">Cómo <i>barajar</i></h1>
+      <p data-t="bj2">Los métodos, cuántas veces barajar y los errores que más se ven en un torneo.</p>
+      <nav class="em-indice" aria-label="En esta guía">
+        <a href="#bien">1 · Bien barajado</a><a href="#metodos">2 · Los métodos</a><a href="#veces">3 · Cuántas veces</a><a href="#errores">4 · Errores comunes</a>
+      </nav>
+    </section>
+
+    <section class="em-sec" id="bien" aria-labelledby="bj-t1">
+      <header><span class="em-n">1</span><h2 id="bj-t1" data-t="bj3">Qué es un mazo bien barajado</h2><img src="sprites/spinda.png" alt=""></header>
+      <div class="em-cuerpo">
+        <p class="em-lead" data-t="bj4">Cualquier carta puede estar en cualquier lugar, con la misma probabilidad. Si después de barajar todavía tienes una idea de dónde quedó tu Iono, falta barajar.</p>
+        <div class="bj-par">
+          <figure><span class="bj-tira" role="img" data-orden="1,2,3,4,5,6,7,8,9,10,11,12"></span><figcaption data-t="bj5">Antes: en orden</figcaption></figure>
+          <figure><span class="bj-tira" role="img" data-orden="8,3,11,1,6,12,4,9,2,7,10,5"></span><figcaption data-t="bj6">Bien barajado: no se adivina nada</figcaption></figure>
+        </div>
+        <p data-t="bj7">Para verlo, en esta guía el mazo tiene 12 cartas numeradas de arriba abajo. <b>Rellenas, las 6 de arriba; con borde, las 6 de abajo.</b> Así se nota qué le hace cada método al orden.</p>
+        <p class="em-nota" data-t="bj8"><b>Las probabilidades suponen un mazo bien barajado.</b> Si no lo está, los números de <a href="probabilidades.html">Probabilidades</a> y de <a href="mazos.html">Probar mazo</a> ya no te sirven: las cartas que bajaron juntas en la partida anterior siguen juntas.</p>
+      </div>
+    </section>
+
+    <section class="em-sec" id="metodos" aria-labelledby="bj-t2">
+      <header><span class="em-n">2</span><h2 id="bj-t2" data-t="bj9">Los métodos</h2><img src="sprites/hitmontop.png" alt=""></header>
+      <div class="em-cuerpo">
+        <p class="em-lead" data-t="bj10">Cada fila es el mazo después de <b>una sola pasada</b>. Ninguno queda bien barajado con una: por eso se repite.</p>
+        <ul class="em-opciones">
+          <li><b data-t="bj11">Mash <small>mezcla bien</small></b><span class="bj-tira" role="img" data-orden="7,1,2,8,3,9,10,4,11,5,6,12"></span>
+            <p class="bj-ve" data-t="bj39">Las mitades se intercalan, pero cada una sigue en orden: 1, 2, 3… y 7, 8, 9…</p>
+            <span data-t="bj12">Divides el mazo en dos mitades y empujas una dentro de la otra, de punta a punta. Es el más usado con fundas: es rápido y no dobla las cartas. Bien hecho, se considera igual de bueno que el riffle.</span></li>
+          <li><b data-t="bj13">Riffle <small>mezcla bien</small></b><span class="bj-tira" role="img" data-orden="1,7,8,2,3,9,4,10,5,11,12,6"></span>
+            <p class="bj-ve" data-t="bj40">Igual que el mash: se intercalan y cada mitad conserva su orden.</p>
+            <span data-t="bj14">Divides el mazo en dos y sueltas las cartas con los pulgares para que caigan intercaladas. Es el más estudiado: de él sale la cuenta de cuántas veces barajar. Dobla las cartas, así que hazlo suave y apoyado en la mesa.</span></li>
+          <li><b data-t="bj15">Overhand <small>mezcla poco</small></b><span class="bj-tira" role="img" data-orden="10,11,12,7,8,9,4,5,6,1,2,3"></span>
+            <p class="bj-ve" data-t="bj41">Los grupos siguen pegados: 10 11 12, 7 8 9, 4 5 6…</p>
+            <span data-t="bj16">Pasas paquetes chicos de una mano a la otra. Mueve bloques enteros: las cartas que estaban juntas siguen juntas. Sirve para terminar, no como barajado principal.</span></li>
+          <li><b data-t="bj17">Pile <small>no mezcla</small></b><span class="bj-tira" role="img" data-orden="10,7,4,1,11,8,5,2,12,9,6,3"></span>
+            <p class="bj-ve" data-t="bj42">Tiene un patrón que se calcula: baja de 3 en 3 (10, 7, 4, 1).</p>
+            <span data-t="bj18">Repartes las cartas en montones y los juntas. Mueve todo, pero el orden final se puede calcular: es para contar, no para barajar. Úsalo una vez, para contar tus 60 antes del juego 1.</span></li>
+          <li><b data-t="bj19">Corte <small>no mezcla</small></b><span class="bj-tira" role="img" data-orden="7,8,9,10,11,12,1,2,3,4,5,6"></span>
+            <p class="bj-ve" data-t="bj43">Es el mismo orden del 1 al 12; solo empieza en el 7.</p>
+            <span data-t="bj20">Levantas un bloque y lo pones abajo. El orden es el mismo, solo empieza en otra carta. Es lo que hace tu rival con tu mazo: una protección, no un barajado.</span></li>
+        </ul>
+        <p class="em-nota" data-t="bj21"><b>Puedes combinar mash y riffle:</b> lo que cuenta es el total de pasadas buenas. Un pile antes no suma nada: pile y después 9 mash mezcla lo mismo que 9 mash solos.</p>
+      </div>
+    </section>
+
+    <section class="em-sec" id="veces" aria-labelledby="bj-t3">
+      <header><span class="em-n">3</span><h2 id="bj-t3" data-t="bj22">Cuántas veces</h2><img src="sprites/slowpoke.png" alt=""></header>
+      <div class="em-cuerpo">
+        <p class="em-lead" data-t="bj23">El famoso «7» es para mazos de 52 cartas y es una regla práctica. Para 60 cartas, la cuenta da casi 9.</p>
+        <ol class="em-pasos">
+          <li><em>1</em><div data-t="bj24"><b>Antes del juego 1: 9 o 10</b><span>Cuenta tus 60 (aquí sí sirve el pile) y después baraja 9 o 10 veces con mash o riffle.</span></div></li>
+          <li><em>2</em><div data-t="bj25"><b>Después de la primera búsqueda: unas 7</b><span>Ya tienes tu mano y tus Premios afuera, así que el mazo es más chico.</span></div></li>
+          <li><em>3</em><div data-t="bj26"><b>Con el mazo chico: 4 o 5</b><span>Bajas a medida que quedan menos cartas.</span></div></li>
+          <li><em>4</em><div data-t="bj27"><b>Entre juegos del mejor de 3: 9 o 10</b><span>No vuelvas a contar: junta todo y baraja como al empezar. Tu pila de descarte viene ordenada por cómo jugaste.</span></div></li>
+        </ol>
+        <p class="em-nota" data-t="bj28"><b>Sin demorar.</b> Las reglas de torneo piden un mazo completamente aleatorio, barajado en un tiempo razonable. Pasar de 10 casi no mezcla más y te come minutos de la ronda.</p>
+      </div>
+    </section>
+
+    <section class="em-sec" id="errores" aria-labelledby="bj-t4">
+      <header><span class="em-n">4</span><h2 id="bj-t4" data-t="bj29">Errores comunes</h2><img src="sprites/mr-mime.png" alt=""></header>
+      <div class="em-cuerpo">
+        <ul class="em-opciones">
+          <li data-t="bj30"><b>Dejar un bloque sin mezclar</b><span>En el mash es fácil que las primeras o las últimas cartas no entren. Fíjate que se muevan.</span></li>
+          <li data-t="bj31"><b>Mostrar las caras</b><span>No abras el mazo en abanico ni lo barajes con las caras hacia ti: se alcanza a ver qué carta va dónde.</span></li>
+          <li data-t="bj32"><b>Meter una carta al final</b><span>Si apareció una carta que faltaba, métela y baraja otra vez desde cero. Con un par de pasadas sabes más o menos dónde quedó.</span></li>
+          <li data-t="bj33"><b>Barajar por mitades</b><span>Si sabes qué hay en cada mitad, como tu pila de descarte, barajarlas por separado no basta. Junta todo y baraja el mazo completo.</span></li>
+          <li data-t="bj34"><b>Dejárselo al rival</b><span>Tienes que entregar tu mazo ya barajado. Que el rival lo corte o lo baraje es su derecho, no tu barajado.</span></li>
+          <li data-t="bj35"><b>Contar entre juegos</b><span>El pile entre el juego 1 y el 2 solo gasta tiempo: tus 60 siguen siendo 60.</span></li>
+        </ul>
+        <p class="em-nota" data-t="bj36"><b>Siempre ofrece tu mazo al rival</b> después de barajar: puede cortarlo o barajarlo. Ante cualquier duda, llama al juez.</p>
+        <p class="em-fecha" data-t="bj37">Basado en la conversación de AzulGG con Steffen Eriksen, juez y profesor de estadística (<a href="https://www.youtube.com/watch?v=iAjkQ56fR40" rel="noopener" target="_blank">video en YouTube</a>, 2023). La cifra de 9 sale de la cuenta de Bayer y Diaconis para el riffle: 1,5 × log₂ del número de cartas.</p>
+      </div>
+    </section>
+
+    <section class="em-fin">
+      <p data-t="bj38">¿Y ahora?</p>
+      <a class="em-sig" href="probabilidades.html">Probabilidades →</a>
+      <a class="em-sig" href="torneos.html">Tu día de torneo →</a>
+    </section>
+  </main>
+  <div class="em-editor oculto" id="editar-caja"><span id="editarEstado" role="status"></span><button type="button" id="editar" aria-pressed="false">Editar textos</button></div>
+
+<script src="config.js?v=4ac7dbf2981d"></script>
+<!-- ▌BLOQUE 2 · Script -->
+<script type="module">
+import { pagina } from "./recursos-pagina.js?v=4ac7dbf2981d";
+pagina("barajar");
+/* Las filas: data-orden es el mazo de 12 cartas de arriba abajo; rellenas las que empezaron arriba (1 a 6), con borde las de abajo. */
+document.querySelectorAll(".bj-tira").forEach(t => {
+  const o = t.dataset.orden.split(",");
+  t.setAttribute("aria-label", "De arriba abajo: " + o.join(", "));
+  t.innerHTML = o.map(c => "<i" + (c > 6 ? ' class="ab"' : "") + ">" + c + "</i>").join("");
+});
+</script>
+</body>
+</html>
