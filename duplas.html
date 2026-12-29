@@ -10,18 +10,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#243B60">
-<script src="tema.js?v=4ac7dbf2981d"></script>
+<script src="tema.js?v=5cf6e4f96f75"></script>
 <meta name="description" content="Liga de Duplas de Pokémon TCG: equipos de dos, tabla, fechas y listas de mazo.">
 <title>Liga de Duplas — ByePass</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&family=Newsreader:opsz,wght@6..72,300&display=swap">
-<link rel="stylesheet" href="tokens.css?v=4ac7dbf2981d">
-<link rel="stylesheet" href="estilo.css?v=4ac7dbf2981d">
-<link rel="stylesheet" href="armador.css?v=4ac7dbf2981d">
-<link rel="stylesheet" href="/paginas/duplas.css?v=4ac7dbf2981d">
-<link rel="stylesheet" href="/sistema.css?v=4ac7dbf2981d">
-<script src="/sistema.js?v=4ac7dbf2981d" defer></script>
+<link rel="stylesheet" href="tokens.css?v=5cf6e4f96f75">
+<link rel="stylesheet" href="estilo.css?v=5cf6e4f96f75">
+<link rel="stylesheet" href="armador.css?v=5cf6e4f96f75">
+<link rel="stylesheet" href="/paginas/duplas.css?v=5cf6e4f96f75">
+<link rel="stylesheet" href="/sistema.css?v=5cf6e4f96f75">
+<script src="/sistema.js?v=5cf6e4f96f75" defer></script>
 </head>
 <body data-pagina="duplas">
   <header class="sup"><a class="marca bp-brand" href="index.html" aria-label="ByePass, inicio"><span class="bp-symbol" aria-hidden="true"><svg viewBox="-3.85 -0.01 41.15 41.15" aria-hidden="true"><g fill="var(--bp-logo-fondo,var(--pagina))" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="17" y="9" width="19" height="27" rx="3.6" transform="rotate(-42 18 38)"/><rect x="17" y="9" width="19" height="27" rx="3.6" transform="rotate(-28 18 38)"/><rect x="17" y="9" width="19" height="27" rx="3.6" transform="rotate(-14 18 38)"/><g><rect x="17" y="9" width="19" height="27" rx="3.6"/><path fill="none" stroke-width="1.9" stroke-linecap="round" d="M22.6 15.5v13h4.9a3.3 3.3 0 0 0 0-6.6h-4.9h4.2a3.2 3.2 0 0 0 0-6.4z"/></g></g></svg></span><span class="bp-word" aria-hidden="true">ye<span>Pass</span></span></a>
@@ -75,19 +75,19 @@
     </div>
   </main>
 
-<script src="config.js?v=4ac7dbf2981d"></script>
+<script src="config.js?v=5cf6e4f96f75"></script>
 <script type="module">
 import { ref, get, set, update, onValue, push, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import { db, auth, enEmulador } from "./sesion.js?v=4ac7dbf2981d";
-import { slug, nombreTienda, iniciales } from "./sala.js?v=4ac7dbf2981d";
-import { emparejar, rondasSugeridas, rondasDe, aPairings, GANA_A, GANA_B, EMPATE } from "./torneo.js?v=4ac7dbf2981d";
-import * as D from "./duplas.js?v=4ac7dbf2981d";
-import { hoja, imprimir, cargarEstandar } from "./listamazo.js?v=4ac7dbf2981d";
-import { armador } from "./armador.js?v=4ac7dbf2981d";
-import { opciones, montar, refrescar } from "./selpoke.js?v=4ac7dbf2981d";
-import { vocabulario, pokemonTodos } from "./partidas.js?v=4ac7dbf2981d";
-import { sprHTML } from "./metaimg.js?v=4ac7dbf2981d";
+import { db, auth, enEmulador } from "./sesion.js?v=5cf6e4f96f75";
+import { slug, nombreTienda, iniciales } from "./sala.js?v=5cf6e4f96f75";
+import { emparejar, rondasSugeridas, rondasDe, aPairings, GANA_A, GANA_B, EMPATE } from "./torneo.js?v=5cf6e4f96f75";
+import * as D from "./duplas.js?v=5cf6e4f96f75";
+import { hoja, imprimir, cargarEstandar } from "./listamazo.js?v=5cf6e4f96f75";
+import { armador } from "./armador.js?v=5cf6e4f96f75";
+import { opciones, montar, refrescar } from "./selpoke.js?v=5cf6e4f96f75";
+import { vocabulario, pokemonTodos } from "./partidas.js?v=5cf6e4f96f75";
+import { sprHTML } from "./metaimg.js?v=5cf6e4f96f75";
 
 const $ = id => document.getElementById(id);
 const q = new URLSearchParams(location.search);

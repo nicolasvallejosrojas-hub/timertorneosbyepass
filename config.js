@@ -87,7 +87,8 @@ if (!EMULADOR){
   csp.httpEquiv = "Content-Security-Policy";
   csp.content = [
     "default-src 'self'",
-    "script-src 'self' 'unsafe-inline' https://www.gstatic.com https://*.firebaseio.com",
+    "script-src 'self' 'unsafe-inline' https://www.gstatic.com https://*.firebaseio.com"
+      + " https://static.cloudflareinsights.com",   // las estadísticas de Cloudflare (Web Analytics): el script que Cloudflare mete solo en cada página
     "connect-src 'self' https://*.firebaseio.com wss://*.firebaseio.com"
       + " https://identitytoolkit.googleapis.com https://securetoken.googleapis.com"
       + " https://fcmregistrations.googleapis.com https://fcm.googleapis.com https://firebaseinstallations.googleapis.com"   // avisos push
@@ -95,7 +96,8 @@ if (!EMULADOR){
       + " https://firebasestorage.googleapis.com"   // subir las fotos del blog (blog-editor.js)
       + " https://api.tcgdex.net"   // buscar cartas para el blog (blog-editor.js)
       + " https://cdn.jsdelivr.net"   // la tabla de Pokémon de PokeAPI para los sprites de respaldo (meta.html)
-      + " https://cartas.byepass.cl",   // la lista de cartas extra (coleccion.js)
+      + " https://cartas.byepass.cl"   // la lista de cartas extra (coleccion.js)
+      + " https://cloudflareinsights.com",   // adonde ese script manda las visitas
     "img-src 'self' data: blob: https://assets.tcgdex.net https://cartas.byepass.cl https://firebasestorage.googleapis.com https://cdn.jsdelivr.net",   // + sprites de respaldo (meta.html)   // fotos de cartas (TCGdex) y del blog (Storage)
     "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
     "font-src 'self' https://fonts.gstatic.com",
